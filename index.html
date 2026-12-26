@@ -9,9 +9,9 @@
     body { margin: 0; font-family: Arial, sans-serif; background: #f3f6fb; color: #1b2430; }
     
     /* Header */
-    header { background: #0645c8; color: white; padding: 18px 16px; text-align: center; }
-    header h1 { margin: 0; font-size: 28px; }
-    header p { margin: 4px 0 0; font-size: 14px; opacity: 0.9; }
+    header { background: #0645c8; color: white; padding: 16px; text-align: center; position: sticky; top: 0; z-index: 10; }
+    header h1 { margin: 0; font-size: 24px; }
+    header p { margin: 3px 0 0; font-size: 13px; opacity: 0.9; }
 
     /* Main Container */
     main { padding: 16px; padding-bottom: 90px; }
@@ -27,32 +27,107 @@
     .tile { background: white; border: 1px solid #d4e1ff; border-radius: 14px; padding: 14px 6px; text-align: center; font-size: 13px; font-weight: bold; color: #0645c8; cursor: pointer; }
     .tile span { display: block; font-size: 28px; margin-bottom: 6px; }
 
-    /* Profile Screen Styles */
-    .profile-card { background: white; border-radius: 16px; padding: 20px; text-align: center; border: 1px solid #d4e1ff; margin-bottom: 14px; }
-    .avatar { width: 76px; height: 76px; background: #0645c8; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; margin: 0 auto 10px; }
-    .profile-card h2 { margin: 0; font-size: 20px; }
-    .badge { display: inline-block; background: #fff3cd; color: #856404; font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 20px; margin-top: 6px; }
-    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
-    .stat-box { background: #f3f6fb; padding: 10px; border-radius: 10px; }
-    .stat-box strong { display: block; font-size: 16px; color: #0645c8; }
-    .stat-box small { font-size: 11px; color: #555; }
+    /* Account Dashboard Styles */
+    .account-header-card {
+      background: white;
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid #d4e1ff;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .avatar {
+      width: 68px;
+      height: 68px;
+      background: #0645c8;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      flex-shrink: 0;
+    }
+    .user-info h2 { margin: 0; font-size: 20px; color: #1b2430; }
+    .badge {
+      display: inline-block;
+      background: #fff3cd;
+      color: #856404;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-top: 6px;
+    }
 
-    .menu-list { background: white; border-radius: 16px; border: 1px solid #d4e1ff; overflow: hidden; }
-    .menu-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid #eef2f7; font-size: 15px; cursor: pointer; }
-    .menu-item:last-child { border-bottom: none; }
-    .menu-item span { display: flex; align-items: center; gap: 10px; }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-box {
+      background: white;
+      padding: 14px 8px;
+      border-radius: 14px;
+      text-align: center;
+      border: 1px solid #d4e1ff;
+    }
+    .stat-box small { display: block; font-size: 12px; color: #555; margin-bottom: 4px; }
+    .stat-box strong { display: block; font-size: 17px; color: #0645c8; }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .dash-card {
+      background: white;
+      border: 1px solid #d4e1ff;
+      border-radius: 16px;
+      padding: 18px 8px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(6, 69, 200, 0.05);
+      transition: transform 0.1s;
+    }
+    .dash-card:active { transform: scale(0.96); }
+    .dash-icon { font-size: 30px; display: block; margin-bottom: 8px; }
+    .dash-label { font-size: 13px; font-weight: bold; color: #1b2430; }
 
     /* Bottom Navigation */
-    footer { position: fixed; bottom: 0; left: 0; width: 100%; background: #0645c8; display: flex; justify-content: space-around; padding: 10px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); }
-    footer button { background: none; border: none; color: rgba(255,255,255,0.75); font-size: 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #0645c8;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    }
+    footer button {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.75);
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
     footer button.active { color: white; font-weight: bold; }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>OmniGrid</h1>
-    <p>Build • Connect • Grow</p>
+    <h1 id="headerTitle">OmniGrid</h1>
+    <p id="headerSub">Build • Connect • Grow</p>
   </header>
 
   <!-- HOME VIEW -->
@@ -78,34 +153,56 @@
     </div>
   </main>
 
-  <!-- PROFILE VIEW -->
+  <!-- ACCOUNT DASHBOARD VIEW -->
   <main id="profileView" class="hidden">
-    <div class="profile-card">
+    <div class="account-header-card">
       <div class="avatar">👤</div>
-      <h2>Majedul Mia</h2>
-      <div class="badge">⭐ Verified Member</div>
-      <div class="stats-row">
-        <div class="stat-box">
-          <strong>18</strong>
-          <small>Bookings</small>
-        </div>
-        <div class="stat-box">
-          <strong>16</strong>
-          <small>Completed</small>
-        </div>
-        <div class="stat-box">
-          <strong>₹5,000</strong>
-          <small>Wallet</small>
-        </div>
+      <div class="user-info">
+        <h2>Majedul Mia</h2>
+        <div class="badge">👑 Premium Member</div>
       </div>
     </div>
 
-    <div class="menu-list">
-      <div class="menu-item" onclick="alert('Opening My Bookings...')"><span>📅 My Bookings</span><span>›</span></div>
-      <div class="menu-item" onclick="alert('Opening OmniGrid Wallet...')"><span>💰 Wallet & Payments</span><span>›</span></div>
-      <div class="menu-item" onclick="alert('Opening Reviews & Ratings...')"><span>⭐ My Reviews</span><span>›</span></div>
-      <div class="menu-item" onclick="alert('Opening Support Chat...')"><span>🎧 Live Support (24/7)</span><span>›</span></div>
-      <div class="menu-item" onclick="alert('Opening Settings...')"><span>⚙️ Settings</span><span>›</span></div>
+    <div class="stats-row">
+      <div class="stat-box">
+        <small>Bookings</small>
+        <strong>18</strong>
+      </div>
+      <div class="stat-box">
+        <small>Completed</small>
+        <strong>16</strong>
+      </div>
+      <div class="stat-box">
+        <small>Earnings</small>
+        <strong>₹1,80,000</strong>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="dash-card" onclick="alert('Opening My Bookings...')">
+        <span class="dash-icon">📅</span>
+        <span class="dash-label">My Bookings</span>
+      </div>
+      <div class="dash-card" onclick="alert('Opening My Earnings...')">
+        <span class="dash-icon">💰</span>
+        <span class="dash-label">My Earnings</span>
+      </div>
+      <div class="dash-card" onclick="alert('Opening Reviews...')">
+        <span class="dash-icon">⭐</span>
+        <span class="dash-label">Reviews</span>
+      </div>
+      <div class="dash-card" onclick="alert('Opening Live Support (24/7)...')">
+        <span class="dash-icon">🎧</span>
+        <span class="dash-label">Support</span>
+      </div>
+      <div class="dash-card" onclick="alert('Opening Settings...')">
+        <span class="dash-icon">⚙️</span>
+        <span class="dash-label">Settings</span>
+      </div>
+      <div class="dash-card" onclick="alert('Logged out successfully!')">
+        <span class="dash-icon">🚪</span>
+        <span class="dash-label">Logout</span>
+      </div>
     </div>
   </main>
 
@@ -135,9 +232,13 @@
       if (tab === 'home') {
         document.getElementById('homeView').classList.remove('hidden');
         document.getElementById('btnHome').classList.add('active');
+        document.getElementById('headerTitle').innerText = 'OmniGrid';
+        document.getElementById('headerSub').innerText = 'Build • Connect • Grow';
       } else if (tab === 'profile') {
         document.getElementById('profileView').classList.remove('hidden');
         document.getElementById('btnProfile').classList.add('active');
+        document.getElementById('headerTitle').innerText = 'My Account';
+        document.getElementById('headerSub').innerText = 'Account Dashboard';
       }
     }
   </script>
