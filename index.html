@@ -9,9 +9,11 @@
     body { margin: 0; font-family: Arial, sans-serif; background: #f3f6fb; color: #1b2430; }
     
     /* Header */
-    header { background: #0645c8; color: white; padding: 16px; text-align: center; position: sticky; top: 0; z-index: 10; }
-    header h1 { margin: 0; font-size: 24px; }
-    header p { margin: 3px 0 0; font-size: 13px; opacity: 0.9; }
+    header { background: #0645c8; color: white; padding: 14px 16px; display: flex; align-items: center; justify-content: center; position: sticky; top: 0; z-index: 10; }
+    .back-btn { position: absolute; left: 14px; background: rgba(255,255,255,0.2); border: none; color: white; font-size: 16px; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+    .header-text { text-align: center; }
+    header h1 { margin: 0; font-size: 22px; }
+    header p { margin: 2px 0 0; font-size: 12px; opacity: 0.9; }
 
     /* Main Container */
     main { padding: 16px; padding-bottom: 90px; }
@@ -21,113 +23,59 @@
     .hero { background: linear-gradient(135deg, #0037a5, #1677ff); color: white; padding: 20px; border-radius: 16px; margin-bottom: 14px; }
     .hero h2 { margin: 0 0 6px; font-size: 20px; }
     .hero p { margin: 0; font-size: 14px; opacity: 0.95; }
-    input[type="text"] { width: 100%; padding: 14px; border: 1px solid #d0d7e2; border-radius: 12px; font-size: 15px; margin-bottom: 16px; }
+    input[type="text"] { width: 100%; padding: 14px; border: 1px solid #d0d7e2; border-radius: 12px; font-size: 15px; margin-bottom: 16px; outline: none; }
+    input[type="text"]:focus { border-color: #0645c8; }
     .section-title { font-size: 18px; font-weight: bold; margin: 0 0 12px; }
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .tile { background: white; border: 1px solid #d4e1ff; border-radius: 14px; padding: 14px 6px; text-align: center; font-size: 13px; font-weight: bold; color: #0645c8; cursor: pointer; }
     .tile span { display: block; font-size: 28px; margin-bottom: 6px; }
 
-    /* Account Dashboard Styles */
-    .account-header-card {
-      background: white;
-      border-radius: 16px;
-      padding: 16px;
-      border: 1px solid #d4e1ff;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .avatar {
-      width: 68px;
-      height: 68px;
-      background: #0645c8;
-      color: white;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-      flex-shrink: 0;
-    }
-    .user-info h2 { margin: 0; font-size: 20px; color: #1b2430; }
-    .badge {
-      display: inline-block;
-      background: #fff3cd;
-      color: #856404;
-      font-size: 12px;
-      font-weight: bold;
-      padding: 4px 10px;
-      border-radius: 20px;
-      margin-top: 6px;
-    }
+    /* Construction Service List Styles */
+    .filter-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 8px; }
+    .chip { background: white; border: 1px solid #0645c8; color: #0645c8; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: bold; white-space: nowrap; cursor: pointer; }
+    .chip.active { background: #0645c8; color: white; }
 
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .stat-box {
-      background: white;
-      padding: 14px 8px;
-      border-radius: 14px;
-      text-align: center;
-      border: 1px solid #d4e1ff;
-    }
+    .pro-card { background: white; border: 1px solid #d4e1ff; border-radius: 16px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(6,69,200,0.05); }
+    .pro-top { display: flex; align-items: center; gap: 12px; }
+    .pro-avatar { width: 56px; height: 56px; background: #e6efff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0; }
+    .pro-info h3 { margin: 0; font-size: 16px; color: #1b2430; }
+    .pro-role { font-size: 13px; color: #0645c8; font-weight: bold; margin: 2px 0; }
+    .pro-meta { font-size: 12px; color: #555; }
+    .verified-tag { display: inline-block; background: #e6f4ea; color: #137333; font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 12px; margin-top: 4px; }
+    
+    .pro-actions { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 8px; margin-top: 12px; }
+    .btn-call { background: #e6f4ea; color: #137333; border: none; padding: 9px; border-radius: 10px; font-weight: bold; font-size: 13px; cursor: pointer; }
+    .btn-video { background: #e6efff; color: #0645c8; border: none; padding: 9px; border-radius: 10px; font-weight: bold; font-size: 13px; cursor: pointer; }
+    .btn-book { background: #0645c8; color: white; border: none; padding: 9px; border-radius: 10px; font-weight: bold; font-size: 13px; cursor: pointer; }
+
+    /* Account Dashboard Styles */
+    .account-header-card { background: white; border-radius: 16px; padding: 16px; border: 1px solid #d4e1ff; margin-bottom: 14px; display: flex; align-items: center; gap: 14px; }
+    .avatar { width: 68px; height: 68px; background: #0645c8; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0; }
+    .user-info h2 { margin: 0; font-size: 20px; color: #1b2430; }
+    .badge { display: inline-block; background: #fff3cd; color: #856404; font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 20px; margin-top: 6px; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    .stat-box { background: white; padding: 14px 8px; border-radius: 14px; text-align: center; border: 1px solid #d4e1ff; }
     .stat-box small { display: block; font-size: 12px; color: #555; margin-bottom: 4px; }
     .stat-box strong { display: block; font-size: 17px; color: #0645c8; }
-
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-    .dash-card {
-      background: white;
-      border: 1px solid #d4e1ff;
-      border-radius: 16px;
-      padding: 18px 8px;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(6, 69, 200, 0.05);
-      transition: transform 0.1s;
-    }
-    .dash-card:active { transform: scale(0.96); }
+    .dashboard-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .dash-card { background: white; border: 1px solid #d4e1ff; border-radius: 16px; padding: 18px 8px; text-align: center; cursor: pointer; }
     .dash-icon { font-size: 30px; display: block; margin-bottom: 8px; }
     .dash-label { font-size: 13px; font-weight: bold; color: #1b2430; }
 
     /* Bottom Navigation */
-    footer {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      background: #0645c8;
-      display: flex;
-      justify-content: space-around;
-      padding: 10px 0;
-      box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
-    }
-    footer button {
-      background: none;
-      border: none;
-      color: rgba(255,255,255,0.75);
-      font-size: 12px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-    }
+    footer { position: fixed; bottom: 0; left: 0; width: 100%; background: #0645c8; display: flex; justify-content: space-around; padding: 10px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); }
+    footer button { background: none; border: none; color: rgba(255,255,255,0.75); font-size: 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
     footer button.active { color: white; font-weight: bold; }
   </style>
 </head>
 <body>
 
   <header>
-    <h1 id="headerTitle">OmniGrid</h1>
-    <p id="headerSub">Build • Connect • Grow</p>
+    <button id="backBtn" class="back-btn hidden" onclick="showTab('home')">← Back</button>
+    <div class="header-text">
+      <h1 id="headerTitle">OmniGrid</h1>
+      <p id="headerSub">Build • Connect • Grow</p>
+    </div>
   </header>
 
   <!-- HOME VIEW -->
@@ -137,19 +85,103 @@
       <p>Find trusted services near you.</p>
     </div>
 
-    <input type="text" placeholder="Search any service...">
+    <input type="text" id="searchInput" onkeyup="filterServices()" placeholder="Search any service... (e.g. Construction)">
 
     <div class="section-title">Our Services</div>
-    <div class="grid">
-      <div class="tile" onclick="alert('Construction Services coming soon!')"><span>🏗️</span>Construction</div>
-      <div class="tile" onclick="alert('Wedding Services coming soon!')"><span>💍</span>Wedding</div>
-      <div class="tile" onclick="alert('Transport Services coming soon!')"><span>🚕</span>Transport</div>
-      <div class="tile" onclick="alert('Health Services coming soon!')"><span>🏥</span>Health</div>
-      <div class="tile" onclick="alert('Education Services coming soon!')"><span>🎓</span>Education</div>
-      <div class="tile" onclick="alert('Marketplace coming soon!')"><span>🛒</span>Marketplace</div>
-      <div class="tile" onclick="alert('Agriculture Services coming soon!')"><span>🚜</span>Agriculture</div>
-      <div class="tile" onclick="alert('Real Estate coming soon!')"><span>🏠</span>Real Estate</div>
-      <div class="tile" onclick="alert('Home Services coming soon!')"><span>🔧</span>Home Services</div>
+    <div class="grid" id="servicesGrid">
+      <div class="tile" data-name="construction builder mason engineer" onclick="showTab('construction')"><span>🏗️</span>Construction</div>
+      <div class="tile" data-name="wedding events decoration" onclick="alert('Wedding Services coming soon!')"><span>💍</span>Wedding</div>
+      <div class="tile" data-name="transport driver car bike" onclick="alert('Transport Services coming soon!')"><span>🚕</span>Transport</div>
+      <div class="tile" data-name="health hospital doctor" onclick="alert('Health Services coming soon!')"><span>🏥</span>Health</div>
+      <div class="tile" data-name="education tutor school" onclick="alert('Education Services coming soon!')"><span>🎓</span>Education</div>
+      <div class="tile" data-name="marketplace buy sell shop" onclick="alert('Marketplace coming soon!')"><span>🛒</span>Marketplace</div>
+      <div class="tile" data-name="agriculture farm" onclick="alert('Agriculture Services coming soon!')"><span>🚜</span>Agriculture</div>
+      <div class="tile" data-name="real estate flat land rent" onclick="alert('Real Estate coming soon!')"><span>🏠</span>Real Estate</div>
+      <div class="tile" data-name="home services plumber electrician painter" onclick="alert('Home Services coming soon!')"><span>🔧</span>Home Services</div>
+    </div>
+  </main>
+
+  <!-- CONSTRUCTION VIEW -->
+  <main id="constructionView" class="hidden">
+    <div class="filter-row">
+      <div class="chip active">All</div>
+      <div class="chip">Builder</div>
+      <div class="chip">Engineer</div>
+      <div class="chip">Mason</div>
+      <div class="chip">Plumber</div>
+      <div class="chip">Painter</div>
+    </div>
+
+    <!-- Pro Card 1 -->
+    <div class="pro-card">
+      <div class="pro-top">
+        <div class="pro-avatar">👷</div>
+        <div class="pro-info">
+          <h3>Md. Rahman</h3>
+          <div class="pro-role">Builder & Contractor</div>
+          <div class="pro-meta">⭐ 4.9 (2.5k Reviews) • 📍 200 m away</div>
+          <div class="verified-tag">✔ Verified Professional</div>
+        </div>
+      </div>
+      <div class="pro-actions">
+        <button class="btn-call" onclick="alert('Calling Md. Rahman...')">📞 Call</button>
+        <button class="btn-video" onclick="alert('Starting Video Call...')">📹 Video</button>
+        <button class="btn-book" onclick="alert('Booking request sent to Md. Rahman!')">Book Now</button>
+      </div>
+    </div>
+
+    <!-- Pro Card 2 -->
+    <div class="pro-card">
+      <div class="pro-top">
+        <div class="pro-avatar">🧱</div>
+        <div class="pro-info">
+          <h3>Raju Mistri</h3>
+          <div class="pro-role">Head Mason (রাজমিস্ত্রি)</div>
+          <div class="pro-meta">⭐ 4.8 (920 Reviews) • 📍 450 m away</div>
+          <div class="verified-tag">✔ Skill Verified</div>
+        </div>
+      </div>
+      <div class="pro-actions">
+        <button class="btn-call" onclick="alert('Calling Raju Mistri...')">📞 Call</button>
+        <button class="btn-video" onclick="alert('Starting Video Call...')">📹 Video</button>
+        <button class="btn-book" onclick="alert('Booking request sent to Raju Mistri!')">Book Now</button>
+      </div>
+    </div>
+
+    <!-- Pro Card 3 -->
+    <div class="pro-card">
+      <div class="pro-top">
+        <div class="pro-avatar">📐</div>
+        <div class="pro-info">
+          <h3>Arjun Reddy</h3>
+          <div class="pro-role">Civil Engineer & Architect</div>
+          <div class="pro-meta">⭐ 4.9 (1.4k Reviews) • 📍 1.2 km away</div>
+          <div class="verified-tag">✔ ID Verified</div>
+        </div>
+      </div>
+      <div class="pro-actions">
+        <button class="btn-call" onclick="alert('Calling Arjun Reddy...')">📞 Call</button>
+        <button class="btn-video" onclick="alert('Starting Video Call...')">📹 Video</button>
+        <button class="btn-book" onclick="alert('Booking request sent to Arjun Reddy!')">Book Now</button>
+      </div>
+    </div>
+
+    <!-- Pro Card 4 -->
+    <div class="pro-card">
+      <div class="pro-top">
+        <div class="pro-avatar">⚡</div>
+        <div class="pro-info">
+          <h3>Sayed Hasan</h3>
+          <div class="pro-role">Electrician & Plumber</div>
+          <div class="pro-meta">⭐ 4.7 (1.8k Reviews) • 📍 600 m away</div>
+          <div class="verified-tag">✔ Verified Professional</div>
+        </div>
+      </div>
+      <div class="pro-actions">
+        <button class="btn-call" onclick="alert('Calling Sayed Hasan...')">📞 Call</button>
+        <button class="btn-video" onclick="alert('Starting Video Call...')">📹 Video</button>
+        <button class="btn-book" onclick="alert('Booking request sent to Sayed Hasan!')">Book Now</button>
+      </div>
     </div>
   </main>
 
@@ -164,68 +196,35 @@
     </div>
 
     <div class="stats-row">
-      <div class="stat-box">
-        <small>Bookings</small>
-        <strong>18</strong>
-      </div>
-      <div class="stat-box">
-        <small>Completed</small>
-        <strong>16</strong>
-      </div>
-      <div class="stat-box">
-        <small>Earnings</small>
-        <strong>₹1,80,000</strong>
-      </div>
+      <div class="stat-box"><small>Bookings</small><strong>18</strong></div>
+      <div class="stat-box"><small>Completed</small><strong>16</strong></div>
+      <div class="stat-box"><small>Earnings</small><strong>₹1,80,000</strong></div>
     </div>
 
     <div class="dashboard-grid">
-      <div class="dash-card" onclick="alert('Opening My Bookings...')">
-        <span class="dash-icon">📅</span>
-        <span class="dash-label">My Bookings</span>
-      </div>
-      <div class="dash-card" onclick="alert('Opening My Earnings...')">
-        <span class="dash-icon">💰</span>
-        <span class="dash-label">My Earnings</span>
-      </div>
-      <div class="dash-card" onclick="alert('Opening Reviews...')">
-        <span class="dash-icon">⭐</span>
-        <span class="dash-label">Reviews</span>
-      </div>
-      <div class="dash-card" onclick="alert('Opening Live Support (24/7)...')">
-        <span class="dash-icon">🎧</span>
-        <span class="dash-label">Support</span>
-      </div>
-      <div class="dash-card" onclick="alert('Opening Settings...')">
-        <span class="dash-icon">⚙️</span>
-        <span class="dash-label">Settings</span>
-      </div>
-      <div class="dash-card" onclick="alert('Logged out successfully!')">
-        <span class="dash-icon">🚪</span>
-        <span class="dash-label">Logout</span>
-      </div>
+      <div class="dash-card" onclick="alert('Opening My Bookings...')"><span class="dash-icon">📅</span><span class="dash-label">My Bookings</span></div>
+      <div class="dash-card" onclick="alert('Opening My Earnings...')"><span class="dash-icon">💰</span><span class="dash-label">My Earnings</span></div>
+      <div class="dash-card" onclick="alert('Opening Reviews...')"><span class="dash-icon">⭐</span><span class="dash-label">Reviews</span></div>
+      <div class="dash-card" onclick="alert('Opening Live Support (24/7)...')"><span class="dash-icon">🎧</span><span class="dash-label">Support</span></div>
+      <div class="dash-card" onclick="alert('Opening Settings...')"><span class="dash-icon">⚙️</span><span class="dash-label">Settings</span></div>
+      <div class="dash-card" onclick="alert('Logged out successfully!')"><span class="dash-icon">🚪</span><span class="dash-label">Logout</span></div>
     </div>
   </main>
 
   <!-- BOTTOM NAV -->
   <footer>
-    <button id="btnHome" class="active" onclick="showTab('home')">
-      <span style="font-size:18px;">🏠</span>Home
-    </button>
-    <button onclick="alert('Live Map feature coming soon!')">
-      <span style="font-size:18px;">📍</span>Map
-    </button>
-    <button onclick="alert('Bookings page coming soon!')">
-      <span style="font-size:18px;">📅</span>Bookings
-    </button>
-    <button id="btnProfile" onclick="showTab('profile')">
-      <span style="font-size:18px;">👤</span>Profile
-    </button>
+    <button id="btnHome" class="active" onclick="showTab('home')"><span style="font-size:18px;">🏠</span>Home</button>
+    <button onclick="alert('Live Map feature coming soon!')"><span style="font-size:18px;">📍</span>Map</button>
+    <button onclick="alert('Bookings page coming soon!')"><span style="font-size:18px;">📅</span>Bookings</button>
+    <button id="btnProfile" onclick="showTab('profile')"><span style="font-size:18px;">👤</span>Profile</button>
   </footer>
 
   <script>
     function showTab(tab) {
       document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('constructionView').classList.add('hidden');
       document.getElementById('profileView').classList.add('hidden');
+      document.getElementById('backBtn').classList.add('hidden');
       document.getElementById('btnHome').classList.remove('active');
       document.getElementById('btnProfile').classList.remove('active');
 
@@ -234,12 +233,28 @@
         document.getElementById('btnHome').classList.add('active');
         document.getElementById('headerTitle').innerText = 'OmniGrid';
         document.getElementById('headerSub').innerText = 'Build • Connect • Grow';
+      } else if (tab === 'construction') {
+        document.getElementById('constructionView').classList.remove('hidden');
+        document.getElementById('backBtn').classList.remove('hidden');
+        document.getElementById('btnHome').classList.add('active');
+        document.getElementById('headerTitle').innerText = 'Construction';
+        document.getElementById('headerSub').innerText = 'Nearby Verified Experts';
       } else if (tab === 'profile') {
         document.getElementById('profileView').classList.remove('hidden');
         document.getElementById('btnProfile').classList.add('active');
         document.getElementById('headerTitle').innerText = 'My Account';
         document.getElementById('headerSub').innerText = 'Account Dashboard';
       }
+      window.scrollTo(0, 0);
+    }
+
+    function filterServices() {
+      let query = document.getElementById('searchInput').value.toLowerCase();
+      let tiles = document.querySelectorAll('#servicesGrid .tile');
+      tiles.forEach(tile => {
+        let name = tile.getAttribute('data-name');
+        tile.style.display = name.includes(query) ? 'block' : 'none';
+      });
     }
   </script>
 
