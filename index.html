@@ -135,14 +135,15 @@
     <div class="section-title">All Services <a onclick="showScreen('categories')">See All →</a></div>
     <div class="grid-3" id="homeGrid">
       <div class="tile" data-name="building construction builder mason" onclick="showScreen('construction-main')"><span>🏗️</span>Building & Construction</div>
-      <div class="tile" data-name="wedding events decoration" onclick="showScreen('wedding')"><span>💍</span>Wedding & Events</div>
-      <div class="tile" data-name="transport driver car" onclick="showScreen('categories')"><span>🚕</span>Transport & Driver</div>
-      <div class="tile" data-name="hospital health doctor" onclick="showScreen('categories')"><span>🏥</span>Hospital & Health</div>
-      <div class="tile" data-name="education tutor school" onclick="showScreen('categories')"><span>🎓</span>Education</div>
-      <div class="tile" data-name="marketplace buy sell" onclick="showScreen('categories')"><span>🛒</span>Marketplace</div>
-      <div class="tile" data-name="agriculture farm" onclick="showScreen('categories')"><span>🚜</span>Agriculture</div>
-      <div class="tile" data-name="real estate flat land" onclick="showScreen('categories')"><span>🏠</span>Real Estate</div>
-      <div class="tile" data-name="more all categories" onclick="showScreen('categories')"><span>➕</span>More</div>
+            <div class="tile" data-name="wedding events" onclick="openOtherSub('wedding')"><div class="tile-icon">💍</div><div>Wedding & Events</div></div>
+      <div class="tile" data-name="transport driver" onclick="openOtherSub('transport')"><div class="tile-icon">🚕</div><div>Transport & Driver</div></div>
+      <div class="tile" data-name="hospital health" onclick="openOtherSub('health')"><div class="tile-icon">🏥</div><div>Hospital & Health</div></div>
+      <div class="tile" data-name="education tutor" onclick="openOtherSub('education')"><div class="tile-icon">🎓</div><div>Education</div></div>
+      <div class="tile" data-name="marketplace buy sell" onclick="openOtherSub('marketplace')"><div class="tile-icon">🛒</div><div>Marketplace</div></div>
+      <div class="tile" data-name="agriculture farm" onclick="openOtherSub('agriculture')"><div class="tile-icon">🚜</div><div>Agriculture</div></div>
+      <div class="tile" data-name="real estate flat" onclick="openOtherSub('realestate')"><div class="tile-icon">🏠</div><div>Real Estate</div></div>
+      <div class="tile" data-name="more all categories" onclick="openOtherSub('more')"><div class="tile-icon">➕</div><div>More</div></div>
+
     </div>
     <button class="btn-red" onclick="alert('Calling Emergency Service 24/7...')">🚨 Emergency Service • 24/7 One Click</button>
   </main>
