@@ -214,17 +214,29 @@
     <div class="card pro-top" onclick="showScreen('profile')">
       <div class="avatar">👷</div>
       <div class="pro-info"><h3>Md. Rahman</h3><div class="pro-role">Builder & Contractor</div><div class="pro-meta">⭐ 4.9 (2.5k) • 📍 200 m</div></div>
-      <div class="mini-btns"><button class="circle-btn" style="background:#e6f4ea;">📞</button><button class="circle-btn" style="background:#e8f0fe;">📹</button></div>
+              <div class="mini-btns">
+          <button class="circle-btn" onclick="event.stopPropagation(); openChatRoom('Md. Rahman', '👷', 'হ্যালো! বিল্ডার সার্ভিস দরকার।')">💬</button>
+          <button class="circle-btn" onclick="event.stopPropagation(); startCall('audio')">📞</button>
+              </div>
+      
     </div>
     <div class="card pro-top">
       <div class="avatar">⚡</div>
       <div class="pro-info"><h3>Sayed Hasan</h3><div class="pro-role">Electrician</div><div class="pro-meta">⭐ 4.8 (1.8k) • 📍 450 m</div></div>
-      <div class="mini-btns"><button class="circle-btn" style="background:#e6f4ea;">📞</button><button class="circle-btn" style="background:#e8f0fe;">📹</button></div>
+              <div class="mini-btns">
+          <button class="circle-btn" onclick="event.stopPropagation(); openChatRoom('Sayed Hasan', '⚡', 'হ্যালো! ইলেকট্রিক কাজ আছে।')">💬</button>
+          <button class="circle-btn" onclick="event.stopPropagation(); startCall('audio')">📞</button>
+              </div>
+      
     </div>
     <div class="card pro-top">
       <div class="avatar">🎨</div>
       <div class="pro-info"><h3>Nusrat Akter</h3><div class="pro-role">Decorator</div><div class="pro-meta">⭐ 4.8 (1.2k) • 📍 600 m</div></div>
-      <div class="mini-btns"><button class="circle-btn" style="background:#e6f4ea;">📞</button><button class="circle-btn" style="background:#e8f0fe;">📹</button></div>
+              <div class="mini-btns">
+          <button class="circle-btn" onclick="event.stopPropagation(); openChatRoom('Nusrat Akter', '🎨', 'হ্যালো! ডেকোরেটর/পেইন্টিং দরকার।')">💬</button>
+          <button class="circle-btn" onclick="event.stopPropagation(); startCall('audio')">📞</button>
+              </div>
+      
     </div>
   </main>
 
