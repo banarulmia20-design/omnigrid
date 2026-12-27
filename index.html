@@ -185,12 +185,31 @@
       <div class="chip">Rating 4.5+</div>
       <div class="chip">Budget</div>
     </div>
-    <div class="map-box" id="liveMapBox">
-      <div class="you-pin" onclick="getLiveLocation()">📍 লোকেশন দেখতে ক্লিক করুন</div>
-      <div class="map-pin" style="top:18%; left:14%;" onclick="showScreen('profile')">👷 200m</div>
-      <div class="map-pin" style="top:24%; right:14%; border-color:#d93025;" onclick="alert('Sayed Hasan • 450m')">⚡ 450m</div>
-      <div class="map-pin" style="bottom:18%; left:22%; border-color:#137333;" onclick="alert('Nusrat Akter • 600m')">🎨 600m</div>
+        <div class="map-box" id="liveMapBox" style="position:relative; height:260px; background:#e0f2fe; border-radius:12px; overflow:hidden; margin-bottom:12px; border:1px solid #bae6fd;">
+      <div class="you-pin" onclick="getLiveLocation()" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:#0645c8; color:white; padding:6px 10px; border-radius:20px; font-size:12px; font-weight:bold; cursor:pointer; z-index:2; box-shadow:0 2px 6px rgba(0,0,0,0.2);">📍 আপনি</div>
+
+      <div class="map-pin" onclick="selectMapPro('Md. Rahman', '👷', 'Civil Engineer & Mason', '1.2 km দূরে')" style="position:absolute; top:18%; left:18%; background:white; padding:4px 8px; border-radius:16px; font-size:12px; box-shadow:0 2px 6px rgba(0,0,0,0.18); cursor:pointer;">👷 Md. Rahman</div>
+
+      <div class="map-pin" onclick="selectMapPro('Sayed Hasan', '⚡', 'Electrician', '2.0 km দূরে')" style="position:absolute; top:22%; right:12%; background:white; padding:4px 8px; border-radius:16px; font-size:12px; box-shadow:0 2px 6px rgba(0,0,0,0.18); cursor:pointer;">⚡ Sayed Hasan</div>
+
+      <div class="map-pin" onclick="selectMapPro('Nusrat Akter', '🎨', 'Painter & POP Expert', '0.8 km দূরে')" style="position:absolute; bottom:18%; left:22%; background:white; padding:4px 8px; border-radius:16px; font-size:12px; box-shadow:0 2px 6px rgba(0,0,0,0.18); cursor:pointer;">🎨 Nusrat Akter</div>
+
+      <div class="map-pin" onclick="selectMapPro('Karim Driver', '🚕', 'Car & Wedding Driver', '3.1 km দূরে')" style="position:absolute; bottom:24%; right:15%; background:white; padding:4px 8px; border-radius:16px; font-size:12px; box-shadow:0 2px 6px rgba(0,0,0,0.18); cursor:pointer;">🚕 Karim</div>
     </div>
+
+    <div id="mapProPopup" class="card hidden" style="display:flex; align-items:center; justify-content:space-between; padding:12px; margin-bottom:12px; border:2px solid #0645c8;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="avatar" id="mapProAvatar" style="width:42px; height:42px; font-size:22px;">👷</div>
+        <div>
+          <h3 id="mapProName" style="margin:0; font-size:15px;">Md. Rahman</h3>
+          <div id="mapProRole" style="font-size:12px; color:#555;">Civil Engineer & Mason • 1.2 km দূরে</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button id="mapProChatBtn" style="background:#0645c8; color:white; border:none; border-radius:16px; padding:6px 12px; font-size:12px; font-weight:bold; cursor:pointer;">💬 Chat</button>
+      </div>
+    </div>
+
     <div class="section-title">Nearby Professionals (5 km)</div>
     <div class="card pro-top" onclick="showScreen('profile')">
       <div class="avatar">👷</div>
@@ -560,6 +579,15 @@
     function startCall(type) {
       const label = type === 'video' ? 'Video Call 📹' : 'Audio Call 📞';
       alert('Starting ' + label + ' with ' + currentChatUser + '...\n(Connecting...)');
+    }
+    function selectMapPro(name, icon, role, dist) {
+      document.getElementById('mapProAvatar').innerText = icon;
+      document.getElementById('mapProName').innerText = name;
+      document.getElementById('mapProRole').innerText = role + ' • ' + dist;
+      document.getElementById('mapProPopup').classList.remove('hidden');
+      document.getElementById('mapProChatBtn').onclick = function() {
+        openChatRoom(name, icon, 'হ্যালো! ' + role + ' সার্ভিস সম্পর্কে কথা বলতে চাই।');
+      };
     }
     
     loadConstructionMain();
