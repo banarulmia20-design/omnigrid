@@ -283,7 +283,7 @@
   <!-- 7. CHAT & MESSAGING SCREEN -->
   <main id="screen-chat" class="hidden">
     <div class="filter-row">
-      <div class="chip active">Chats</div>
+          <div class="chip active">Chats</div>
       <div class="chip">Groups</div>
       <div class="chip">Support</div>
     </div>
@@ -374,6 +374,8 @@
     const screenTitles = {
       home: ['OmniGrid', 'Build • Connect • Grow'],
       categories: ['All Categories', 'Find Any Service'],
+      'construction-main': ['Construction', '12 Main Categories'],
+      'construction-sub': ['Subcategories', 'Choose Service Provider'],
       map: ['Live Map', 'Nearby Experts (5 km)'],
       profile: ['Service Profile', 'Verified Professional'],
       booking: ['Book Service', 'Secure & Easy'],
@@ -384,9 +386,74 @@
       admin: ['Admin Panel', 'Manage Everything']
     };
 
+    const constructionData = {
+      'builder': {
+        title: '1. Builder & Contractor',
+        icon: '👷',
+        subs: ['Builder (বিল্ডার)', 'Main Contractor (প্রধান ঠিকাদার)', 'Sub Contractor (সাব-ঠিকাদার)', 'Civil Contractor', 'Labour Contractor', 'House Construction Contractor', 'Construction Manager', 'Site Supervisor', 'Project Manager']
+      },
+      'engineer': {
+        title: '2. Engineer & Architect',
+        icon: '📐',
+        subs: ['Civil Engineer', 'Structural Engineer', 'Architect', 'Site Engineer', 'Surveyor', 'Estimator', 'Quantity Surveyor', 'Interior Designer', 'Soil Testing Engineer', 'Safety Engineer']
+      },
+      'earthwork': {
+        title: '3. Earthwork & Foundation',
+        icon: '🚜',
+        subs: ['Excavation Contractor', 'JCB Operator', 'Earthwork Labour', 'Foundation Contractor', 'Piling Contractor', 'Shuttering Carpenter', 'Rod Binder / Bar Bender', 'Concrete Mason', 'RCC Contractor', 'Concrete Mixer Operator', 'Concrete Pump Operator']
+      },
+      'mason': {
+        title: '4. Mason & Labour',
+        icon: '🧱',
+        subs: ['Head Mason (রাজমিস্ত্রি)', 'Brickwork Mason', 'Plaster Mistri', 'Helper / Labour', 'Daily Wage Worker']
+      },
+      'electrical': {
+        title: '5. Electrical & Plumbing',
+        icon: '⚡',
+        subs: ['Electrician', 'Electrical Contractor', 'Plumber', 'Plumbing Contractor', 'Wireman', 'CCTV Technician', 'Solar Installer', 'AC Technician', 'Fire Safety Technician', 'Water Pump Mechanic', 'RO Water Purifier Technician']
+      },
+      'carpenter': {
+        title: '6. Carpenter & Fabricator',
+        icon: '🪚',
+        subs: ['Carpenter', 'Furniture Carpenter', 'Shuttering Carpenter', 'Welder', 'Fabricator', 'Iron Gate Maker', 'Grill Maker', 'Aluminium Fabricator', 'UPVC Window Installer', 'Steel Structure Contractor', 'Glass Fitter']
+      },
+      'tiles': {
+        title: '7. Tiles & Flooring',
+        icon: '🟫',
+        subs: ['Tiles Mistri', 'Marble Mistri', 'Granite Fitter', 'Flooring Contractor', 'Stone Polishing Worker', 'Mosaic Mistri', 'Wooden Flooring Installer', 'Bathroom Fitting Mistri']
+      },
+      'painting': {
+        title: '8. Painting & Finishing',
+        icon: '🎨',
+        subs: ['Painter', 'Putty Mistri', 'Polish Mistri', 'Whitewash Worker', 'Waterproofing Contractor', 'POP Mistri', 'Gypsum Board Installer', 'False Ceiling Contractor', 'Texture Painter', 'Exterior Coating Worker', 'Wall Paper Installer']
+      },
+      'roofing': {
+        title: '9. Roofing & Exterior',
+        icon: '🏠',
+        subs: ['Roofing Contractor', 'Roof Casting Mistri', 'Tin Shed Contractor', 'Waterproofing Worker', 'Terrace Flooring Worker', 'Exterior Designer', 'ACP Panel']
+      },
+      'machinery': {
+        title: '10. Machinery & Operator',
+        icon: '🏗️',
+        subs: ['Crane Operator', 'JCB / Excavator Operator', 'Mixer Machine Operator', 'Lift / Hoist Operator']
+      },
+      'interior': {
+        title: '11. Interior & Decoration',
+        icon: '🛋️',
+        subs: ['Interior Decorator', 'Modular Kitchen Expert', 'Curtain & Blinds Fitter', 'Lighting Designer']
+      },
+      'additional': {
+        title: '12. Additional Services',
+        icon: '🛠️',
+        subs: ['Watchman / Security', 'Debris Removal / Cleaning', 'Material Supplier', 'Pest Control']
+      }
+    };
+
+    let currentScreen = 'home';
     let liveMap = null;
 
     function showScreen(name) {
+      currentScreen = name;
       document.querySelectorAll('main').forEach(m => m.classList.add('hidden'));
       document.getElementById('screen-' + name).classList.remove('hidden');
 
@@ -402,6 +469,58 @@
       if (name === 'map') {
         getLiveLocation();
       }
+    }
+
+    function goBack() {
+      if (currentScreen === 'construction-sub') {
+        showScreen('construction-main');
+      } else if (currentScreen === 'construction-main') {
+        showScreen('categories');
+      } else {
+        showScreen('home');
+      }
+    }
+
+    function loadConstructionMain() {
+      const box = document.getElementById('constMainList');
+      if (!box) return;
+      box.innerHTML = '';
+      Object.keys(constructionData).forEach(key => {
+        const item = constructionData[key];
+        box.innerHTML += `
+          <div class="card cat-item" onclick="openSubCategory('${key}')">
+            <div class="cat-icon">${item.icon}</div>
+            <div class="cat-text">
+              <h3>${item.title}</h3>
+              <p>${item.subs.length} Subcategories</p>
+            </div>
+            <div class="cat-arrow">›</div>
+          </div>`;
+      });
+    }
+
+    function openSubCategory(key) {
+      const item = constructionData[key];
+      document.getElementById('subCatTitle').innerText = item.title;
+      const box = document.getElementById('constSubList');
+      box.innerHTML = '';
+      item.subs.forEach(sub => {
+        box.innerHTML += `
+          <div class="card cat-item" onclick="openServiceProfile('${sub.replace(/'/g, "\\'")}')">
+            <div class="cat-icon">${item.icon}</div>
+            <div class="cat-text">
+              <h3>${sub}</h3>
+              <p>Tap to view verified professionals</p>
+            </div>
+            <div class="cat-arrow">›</div>
+          </div>`;
+      });
+      showScreen('construction-sub');
+    }
+
+    function openServiceProfile(roleName) {
+      document.getElementById('proRole').innerText = roleName;
+      showScreen('profile');
     }
 
     function filterHome() {
@@ -435,27 +554,4 @@
 
           const mapBox = document.getElementById('liveMapBox');
           if (mapBox && typeof L !== 'undefined') {
-            if (liveMap) {
-              liveMap.remove();
-            }
-            mapBox.innerHTML = '';
-            liveMap = L.map(mapBox).setView([lat, lng], 15);
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-              maxZoom: 19,
-              attribution: '© OpenStreetMap'
-            }).addTo(liveMap);
-
-            L.marker([lat, lng]).addTo(liveMap)
-              .bindPopup('<b>📍 আপনি এখানে আছেন</b>')
-              .openPopup();
-          }
-        },
-        function() {
-          if (locPill) locPill.innerText = '📍 Location Off (Tap to retry)';
-        },
-        { enableHighAccuracy: true }
-      );
-    }
-  </script>
-</body>
-</html>
+            if (liveMap)
