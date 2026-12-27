@@ -455,12 +455,29 @@
       <div class="tile" onclick="showScreen('wallet')"><span>💳</span>Payments</div>
       <div class="tile" onclick="showScreen('home')"><span>🏠</span>Back Home</div>
     </div>
+    <section id="screen-post" class="screen">
+  <div class="card">
+    <h3>Post a New Job</h3>
+    <input type="text" placeholder="Job Title (e.g. House Painting)" style="width:100%; padding:10px; margin:8px 0; border:1px solid #ccc; border-radius:8px;">
+    <select style="width:100%; padding:10px; margin:8px 0; border:1px solid #ccc; border-radius:8px;">
+      <option>Building & Construction</option>
+      <option>Electrical & Plumbing</option>
+      <option>Painting & Finishing</option>
+      <option>Other Service</option>
+    </select>
+    <input type="number" placeholder="Your Budget (₹)" style="width:100%; padding:10px; margin:8px 0; border:1px solid #ccc; border-radius:8px;">
+    <textarea placeholder="Work details & location..." rows="3" style="width:100%; padding:10px; margin:8px 0; border:1px solid #ccc; border-radius:8px;"></textarea>
+    <button onclick="alert('Job Posted Successfully!')" style="width:100%; padding:12px; background:#0d47a1; color:#fff; border:none; border-radius:8px; font-weight:bold;">Submit Job Post</button>
+  </div>
+</section>
+
   </main>
 
   <footer>
     <button id="nav-home" class="active" onclick="showScreen('home')"><span>🏠</span>Home</button>
     <button id="nav-map" onclick="showScreen('map')"><span>📍</span>Map</button>
-    <button id="nav-booking" onclick="showScreen('booking')"><span>➕</span>Post</button>
+    <button id="nav-post" onclick="showScreen('post')">➕<span>Post</span></button>
+    
     <button id="nav-chat" onclick="showScreen('chat')"><span>💬</span>Chat</button>
     <button id="nav-account" onclick="showScreen('account')"><span>👤</span>Profile</button>
   </footer>
@@ -474,6 +491,8 @@
       map: ['Live Map', 'Nearby Experts (5 km)'],
       profile: ['Service Profile', 'Verified Professional'],
       booking: ['Book Service', 'Secure & Easy'],
+      post: ['Post a Job', 'Describe your work'],
+      
       wedding: ['Wedding Package', 'Full Arrangement'],
       chat: ['Chat', 'Audio / Video Call'],
       wallet: ['My Wallet', 'Track Your Earnings'],
