@@ -56,7 +56,7 @@
 
     /* Live Map */
     .map-box { position: relative; width: 100%; height: 240px; background: #e3ecfc; background-image: linear-gradient(rgba(255,255,255,0.8) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,0.8) 2px, transparent 2px); background-size: 50px 50px; border-radius: 16px; border: 2px solid #b6ceff; overflow: hidden; margin-bottom: 12px; z-index: 1; }
-    .you-pin { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #0645c8; color: white; font-size: 11px; font-weight: bold; padding: 5px 10px; border-radius: 20px; box-shadow: 0 3px 8px rgba(0,0,0,0.25); z-index: 5; }
+    .you-pin { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #0645c8; color: white; font-size: 11px; font-weight: bold; padding: 5px 10px; border-radius: 20px; box-shadow: 0 3px 8px rgba(0,0,0,0.25); z-index: 5; cursor: pointer; }
     .map-pin { position: absolute; background: white; border: 2px solid #0645c8; border-radius: 20px; padding: 3px 8px; font-size: 11px; font-weight: bold; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
 
     /* Pro Cards */
@@ -107,22 +107,20 @@
 </head>
 <body>
 
-  <!-- TOP HEADER -->
   <header>
     <div class="header-left">
-      <button id="backBtn" class="back-btn hidden" onclick="showScreen('home')">←</button>
+      <button id="backBtn" class="back-btn hidden" onclick="goBack()">←</button>
       <div class="brand">
         <h1 id="headerTitle">OmniGrid</h1>
         <p id="headerSub">Build • Connect • Grow</p>
       </div>
     </div>
     <div class="header-right">
-      <button class="icon-btn" onclick="showScreen('wallet')" title="Wallet">💰</button>
-      <button class="icon-btn" onclick="showScreen('admin')" title="Admin Panel">🛡️<span class="notif-dot">3</span></button>
+      <button class="icon-btn" onclick="showScreen('wallet')">💰</button>
+      <button class="icon-btn" onclick="showScreen('admin')">🛡️<span class="notif-dot">3</span></button>
     </div>
   </header>
 
-  <!-- 1. HOME SCREEN -->
   <main id="screen-home">
     <div class="hero">
       <div class="loc-pill" onclick="getLiveLocation()">📍 লাইভ লোকেশন চালু করুন ▾</div>
@@ -134,10 +132,9 @@
         <span>🎤</span>
       </div>
     </div>
-
     <div class="section-title">All Services <a onclick="showScreen('categories')">See All →</a></div>
     <div class="grid-3" id="homeGrid">
-      <div class="tile" data-name="building construction builder mason" onclick="showScreen('profile')"><span>🏗️</span>Building & Construction</div>
+      <div class="tile" data-name="building construction builder mason" onclick="showScreen('construction-main')"><span>🏗️</span>Building & Construction</div>
       <div class="tile" data-name="wedding events decoration" onclick="showScreen('wedding')"><span>💍</span>Wedding & Events</div>
       <div class="tile" data-name="transport driver car" onclick="showScreen('categories')"><span>🚕</span>Transport & Driver</div>
       <div class="tile" data-name="hospital health doctor" onclick="showScreen('categories')"><span>🏥</span>Hospital & Health</div>
@@ -147,11 +144,9 @@
       <div class="tile" data-name="real estate flat land" onclick="showScreen('categories')"><span>🏠</span>Real Estate</div>
       <div class="tile" data-name="more all categories" onclick="showScreen('categories')"><span>➕</span>More</div>
     </div>
-
     <button class="btn-red" onclick="alert('Calling Emergency Service 24/7...')">🚨 Emergency Service • 24/7 One Click</button>
   </main>
 
-  <!-- 2. CATEGORY SCREEN -->
   <main id="screen-categories" class="hidden">
     <div class="filter-row">
       <div class="chip active">All</div>
@@ -159,7 +154,7 @@
       <div class="chip">Business</div>
       <div class="chip">More</div>
     </div>
-    <div class="card cat-item" onclick="showScreen('profile')"><div class="cat-icon">🏗️</div><div class="cat-text"><h3>Building & Construction</h3><p>Builder, Contractor, Mason, Engineer</p></div><div class="cat-arrow">›</div></div>
+    <div class="card cat-item" onclick="showScreen('construction-main')"><div class="cat-icon">🏗️</div><div class="cat-text"><h3>Building & Construction</h3><p>12 Main Categories • All Builders & Workers</p></div><div class="cat-arrow">›</div></div>
     <div class="card cat-item" onclick="showScreen('wedding')"><div class="cat-icon">💍</div><div class="cat-text"><h3>Wedding & Events</h3><p>Venue, Decoration, Catering</p></div><div class="cat-arrow">›</div></div>
     <div class="card cat-item" onclick="showScreen('map')"><div class="cat-icon">🚕</div><div class="cat-text"><h3>Transport & Driver</h3><p>Car, Bike, Bus, Driver</p></div><div class="cat-arrow">›</div></div>
     <div class="card cat-item" onclick="alert('Hospital & Health coming soon!')"><div class="cat-icon">🏥</div><div class="cat-text"><h3>Hospital & Health</h3><p>Doctor, Nurse, Pharmacy</p></div><div class="cat-arrow">›</div></div>
@@ -169,7 +164,16 @@
     <div class="card cat-item" onclick="alert('Real Estate coming soon!')"><div class="cat-icon">🏠</div><div class="cat-text"><h3>Real Estate</h3><p>Land, Flat, Property</p></div><div class="cat-arrow">›</div></div>
   </main>
 
-  <!-- 3. LIVE MAP SCREEN -->
+  <main id="screen-construction-main" class="hidden">
+    <div class="section-title">Building & Construction (12 Categories)</div>
+    <div id="constMainList"></div>
+  </main>
+
+  <main id="screen-construction-sub" class="hidden">
+    <div class="section-title" id="subCatTitle">Subcategories</div>
+    <div id="constSubList"></div>
+  </main>
+
   <main id="screen-map" class="hidden">
     <div class="filter-row">
       <div class="chip active" onclick="getLiveLocation()">📍 Refresh GPS</div>
@@ -178,7 +182,7 @@
       <div class="chip">Budget</div>
     </div>
     <div class="map-box" id="liveMapBox">
-      <div class="you-pin">📍 লোকেশন দেখতে ক্লিক করুন</div>
+      <div class="you-pin" onclick="getLiveLocation()">📍 লোকেশন দেখতে ক্লিক করুন</div>
       <div class="map-pin" style="top:18%; left:14%;" onclick="showScreen('profile')">👷 200m</div>
       <div class="map-pin" style="top:24%; right:14%; border-color:#d93025;" onclick="alert('Sayed Hasan • 450m')">⚡ 450m</div>
       <div class="map-pin" style="bottom:18%; left:22%; border-color:#137333;" onclick="alert('Nusrat Akter • 600m')">🎨 600m</div>
@@ -201,13 +205,12 @@
     </div>
   </main>
 
-  <!-- 4. SERVICE PROFILE SCREEN -->
   <main id="screen-profile" class="hidden">
     <div class="card pro-top">
       <div class="avatar" style="width:62px; height:62px; font-size:30px;">👷</div>
       <div class="pro-info">
-        <h3 style="font-size:17px;">Md. Rahman ✔️</h3>
-        <div class="pro-role">Builder & Contractor</div>
+        <h3 style="font-size:17px;" id="proName">Md. Rahman ✔️</h3>
+        <div class="pro-role" id="proRole">Builder & Contractor</div>
         <div class="pro-meta">⭐ 4.9 (2.5k Reviews) • 🟢 Verified Professional</div>
       </div>
     </div>
@@ -218,17 +221,16 @@
     </div>
     <div class="card">
       <strong>About Me</strong>
-      <p style="font-size:12px; color:#555; margin:6px 0 0;">I am a professional builder & contractor with 10+ years of experience in residential & commercial construction.</p>
+      <p style="font-size:12px; color:#555; margin:6px 0 0;">Verified professional with 10+ years of experience in residential & commercial projects.</p>
     </div>
     <div class="contact-3">
-      <button class="c-btn" style="background:#137333;" onclick="alert('Calling Md. Rahman...')">📞 Call</button>
-      <button class="c-btn" style="background:#0645c8;" onclick="alert('Video Calling Md. Rahman...')">📹 Video</button>
+      <button class="c-btn" style="background:#137333;" onclick="alert('Calling...')">📞 Call</button>
+      <button class="c-btn" style="background:#0645c8;" onclick="alert('Video Calling...')">📹 Video</button>
       <button class="c-btn" style="background:#7b1fa2;" onclick="showScreen('chat')">💬 Message</button>
     </div>
     <button class="btn-primary" onclick="showScreen('booking')">Hire Now</button>
   </main>
 
-  <!-- 5. BOOKING & PAYMENT SCREEN -->
   <main id="screen-booking" class="hidden">
     <div class="pkg-banner">
       <h3 style="margin:0;">House Construction Package</h3>
@@ -253,14 +255,13 @@
         <span>📄 View Digital Agreement</span><strong style="color:#0645c8;">›</strong>
       </div>
     </div>
-    <button class="btn-primary" onclick="alert('Booking Confirmed! Advance secured in OmniGrid Wallet.')">Confirm Booking</button>
+    <button class="btn-primary" onclick="alert('Booking Confirmed!')">Confirm Booking</button>
     <div class="card" style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;" onclick="showScreen('wallet')">
       <span style="font-size:12px;"><strong>OmniGrid Wallet:</strong> ₹ 2,50,000</span>
       <span style="color:#0645c8; font-weight:bold; font-size:12px;">Recharge ›</span>
     </div>
   </main>
 
-  <!-- 6. WEDDING PACKAGE SCREEN -->
   <main id="screen-wedding" class="hidden">
     <div class="pkg-banner" style="background:linear-gradient(135deg, #b00050, #e91e63);">
       <h3 style="margin:0;">💍 Premium Wedding Package</h3>
@@ -280,10 +281,9 @@
     <button class="btn-primary" onclick="alert('Wedding Package Booking Request Sent!')">Book Now</button>
   </main>
 
-  <!-- 7. CHAT & MESSAGING SCREEN -->
-  <main id="screen-chat" class="hidden">
+    <main id="screen-chat" class="hidden">
     <div class="filter-row">
-          <div class="chip active">Chats</div>
+      <div class="chip active">Chats</div>
       <div class="chip">Groups</div>
       <div class="chip">Support</div>
     </div>
@@ -304,7 +304,6 @@
     </div>
   </main>
 
-  <!-- 8. WALLET & PAYMENT SCREEN -->
   <main id="screen-wallet" class="hidden">
     <div class="wallet-hero">
       <div style="font-size:12px; opacity:0.9;">Available Balance</div>
@@ -319,7 +318,6 @@
     <div class="card tx-row"><div><strong style="font-size:13px;">Commission</strong><br><small style="color:#666;">24 Dec, 2026</small></div><div class="tx-pos">+ ₹ 5,000</div></div>
   </main>
 
-  <!-- 9. ACCOUNT DASHBOARD SCREEN -->
   <main id="screen-account" class="hidden">
     <div class="card pro-top">
       <div class="avatar" style="background:#0645c8; color:white; width:58px; height:58px;">👤</div>
@@ -343,7 +341,6 @@
     </div>
   </main>
 
-  <!-- 10. ADMIN PANEL SCREEN -->
   <main id="screen-admin" class="hidden">
     <div class="stats-grid">
       <div class="stat-card"><small>Total Users</small><strong>25,430</strong></div>
@@ -361,7 +358,6 @@
     </div>
   </main>
 
-  <!-- BOTTOM NAVIGATION -->
   <footer>
     <button id="nav-home" class="active" onclick="showScreen('home')"><span>🏠</span>Home</button>
     <button id="nav-map" onclick="showScreen('map')"><span>📍</span>Map</button>
@@ -387,66 +383,18 @@
     };
 
     const constructionData = {
-      'builder': {
-        title: '1. Builder & Contractor',
-        icon: '👷',
-        subs: ['Builder (বিল্ডার)', 'Main Contractor (প্রধান ঠিকাদার)', 'Sub Contractor (সাব-ঠিকাদার)', 'Civil Contractor', 'Labour Contractor', 'House Construction Contractor', 'Construction Manager', 'Site Supervisor', 'Project Manager']
-      },
-      'engineer': {
-        title: '2. Engineer & Architect',
-        icon: '📐',
-        subs: ['Civil Engineer', 'Structural Engineer', 'Architect', 'Site Engineer', 'Surveyor', 'Estimator', 'Quantity Surveyor', 'Interior Designer', 'Soil Testing Engineer', 'Safety Engineer']
-      },
-      'earthwork': {
-        title: '3. Earthwork & Foundation',
-        icon: '🚜',
-        subs: ['Excavation Contractor', 'JCB Operator', 'Earthwork Labour', 'Foundation Contractor', 'Piling Contractor', 'Shuttering Carpenter', 'Rod Binder / Bar Bender', 'Concrete Mason', 'RCC Contractor', 'Concrete Mixer Operator', 'Concrete Pump Operator']
-      },
-      'mason': {
-        title: '4. Mason & Labour',
-        icon: '🧱',
-        subs: ['Head Mason (রাজমিস্ত্রি)', 'Brickwork Mason', 'Plaster Mistri', 'Helper / Labour', 'Daily Wage Worker']
-      },
-      'electrical': {
-        title: '5. Electrical & Plumbing',
-        icon: '⚡',
-        subs: ['Electrician', 'Electrical Contractor', 'Plumber', 'Plumbing Contractor', 'Wireman', 'CCTV Technician', 'Solar Installer', 'AC Technician', 'Fire Safety Technician', 'Water Pump Mechanic', 'RO Water Purifier Technician']
-      },
-      'carpenter': {
-        title: '6. Carpenter & Fabricator',
-        icon: '🪚',
-        subs: ['Carpenter', 'Furniture Carpenter', 'Shuttering Carpenter', 'Welder', 'Fabricator', 'Iron Gate Maker', 'Grill Maker', 'Aluminium Fabricator', 'UPVC Window Installer', 'Steel Structure Contractor', 'Glass Fitter']
-      },
-      'tiles': {
-        title: '7. Tiles & Flooring',
-        icon: '🟫',
-        subs: ['Tiles Mistri', 'Marble Mistri', 'Granite Fitter', 'Flooring Contractor', 'Stone Polishing Worker', 'Mosaic Mistri', 'Wooden Flooring Installer', 'Bathroom Fitting Mistri']
-      },
-      'painting': {
-        title: '8. Painting & Finishing',
-        icon: '🎨',
-        subs: ['Painter', 'Putty Mistri', 'Polish Mistri', 'Whitewash Worker', 'Waterproofing Contractor', 'POP Mistri', 'Gypsum Board Installer', 'False Ceiling Contractor', 'Texture Painter', 'Exterior Coating Worker', 'Wall Paper Installer']
-      },
-      'roofing': {
-        title: '9. Roofing & Exterior',
-        icon: '🏠',
-        subs: ['Roofing Contractor', 'Roof Casting Mistri', 'Tin Shed Contractor', 'Waterproofing Worker', 'Terrace Flooring Worker', 'Exterior Designer', 'ACP Panel']
-      },
-      'machinery': {
-        title: '10. Machinery & Operator',
-        icon: '🏗️',
-        subs: ['Crane Operator', 'JCB / Excavator Operator', 'Mixer Machine Operator', 'Lift / Hoist Operator']
-      },
-      'interior': {
-        title: '11. Interior & Decoration',
-        icon: '🛋️',
-        subs: ['Interior Decorator', 'Modular Kitchen Expert', 'Curtain & Blinds Fitter', 'Lighting Designer']
-      },
-      'additional': {
-        title: '12. Additional Services',
-        icon: '🛠️',
-        subs: ['Watchman / Security', 'Debris Removal / Cleaning', 'Material Supplier', 'Pest Control']
-      }
+      builder: { title: '1. Builder & Contractor', icon: '👷', subs: ['Builder (বিল্ডার)', 'Main Contractor (প্রধান ঠিকাদার)', 'Sub Contractor (সাব-ঠিকাদার)', 'Civil Contractor', 'Labour Contractor', 'House Construction Contractor', 'Construction Manager', 'Site Supervisor', 'Project Manager'] },
+      engineer: { title: '2. Engineer & Architect', icon: '📐', subs: ['Civil Engineer', 'Structural Engineer', 'Architect', 'Site Engineer', 'Surveyor', 'Estimator', 'Quantity Surveyor', 'Interior Designer', 'Soil Testing Engineer', 'Safety Engineer'] },
+      earthwork: { title: '3. Earthwork & Foundation', icon: '🚜', subs: ['Excavation Contractor', 'JCB Operator', 'Earthwork Labour', 'Foundation Contractor', 'Piling Contractor', 'Shuttering Carpenter', 'Rod Binder / Bar Bender', 'Concrete Mason', 'RCC Contractor', 'Concrete Mixer Operator', 'Concrete Pump Operator'] },
+      mason: { title: '4. Mason & Labour', icon: '🧱', subs: ['Head Mason (রাজমিস্ত্রি)', 'Brickwork Mason', 'Plaster Mistri', 'Helper / Labour', 'Daily Wage Worker'] },
+      electrical: { title: '5. Electrical & Plumbing', icon: '⚡', subs: ['Electrician', 'Electrical Contractor', 'Plumber', 'Plumbing Contractor', 'Wireman', 'CCTV Technician', 'Solar Installer', 'AC Technician', 'Fire Safety Technician', 'Water Pump Mechanic', 'RO Water Purifier Technician'] },
+      carpenter: { title: '6. Carpenter & Fabricator', icon: '🪚', subs: ['Carpenter', 'Furniture Carpenter', 'Shuttering Carpenter', 'Welder', 'Fabricator', 'Iron Gate Maker', 'Grill Maker', 'Aluminium Fabricator', 'UPVC Window Installer', 'Steel Structure Contractor', 'Glass Fitter'] },
+      tiles: { title: '7. Tiles & Flooring', icon: '🟫', subs: ['Tiles Mistri', 'Marble Mistri', 'Granite Fitter', 'Flooring Contractor', 'Stone Polishing Worker', 'Mosaic Mistri', 'Wooden Flooring Installer', 'Bathroom Fitting Mistri'] },
+      painting: { title: '8. Painting & Finishing', icon: '🎨', subs: ['Painter', 'Putty Mistri', 'Polish Mistri', 'Whitewash Worker', 'Waterproofing Contractor', 'POP Mistri', 'Gypsum Board Installer', 'False Ceiling Contractor', 'Texture Painter', 'Exterior Coating Worker', 'Wall Paper Installer'] },
+      roofing: { title: '9. Roofing & Exterior', icon: '🏠', subs: ['Roofing Contractor', 'Roof Casting Mistri', 'Tin Shed Contractor', 'Waterproofing Worker', 'Terrace Flooring Worker', 'Exterior Designer', 'ACP Panel'] },
+      machinery: { title: '10. Machinery & Operator', icon: '🏗️', subs: ['Crane Operator', 'JCB / Excavator Operator', 'Mixer Machine Operator', 'Lift / Hoist Operator'] },
+      interior: { title: '11. Interior & Decoration', icon: '🛋️', subs: ['Interior Decorator', 'Modular Kitchen Expert', 'Curtain & Blinds Fitter', 'Lighting Designer'] },
+      additional: { title: '12. Additional Services', icon: '🛠️', subs: ['Watchman / Security', 'Debris Removal / Cleaning', 'Material Supplier', 'Pest Control'] }
     };
 
     let currentScreen = 'home';
@@ -456,29 +404,20 @@
       currentScreen = name;
       document.querySelectorAll('main').forEach(m => m.classList.add('hidden'));
       document.getElementById('screen-' + name).classList.remove('hidden');
-
       document.getElementById('headerTitle').innerText = screenTitles[name][0];
       document.getElementById('headerSub').innerText = screenTitles[name][1];
       document.getElementById('backBtn').classList.toggle('hidden', name === 'home');
-
       document.querySelectorAll('footer button').forEach(b => b.classList.remove('active'));
       const navBtn = document.getElementById('nav-' + name);
       if (navBtn) navBtn.classList.add('active');
       window.scrollTo(0, 0);
-
-      if (name === 'map') {
-        getLiveLocation();
-      }
+      if (name === 'map') getLiveLocation();
     }
 
     function goBack() {
-      if (currentScreen === 'construction-sub') {
-        showScreen('construction-main');
-      } else if (currentScreen === 'construction-main') {
-        showScreen('categories');
-      } else {
-        showScreen('home');
-      }
+      if (currentScreen === 'construction-sub') showScreen('construction-main');
+      else if (currentScreen === 'construction-main') showScreen('categories');
+      else showScreen('home');
     }
 
     function loadConstructionMain() {
@@ -487,15 +426,7 @@
       box.innerHTML = '';
       Object.keys(constructionData).forEach(key => {
         const item = constructionData[key];
-        box.innerHTML += `
-          <div class="card cat-item" onclick="openSubCategory('${key}')">
-            <div class="cat-icon">${item.icon}</div>
-            <div class="cat-text">
-              <h3>${item.title}</h3>
-              <p>${item.subs.length} Subcategories</p>
-            </div>
-            <div class="cat-arrow">›</div>
-          </div>`;
+        box.innerHTML += '<div class="card cat-item" onclick="openSubCategory(\'' + key + '\')"><div class="cat-icon">' + item.icon + '</div><div class="cat-text"><h3>' + item.title + '</h3><p>' + item.subs.length + ' Subcategories</p></div><div class="cat-arrow">›</div></div>';
       });
     }
 
@@ -505,15 +436,8 @@
       const box = document.getElementById('constSubList');
       box.innerHTML = '';
       item.subs.forEach(sub => {
-        box.innerHTML += `
-          <div class="card cat-item" onclick="openServiceProfile('${sub.replace(/'/g, "\\'")}')">
-            <div class="cat-icon">${item.icon}</div>
-            <div class="cat-text">
-              <h3>${sub}</h3>
-              <p>Tap to view verified professionals</p>
-            </div>
-            <div class="cat-arrow">›</div>
-          </div>`;
+        const safeSub = sub.replace(/'/g, '');
+        box.innerHTML += '<div class="card cat-item" onclick="openServiceProfile(\'' + safeSub + '\')"><div class="cat-icon">' + item.icon + '</div><div class="cat-text"><h3>' + sub + '</h3><p>Tap to view verified professionals</p></div><div class="cat-arrow">›</div></div>';
       });
       showScreen('construction-sub');
     }
@@ -537,21 +461,31 @@
 
     function getLiveLocation() {
       const locPill = document.querySelector('.loc-pill');
-      if (!navigator.geolocation) {
-        alert('আপনার ব্রাউজারে লাইভ লোকেশন সাপোর্ট করে না।');
-        return;
-      }
+      if (!navigator.geolocation) return;
       if (locPill) locPill.innerText = '📍 লোকেশন খুঁজছে...';
-
       navigator.geolocation.getCurrentPosition(
         function(pos) {
           const lat = pos.coords.latitude;
           const lng = pos.coords.longitude;
-
-          if (locPill) {
-            locPill.innerText = '📍 Live: ' + lat.toFixed(4) + ', ' + lng.toFixed(4);
-          }
-
+          if (locPill) locPill.innerText = '📍 Live: ' + lat.toFixed(4) + ', ' + lng.toFixed(4);
           const mapBox = document.getElementById('liveMapBox');
           if (mapBox && typeof L !== 'undefined') {
-            if (liveMap)
+            if (liveMap) liveMap.remove();
+            mapBox.innerHTML = '';
+            liveMap = L.map(mapBox).setView([lat, lng], 15);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(liveMap);
+            L.marker([lat, lng]).addTo(liveMap).bindPopup('<b>📍 আপনি এখানে আছেন</b>').openPopup();
+            setTimeout(() => { liveMap.invalidateSize(); }, 300);
+          }
+        },
+        function() {
+          if (locPill) locPill.innerText = '📍 Location Off (Tap to retry)';
+        },
+        { enableHighAccuracy: true }
+      );
+    }
+
+    loadConstructionMain();
+  </script>
+</body>
+</html>
