@@ -155,14 +155,15 @@
       <div class="chip">More</div>
     </div>
     <div class="card cat-item" onclick="showScreen('construction-main')"><div class="cat-icon">🏗️</div><div class="cat-text"><h3>Building & Construction</h3><p>12 Main Categories • All Builders & Workers</p></div><div class="cat-arrow">›</div></div>
-    <div class="card cat-item" onclick="showScreen('wedding')"><div class="cat-icon">💍</div><div class="cat-text"><h3>Wedding & Events</h3><p>Venue, Decoration, Catering</p></div><div class="cat-arrow">›</div></div>
-    <div class="card cat-item" onclick="showScreen('map')"><div class="cat-icon">🚕</div><div class="cat-text"><h3>Transport & Driver</h3><p>Car, Bike, Bus, Driver</p></div><div class="cat-arrow">›</div></div>
-    <div class="card cat-item" onclick="alert('Hospital & Health coming soon!')"><div class="cat-icon">🏥</div><div class="cat-text"><h3>Hospital & Health</h3><p>Doctor, Nurse, Pharmacy</p></div><div class="cat-arrow">›</div></div>
-    <div class="card cat-item" onclick="alert('Education coming soon!')"><div class="cat-icon">🎓</div><div class="cat-text"><h3>Education</h3><p>Tutor, Coaching</p></div><div class="cat-arrow">›</div></div>
-    <div class="card cat-item" onclick="alert('Marketplace coming soon!')"><div class="cat-icon">🛒</div><div class="cat-text"><h3>Marketplace</h3><p>Buy & Sell</p></div><div class="cat-arrow">›</div></div>
-    <div class="card cat-item" onclick="alert('Agriculture coming soon!')"><div class="cat-icon">🚜</div><div class="cat-text"><h3>Agriculture</h3><p>Farm & Equipment</p></div><div class="cat-arrow">›</div></div>
-    <div class="card cat-item" onclick="alert('Real Estate coming soon!')"><div class="cat-icon">🏠</div><div class="cat-text"><h3>Real Estate</h3><p>Land, Flat, Property</p></div><div class="cat-arrow">›</div></div>
-  </main>
+        <div class="card cat-item" onclick="openOtherSub('wedding')"><div class="cat-icon">💍</div><div class="cat-text"><h3>Wedding & Events</h3><p>6 Subcategories • Venue, Catering & More</p></div><div class="cat-arrow">›</div></div>
+    <div class="card cat-item" onclick="openOtherSub('transport')"><div class="cat-icon">🚕</div><div class="cat-text"><h3>Transport & Driver</h3><p>6 Subcategories • Car, Bike, Bus, Driver</p></div><div class="cat-arrow">›</div></div>
+    <div class="card cat-item" onclick="openOtherSub('health')"><div class="cat-icon">🏥</div><div class="cat-text"><h3>Hospital & Health</h3><p>6 Subcategories • Doctor, Nurse, Pharmacy</p></div><div class="cat-arrow">›</div></div>
+    <div class="card cat-item" onclick="openOtherSub('education')"><div class="cat-icon">🎓</div><div class="cat-text"><h3>Education</h3><p>5 Subcategories • Tutor, Coaching & Skills</p></div><div class="cat-arrow">›</div></div>
+    <div class="card cat-item" onclick="openOtherSub('marketplace')"><div class="cat-icon">🛒</div><div class="cat-text"><h3>Marketplace</h3><p>5 Subcategories • Buy & Sell Anything</p></div><div class="cat-arrow">›</div></div>
+    <div class="card cat-item" onclick="openOtherSub('agriculture')"><div class="cat-icon">🚜</div><div class="cat-text"><h3>Agriculture</h3><p>5 Subcategories • Farm & Equipment</p></div><div class="cat-arrow">›</div></div>
+    <div class="card cat-item" onclick="openOtherSub('realestate')"><div class="cat-icon">🏠</div><div class="cat-text"><h3>Real Estate</h3><p>5 Subcategories • Land, Flat & Rental</p></div><div class="cat-arrow">›</div></div>
+    <div class="card cat-item" onclick="openOtherSub('more')"><div class="cat-icon">➕</div><div class="cat-text"><h3>More Categories</h3><p>20 Categories • Beauty, Food, Jobs, Legal & More</p></div><div class="cat-arrow">›</div></div>
+
 
   <main id="screen-construction-main" class="hidden">
     <div class="section-title">Building & Construction (12 Categories)</div>
@@ -484,7 +485,29 @@
         },
         { enableHighAccuracy: true }
       );
+    }    const otherCategoriesData = {
+      wedding: { title: 'Wedding & Events', icon: '💍', subs: ['Wedding Venue & Hall', 'Stage & Gate Decoration', 'Food & Catering Service', 'Photography & Videography', 'Bridal Makeup & Mehendi', 'Wedding Car & Driver'] },
+      transport: { title: 'Transport & Driver', icon: '🚕', subs: ['Private Car Driver', 'Wedding Car Rental', 'Bike & Auto Ride', 'Truck / Pickup Van', 'Bus & Mini Bus Booking', 'Ambulance Service 24/7'] },
+      health: { title: 'Hospital & Health', icon: '🏥', subs: ['General Physician / Doctor', 'Home Nurse & Caretaker', 'Pharmacy / Medicine Delivery', 'Blood Test & Lab', 'Dental & Eye Care', 'Emergency Ambulance'] },
+      education: { title: 'Education', icon: '🎓', subs: ['Home Tutor (School)', 'Coaching Center', 'Spoken English Teacher', 'Computer & Digital Marketing', 'Music & Art Class'] },
+      marketplace: { title: 'Marketplace', icon: '🛒', subs: ['Building Materials (Cement/Rod)', 'Furniture & Home Decor', 'Electronics & Mobile', 'Second-Hand Vehicles', 'Daily Grocery & Essentials'] },
+      agriculture: { title: 'Agriculture', icon: '🚜', subs: ['Tractor & Harvester Rental', 'Seeds & Fertilizer Shop', 'Crop Buyer / Wholesale', 'Farm Labour / Worker', 'Poultry & Dairy Expert'] },
+      realestate: { title: 'Real Estate', icon: '🏠', subs: ['Flat / Apartment Buy & Sell', 'Land / Plot Sale', 'House / Room Rent', 'Commercial Shop / Office', 'Property Broker / Agent'] },
+      more: { title: '9. More Categories', icon: '➕', subs: ['Beauty & Salon', 'Food & Restaurant', 'Home Services', 'Jobs & Recruitment', 'Legal Services', 'Finance & Insurance', 'IT & Software', 'Mobile Repair', 'Electronics Repair', 'Security Services', 'Hotels & Tourism', 'Fitness & Gym', 'Fashion & Tailoring', 'Laundry Services', 'House Cleaning', 'Pet Care', 'Printing & Advertising', 'Government Services', 'Business Services', 'Religious Services'] }
+    };
+
+    function openOtherSub(key) {
+      const item = otherCategoriesData[key];
+      document.getElementById('subCatTitle').innerText = item.title;
+      const box = document.getElementById('constSubList');
+      box.innerHTML = '';
+      item.subs.forEach(sub => {
+        const safeSub = sub.replace(/'/g, '');
+        box.innerHTML += '<div class="card cat-item" onclick="openServiceProfile(\'' + safeSub + '\')"><div class="cat-icon">' + item.icon + '</div><div class="cat-text"><h3>' + sub + '</h3><p>Tap to view verified professionals</p></div><div class="cat-arrow">›</div></div>';
+      });
+      showScreen('construction-sub');
     }
+
 
     loadConstructionMain();
   </script>
