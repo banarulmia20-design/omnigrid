@@ -454,6 +454,8 @@
       <div class="tile" onclick="alert('Reports')"><span>📊</span>Reports</div>
       <div class="tile" onclick="showScreen('wallet')"><span>💳</span>Payments</div>
       <div class="tile" onclick="showScreen('home')"><span>🏠</span>Back Home</div>
+      <div class="tile" onclick="showScreen('booking-dashboard')">📋 Booking Hub</div>
+
     </div>
     <section id="screen-post" class="screen">
   <div class="card">
@@ -468,6 +470,15 @@
     <input type="number" placeholder="Your Budget (₹)" style="width:100%; padding:10px; margin:8px 0; border:1px solid #ccc; border-radius:8px;">
     <textarea placeholder="Work details & location..." rows="3" style="width:100%; padding:10px; margin:8px 0; border:1px solid #ccc; border-radius:8px;"></textarea>
     <button onclick="alert('Job Posted Successfully!')" style="width:100%; padding:12px; background:#0d47a1; color:#fff; border:none; border-radius:8px; font-weight:bold;">Submit Job Post</button>
+  </div>
+</section>
+<section id="screen-booking-dashboard" class="screen">
+  <div class="card">
+    <h3>📋 Booking Dashboard</h3>
+    <p>Here you can manage your active bookings and packages.</p>
+    <button onclick="showScreen('booking')" style="width:100%; padding:10px; background:#0d47a1; color:#fff; border:none; border-radius:8px; font-weight:bold;">
+      Open Book Service
+    </button>
   </div>
 </section>
 
@@ -492,7 +503,8 @@
       profile: ['Service Profile', 'Verified Professional'],
       booking: ['Book Service', 'Secure & Easy'],
       post: ['Post a Job', 'Describe your work'],
-      
+            'booking-dashboard': ['Booking Hub', 'Manage Orders & Bookings'],
+
       wedding: ['Wedding Package', 'Full Arrangement'],
       chat: ['Chat', 'Audio / Video Call'],
       wallet: ['My Wallet', 'Track Your Earnings'],
