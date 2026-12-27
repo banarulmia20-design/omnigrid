@@ -239,6 +239,44 @@
       
     </div>
   </main>
+  <main id="screen-post" class="hidden">
+    <div class="section-title">➕ নতুন কাজ পোস্ট করুন</div>
+    <div class="card" style="padding:14px; margin-bottom:14px;">
+      <label style="font-size:13px; font-weight:bold; display:block; margin-bottom:4px;">কাজের ক্যাটাগরি</label>
+      <select id="postCategory" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:10px; font-size:14px; background:white;">
+        <option value="Building & Construction">🏗️ Building & Construction</option>
+        <option value="Electrician">⚡ Electrician</option>
+        <option value="Plumbing">🚰 Plumbing</option>
+        <option value="Painter & POP">🎨 Painter & POP</option>
+        <option value="Car / Wedding Driver">🚕 Car / Wedding Driver</option>
+        <option value="Home Services">🏠 Home Services</option>
+        <option value="Other">✨ অন্যান্য</option>
+      </select>
+
+      <label style="font-size:13px; font-weight:bold; display:block; margin-bottom:4px;">কাজের বিবরণ</label>
+      <textarea id="postDesc" rows="3" placeholder="যেমন: ২টি রুমের রং করাতে হবে বা ইলেকট্রিক ওয়্যারিংয়ের কাজ আছে..." style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:10px; font-size:14px; box-sizing:border-box;"></textarea>
+
+      <label style="font-size:13px; font-weight:bold; display:block; margin-bottom:4px;">আনুমানিক বাজেট (₹ / টাকা)</label>
+      <input type="text" id="postBudget" placeholder="যেমন: ₹5,000" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:10px; font-size:14px; box-sizing:border-box;">
+
+      <label style="font-size:13px; font-weight:bold; display:block; margin-bottom:4px;">লোকেশন / এলাকা</label>
+      <input type="text" id="postLocation" placeholder="যেমন: Hafeezpet, Hyderabad" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:12px; font-size:14px; box-sizing:border-box;">
+
+      <button onclick="submitJobPost()" style="width:100%; background:#0645c8; color:white; border:none; border-radius:10px; padding:12px; font-size:15px; font-weight:bold; cursor:pointer;">🚀 কাজটি পোস্ট করুন</button>
+    </div>
+
+    <div class="section-title">📌 সাম্প্রতিক পোস্ট করা কাজসমূহ</div>
+    <div id="postedJobsList">
+      <div class="card" style="padding:12px; margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="color:#0645c8;">🏗️ Building & Construction</strong>
+          <span style="font-size:12px; background:#e0f2fe; color:#0369a1; padding:3px 8px; border-radius:12px; font-weight:bold;">₹15,000</span>
+        </div>
+        <p style="margin:6px 0; font-size:14px; color:#333;">বাড়ির ছাদের মেরামত ও প্লাস্টারের কাজের জন্য অভিজ্ঞ মিস্ত্রি দরকার।</p>
+        <div style="font-size:12px; color:#64748b;">📍 Adityanagar, Hafeezpet • এইমাত্র</div>
+      </div>
+    </div>
+  </main>
 
   <main id="screen-profile" class="hidden">
     <div class="card pro-top">
@@ -601,7 +639,39 @@
         openChatRoom(name, icon, 'হ্যালো! ' + role + ' সার্ভিস সম্পর্কে কথা বলতে চাই।');
       };
     }
-    
+       function submitJobPost() {
+      const cat = document.getElementById('postCategory').value;
+      const desc = document.getElementById('postDesc').value.trim();
+      const budget = document.getElementById('postBudget').value.trim() || 'আলোচনা সাপেক্ষে';
+      const loc = document.getElementById('postLocation').value.trim() || 'উল্লেখ নেই';
+
+      if (!desc) {
+        alert('দয়া করে কাজের বিবরণ লিখুন!');
+        return;
+      }
+
+      const list = document.getElementById('postedJobsList');
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.style.padding = '12px';
+      card.style.marginBottom = '10px';
+      card.style.borderLeft = '4px solid #0645c8';
+      card.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="color:#0645c8;">${cat}</strong>
+          <span style="font-size:12px; background:#dcfce7; color:#166534; padding:3px 8px; border-radius:12px; font-weight:bold;">${budget}</span>
+        </div>
+        <p style="margin:6px 0; font-size:14px; color:#333;">${desc}</p>
+        <div style="font-size:12px; color:#64748b;">📍 ${loc} • এইমাত্র</div>
+      `;
+      list.prepend(card);
+
+      document.getElementById('postDesc').value = '';
+      document.getElementById('postBudget').value = '';
+      document.getElementById('postLocation').value = '';
+      alert('আপনার কাজটি সফলভাবে পোস্ট হয়েছে!');
+    }
+ 
     loadConstructionMain();
   </script>
 </body>
