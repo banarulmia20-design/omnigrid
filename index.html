@@ -443,6 +443,8 @@
       <div class="tile" onclick="alert('Live Support 24/7')"><span>🎧</span>Support</div>
       <div class="tile" onclick="showScreen('admin')"><span>🛡️</span>Admin Panel</div>
       <div class="tile" onclick="alert('Logged out')"><span>🚪</span>Logout</div>
+          <div class="tile" onclick="showScreen('partner')">👷 Partner Panel</div>
+      
     </div>
   </main>
 
@@ -497,7 +499,40 @@
   
 </main>
 
-  
+  <main id="screen-partner" class="hidden">
+  <div class="card">
+    <h3>👷 Partner Registration</h3>
+    <p style="font-size:12px; color:#555;">রাজমিস্ত্রি, ইলেকট্রিশিয়ান, কন্ট্রাক্টর বা ড্রাইভার হিসেবে যুক্ত হোন।</p>
+    <input id="pName" type="text" placeholder="Your Full Name" style="width:100%; padding:10px; margin-bottom:8px; border:1px solid #ddd; border-radius:8px;">
+    <input id="pPhone" type="tel" placeholder="Phone Number" style="width:100%; padding:10px; margin-bottom:8px; border:1px solid #ddd; border-radius:8px;">
+    <select id="pCategory" style="width:100%; padding:10px; margin-bottom:8px; border:1px solid #ddd; border-radius:8px;">
+      <option>Mason / Construction</option>
+      <option>Electrician & Plumbing</option>
+      <option>Contractor / Builder</option>
+      <option>Driver / Transport</option>
+      <option>Painter / Carpenter</option>
+    </select>
+    <input id="pLocation" type="text" placeholder="Your Area / City (e.g. Hafeezpet, Hyderabad)" style="width:100%; padding:10px; margin-bottom:10px; border:1px solid #ddd; border-radius:8px;">
+    <button onclick="registerPartner()" style="width:100%; background:#0645c8; color:#fff; border:none; padding:10px; border-radius:8px; font-weight:bold;">Register as Partner</button>
+  </div>
+
+  <div id="partnerDashboard" class="card hidden" style="margin-top:12px; border-left:4px solid #16a34a;">
+    <h3>📊 Partner Dashboard</h3>
+    <p id="partnerInfo" style="font-size:12px; color:#444;"></p>
+    <div style="display:flex; gap:10px; margin:10px 0;">
+      <div style="flex:1; background:#e8f0fe; padding:10px; border-radius:8px; text-align:center;">
+        <div style="font-size:11px; color:#555;">Active Orders</div>
+        <strong id="pOrderCount" style="font-size:16px; color:#0645c8;">0</strong>
+      </div>
+      <div style="flex:1; background:#dcfce7; padding:10px; border-radius:8px; text-align:center;">
+        <div style="font-size:11px; color:#555;">Total Earnings</div>
+        <strong id="pEarnings" style="font-size:16px; color:#15803d;">₹0</strong>
+      </div>
+    </div>
+    <div id="partnerOrdersList"></div>
+  </div>
+</main>
+
 
   <footer>
     <button id="nav-home" class="active" onclick="showScreen('home')"><span>🏠</span>Home</button>
