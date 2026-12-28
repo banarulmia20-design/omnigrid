@@ -940,6 +940,26 @@ function loadPartnerDashboard() {
         `).join('');
     }
     listEl.innerHTML += acceptedHtml;
+    // --- Completed Jobs History সেকশন ---
+    const completedJobs = JSON.parse(localStorage.getItem('omnigridCompletedJobs') || '[]');
+    let completedHtml = '<h4 style="margin:18px 0 8px; color:#475569; border-top:1px solid #e2e8f0; padding-top:12px;">📜 Completed Jobs History (' + completedJobs.length + ')</h4>';
+    if (completedJobs.length === 0) {
+        completedHtml += '<p style="font-size:12px; color:#64748b;">এখনও কোনো কাজ সম্পন্ন হয়নি।</p>';
+    } else {
+        completedHtml += completedJobs.map(job => `
+            <div style="border:1px solid #e2e8f0; background:#f8fafc; border-radius:10px; padding:10px; margin-bottom:8px; opacity:0.9;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <strong style="color:#334155;">${job.pkg || job.type || 'Completed Job'}</strong>
+                    <span style="font-size:11px; background:#e2e8f0; color:#475569; padding:2px 6px; border-radius:4px;">Done</span>
+                </div>
+                <div style="font-size:12px; color:#475569; margin-top:4px;">
+                    <div><strong>Customer:</strong> ${job.customer || 'Local Customer'} • <strong>Area:</strong> ${job.location || 'Hafeezpet, Hyderabad'}</div>
+                    <div><strong>Budget:</strong> ${job.advance || 'Negotiable'} • <strong>Date:</strong> ${job.completedAt || 'Completed'}</div>
+                </div>
+            </div>
+        `).join('');
+    }
+    listEl.innerHTML += completedHtml;
 
 }
 
@@ -970,14 +990,26 @@ function acceptPartnerOrder(index) {
     loadPartnerDashboard();
 }
 
-function completeAcceptedJob(idx) {
-    if (!confirm('কাজটি কি সম্পন্ন হয়েছে? এটি লিস্ট থেকে সরিয়ে ফেলা হবে।')) return;
+
+ function completeAcceptedJob(idx) {
+    if (!confirm('কাজটি কি সম্পন্ন হয়েছে? এটি Completed History-তে সেভ হবে।')) return;
     const accepted = JSON.parse(localStorage.getItem('omnigridAcceptedJobs') || '[]');
-    accepted.splice(idx, 1);
-    localStorage.setItem('omnigridAcceptedJobs', JSON.stringify(accepted));
+    const job = accepted[idx];
+    if (job) {
+        // Completed History লিস্টে জমা করা
+        const completed = JSON.parse(localStorage.getItem('omnigridCompletedJobs') || '[]');
+        job.completedAt = new Date().toLocaleDateString('en-GB');
+        completed.unshift(job);
+        localStorage.setItem('omnigridCompletedJobs', JSON.stringify(completed));
+
+        // Accepted লিস্ট থেকে সরিয়ে ফেলা
+        accepted.splice(idx, 1);
+        localStorage.setItem('omnigridAcceptedJobs', JSON.stringify(accepted));
+    }
+   
     loadPartnerDashboard();
 }
-    
+   
 function rejectPartnerOrder(index) {
   if (!confirm('আপনি কি এই অর্ডারটি রিজেক্ট করতে চান?')) return;
   const bookings = JSON.parse(localStorage.getItem('omnigridBookings') || '[]');
