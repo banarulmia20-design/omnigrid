@@ -824,7 +824,19 @@ function confirmBooking() {
         <div style="font-size:12px; color:#64748b;">📍 ${loc} • এইমাত্র</div>
       `;
       list.prepend(card);
-
+  const bookings = JSON.parse(localStorage.getItem('omnigridBookings') || '[]');
+  bookings.unshift({
+    pkg: cat || 'Custom Job Post',
+    type: 'Job Post',
+    customer: 'App Customer',
+    location: loc || 'Location not added',
+    phone: 'Call after Accept',
+    details: desc,
+    advance: budget ? `₹${budget}` : 'Negotiable'
+  });
+  localStorage.setItem('omnigridBookings', JSON.stringify(bookings));
+  if (typeof loadPartnerDashboard === 'function') loadPartnerDashboard();
+         
       document.getElementById('postDesc').value = '';
       document.getElementById('postBudget').value = '';
       document.getElementById('postLocation').value = '';
@@ -904,6 +916,11 @@ function loadPartnerDashboard() {
 function acceptPartnerOrder(index) {
   const partner = JSON.parse(localStorage.getItem('omnigridPartner') || 'null');
   if (!partner) return;
+      if (partner.isOnline === false) {
+        alert("⚠️ অর্ডার নিতে আগে Go Online করুন!");
+        return;
+      }
+  
   partner.earnings = (partner.earnings || 0) + 1000;
   localStorage.setItem('omnigridPartner', JSON.stringify(partner));
   alert('অর্ডার একসেপ্ট করা হয়েছে! আপনার আয়ে ₹1,000 যোগ হয়েছে।');
