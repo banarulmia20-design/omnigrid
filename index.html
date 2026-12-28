@@ -914,18 +914,32 @@ function loadPartnerDashboard() {
 }
 
 function acceptPartnerOrder(index) {
-  const partner = JSON.parse(localStorage.getItem('omnigridPartner') || 'null');
-  if (!partner) return;
-      if (partner.isOnline === false) {
+    const partner = JSON.parse(localStorage.getItem('omnigridPartner') || 'null');
+    if (!partner) return;
+    if (partner.isOnline === false) {
         alert("⚠️ অর্ডার নিতে আগে Go Online করুন!");
         return;
-      }
-  
-  partner.earnings = (partner.earnings || 0) + 1000;
-  localStorage.setItem('omnigridPartner', JSON.stringify(partner));
-  alert('অর্ডার একসেপ্ট করা হয়েছে! আপনার আয়ে ₹1,000 যোগ হয়েছে।');
-  loadPartnerDashboard();
+    }
+
+    const bookings = JSON.parse(localStorage.getItem('omnigridBookings') || '[]');
+    const order = bookings[index];
+    if (order) {
+        // Accepted Jobs লিস্টে জমা করা
+        const accepted = JSON.parse(localStorage.getItem('omnigridAcceptedJobs') || '[]');
+        accepted.unshift(order);
+        localStorage.setItem('omnigridAcceptedJobs', JSON.stringify(accepted));
+
+        // পেন্ডিং তালিকা থেকে সরিয়ে ফেলা
+        bookings.splice(index, 1);
+        localStorage.setItem('omnigridBookings', JSON.stringify(bookings));
+    }
+
+    partner.earnings = (partner.earnings || 0) + 1000;
+    localStorage.setItem('omnigridPartner', JSON.stringify(partner));
+    alert('✅ অর্ডার একসেপ্ট করা হয়েছে! এটি আপনার "My Accepted Jobs" লিস্টে জমা হয়েছে এবং আয়ে ₹1,000 যোগ হয়েছে।');
+    loadPartnerDashboard();
 }
+
 
 function rejectPartnerOrder(index) {
   if (!confirm('আপনি কি এই অর্ডারটি রিজেক্ট করতে চান?')) return;
