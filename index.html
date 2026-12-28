@@ -559,7 +559,9 @@
       chat: ['Chat', 'Audio / Video Call'],
       wallet: ['My Wallet', 'Track Your Earnings'],
       account: ['My Account', 'Dashboard & Control'],
-      admin: ['Admin Panel', 'Manage Everything']
+      admin: ['Admin Panel', 'Manage Everything'],
+        partner: ['Partner Panel', 'Orders & Earnings']
+      
     };
 
     const constructionData = {
@@ -601,7 +603,8 @@
       window.scrollTo(0, 0);
       if (name === 'map') getLiveLocation();
       if (name === 'booking-dashboard') loadBookings();
-
+  if (name === 'partner') loadPartnerDashboard();
+      
     }
 
     function goBack() {
@@ -821,7 +824,75 @@ function confirmBooking() {
       document.getElementById('postLocation').value = '';
       alert('আপনার কাজটি সফলভাবে পোস্ট হয়েছে!');
     }
- 
+ function registerPartner() {
+  const name = document.getElementById('pName').value.trim();
+  const phone = document.getElementById('pPhone').value.trim();
+  const category = document.getElementById('pCategory').value;
+  const location = document.getElementById('pLocation').value.trim();
+
+  if (!name || !phone || !location) {
+    alert('দয়া করে নাম, ফোন নম্বর এবং এলাকা লিখুন।');
+    return;
+  }
+
+  const partner = { name, phone, category, location, earnings: 0 };
+  localStorage.setItem('omnigridPartner', JSON.stringify(partner));
+  alert('সফলভাবে Partner হিসেবে রেজিস্ট্রেশন সম্পন্ন হয়েছে!');
+  loadPartnerDashboard();
+}
+
+function loadPartnerDashboard() {
+  const partner = JSON.parse(localStorage.getItem('omnigridPartner') || 'null');
+  const dash = document.getElementById('partnerDashboard');
+  if (!dash) return;
+
+  if (!partner) {
+    dash.classList.add('hidden');
+    return;
+  }
+
+  dash.classList.remove('hidden');
+  document.getElementById('partnerInfo').innerText = `${partner.name} • ${partner.category} (${partner.location})`;
+  document.getElementById('pEarnings').innerText = `₹${partner.earnings || 0}`;
+
+  const bookings = JSON.parse(localStorage.getItem('omnigridBookings') || '[]');
+  document.getElementById('pOrderCount').innerText = bookings.length;
+
+  const listEl = document.getElementById('partnerOrdersList');
+  if (bookings.length === 0) {
+    listEl.innerHTML = '<p style="font-size:12px; color:#666; text-align:center;">কোনো নতুন অর্ডার নেই।</p>';
+    return;
+  }
+
+  listEl.innerHTML = bookings.map((b, i) => `
+    <div style="border:1px solid #ddd; border-radius:8px; padding:10px; margin-bottom:8px; background:#f9fafb;">
+      <strong style="font-size:13px;">${b.pkg}</strong>
+      <p style="font-size:11px; color:#555; margin:4px 0;">Type: ${b.type} • Advance: ${b.advance}</p>
+      <div style="display:flex; gap:8px; margin-top:6px;">
+        <button onclick="acceptPartnerOrder(${i})" style="flex:1; background:#16a34a; color:#fff; border:none; padding:6px; border-radius:6px; font-size:11px; font-weight:bold;">Accept (+₹1,000)</button>
+        <button onclick="rejectPartnerOrder(${i})" style="flex:1; background:#dc2626; color:#fff; border:none; padding:6px; border-radius:6px; font-size:11px; font-weight:bold;">Reject</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function acceptPartnerOrder(index) {
+  const partner = JSON.parse(localStorage.getItem('omnigridPartner') || 'null');
+  if (!partner) return;
+  partner.earnings = (partner.earnings || 0) + 1000;
+  localStorage.setItem('omnigridPartner', JSON.stringify(partner));
+  alert('অর্ডার একসেপ্ট করা হয়েছে! আপনার আয়ে ₹1,000 যোগ হয়েছে।');
+  loadPartnerDashboard();
+}
+
+function rejectPartnerOrder(index) {
+  if (!confirm('আপনি কি এই অর্ডারটি রিজেক্ট করতে চান?')) return;
+  const bookings = JSON.parse(localStorage.getItem('omnigridBookings') || '[]');
+  bookings.splice(index, 1);
+  localStorage.setItem('omnigridBookings', JSON.stringify(bookings));
+  loadPartnerDashboard();
+}
+
     loadConstructionMain();
   </script>
 </body>
