@@ -1051,6 +1051,43 @@ function clearAllPartnerOrders() {
 }
     
     loadConstructionMain();
+    function openEmergencyModal() {
+    document.getElementById('emergencyModal').style.display = 'flex';
+}
+function closeEmergencyModal() {
+    document.getElementById('emergencyModal').style.display = 'none';
+}
+    
   </script>
+  <!-- Emergency Service 24/7 Modal -->
+<div id="emergencyModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.7); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+    <div style="background:#fff; width:100%; max-width:360px; border-radius:16px; padding:18px; box-shadow:0 10px 25px rgba(0,0,0,0.2);">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:10px; margin-bottom:12px;">
+            <h3 style="margin:0; font-size:17px; color:#dc2626;">Emergency 24/7 Help</h3>
+            <button onclick="closeEmergencyModal()" style="background:#f1f5f9; border:none; border-radius:50%; width:28px; height:28px; font-weight:bold; cursor:pointer;">✕</button>
+        </div>
+
+        <p style="font-size:12px; color:#64748b; margin:0 0 10px;">যেকোনো জরুরি প্রয়োজনে এক ক্লিকে সরাসরি কল করুন:</p>
+
+        <div style="display:grid; gap:8px; margin-bottom:14px;">
+            <a href="tel:108" style="display:flex; justify-content:space-between; align-items:center; background:#fee2e2; color:#991b1b; padding:10px 12px; border-radius:10px; text-decoration:none; font-weight:600; font-size:14px;">
+                <span>🚑 Ambulance</span><span>Call 108</span>
+            </a>
+            <a href="tel:112" style="display:flex; justify-content:space-between; align-items:center; background:#dbeafe; color:#1e40af; padding:10px 12px; border-radius:10px; text-decoration:none; font-weight:600; font-size:14px;">
+                <span>🚓 Police Helpline</span><span>Call 112</span>
+            </a>
+            <a href="tel:101" style="display:flex; justify-content:space-between; align-items:center; background:#ffedd5; color:#9a3412; padding:10px 12px; border-radius:10px; text-decoration:none; font-weight:600; font-size:14px;">
+                <span>🚒 Fire Service</span><span>Call 101</span>
+            </a>
+        </div>
+
+        <p style="font-size:12px; color:#64748b; margin:0 0 8px; border-top:1px solid #e2e8f0; padding-top:10px;"><strong>24/7 Urgent Home Services:</strong></p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button onclick="closeEmergencyModal(); goToScreen('post');" style="background:#f8fafc; border:1px solid #cbd5e1; padding:8px; border-radius:8px; font-size:12px; font-weight:600; color:#334155; cursor:pointer;">⚡ Electrician</button>
+            <button onclick="closeEmergencyModal(); goToScreen('post');" style="background:#f8fafc; border:1px solid #cbd5e1; padding:8px; border-radius:8px; font-size:12px; font-weight:600; color:#334155; cursor:pointer;">🔧 Plumber</button>
+        </div>
+    </div>
+</div>
+
 </body>
 </html>
