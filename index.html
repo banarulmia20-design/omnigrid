@@ -334,7 +334,8 @@
         <span>📄 View Digital Agreement</span><strong style="color:#0645c8;">›</strong>
       </div>
     </div>
-    <button class="btn-primary" onclick="alert('Booking Confirmed!')">Confirm Booking</button>
+    <button class="btn-primary" onclick="confirmBooking()">Confirm Booking</button>
+    
     <div class="card" style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;" onclick="showScreen('wallet')">
       <span style="font-size:12px;"><strong>OmniGrid Wallet:</strong> ₹ 2,50,000</span>
       <span style="color:#0645c8; font-weight:bold; font-size:12px;">Recharge ›</span>
@@ -559,7 +560,22 @@
       else if (currentScreen === 'construction-main') showScreen('categories');
       else showScreen('home');
     }
-
+function confirmBooking() {
+  const activeType = document.querySelector('#screen-booking .seg-btn.active');
+  const typeText = activeType ? activeType.innerText : 'Daily';
+  
+  alert(
+    '✅ Booking Confirmed!\n\n' +
+    'Package: House Construction Package\n' +
+    'Service Type: ' + typeText + '\n' +
+    'Amount: ₹8,00,000\n' +
+    'Advance Paid: ₹1,00,000\n\n' +
+    'Thank you for booking with OmniGrid!'
+  );
+  
+  showScreen('home');
+}
+    
     function loadConstructionMain() {
       const box = document.getElementById('constMainList');
       if (!box) return;
