@@ -520,6 +520,11 @@
   <div id="partnerDashboard" class="card hidden" style="margin-top:12px; border-left:4px solid #16a34a;">
     <h3>📊 Partner Dashboard</h3>
     <p id="partnerInfo" style="font-size:12px; color:#444;"></p>
+        <div style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; border:1px solid #e2e8f0; padding:8px 12px; border-radius:8px; margin:8px 0;">
+      <span id="partnerStatusText" style="font-size:13px; font-weight:bold; color:#16a34a;">🟢 Online</span>
+      <button id="partnerStatusBtn" onclick="togglePartnerStatus()" style="background:#dc2626; color:#fff; border:none; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:bold; cursor:pointer;">Go Offline</button>
+    </div>
+
     <div style="display:flex; gap:10px; margin:10px 0;">
       <div style="flex:1; background:#e8f0fe; padding:10px; border-radius:8px; text-align:center;">
         <div style="font-size:11px; color:#555;">Active Orders</div>
@@ -855,7 +860,8 @@ function loadPartnerDashboard() {
   dash.classList.remove('hidden');
   document.getElementById('partnerInfo').innerText = `${partner.name} • ${partner.category} (${partner.location})`;
   document.getElementById('pEarnings').innerText = `₹${partner.earnings || 0}`;
-
+  updatePartnerStatusUI(partner.isOnline);
+  
   const bookings = JSON.parse(localStorage.getItem('omnigridBookings') || '[]');
   document.getElementById('pOrderCount').innerText = bookings.length;
 
@@ -892,6 +898,31 @@ function rejectPartnerOrder(index) {
   bookings.splice(index, 1);
   localStorage.setItem('omnigridBookings', JSON.stringify(bookings));
   loadPartnerDashboard();
+}
+function togglePartnerStatus() {
+  const partner = JSON.parse(localStorage.getItem('omnigridPartner') || 'null');
+  if (!partner) return;
+  partner.isOnline = partner.isOnline === false ? true : false;
+  localStorage.setItem('omnigridPartner', JSON.stringify(partner));
+  updatePartnerStatusUI(partner.isOnline);
+}
+
+function updatePartnerStatusUI(isOnline) {
+  const textEl = document.getElementById('partnerStatusText');
+  const btnEl = document.getElementById('partnerStatusBtn');
+  if (!textEl || !btnEl) return;
+
+  if (isOnline === false) {
+    textEl.innerText = '🔴 Offline (Busy)';
+    textEl.style.color = '#dc2626';
+    btnEl.innerText = 'Go Online';
+    btnEl.style.background = '#16a34a';
+  } else {
+    textEl.innerText = '🟢 Online (Available)';
+    textEl.style.color = '#16a34a';
+    btnEl.innerText = 'Go Offline';
+    btnEl.style.background = '#dc2626';
+  }
 }
 
     loadConstructionMain();
