@@ -910,13 +910,15 @@ function loadPartnerDashboard() {
       </div>
     `;
   }).join('');
-    // --- My Accepted Jobs সেকশন ---
+        // --- My Accepted Jobs সেকশন ---
     const acceptedJobs = JSON.parse(localStorage.getItem('omnigridAcceptedJobs') || '[]');
     let acceptedHtml = '<h4 style="margin:18px 0 8px; color:#16a34a; border-top:1px solid #e2e8f0; padding-top:12px;">✅ My Accepted Jobs (' + acceptedJobs.length + ')</h4>';
     if (acceptedJobs.length === 0) {
         acceptedHtml += '<p style="font-size:12px; color:#64748b;">এখনও কোনো অর্ডার একসেপ্ট করা হয়নি।</p>';
+      
     } else {
-        acceptedHtml += acceptedJobs.map(job => `
+                acceptedHtml += acceptedJobs.map((job, idx) => `
+                
             <div style="border:1px solid #bbf7d0; background:#f0fdf4; border-radius:10px; padding:10px; margin-bottom:8px;">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                     <strong style="color:#15803d;">${job.pkg || job.type || 'Accepted Job'}</strong>
@@ -930,6 +932,9 @@ function loadPartnerDashboard() {
                 </div>
                 <div style="margin-top:8px;">
                     <a href="tel:${job.phone || ''}" style="display:inline-block; background:#16a34a; color:#fff; text-decoration:none; padding:5px 10px; border-radius:6px; font-size:12px;">📞 Call Customer</a>
+          
+          <button onclick="completeAcceptedJob(${idx})" style="background:#ef4444; color:#fff; border:none; padding:5px 10px; border-radius:6px; font-size:12px; cursor:pointer; margin-left:8px;">✅ Complete</button>
+                                        
                 </div>
             </div>
         `).join('');
@@ -965,7 +970,14 @@ function acceptPartnerOrder(index) {
     loadPartnerDashboard();
 }
 
-
+function completeAcceptedJob(idx) {
+    if (!confirm('কাজটি কি সম্পন্ন হয়েছে? এটি লিস্ট থেকে সরিয়ে ফেলা হবে।')) return;
+    const accepted = JSON.parse(localStorage.getItem('omnigridAcceptedJobs') || '[]');
+    accepted.splice(idx, 1);
+    localStorage.setItem('omnigridAcceptedJobs', JSON.stringify(accepted));
+    loadPartnerDashboard();
+}
+    
 function rejectPartnerOrder(index) {
   if (!confirm('আপনি কি এই অর্ডারটি রিজেক্ট করতে চান?')) return;
   const bookings = JSON.parse(localStorage.getItem('omnigridBookings') || '[]');
