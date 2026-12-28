@@ -546,6 +546,14 @@
     let liveMap = null;
 
     function showScreen(name) {
+        if (name === 'admin') {
+    const pin = prompt('Enter Admin PIN:');
+    if (pin !== '5585') {
+      alert('Wrong PIN! Access Denied.');
+      return;
+    }
+        }
+      
       currentScreen = name;
       document.querySelectorAll('main').forEach(m => m.classList.add('hidden'));
       document.getElementById('screen-' + name).classList.remove('hidden');
