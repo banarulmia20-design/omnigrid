@@ -223,6 +223,93 @@ main:not(.hidden) {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.07); }
 }
+/* ===== AI Smart Service Assistant ===== */
+#aiFab {
+  position: fixed;
+  bottom: 78px;
+  right: 16px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #003399, #1677ff);
+  color: white;
+  border: none;
+  font-size: 24px;
+  box-shadow: 0 6px 18px rgba(6, 69, 200, 0.35);
+  cursor: pointer;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#aiModal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 9999;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.ai-sheet {
+  background: var(--card, #ffffff);
+  color: var(--text, #0f172a);
+  width: 100%;
+  max-width: 500px;
+  border-radius: 20px 20px 0 0;
+  padding: 16px;
+  max-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 -6px 24px rgba(0,0,0,0.2);
+}
+
+.ai-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 180px;
+}
+
+.ai-bubble {
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.4;
+  max-width: 85%;
+}
+
+.ai-bot {
+  background: rgba(6, 69, 200, 0.1);
+  color: var(--text, #0f172a);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+.ai-user {
+  background: #0645c8;
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+.ai-action-btn {
+  display: inline-block;
+  margin-top: 6px;
+  background: #0645c8;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
 
   </style>
 </head>
@@ -1205,7 +1292,69 @@ function toggleDarkMode() {
   if (btn) btn.innerText = isDark ? '☀️' : '🌙';
 }
 
-    
+    // ===== AI Smart Service Assistant Logic =====
+function openAiModal() {
+  document.getElementById('aiModal').classList.remove('hidden');
+}
+
+function closeAiModal() {
+  document.getElementById('aiModal').classList.add('hidden');
+}
+
+function sendAiQuery() {
+  const input = document.getElementById('aiInput');
+  const text = input.value.trim();
+  if (!text) return;
+
+  const box = document.getElementById('aiMessages');
+  box.innerHTML += `<div class="ai-bubble ai-user">${text}</div>`;
+  input.value = '';
+
+  const q = text.toLowerCase();
+  let reply = '';
+  let actionText = '';
+  let targetScreen = '';
+
+  if (/প্লাম্ব|কল|পাইপ|জল|नल|पाइप|पानी|plumb|pipe|leak|tap|water/.test(q)) {
+    reply = 'আপনার সমস্যার জন্য <b>Plumbing / প্লাম্বার</b> সার্ভিস সবচেয়ে উপযুক্ত।';
+    actionText = '📋 এখনই বুক করুন';
+    targetScreen = 'booking';
+  } else if (/ইলেকট্রিক|কারেন্ট|ফ্যান|লাইট|বিজলি|बिजली|पंखा|लाइट|electric|fan|wire|switch|power/.test(q)) {
+    reply = 'আপনার কাজের জন্য <b>Electrician / ইলেকট্রিশিয়ান</b> দরকার।';
+    actionText = '📋 ইলেকট্রিশিয়ান বুক করুন';
+    targetScreen = 'booking';
+  } else if (/মিস্ত্রি|বাড়ি|স্ল্যাব|প্লাস্টার|রং|পেইন্ট|ইট|मिस्त्री|घर|पेंट|प्लस्टर|mason|build|construct|paint|pop|slab|house/.test(q)) {
+    reply = 'এটি <b>Building & Construction</b> ক্যাটাগরির কাজ। আপনি সরাসরি মিস্ত্রি বা কন্ট্রাক্টর দেখতে পারেন।';
+    actionText = '🏗️ Construction দেখুন';
+    targetScreen = 'construction-main';
+  } else if (/গাড়ি|ড্রাইভার|বাইক|বাস|ভাড়া|गाड़ी|ड्राइवर|driver|car|taxi|cab|transport|auto/.test(q)) {
+    reply = 'আপনার জন্য <b>Transport & Driver</b> সার্ভিস পাওয়া গেছে।';
+    actionText = '📋 ড্রাইভার/গাড়ি বুক করুন';
+    targetScreen = 'booking';
+  } else if (/বিয়ে|অনুষ্ঠান|ক্যাটারিং|ডেকোরেটর|शादी|wedding|event|catering|decor/.test(q)) {
+    reply = 'এটি <b>Wedding & Events</b> সার্ভিসের অন্তর্ভুক্ত।';
+    actionText = '➕ কাজের পোস্ট করুন';
+    targetScreen = 'post';
+  } else if (/ডাক্তার|হাসপাতাল|অ্যাম্বুলেন্স|ওষুধ|डॉक्टर|अस्पताल|doctor|hospital|health|medicine|ambulance/.test(q)) {
+    reply = 'স্বাস্থ্য বা জরুরি প্রয়োজনে সরাসরি ইমার্জেন্সি প্যানেল ব্যবহার করতে পারেন।';
+    actionText = '🚨 Emergency Help খুলুন';
+    targetScreen = 'emergency';
+  } else {
+    reply = 'আপনার সমস্যার কথা বুঝতে পেরেছি। সঠিক পার্টনার পাওয়ার জন্য আপনি <b>নতুন কাজ পোস্ট</b> করতে পারেন বা ক্যাটাগরি দেখতে পারেন।';
+    actionText = '➕ নতুন কাজ পোস্ট করুন';
+    targetScreen = 'post';
+  }
+
+  setTimeout(() => {
+    const btnHtml = targetScreen === 'emergency'
+      ? `<button class="ai-action-btn" onclick="closeAiModal(); openEmergencyModal();">${actionText}</button>`
+      : `<button class="ai-action-btn" onclick="closeAiModal(); showScreen('${targetScreen}');">${actionText}</button>`;
+
+    box.innerHTML += `<div class="ai-bubble ai-bot">${reply}<br>${btnHtml}</div>`;
+    box.scrollTop = box.scrollHeight;
+  }, 400);
+}
+
   </script>
   <!-- Emergency Service 24/7 Modal -->
 <div id="emergencyModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.7); z-index:9999; align-items:center; justify-content:center; padding:16px;">
@@ -1235,6 +1384,33 @@ function toggleDarkMode() {
             <button onclick="closeEmergencyModal(); goToScreen('post');" style="background:#f8fafc; border:1px solid #cbd5e1; padding:8px; border-radius:8px; font-size:12px; font-weight:600; color:#334155; cursor:pointer;">🔧 Plumber</button>
         </div>
     </div>
+</div>
+<!-- AI Smart Service Assistant -->
+<button id="aiFab" onclick="openAiModal()" title="AI Assistant">🤖</button>
+
+<div id="aiModal" class="hidden" onclick="if(event.target===this) closeAiModal()">
+  <div class="ai-sheet">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border, #e2e8f0); padding-bottom:10px;">
+      <div>
+        <strong style="font-size:16px;">🤖 OmniGrid AI Assistant</strong>
+        <div style="font-size:11px; color:var(--subtext, #64748b);">বাংলা • हिंदी • English-এ সমস্যার কথা লিখুন</div>
+      </div>
+      <button onclick="closeAiModal()" style="border:none; background:none; font-size:20px; cursor:pointer; color:var(--text, #0f172a);">✕</button>
+    </div>
+
+    <div class="ai-messages" id="aiMessages">
+      <div class="ai-bubble ai-bot">
+        নমস্কার! / नमस्ते! / Hello! <br>
+        আপনার কী সমস্যা হচ্ছে লিখুন—আমি সঠিক সার্ভিস খুঁজে দেব।<br>
+        <small style="opacity:0.8;">উদাহরণ: "বাড়ির কল লিক করছে", "बिजली का काम है", "need mason"</small>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:8px; margin-top:8px;">
+      <input type="text" id="aiInput" placeholder="সমস্যার কথা লিখুন..." onkeydown="if(event.key==='Enter') sendAiQuery()" style="flex:1; padding:10px 12px; border-radius:12px; border:1px solid var(--border, #cbd5e1); font-size:13px; background:var(--bg, #fff); color:var(--text, #0f172a); outline:none;">
+      <button onclick="sendAiQuery()" style="background:#0645c8; color:white; border:none; border-radius:12px; padding:0 16px; font-weight:bold; cursor:pointer;">পাঠান</button>
+    </div>
+  </div>
 </div>
 
 </body>
