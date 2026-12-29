@@ -103,10 +103,137 @@
     footer button { background: none; border: none; color: rgba(255,255,255,0.75); font-size: 10px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
     footer button.active { color: white; font-weight: bold; }
     footer button span { font-size: 18px; }
+    /* ===== OmniGrid V2 Premium UI Upgrade ===== */
+:root {
+  --bg: #f4f7fc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --subtext: #64748b;
+  --border: #e2e8f0;
+  --primary: #0645c8;
+  --primary-grad: linear-gradient(135deg, #003399, #1677ff);
+  --shadow: 0 6px 20px rgba(6, 69, 200, 0.08);
+}
+
+body.dark-mode {
+  --bg: #0b1120;
+  --card: #131c31;
+  --text: #f1f5f9;
+  --subtext: #94a3b8;
+  --border: #24304d;
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Smooth Card & Tile Upgrade */
+.card, .tile, .stat-card {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  box-shadow: var(--shadow) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tile:active, .card:active, button:active {
+  transform: scale(0.96);
+}
+
+.cat-text h3, .section-title, .pro-info h3 {
+  color: var(--text) !important;
+}
+
+.cat-text p, .pro-meta, .stat-card small {
+  color: var(--subtext) !important;
+}
+
+/* Glass Header & Modern Bottom Nav */
+header {
+  background: var(--primary-grad) !important;
+  box-shadow: 0 4px 14px rgba(0, 51, 153, 0.25) !important;
+}
+
+footer {
+  background: var(--card) !important;
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.08) !important;
+  border-radius: 18px 18px 0 0;
+  padding: 10px 4px !important;
+}
+
+footer button {
+  color: var(--subtext) !important;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+footer button.active {
+  color: var(--primary) !important;
+  transform: translateY(-2px);
+}
+
+/* Screen Fade-in Animation */
+main:not(.hidden) {
+  animation: fadeSlideUp 0.28s ease-out;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Splash Screen */
+#omniSplash {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(145deg, #002b80, #0645c8, #1677ff);
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+#omniSplash.hide-splash {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.splash-logo {
+  width: 78px;
+  height: 78px;
+  background: white;
+  color: #0645c8;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  font-weight: 900;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+  animation: pulseLogo 1.4s infinite ease-in-out;
+}
+
+@keyframes pulseLogo {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
   </style>
 </head>
 <body>
-
+<!-- OmniGrid Splash Screen -->
+<div id="omniSplash">
+  <div class="splash-logo">O</div>
+  <h1 style="margin:16px 0 4px; font-size:26px; letter-spacing:0.6px;">OmniGrid</h1>
+  <p style="margin:0; font-size:13px; opacity:0.85;">Build • Connect • Grow</p>
+</div>
+  
   <header>
     <div class="header-left">
       <button id="backBtn" class="back-btn hidden" onclick="goBack()">←</button>
@@ -116,6 +243,8 @@
       </div>
     </div>
     <div class="header-right">
+      <button class="icon-btn" id="darkModeBtn" onclick="toggleDarkMode()" title="Dark Mode">🌙</button>
+
       <button class="icon-btn" onclick="showScreen('wallet')">💰</button>
       <button class="icon-btn" onclick="showScreen('admin')">🛡️<span class="notif-dot">3</span></button>
     </div>
@@ -1056,7 +1185,26 @@ function clearAllPartnerOrders() {
 }
 function closeEmergencyModal() {
     document.getElementById('emergencyModal').style.display = 'none';
+}// ===== V2 UI Logic: Splash Screen & Dark Mode =====
+window.addEventListener('load', function() {
+  const splash = document.getElementById('omniSplash');
+  if (splash) {
+    setTimeout(() => splash.classList.add('hide-splash'), 1300);
+  }
+  if (localStorage.getItem('omnigridDarkMode') === 'true') {
+    document.body.classList.add('dark-mode');
+    const btn = document.getElementById('darkModeBtn');
+    if (btn) btn.innerText = '☀️';
+  }
+});
+
+function toggleDarkMode() {
+  const isDark = document.body.classList.toggle('dark-mode');
+  localStorage.setItem('omnigridDarkMode', isDark);
+  const btn = document.getElementById('darkModeBtn');
+  if (btn) btn.innerText = isDark ? '☀️' : '🌙';
 }
+
     
   </script>
   <!-- Emergency Service 24/7 Modal -->
