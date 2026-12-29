@@ -1404,10 +1404,123 @@ function closeMediaRequestModal() {
   document.getElementById('mediaRequestModal').classList.add('hidden');
 }
 
+// ===== Global Multi-Language Support (Facebook/Instagram Style) =====
+let currentMediaLang = 'en';
+
+const mediaLangData = {
+  en: {
+    title: '📸 Photo & Video Request',
+    selectLabel: 'Select Service',
+    uploadTitle: 'Upload problem photo or video',
+    uploadSub: 'You can select multiple photos or a short video',
+    descPlaceholder: 'Briefly describe the work or problem...',
+    btnSubmit: '✅ Send Request (Send to Partners)',
+    estPrefix: 'Estimated Cost',
+    estNote: 'Partners will send the final quote after viewing your photo/video.',
+    otherQuote: 'Partner will quote after viewing photo/video',
+    alertMsg: (type, count) => `✅ Your ${type} request (${count} media file(s)) has been submitted successfully!\n\n📍 Nearby partners within 5 km (Hafeezpet) have been notified and the order is now visible in the Partner Panel.`
+  },
+  bn: {
+    title: '📸 ফটো ও ভিডিও রিকোয়েস্ট',
+    selectLabel: 'সার্ভিস নির্বাচন করুন',
+    uploadTitle: 'সমস্যার ছবি বা ভিডিও আপলোড করুন',
+    uploadSub: 'একাধিক ছবি বা ছোট ভিডিও বেছে নিতে পারেন',
+    descPlaceholder: 'কাজ বা সমস্যার সংক্ষিপ্ত বিবরণ লিখুন...',
+    btnSubmit: '✅ রিকোয়েস্ট পাঠান (Send to Partners)',
+    estPrefix: 'আনুমানিক খরচ',
+    estNote: 'পার্টনার ছবি/ভিডিও দেখে চূড়ান্ত কোটেশন পাঠাবে।',
+    otherQuote: 'পার্টনার ছবি/ভিডিও দেখে দাম জানাবে',
+    alertMsg: (type, count) => `✅ আপনার ${type} রিকোয়েস্ট (${count}টি ফাইলসহ) সফলভাবে পাঠানো হয়েছে!\n\n📍 কাছাকাছি ৫ কিমির মধ্যে থাকা পার্টনারদের কাছে নোটিফিকেশন ও Partner Panel-এ অর্ডারটি চলে গেছে।`
+  },
+  hi: {
+    title: '📸 फोटो और वीडियो अनुरोध',
+    selectLabel: 'सेवा चुनें',
+    uploadTitle: 'समस्या की फोटो या वीडियो अपलोड करें',
+    uploadSub: 'आप कई फोटो या एक छोटा वीडियो चुन सकते हैं',
+    descPlaceholder: 'काम या समस्या का संक्षिप्त विवरण लिखें...',
+    btnSubmit: '✅ अनुरोध भेजें (Send to Partners)',
+    estPrefix: 'अनुमानित लागत',
+    estNote: 'पार्टनर फोटो/वीडियो देखने के बाद अंतिम कोटेशन भेजेंगे।',
+    otherQuote: 'पार्टनर फोटो/वीडियो देखकर कीमत बताएंगे',
+    alertMsg: (type, count) => `✅ आपका ${type} अनुरोध (${count} फ़ाइलें) सफलतापूर्वक भेज दिया गया है!\n\n📍 5 किमी के भीतर के नजदीकी पार्टनरों को सूचना भेज दी गई है।`
+  },
+  ur: {
+    title: '📸 تصویر اور ویڈیو درخواست',
+    selectLabel: 'سروس منتخب کریں',
+    uploadTitle: 'مسئلے کی تصویر یا ویڈیو اپ لوڈ کریں',
+    uploadSub: 'آپ متعدد تصاویر یا ایک چھوٹی ویڈیو منتخب کر سکتے ہیں',
+    descPlaceholder: 'کام یا مسئلے کی مختصر تفصیل لکھیں...',
+    btnSubmit: '✅ درخواست بھیجیں (Send to Partners)',
+    estPrefix: 'تخمینی لاگت',
+    estNote: 'پارٹنر تصویر/ویڈیو دیکھنے کے بعد حتمی قیمت بھیجیں گے۔',
+    otherQuote: 'پارٹنر تصویر/ویڈیو دیکھ کر قیمت بتائیں گے',
+    alertMsg: (type, count) => `✅ آپ کی ${type} درخواست (${count} فائلیں) کامیابی سے بھیج دی گئی ہے!\n\n📍 5 کلومیٹر کے اندر قریبی پارٹنرز کو مطلع کر دیا گیا ہے۔`
+  },
+  te: {
+    title: '📸 ఫోటో & వీడియో అభ్యర్థన',
+    selectLabel: 'సేవను ఎంచుకోండి',
+    uploadTitle: 'సమస్య ఫోటో లేదా వీడియోను అప్‌లోడ్ చేయండి',
+    uploadSub: 'మీరు బహుళ ఫోటోలు లేదా చిన్న వీడియోను ఎంచుకోవచ్చు',
+    descPlaceholder: 'పని లేదా సమస్యను సంక్షిప్తంగా వివరించండి...',
+    btnSubmit: '✅ అభ్యర్థన పంపండి (Send to Partners)',
+    estPrefix: 'అంచనా వ్యయం',
+    estNote: 'పార్ట్‌నర్ ఫోటో/వీడియో చూసిన తర్వాత తుది కొటేషన్ పంపుతారు.',
+    otherQuote: 'ఫోటో/వీడియో చూసిన తర్వాత పార్ట్‌నర్ ధర చెబుతారు',
+    alertMsg: (type, count) => `✅ మీ ${type} అభ్యర్థన (${count} ఫైల్‌లు) విజయవంతంగా పంపబడింది!\n\n📍 5 కి.మీ పరిధిలోని సమీప పార్ట్‌నర్‌లకు తెలియజేయబడింది.`
+  },
+  ta: {
+    title: '📸 புகைப்படம் & வீடியோ கோரிக்கை',
+    selectLabel: 'சேவையைத் தேர்ந்தெடுக்கவும்',
+    uploadTitle: 'பிரச்சனையின் புகைப்படம் அல்லது வீடியோவைப் பதிவேற்றவும்',
+    uploadSub: 'பல புகைப்படங்கள் அல்லது சிறிய வீடியோவைத் தேர்ந்தெடுக்கலாம்',
+    descPlaceholder: 'வேலை அல்லது பிரச்சனையைச் சுருக்கமாக விவரிக்கவும்...',
+    btnSubmit: '✅ கோரிக்கையை அனுப்பவும் (Send to Partners)',
+    estPrefix: 'மதிப்பிடப்பட்ட செலவு',
+    estNote: 'படம்/வீடியோ பார்த்த பிறகு பார்ட்னர் இறுதி விலையை அனுப்புவார்.',
+    otherQuote: 'படம்/வீடியோ பார்த்த பிறகு பார்ட்னர் விலை கூறுவார்',
+    alertMsg: (type, count) => `✅ உங்கள் ${type} கோரிக்கை (${count} கோப்புகள்) வெற்றிகரமாக அனுப்பப்பட்டது!\n\n📍 5 கி.மீ சுற்றளவில் உள்ள பார்ட்னர்களுக்குத் தகவல் அனுப்பப்பட்டுள்ளது.`
+  },
+  ar: {
+    title: '📸 طلب صورة وفيديو',
+    selectLabel: 'اختر الخدمة',
+    uploadTitle: 'ارفع صورة أو فيديو للمشكلة',
+    uploadSub: 'يمكنك اختيار عدة صور أو فيديو قصير',
+    descPlaceholder: 'اشرح العمل أو المشكلة باختصار...',
+    btnSubmit: '✅ إرسال الطلب (Send to Partners)',
+    estPrefix: 'التكلفة التقديرية',
+    estNote: 'سيرسل الشريك السعر النهائي بعد مراجعة الصورة/الفيديو.',
+    otherQuote: 'سيحدد الشريك السعر بعد رؤية الصورة/الفيديو',
+    alertMsg: (type, count) => `✅ تم إرسال طلب ${type} (${count} ملفات) بنجاح!\n\n📍 تم إشعار الشركاء القريبين في نطاق 5 كم.`
+  }
+};
+
+function changeMediaLanguage() {
+  const select = document.getElementById('mediaLangSelect');
+  currentMediaLang = select ? select.value : 'en';
+  const t = mediaLangData[currentMediaLang] || mediaLangData.en;
+
+  const modal = document.getElementById('mediaRequestModal');
+  if (modal) {
+    const titleEl = modal.querySelector('strong');
+    if (titleEl) titleEl.innerText = t.title;
+    const labels = modal.querySelectorAll('label');
+    if (labels[1]) labels[1].innerText = t.selectLabel;
+    const uploadBoxDivs = modal.querySelectorAll('.media-upload-box div');
+    if (uploadBoxDivs[1]) uploadBoxDivs[1].innerText = t.uploadTitle;
+    if (uploadBoxDivs[2]) uploadBoxDivs[2].innerText = t.uploadSub;
+    const descEl = document.getElementById('mediaDesc');
+    if (descEl) descEl.placeholder = t.descPlaceholder;
+    const btnEl = modal.querySelector('button[onclick="submitMediaRequest()"]');
+    if (btnEl) btnEl.innerText = t.btnSubmit;
+  }
+  updateMediaEstimate();
+}
+
 function updateMediaEstimate() {
   const type = document.getElementById('mediaServiceType').value;
+  const t = mediaLangData[currentMediaLang] || mediaLangData.en;
   const estimates = {
-    Construction: '₹2,500 – ₹15,000+ (Depending on work scope)',
+    Construction: '₹2,500 – ₹15,000+',
     Plumbing: '₹400 – ₹1,800',
     Electrical: '₹350 – ₹1,500',
     Painting: '₹1,800 – ₹8,000+',
@@ -1415,33 +1528,41 @@ function updateMediaEstimate() {
     Welding: '₹800 – ₹4,500+',
     Cleaning: '₹700 – ₹2,500',
     AC_Appliance: '₹400 – ₹2,200',
-    Transport: '₹500 – ₹3,000+ (Depending on distance)',
-    Wedding: '₹5,000 – ₹50,000+ (Depending on event)',
-    RealEstate: '₹1,000 – ₹10,000+ (Depending on site visit/work)',
+    Transport: '₹500 – ₹3,000+',
+    Wedding: '₹5,000 – ₹50,000+',
+    RealEstate: '₹1,000 – ₹10,000+',
     Agriculture: '₹600 – ₹3,500+',
-    Education: '₹300 – ₹1,500 (Per session/month)',
+    Education: '₹300 – ₹1,500',
     Healthcare: '₹500 – ₹2,500',
-    Marketplace: '₹200 – ₹5,000+ (Based on product)',
-    Other: 'Partner will quote after viewing photo/video'
+    Marketplace: '₹200 – ₹5,000+',
+    Other: t.otherQuote
   };
   document.getElementById('mediaEstimateBox').innerHTML =
-    `Estimated Cost: <strong>${estimates[type] || 'Partner will quote after review'}</strong><br><small style="opacity:0.8;">Partners will send the final quote after viewing your photo/video.</small>`;
+    `${t.estPrefix}: <strong>${estimates[type] || t.otherQuote}</strong><br><small style="opacity:0.8;">${t.estNote}</small>`;
 }
-
-
 
 function previewMediaFiles(event) {
   const grid = document.getElementById('mediaPreviewGrid');
   grid.innerHTML = '';
-  const files = Array.from(event.target.files).slice(0, 4);
+  const files = Array.from(event.target.files).slice(0, 6);
 
   files.forEach(file => {
     const url = URL.createObjectURL(file);
+    let el;
     if (file.type.startsWith('video/')) {
-      grid.innerHTML += `<video src="${url}" class="media-preview-item" controls></video>`;
+      el = document.createElement('video');
+      el.src = url;
+      el.muted = true;
+      el.controls = true;
     } else {
-      grid.innerHTML += `<img src="${url}" class="media-preview-item" alt="preview">`;
+      el = document.createElement('img');
+      el.src = url;
     }
+    el.style.width = '100%';
+    el.style.height = '80px';
+    el.style.objectFit = 'cover';
+    el.style.borderRadius = '8px';
+    grid.appendChild(el);
   });
 }
 
@@ -1451,6 +1572,7 @@ function submitMediaRequest() {
   const fileCount = document.getElementById('mediaFileInput').files.length;
   const reqId = 'PV-' + Date.now().toString().slice(-4);
   const today = new Date().toLocaleDateString();
+  const t = mediaLangData[currentMediaLang] || mediaLangData.en;
 
   // ১. Customer Booking Hub-এ সেভ করা
   const bookings = JSON.parse(localStorage.getItem('omnigridBookings') || '[]');
@@ -1463,7 +1585,7 @@ function submitMediaRequest() {
   });
   localStorage.setItem('omnigridBookings', JSON.stringify(bookings));
 
-  // ২. Partner Panel-এ Order হিসেবে পাঠানো (Nearby Partners Demo)
+  // ২. Partner Panel-এ Order হিসেবে পাঠানো
   const partnerOrders = JSON.parse(localStorage.getItem('omnigridPartnerOrders') || '[]');
   partnerOrders.unshift({
     id: reqId,
@@ -1477,14 +1599,14 @@ function submitMediaRequest() {
   });
   localStorage.setItem('omnigridPartnerOrders', JSON.stringify(partnerOrders));
 
-  // ৩. কনফার্মেশন মেসেজ ও ফর্ম রিসেট
-    alert(`✅ Your ${type} request (${fileCount} media file(s)) has been submitted successfully!\n\n📍 Nearby partners within 5 km (Hafeezpet) have been notified and the order is now visible in the Partner Panel.`);
-  
+  // ৩. নির্বাচিত ভাষায় কনফার্মেশন মেসেজ ও ফর্ম রিসেট
+  alert(t.alertMsg(type, fileCount));
   document.getElementById('mediaFileInput').value = '';
   document.getElementById('mediaPreviewGrid').innerHTML = '';
   document.getElementById('mediaDesc').value = '';
   closeMediaRequestModal();
 }
+
 
 
   </script>
@@ -1550,6 +1672,19 @@ function submitMediaRequest() {
     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border, #e2e8f0); padding-bottom:10px;">
       <strong style="font-size:16px;">📸 Photo & Video Request</strong>
       <button onclick="closeMediaRequestModal()" style="border:none; background:none; font-size:20px; cursor:pointer; color:var(--text, #0f172a);">✕</button>
+    </div>
+    <!-- Global Language Switcher -->
+    <div style="margin-top:8px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+      <label style="font-size:12px; font-weight:600; color:var(--subtext, #475569);">🌐 Language:</label>
+      <select id="mediaLangSelect" onchange="changeMediaLanguage()" style="padding:5px 8px; border-radius:8px; border:1px solid var(--border, #cbd5e1); background:var(--bg, #fff); color:var(--text, #0f172a); font-size:12px;">
+        <option value="en">English (Global)</option>
+        <option value="bn">বাংলা (Bengali)</option>
+        <option value="hi">हिन्दी (Hindi)</option>
+        <option value="ur">اردو (Urdu)</option>
+        <option value="te">తెలుగు (Telugu)</option>
+        <option value="ta">தமிழ் (Tamil)</option>
+        <option value="ar">العربية (Arabic)</option>
+      </select>
     </div>
 
     <div style="margin-top:12px;">
