@@ -310,6 +310,40 @@ main:not(.hidden) {
   font-weight: bold;
   cursor: pointer;
 }
+/* ===== Photo & Video Service Request ===== */
+.media-upload-box {
+  border: 2px dashed var(--border, #cbd5e1);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+  background: var(--bg, #f8fafc);
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.media-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.media-preview-item {
+  width: 100%;
+  height: 85px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--border, #e2e8f0);
+}
+
+.estimate-card {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(6, 69, 200, 0.08);
+  border: 1px solid rgba(6, 69, 200, 0.2);
+  font-size: 13px;
+}
 
   </style>
 </head>
@@ -369,6 +403,11 @@ main:not(.hidden) {
     
   📋 Booking Hub • Book Service
   </button>
+    <button onclick="openMediaRequestModal()" style="width:100%; margin-top:10px; padding:13px; border:none; border-radius:14px; background:linear-gradient(135deg, #0d9488, #0f766e); color:#fff; font-size:14px; font-weight:700; box-shadow:0 4px 12px rgba(13,148,136,0.25); cursor:pointer;">
+  📸 Photo & Video Request • Instant Estimate
+    </button>
+    
+  
   </main>
 
   <main id="screen-categories" class="hidden">
@@ -1355,6 +1394,65 @@ function sendAiQuery() {
     box.scrollTop = box.scrollHeight;
   }, 400);
 }
+// ===== Photo & Video Service Request Logic =====
+function openMediaRequestModal() {
+  document.getElementById('mediaRequestModal').classList.remove('hidden');
+  updateMediaEstimate();
+}
+
+function closeMediaRequestModal() {
+  document.getElementById('mediaRequestModal').classList.add('hidden');
+}
+
+function updateMediaEstimate() {
+  const type = document.getElementById('mediaServiceType').value;
+  const estimates = {
+    Construction: '₹2,500 – ₹15,000+ (কাজের পরিমাপ অনুযায়ী)',
+    Plumbing: '₹400 – ₹1,800',
+    Electrical: '₹350 – ₹1,500',
+    Painting: '₹1,800 – ₹8,000+',
+    Cleaning: '₹700 – ₹2,500'
+  };
+  document.getElementById('mediaEstimateBox').innerHTML =
+    `আনুমানিক খরচ (Estimate): <strong>${estimates[type] || '₹500 – ₹2,000'}</strong><br><small style="opacity:0.8;">পার্টনার ছবি/ভিডিও দেখে চূড়ান্ত কোটেশন পাঠাবে।</small>`;
+}
+
+function previewMediaFiles(event) {
+  const grid = document.getElementById('mediaPreviewGrid');
+  grid.innerHTML = '';
+  const files = Array.from(event.target.files).slice(0, 4);
+
+  files.forEach(file => {
+    const url = URL.createObjectURL(file);
+    if (file.type.startsWith('video/')) {
+      grid.innerHTML += `<video src="${url}" class="media-preview-item" controls></video>`;
+    } else {
+      grid.innerHTML += `<img src="${url}" class="media-preview-item" alt="preview">`;
+    }
+  });
+}
+
+function submitMediaRequest() {
+  const type = document.getElementById('mediaServiceType').value;
+  const desc = document.getElementById('mediaDesc').value.trim() || 'Photo/Video Service Request';
+  const fileCount = document.getElementById('mediaFileInput').files.length;
+
+  const bookings = JSON.parse(localStorage.getItem('omnigridBookings') || '[]');
+  bookings.unshift({
+    id: 'PV-' + Date.now().toString().slice(-4),
+    service: `${type} (${fileCount} media)`,
+    details: desc,
+    date: new Date().toLocaleDateString(),
+    status: 'Pending Quote'
+  });
+  localStorage.setItem('omnigridBookings', JSON.stringify(bookings));
+
+  alert(`আপনার ${type} রিকোয়েস্ট (${fileCount}টি ছবি/ভিডিওসহ) সফলভাবে পাঠানো হয়েছে!`);
+  document.getElementById('mediaFileInput').value = '';
+  document.getElementById('mediaPreviewGrid').innerHTML = '';
+  document.getElementById('mediaDesc').value = '';
+  closeMediaRequestModal();
+}
 
   </script>
   <!-- Emergency Service 24/7 Modal -->
@@ -1411,6 +1509,45 @@ function sendAiQuery() {
       <input type="text" id="aiInput" placeholder="সমস্যার কথা লিখুন..." onkeydown="if(event.key==='Enter') sendAiQuery()" style="flex:1; padding:10px 12px; border-radius:12px; border:1px solid var(--border, #cbd5e1); font-size:13px; background:var(--bg, #fff); color:var(--text, #0f172a); outline:none;">
       <button onclick="sendAiQuery()" style="background:#0645c8; color:white; border:none; border-radius:12px; padding:0 16px; font-weight:bold; cursor:pointer;">পাঠান</button>
     </div>
+  </div>
+</div>
+<!-- Photo & Video Service Request Modal -->
+<div id="mediaRequestModal" class="hidden" style="position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:9998; display:flex; align-items:flex-end; justify-content:center;" onclick="if(event.target===this) closeMediaRequestModal()">
+  <div style="background:var(--card, #fff); color:var(--text, #0f172a); width:100%; max-width:500px; border-radius:20px 20px 0 0; padding:16px; max-height:85vh; overflow-y:auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border, #e2e8f0); padding-bottom:10px;">
+      <strong style="font-size:16px;">📸 Photo & Video Request</strong>
+      <button onclick="closeMediaRequestModal()" style="border:none; background:none; font-size:20px; cursor:pointer; color:var(--text, #0f172a);">✕</button>
+    </div>
+
+    <div style="margin-top:12px;">
+      <label style="font-size:12px; font-weight:600;">সার্ভিস নির্বাচন করুন</label>
+      <select id="mediaServiceType" onchange="updateMediaEstimate()" style="width:100%; padding:10px; border-radius:10px; border:1px solid var(--border, #cbd5e1); margin-top:4px; background:var(--bg, #fff); color:var(--text, #0f172a);">
+        <option value="Construction">🏗️ Building & Construction (Mason/Slab)</option>
+        <option value="Plumbing">🚰 Plumbing & Pipe Leak</option>
+        <option value="Electrical">⚡ Electrical & Fan/Wiring</option>
+        <option value="Painting">🎨 Painting & POP</option>
+        <option value="Cleaning">🧹 Deep Cleaning / Repair</option>
+      </select>
+    </div>
+
+    <div class="media-upload-box" onclick="document.getElementById('mediaFileInput').click()">
+      <div style="font-size:24px;">📷 🎥</div>
+      <div style="font-size:13px; font-weight:600; margin-top:4px;">সমস্যার ছবি বা ভিডিও আপলোড করুন</div>
+      <div style="font-size:11px; color:var(--subtext, #64748b);">একাধিক ছবি বা ছোট ভিডিও বেছে নিতে পারেন</div>
+      <input type="file" id="mediaFileInput" accept="image/*,video/*" multiple hidden onchange="previewMediaFiles(event)">
+    </div>
+
+    <div id="mediaPreviewGrid" class="media-preview-grid"></div>
+
+    <div id="mediaEstimateBox" class="estimate-card">
+      আনুমানিক খরচ (Estimate): <strong>₹1,500 – ₹4,500</strong> (ছবি দেখে চূড়ান্ত কোটেশন দেওয়া হবে)
+    </div>
+
+    <textarea id="mediaDesc" rows="2" placeholder="কাজ বা সমস্যার সংক্ষিপ্ত বিবরণ লিখুন..." style="width:100%; margin-top:10px; padding:10px; border-radius:10px; border:1px solid var(--border, #cbd5e1); background:var(--bg, #fff); color:var(--text, #0f172a); font-size:13px;"></textarea>
+
+    <button onclick="submitMediaRequest()" style="width:100%; margin-top:12px; padding:12px; border:none; border-radius:12px; background:#0645c8; color:#fff; font-weight:700; font-size:14px; cursor:pointer;">
+      ✅ রিকোয়েস্ট পাঠান (Send to Partners)
+    </button>
   </div>
 </div>
 
