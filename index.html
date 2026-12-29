@@ -1436,23 +1436,42 @@ function submitMediaRequest() {
   const type = document.getElementById('mediaServiceType').value;
   const desc = document.getElementById('mediaDesc').value.trim() || 'Photo/Video Service Request';
   const fileCount = document.getElementById('mediaFileInput').files.length;
+  const reqId = 'PV-' + Date.now().toString().slice(-4);
+  const today = new Date().toLocaleDateString();
 
+  // ১. Customer Booking Hub-এ সেভ করা
   const bookings = JSON.parse(localStorage.getItem('omnigridBookings') || '[]');
   bookings.unshift({
-    id: 'PV-' + Date.now().toString().slice(-4),
+    id: reqId,
     service: `${type} (${fileCount} media)`,
     details: desc,
-    date: new Date().toLocaleDateString(),
+    date: today,
     status: 'Pending Quote'
   });
   localStorage.setItem('omnigridBookings', JSON.stringify(bookings));
 
-  alert(`আপনার ${type} রিকোয়েস্ট (${fileCount}টি ছবি/ভিডিওসহ) সফলভাবে পাঠানো হয়েছে!`);
+  // ২. Partner Panel-এ Order হিসেবে পাঠানো (Nearby Partners Demo)
+  const partnerOrders = JSON.parse(localStorage.getItem('omnigridPartnerOrders') || '[]');
+  partnerOrders.unshift({
+    id: reqId,
+    title: `📸 ${type} (${fileCount} Media)`,
+    customer: 'Nearby Customer',
+    location: 'Hafeezpet, Hyderabad',
+    price: 'Quote Needed',
+    status: 'Pending',
+    details: desc,
+    date: today
+  });
+  localStorage.setItem('omnigridPartnerOrders', JSON.stringify(partnerOrders));
+
+  // ৩. কনফার্মেশন মেসেজ ও ফর্ম রিসেট
+  alert(`✅ আপনার ${type} রিকোয়েস্ট (${fileCount}টি ছবি/ভিডিওসহ) সফলভাবে পাঠানো হয়েছে!\n\n📍 আপনার এলাকার (Hafeezpet) ৫ কিমির মধ্যে থাকা কাছাকাছি পার্টনারদের কাছে নোটিফিকেশন ও Partner Panel-এ অর্ডারটি চলে গেছে।`);
   document.getElementById('mediaFileInput').value = '';
   document.getElementById('mediaPreviewGrid').innerHTML = '';
   document.getElementById('mediaDesc').value = '';
   closeMediaRequestModal();
 }
+
 
   </script>
   <!-- Emergency Service 24/7 Modal -->
