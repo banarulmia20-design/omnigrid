@@ -1407,15 +1407,28 @@ function closeMediaRequestModal() {
 function updateMediaEstimate() {
   const type = document.getElementById('mediaServiceType').value;
   const estimates = {
-    Construction: '₹2,500 – ₹15,000+ (কাজের পরিমাপ অনুযায়ী)',
+    Construction: '₹2,500 – ₹15,000+ (Depending on work scope)',
     Plumbing: '₹400 – ₹1,800',
     Electrical: '₹350 – ₹1,500',
     Painting: '₹1,800 – ₹8,000+',
-    Cleaning: '₹700 – ₹2,500'
+    Carpentry: '₹500 – ₹3,500+',
+    Welding: '₹800 – ₹4,500+',
+    Cleaning: '₹700 – ₹2,500',
+    AC_Appliance: '₹400 – ₹2,200',
+    Transport: '₹500 – ₹3,000+ (Depending on distance)',
+    Wedding: '₹5,000 – ₹50,000+ (Depending on event)',
+    RealEstate: '₹1,000 – ₹10,000+ (Depending on site visit/work)',
+    Agriculture: '₹600 – ₹3,500+',
+    Education: '₹300 – ₹1,500 (Per session/month)',
+    Healthcare: '₹500 – ₹2,500',
+    Marketplace: '₹200 – ₹5,000+ (Based on product)',
+    Other: 'Partner will quote after viewing photo/video'
   };
   document.getElementById('mediaEstimateBox').innerHTML =
-    `আনুমানিক খরচ (Estimate): <strong>${estimates[type] || '₹500 – ₹2,000'}</strong><br><small style="opacity:0.8;">পার্টনার ছবি/ভিডিও দেখে চূড়ান্ত কোটেশন পাঠাবে।</small>`;
+    `Estimated Cost: <strong>${estimates[type] || 'Partner will quote after review'}</strong><br><small style="opacity:0.8;">Partners will send the final quote after viewing your photo/video.</small>`;
 }
+
+
 
 function previewMediaFiles(event) {
   const grid = document.getElementById('mediaPreviewGrid');
@@ -1465,7 +1478,8 @@ function submitMediaRequest() {
   localStorage.setItem('omnigridPartnerOrders', JSON.stringify(partnerOrders));
 
   // ৩. কনফার্মেশন মেসেজ ও ফর্ম রিসেট
-  alert(`✅ আপনার ${type} রিকোয়েস্ট (${fileCount}টি ছবি/ভিডিওসহ) সফলভাবে পাঠানো হয়েছে!\n\n📍 আপনার এলাকার (Hafeezpet) ৫ কিমির মধ্যে থাকা কাছাকাছি পার্টনারদের কাছে নোটিফিকেশন ও Partner Panel-এ অর্ডারটি চলে গেছে।`);
+    alert(`✅ Your ${type} request (${fileCount} media file(s)) has been submitted successfully!\n\n📍 Nearby partners within 5 km (Hafeezpet) have been notified and the order is now visible in the Partner Panel.`);
+  
   document.getElementById('mediaFileInput').value = '';
   document.getElementById('mediaPreviewGrid').innerHTML = '';
   document.getElementById('mediaDesc').value = '';
@@ -1541,11 +1555,23 @@ function submitMediaRequest() {
     <div style="margin-top:12px;">
       <label style="font-size:12px; font-weight:600;">সার্ভিস নির্বাচন করুন</label>
       <select id="mediaServiceType" onchange="updateMediaEstimate()" style="width:100%; padding:10px; border-radius:10px; border:1px solid var(--border, #cbd5e1); margin-top:4px; background:var(--bg, #fff); color:var(--text, #0f172a);">
-        <option value="Construction">🏗️ Building & Construction (Mason/Slab)</option>
+                <option value="Construction">🏗️ Building & Construction (Mason/Slab/Civil)</option>
         <option value="Plumbing">🚰 Plumbing & Pipe Leak</option>
-        <option value="Electrical">⚡ Electrical & Fan/Wiring</option>
-        <option value="Painting">🎨 Painting & POP</option>
-        <option value="Cleaning">🧹 Deep Cleaning / Repair</option>
+        <option value="Electrical">⚡ Electrical, Fan & Wiring</option>
+        <option value="Painting">🎨 Painting, POP & False Ceiling</option>
+        <option value="Carpentry">🪚 Carpentry, Furniture & Doors</option>
+        <option value="Welding">🔥 Welding, Grill & Gate</option>
+        <option value="Cleaning">🧹 Deep Cleaning & Pest Control</option>
+        <option value="AC_Appliance">❄️ AC, Fridge & Appliance Repair</option>
+        <option value="Transport">🚗 Transport, Driver & Shifting</option>
+        <option value="Wedding">💍 Wedding, Catering & Events</option>
+        <option value="RealEstate">🏠 Real Estate & Property Work</option>
+        <option value="Agriculture">🌾 Agriculture & Farm Service</option>
+        <option value="Education">📚 Education & Home Tutor</option>
+        <option value="Healthcare">🏥 Home Care & Health Support</option>
+        <option value="Marketplace">🛒 Marketplace / Custom Order</option>
+        <option value="Other">✨ Other / যেকোনো কাজ (Custom)</option>
+
       </select>
     </div>
 
