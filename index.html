@@ -2913,30 +2913,40 @@ function applyAllOmniIconsOnce() {
 
     if (OMNI_EMOJI_MAP[t]) {
       el.innerHTML = OMNI_EMOJI_MAP[t];
-      el.style.fontSize = '26px';
-      el.style.display = 'flex';
+      el.style.display = 'inline-flex';
       el.style.alignItems = 'center';
       el.style.justifyContent = 'center';
-      el.style.margin = '0 auto 6px auto';
-      el.style.width = '100%';
       el.dataset.omniFixed = '1';
 
+      // শুধু হোম পেজের মেইন ৯টি কার্ডেই স্টাইল হবে, নেভিগেশন বার বা অন্য কোথাও নয়
       const card = el.parentElement;
-      if (card) {
-        card.style.display = 'flex';
-        card.style.flexDirection = 'column';
-        card.style.alignItems = 'center';
-        card.style.justifyContent = 'center';
-        card.style.minHeight = '86px';
-        card.style.fontWeight = '700';
-        card.style.textAlign = 'center';
-        card.style.lineHeight = '1.25';
+      if (card && !card.closest('nav') && !card.closest('.bottom-nav') && card.innerText.trim().length > 2) {
+        const text = card.innerText;
+        const isHomeCard = [
+          'Building & Construction', 'Wedding & Events', 'Transport & Driver',
+          'Hospital & Health', 'Education', 'Marketplace',
+          'Agriculture', 'Real Estate', 'More'
+        ].some(name => text.includes(name));
+
+        if (isHomeCard && card.offsetHeight < 130) {
+          el.style.fontSize = '26px';
+          el.style.marginBottom = '6px';
+          card.style.display = 'flex';
+          card.style.flexDirection = 'column';
+          card.style.alignItems = 'center';
+          card.style.justifyContent = 'center';
+          card.style.minHeight = '86px';
+          card.style.fontWeight = '700';
+          card.style.textAlign = 'center';
+          card.style.lineHeight = '1.25';
+        }
       }
     }
   });
 }
 
 setInterval(applyAllOmniIconsOnce, 500);
+
 
 
 
