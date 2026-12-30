@@ -2748,30 +2748,82 @@ const OMNI_PRO_ICONS_EXTRA = {
   '10. Waterproofing & Insulation': '<i class="fa-solid fa-shield-halved" style="color:#10b981;"></i>',
   '11. Roof, Shed & Steel': '<i class="fa-solid fa-warehouse" style="color:#64748b;"></i>',
   '12. Construction Materials': '<i class="fa-solid fa-cubes-stacked" style="color:#8b5cf6;"></i>'
+    };
+// ===== OMNI-GRID: HOME, ALL CATEGORIES, CONSTRUCTION & SUBS - PRO ICONS =====
+const OMNI_PRO_ICONS_MAP = {
+  // হোম ও All Categories (9টি মেইন)
+  'Building & Construction': '<i class="fa-solid fa-helmet-safety" style="color:#f59e0b;"></i>',
+  'Wedding & Events': '<i class="fa-solid fa-ring" style="color:#ec4899;"></i>',
+  'Transport & Driver': '<i class="fa-solid fa-taxi" style="color:#eab308;"></i>',
+  'Hospital & Health': '<i class="fa-solid fa-hospital" style="color:#ef4444;"></i>',
+  'Education': '<i class="fa-solid fa-graduation-cap" style="color:#3b82f6;"></i>',
+  'Marketplace': '<i class="fa-solid fa-store" style="color:#8b5cf6;"></i>',
+  'Agriculture': '<i class="fa-solid fa-tractor" style="color:#22c55e;"></i>',
+  'Real Estate': '<i class="fa-solid fa-building" style="color:#0ea5e9;"></i>',
+  'More': '<i class="fa-solid fa-grip" style="color:#38bdf8;"></i>',
+
+  // Construction-এর ১২টি মেইন ক্যাটাগরি
+  '1. Builder & Contractor': '<i class="fa-solid fa-user-helmet-safety" style="color:#f59e0b;"></i>',
+  '2. Engineer & Architect': '<i class="fa-solid fa-compass-drafting" style="color:#3b82f6;"></i>',
+  '3. Earthwork & Foundation': '<i class="fa-solid fa-tractor" style="color:#eab308;"></i>',
+  '4. Mason & Labour': '<i class="fa-solid fa-trowel-bricks" style="color:#ef4444;"></i>',
+  '5. Electrical & Plumbing': '<i class="fa-solid fa-bolt" style="color:#f59e0b;"></i>',
+  '6. Carpenter & Fabricator': '<i class="fa-solid fa-hammer" style="color:#d97706;"></i>',
+  '7. Tiles & Flooring': '<i class="fa-solid fa-border-all" style="color:#06b6d4;"></i>',
+  '8. Painting & Finishing': '<i class="fa-solid fa-paint-roller" style="color:#ec4899;"></i>',
+  '9. Glass, Aluminium & UPVC': '<i class="fa-solid fa-window-maximize" style="color:#38bdf8;"></i>',
+  '10. Waterproofing & Insulation': '<i class="fa-solid fa-shield-halved" style="color:#10b981;"></i>',
+  '11. Roof, Shed & Steel': '<i class="fa-solid fa-warehouse" style="color:#64748b;"></i>',
+  '12. Construction Materials': '<i class="fa-solid fa-cubes-stacked" style="color:#8b5cf6;"></i>',
+
+  // Builder & Contractor সাব-ক্যাটাগরি
+  'Builder (বিল্ডার)': '<i class="fa-solid fa-city" style="color:#f59e0b;"></i>',
+  'Main Contractor (প্রধান ঠিকাদার)': '<i class="fa-solid fa-user-tie" style="color:#3b82f6;"></i>',
+  'Sub Contractor (সাব-ঠিকাদার)': '<i class="fa-solid fa-people-group" style="color:#10b981;"></i>',
+  'Civil Contractor': '<i class="fa-solid fa-helmet-safety" style="color:#f97316;"></i>',
+  'Labour Contractor': '<i class="fa-solid fa-person-digging" style="color:#ef4444;"></i>',
+  'House Construction Contractor': '<i class="fa-solid fa-house-chimney" style="color:#0ea5e9;"></i>',
+  'Construction Manager': '<i class="fa-solid fa-clipboard-list" style="color:#8b5cf6;"></i>',
+  'Site Supervisor': '<i class="fa-solid fa-eye" style="color:#14b8a6;"></i>'
 };
 
 function applyExtraProIcons() {
-  // হোম পেজের .tile কার্ডের আইকন বদলানো
-  document.querySelectorAll('.tile, .card, div').forEach(card => {
-    const titleEl = card.querySelector('h3, h4, strong, .title, div');
-    if (!titleEl) return;
-    const text = titleEl.textContent.trim();
-    const iconHtml = OMNI_PRO_ICONS_EXTRA[text];
+  // পেজের প্রতিটি টেক্সট এলিমেন্ট চেক করা
+  document.querySelectorAll('h1, h2, h3, h4, strong, div, span').forEach(el => {
+    if (el.children.length > 0) return;
+    const text = el.textContent.trim();
+    const iconHtml = OMNI_PRO_ICONS_MAP[text];
     if (!iconHtml) return;
 
-    const iconBox = card.querySelector('span, div');
-    if (iconBox && iconBox !== titleEl && iconBox.children.length === 0 && !iconBox.dataset.proDone) {
-      iconBox.innerHTML = iconHtml;
-      iconBox.style.fontSize = '24px';
-      iconBox.style.display = 'flex';
-      iconBox.style.alignItems = 'center';
-      iconBox.style.justifyContent = 'center';
-      iconBox.dataset.proDone = '1';
+    // ওই লেখার ঠিক ওপরের বা পাশের কার্ডে গিয়ে ইমোজি বক্সটি খোঁজা
+    let card = el.parentElement;
+    for (let i = 0; i < 3; i++) {
+      if (!card) break;
+      const children = card.querySelectorAll('div, span');
+      let done = false;
+      for (const box of children) {
+        if (box === el || box.children.length > 0 || box.dataset.proDone) continue;
+        const t = box.textContent.trim();
+        // যদি বক্সে কোনো ইংরেজি/বাংলা বড় লেখা না থাকে (অর্থাৎ শুধু ইমোজি বা ছোট চিহ্ন থাকে)
+        if (t.length > 0 && t.length <= 4 && !/[a-zA-Z0-9\u0980-\u09FF]/.test(t)) {
+          box.innerHTML = iconHtml;
+          box.style.fontSize = '24px';
+          box.style.display = 'flex';
+          box.style.alignItems = 'center';
+          box.style.justifyContent = 'center';
+          box.dataset.proDone = '1';
+          done = true;
+          break;
+        }
+      }
+      if (done) break;
+      card = card.parentElement;
     }
   });
 }
 
-setInterval(applyExtraProIcons, 700);
+setInterval(applyExtraProIcons, 600);
+
 
 </script>
 
