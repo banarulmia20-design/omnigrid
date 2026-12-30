@@ -2609,8 +2609,9 @@ setInterval(applyOmniMoreCatIcons, 800);
 
 // 2. Show subcategories list when clicking a category card
 // প্রতিটি সাব-ক্যাটাগরির জন্য আলাদা আলাদা প্রফেশনাল আইকন
+// প্রতিটি সাব-ক্যাটাগরির জন্য আলাদা আলাদা প্রফেশনাল আইকন (মোট ১৮টি ক্যাটাগরি একসাথে)
 const OMNI_SUB_ICONS = {
-  // Mobile Repair
+  // 1. Mobile Repair
   'Screen & Display Change': '<i class="fa-solid fa-mobile-screen" style="color:#38bdf8;"></i>',
   'Battery Replacement': '<i class="fa-solid fa-battery-three-quarters" style="color:#22c55e;"></i>',
   'Charging Port Repair': '<i class="fa-solid fa-bolt" style="color:#f59e0b;"></i>',
@@ -2618,7 +2619,7 @@ const OMNI_SUB_ICONS = {
   'Water Damage Repair': '<i class="fa-solid fa-droplet" style="color:#0ea5e9;"></i>',
   'Mobile Accessories': '<i class="fa-solid fa-headphones" style="color:#ec4899;"></i>',
 
-  // Beauty & Salon
+  // 2. Beauty & Salon
   'Haircut & Styling': '<i class="fa-solid fa-scissors" style="color:#ec4899;"></i>',
   'Bridal Makeup': '<i class="fa-solid fa-wand-magic-sparkles" style="color:#f43f5e;"></i>',
   'Facial & Skin Care': '<i class="fa-solid fa-spa" style="color:#fb7185;"></i>',
@@ -2626,7 +2627,7 @@ const OMNI_SUB_ICONS = {
   'Mehndi / Henna Artist': '<i class="fa-solid fa-hand-sparkles" style="color:#f59e0b;"></i>',
   'Spa & Massage': '<i class="fa-solid fa-hot-tub-person" style="color:#14b8a6;"></i>',
 
-  // Food & Restaurant
+  // 3. Food & Restaurant
   'Tiffin & Home Food': '<i class="fa-solid fa-bowl-food" style="color:#f97316;"></i>',
   'Restaurant & Fast Food': '<i class="fa-solid fa-burger" style="color:#ef4444;"></i>',
   'Catering Service': '<i class="fa-solid fa-bell-concierge" style="color:#eab308;"></i>',
@@ -2634,7 +2635,7 @@ const OMNI_SUB_ICONS = {
   'Juice & Tea Stall': '<i class="fa-solid fa-mug-hot" style="color:#a16207;"></i>',
   'Sweet Shop': '<i class="fa-solid fa-cookie-bite" style="color:#f59e0b;"></i>',
 
-  // Home Services
+  // 4. Home Services
   'AC Repair & Service': '<i class="fa-solid fa-snowflake" style="color:#38bdf8;"></i>',
   'Refrigerator & Washing Machine': '<i class="fa-solid fa-temperature-low" style="color:#60a5fa;"></i>',
   'RO Water Purifier Service': '<i class="fa-solid fa-faucet-drip" style="color:#0ea5e9;"></i>',
@@ -2642,7 +2643,7 @@ const OMNI_SUB_ICONS = {
   'Pest Control': '<i class="fa-solid fa-bug-slash" style="color:#22c55e;"></i>',
   'Packers & Movers': '<i class="fa-solid fa-truck-moving" style="color:#8b5cf6;"></i>',
 
-  // Legal Services
+  // 5. Legal Services
   'Advocate / Lawyer': '<i class="fa-solid fa-scale-balanced" style="color:#eab308;"></i>',
   'Criminal & Bail Lawyer': '<i class="fa-solid fa-gavel" style="color:#f59e0b;"></i>',
   'Civil & Property Lawyer': '<i class="fa-solid fa-house-lock" style="color:#10b981;"></i>',
@@ -2650,14 +2651,111 @@ const OMNI_SUB_ICONS = {
   'Notary & Affidavit': '<i class="fa-solid fa-stamp" style="color:#38bdf8;"></i>',
   'Deed Writer & Registration': '<i class="fa-solid fa-file-signature" style="color:#a855f7;"></i>',
 
-  // IT & Software
+  // 6. IT & Software
   'Website Development': '<i class="fa-solid fa-globe" style="color:#3b82f6;"></i>',
   'Mobile App Development': '<i class="fa-solid fa-mobile-screen-button" style="color:#8b5cf6;"></i>',
   'Digital Marketing & SEO': '<i class="fa-solid fa-bullhorn" style="color:#f97316;"></i>',
   'Graphic & Logo Design': '<i class="fa-solid fa-palette" style="color:#ec4899;"></i>',
   'Video Editing': '<i class="fa-solid fa-video" style="color:#ef4444;"></i>',
-  'Computer & Laptop Repair': '<i class="fa-solid fa-screwdriver-wrench" style="color:#14b8a6;"></i>'
+  'Computer & Laptop Repair': '<i class="fa-solid fa-screwdriver-wrench" style="color:#14b8a6;"></i>',
+
+  // 7. Jobs & Recruitment
+  'Daily Labour & Helper': '<i class="fa-solid fa-person-digging" style="color:#f59e0b;"></i>',
+  'Factory & Warehouse Jobs': '<i class="fa-solid fa-industry" style="color:#64748b;"></i>',
+  'Delivery & Rider Jobs': '<i class="fa-solid fa-motorcycle" style="color:#3b82f6;"></i>',
+  'Office & Computer Jobs': '<i class="fa-solid fa-laptop" style="color:#8b5cf6;"></i>',
+  'Driver & Operator Jobs': '<i class="fa-solid fa-id-card" style="color:#10b981;"></i>',
+  'Sales & Marketing Jobs': '<i class="fa-solid fa-chart-line" style="color:#ec4899;"></i>',
+
+  // 8. Finance & Insurance
+  'Bank Loan & EMI Agent': '<i class="fa-solid fa-hand-holding-dollar" style="color:#22c55e;"></i>',
+  'Health & Life Insurance': '<i class="fa-solid fa-heart-pulse" style="color:#ef4444;"></i>',
+  'Vehicle Insurance': '<i class="fa-solid fa-car-burst" style="color:#f59e0b;"></i>',
+  'Accountant & Bookkeeping': '<i class="fa-solid fa-calculator" style="color:#3b82f6;"></i>',
+  'Tax & GST Return Filing': '<i class="fa-solid fa-file-invoice-dollar" style="color:#a855f7;"></i>',
+  'Money Transfer & AEPS': '<i class="fa-solid fa-money-bill-transfer" style="color:#14b8a6;"></i>',
+
+  // 9. Electronics Repair
+  'TV & LED Repair': '<i class="fa-solid fa-tv" style="color:#3b82f6;"></i>',
+  'Fan & Cooler Repair': '<i class="fa-solid fa-fan" style="color:#0ea5e9;"></i>',
+  'Inverter & Battery Service': '<i class="fa-solid fa-car-battery" style="color:#22c55e;"></i>',
+  'Mixer & Grinder Repair': '<i class="fa-solid fa-blender" style="color:#f97316;"></i>',
+  'CCTV Camera Installation': '<i class="fa-solid fa-video" style="color:#ef4444;"></i>',
+  'Sound System & Speaker': '<i class="fa-solid fa-volume-high" style="color:#a855f7;"></i>',
+
+  // 10. Security Services
+  'Security Guard': '<i class="fa-solid fa-user-shield" style="color:#10b981;"></i>',
+  'Watchman & Caretaker': '<i class="fa-solid fa-moon" style="color:#60a5fa;"></i>',
+  'Event Bouncer': '<i class="fa-solid fa-person-military-pointing" style="color:#f59e0b;"></i>',
+  'CCTV Monitoring': '<i class="fa-solid fa-desktop" style="color:#38bdf8;"></i>',
+  'Personal Bodyguard': '<i class="fa-solid fa-shield-halved" style="color:#8b5cf6;"></i>',
+  'Fire Safety Service': '<i class="fa-solid fa-fire-extinguisher" style="color:#ef4444;"></i>',
+
+  // 11. Hotels & Tourism
+  'Hotel & Lodge Booking': '<i class="fa-solid fa-hotel" style="color:#3b82f6;"></i>',
+  'PG & Hostel Rooms': '<i class="fa-solid fa-bed" style="color:#a855f7;"></i>',
+  'Tour Guide & Planner': '<i class="fa-solid fa-map-location-dot" style="color:#10b981;"></i>',
+  'Flight & Train Ticket': '<i class="fa-solid fa-plane-departure" style="color:#0ea5e9;"></i>',
+  'Bus Ticket Booking': '<i class="fa-solid fa-bus" style="color:#f59e0b;"></i>',
+  'Holiday Packages': '<i class="fa-solid fa-umbrella-beach" style="color:#ec4899;"></i>',
+
+  // 12. Fitness & Gym
+  'Gym & Weight Training': '<i class="fa-solid fa-dumbbell" style="color:#ef4444;"></i>',
+  'Personal Fitness Trainer': '<i class="fa-solid fa-person-running" style="color:#3b82f6;"></i>',
+  'Yoga & Meditation': '<i class="fa-solid fa-spa" style="color:#10b981;"></i>',
+  'Zumba & Aerobics': '<i class="fa-solid fa-music" style="color:#ec4899;"></i>',
+  'Diet & Nutrition Coach': '<i class="fa-solid fa-apple-whole" style="color:#22c55e;"></i>',
+  'Martial Arts & Karate': '<i class="fa-solid fa-hand-fist" style="color:#f59e0b;"></i>',
+
+  // 13. Fashion & Tailoring
+  'Ladies Tailor & Boutique': '<i class="fa-solid fa-scissors" style="color:#ec4899;"></i>',
+  'Gents Tailor & Suiting': '<i class="fa-solid fa-shirt" style="color:#3b82f6;"></i>',
+  'Blouse & Embroidery': '<i class="fa-solid fa-wand-magic-sparkles" style="color:#a855f7;"></i>',
+  'Cloth Alteration': '<i class="fa-solid fa-ruler" style="color:#f59e0b;"></i>',
+  'Saree Polishing & Fall': '<i class="fa-solid fa-vest-patches" style="color:#14b8a6;"></i>',
+  'Uniform Stitching': '<i class="fa-solid fa-user-tie" style="color:#64748b;"></i>',
+
+  // 14. Laundry Services
+  'Wash & Fold': '<i class="fa-solid fa-shirt" style="color:#3b82f6;"></i>',
+  'Dry Cleaning': '<i class="fa-solid fa-jug-detergent" style="color:#0ea5e9;"></i>',
+  'Steam Ironing': '<i class="fa-solid fa-wind" style="color:#38bdf8;"></i>',
+  'Shoe & Bag Cleaning': '<i class="fa-solid fa-shoe-prints" style="color:#f59e0b;"></i>',
+  'Curtain & Blanket Wash': '<i class="fa-solid fa-rug" style="color:#a855f7;"></i>',
+  'Carpet Cleaning': '<i class="fa-solid fa-broom" style="color:#10b981;"></i>',
+
+  // 15. Pet Care
+  'Pet Grooming & Bath': '<i class="fa-solid fa-shower" style="color:#38bdf8;"></i>',
+  'Veterinary Doctor (Vet)': '<i class="fa-solid fa-stethoscope" style="color:#ef4444;"></i>',
+  'Pet Food & Accessories': '<i class="fa-solid fa-bone" style="color:#f59e0b;"></i>',
+  'Pet Walking & Sitting': '<i class="fa-solid fa-dog" style="color:#10b981;"></i>',
+  'Pet Training': '<i class="fa-solid fa-award" style="color:#a855f7;"></i>',
+  'Pet Boarding': '<i class="fa-solid fa-house-chimney" style="color:#3b82f6;"></i>',
+
+  // 16. Government Services
+  'Aadhaar & PAN Card Help': '<i class="fa-solid fa-id-card" style="color:#3b82f6;"></i>',
+  'Passport & Visa Service': '<i class="fa-solid fa-passport" style="color:#8b5cf6;"></i>',
+  'Driving License & RC': '<i class="fa-solid fa-car" style="color:#f59e0b;"></i>',
+  'Ration & Voter Card': '<i class="fa-solid fa-address-card" style="color:#10b981;"></i>',
+  'Birth & Income Certificate': '<i class="fa-solid fa-file-shield" style="color:#0ea5e9;"></i>',
+  'Online Form Fill-up (CSC)': '<i class="fa-solid fa-laptop-file" style="color:#ec4899;"></i>',
+
+  // 17. Business Services
+  'Shop & GST Registration': '<i class="fa-solid fa-shop" style="color:#f59e0b;"></i>',
+  'MSME / Udyam Registration': '<i class="fa-solid fa-certificate" style="color:#3b82f6;"></i>',
+  'Trademark & Company Setup': '<i class="fa-solid fa-building-columns" style="color:#8b5cf6;"></i>',
+  'Business Loan Assistance': '<i class="fa-solid fa-hand-holding-dollar" style="color:#22c55e;"></i>',
+  'Staffing & HR Service': '<i class="fa-solid fa-users-gear" style="color:#0ea5e9;"></i>',
+  'Packaging & Wholesale': '<i class="fa-solid fa-boxes-packing" style="color:#f97316;"></i>',
+
+  // 18. Religious Services
+  'Imam / Qari / Nikah Khwan': '<i class="fa-solid fa-mosque" style="color:#10b981;"></i>',
+  'Pandit / Pooja Services': '<i class="fa-solid fa-om" style="color:#f97316;"></i>',
+  'Pastor / Church Services': '<i class="fa-solid fa-church" style="color:#3b82f6;"></i>',
+  'Quran & Religious Teacher': '<i class="fa-solid fa-book-quran" style="color:#14b8a6;"></i>',
+  'Funeral & Last Rites': '<i class="fa-solid fa-hands-praying" style="color:#94a3b8;"></i>',
+  'Religious Event Decoration': '<i class="fa-solid fa-star-and-crescent" style="color:#eab308;"></i>'
 };
+
 
 function openOmniMoreSubPopup(catName) {
   const cat = OMNI_MORE_CAT_DATA[catName];
