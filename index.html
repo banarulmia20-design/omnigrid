@@ -2772,7 +2772,7 @@ function openOmniMoreSubPopup(catName) {
     const subIcon = OMNI_SUB_ICONS[s] || cat.icon;
     return `
       <div style="padding:12px 14px; margin:8px 0; border-radius:10px; background:#1e293b; color:#fff; display:flex; justify-content:space-between; align-items:center; font-size:14px; cursor:pointer;"
-           onclick="document.getElementById('omni-subcat-modal')?.remove(); if(typeof openServiceProfile==='function'){openServiceProfile('${s.replace(/'/g, "\\'")}');} else if(typeof showScreen==='function'){showScreen('screen-service-profile');}"
+           onclick="document.getElementById('omni-subcat-modal')?.remove(); if(typeof openServiceProfile==='function'){openServiceProfile('${s.replace(/'/g, "\\'")}');} else if(typeof showScreen==='function'){showScreen('screen-service-profile');}">
            
         <span style="display:flex; align-items:center; gap:12px;">
           <span style="width:22px; text-align:center; font-size:16px;">${subIcon}</span>
