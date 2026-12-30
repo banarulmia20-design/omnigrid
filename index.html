@@ -1938,6 +1938,84 @@ function resetAppSettings() {
     alert('Settings have been reset to defaults.');
   }
 }
+  // ===== Auto-Translate Engine for Partner Orders & Global Text =====
+const OMNI_LANG_NAMES = {
+  en: 'English',
+  bn: 'বাংলা',
+  hi: 'हिन्दी',
+  te: 'తెలుగు',
+  ta: 'தமிழ்',
+  ur: 'اردو',
+  ar: 'العربية'
+};
+
+// Free dictionary + live MyMemory API fallback for instant translation
+async function autoTranslateText(text, targetLang) {
+  if (!text || !targetLang || targetLang === 'en') return text;
+  try {
+    const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=auto|${targetLang}`;
+    const res = await fetch(url);
+    const data = await res.json();
+    if (data && data.responseData && data.responseData.translatedText) {
+      return data.responseData.translatedText;
+    }
+  } catch (e) {
+    console.warn('Auto-translate fallback:', e);
+  }
+  return text;
+}
+
+// Automatically attaches a translated preview to every order card in Partner Panel
+async function applyAutoTranslateToPartnerOrders() {
+  const s = JSON.parse(localStorage.getItem('omnigridSettings') || '{}');
+  const targetLang = s.lang || localStorage.getItem('omnigridUserLang') || 'en';
+  const enabled = s.autoTranslate !== false;
+
+  // Remove old translated tags first so they stay fresh when language changes
+  document.querySelectorAll('.omni-translated-box').forEach(el => el.remove());
+
+  if (!enabled || targetLang === 'en') return;
+
+  const partnerScreen = document.getElementById('screen-partner');
+  if (!partnerScreen) return;
+
+  const cards = partnerScreen.querySelectorAll('.card');
+  for (const card of cards) {
+    // Only translate job/order text (skip stat boxes or empty cards)
+    const rawText = (card.innerText || '').trim();
+    if (!rawText || rawText.length < 15) continue;
+
+    // Pick title/description snippet (first 160 chars keeps translation fast)
+    const snippet = rawText.replace(/\s+/g, ' ').slice(0, 160);
+    const translated = await autoTranslateText(snippet, targetLang);
+
+    if (translated && translated !== snippet) {
+      const box = document.createElement('div');
+      box.className = 'omni-translated-box';
+      box.style.cssText = 'margin-top:8px; padding:8px 10px; border-radius:8px; background:rgba(37,99,235,0.12); border-left:3px solid #38bdf8; font-size:12px; color:inherit;';
+      box.innerHTML = `<strong style="color:#38bdf8; font-size:10px; display:block; margin-bottom:2px;">🌐 AUTO-TRANSLATED (${OMNI_LANG_NAMES[targetLang] || targetLang.toUpperCase()})</strong>${translated}`;
+      card.appendChild(box);
+    }
+  }
+}
+
+// Auto-run when Partner Dashboard loads or Settings are saved
+const _origSaveAllSettings = typeof saveAllSettings === 'function' ? saveAllSettings : null;
+if (_origSaveAllSettings) {
+  saveAllSettings = function() {
+    _origSaveAllSettings();
+    setTimeout(applyAutoTranslateToPartnerOrders, 200);
+  };
+}
+
+const _origLoadPartnerDashboard = typeof loadPartnerDashboard === 'function' ? loadPartnerDashboard : null;
+if (_origLoadPartnerDashboard) {
+  loadPartnerDashboard = function() {
+    _origLoadPartnerDashboard();
+    setTimeout(applyAutoTranslateToPartnerOrders, 300);
+  };
+}
+
 </script>
 
 </body>
