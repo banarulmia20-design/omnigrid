@@ -700,6 +700,7 @@ main:not(.hidden) {
       <div class="tile" onclick="showScreen('admin')"><span>🛡️</span>Admin Panel</div>
       <div class="tile" onclick="alert('Logged out')"><span>🚪</span>Logout</div>
      <div class="tile" onclick="showScreen('partner')"><span>👷</span>Partner Panel</div>
+ <div class="tile" onclick="openSettingsModal()" style="cursor:pointer;">⚙️<br>Settings</div>
       
       
     </div>
@@ -1751,6 +1752,193 @@ function submitMediaRequest() {
     </button>
   </div>
 </div>
+<!-- Professional Global Settings & Control Panel -->
+<div id="settingsModal" class="hidden" style="position:fixed; inset:0; background:rgba(0,0,0,0.78); z-index:9999; display:flex; align-items:flex-end; justify-content:center;">
+  <div style="background:var(--card, #0f172a); color:var(--text, #f8fafc); width:100%; max-width:480px; max-height:88vh; overflow-y:auto; border-radius:22px 22px 0 0; padding:20px; border-top:1px solid var(--border, #334155); box-shadow:0 -10px 30px rgba(0,0,0,0.5);">
+
+    <!-- Header -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid var(--border, #1e293b); position:sticky; top:0; background:var(--card, #0f172a); z-index:2;">
+      <div>
+        <strong style="font-size:18px; display:block;">Settings & Control Panel</strong>
+        <span style="font-size:11px; opacity:0.65;">Manage your OmniGrid account, language & privacy</span>
+      </div>
+      <button onclick="closeSettingsModal()" style="background:#1e293b; border:1px solid #334155; color:#cbd5e1; width:34px; height:34px; border-radius:50%; font-size:16px; cursor:pointer;">✕</button>
+    </div>
+
+    <!-- 1. Account & Role -->
+    <div style="background:var(--bg, #1e293b); border-radius:12px; padding:12px; margin-bottom:12px;">
+      <div style="font-size:11px; font-weight:700; color:#60a5fa; letter-spacing:0.6px; margin-bottom:10px;">ACCOUNT & MODE</div>
+      
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div>
+          <div style="font-size:13px; font-weight:600;">Active Mode</div>
+          <div style="font-size:11px; opacity:0.7;">Switch between Customer & Service Partner</div>
+        </div>
+        <select id="setAccountMode" onchange="saveAllSettings()" style="padding:6px 8px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:#fff; font-size:12px;">
+          <option value="customer">Customer</option>
+          <option value="partner">Partner / Pro</option>
+          <option value="both">Both</option>
+        </select>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="font-size:13px; font-weight:600;">Availability Status</div>
+          <div style="font-size:11px; opacity:0.7;">Receive nearby job alerts within radius</div>
+        </div>
+        <input type="checkbox" id="setPartnerOnline" onchange="saveAllSettings()" checked style="width:18px; height:18px; accent-color:#10b981;">
+      </div>
+    </div>
+
+    <!-- 2. Language & Auto-Translate -->
+    <div style="background:var(--bg, #1e293b); border-radius:12px; padding:12px; margin-bottom:12px;">
+      <div style="font-size:11px; font-weight:700; color:#38bdf8; letter-spacing:0.6px; margin-bottom:10px;">LANGUAGE & TRANSLATION</div>
+      
+      <label style="font-size:13px; font-weight:600; display:block; margin-bottom:6px;">App Display & Reading Language</label>
+      <select id="globalAppLang" onchange="saveAllSettings()" style="width:100%; padding:10px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:#fff; font-size:13px; margin-bottom:10px;">
+        <option value="en">English (Global)</option>
+        <option value="bn">বাংলা (Bengali)</option>
+        <option value="hi">हिन्दी (Hindi)</option>
+        <option value="te">తెలుగు (Telugu)</option>
+        <option value="ta">தமிழ் (Tamil)</option>
+        <option value="ur">اردو (Urdu)</option>
+        <option value="ar">العربية (Arabic)</option>
+      </select>
+
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="font-size:13px; font-weight:600;">Auto-Translate Incoming Requests</div>
+          <div style="font-size:11px; opacity:0.7;">Automatically translate chat & job posts to your language</div>
+        </div>
+        <input type="checkbox" id="setAutoTranslate" onchange="saveAllSettings()" checked style="width:18px; height:18px; accent-color:#2563eb;">
+      </div>
+    </div>
+
+    <!-- 3. Preferences & Display -->
+    <div style="background:var(--bg, #1e293b); border-radius:12px; padding:12px; margin-bottom:12px;">
+      <div style="font-size:11px; font-weight:700; color:#f59e0b; letter-spacing:0.6px; margin-bottom:10px;">PREFERENCES & NOTIFICATIONS</div>
+      
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span style="font-size:13px;">Dark Mode Theme</span>
+        <input type="checkbox" id="setDarkMode" onchange="toggleDarkFromSettings()" style="width:18px; height:18px; accent-color:#2563eb;">
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span style="font-size:13px;">Push & Job Alert Sounds</span>
+        <input type="checkbox" id="setSoundAlert" onchange="saveAllSettings()" checked style="width:18px; height:18px; accent-color:#2563eb;">
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="font-size:13px;">Preferred Service Radius</div>
+          <div style="font-size:11px; opacity:0.7;">Distance limit for nearby partner matching</div>
+        </div>
+        <select id="setRadius" onchange="saveAllSettings()" style="padding:6px 8px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:#fff; font-size:12px;">
+          <option value="5">5 km</option>
+          <option value="10">10 km</option>
+          <option value="25">25 km</option>
+          <option value="50">50 km</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 4. Privacy & Security -->
+    <div style="background:var(--bg, #1e293b); border-radius:12px; padding:12px; margin-bottom:12px;">
+      <div style="font-size:11px; font-weight:700; color:#10b981; letter-spacing:0.6px; margin-bottom:10px;">PRIVACY & SECURITY</div>
+      
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span style="font-size:13px;">Allow In-App Audio/Video Calls</span>
+        <input type="checkbox" id="setAllowCalls" onchange="saveAllSettings()" checked style="width:18px; height:18px; accent-color:#2563eb;">
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span style="font-size:13px;">Share Live Location on Active Jobs</span>
+        <input type="checkbox" id="setLiveLoc" onchange="saveAllSettings()" checked style="width:18px; height:18px; accent-color:#2563eb;">
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:13px;">Hide Phone Number on Public Posts</span>
+        <input type="checkbox" id="setHidePhone" onchange="saveAllSettings()" style="width:18px; height:18px; accent-color:#2563eb;">
+      </div>
+    </div>
+
+    <!-- 5. Data & Support -->
+    <div style="background:var(--bg, #1e293b); border-radius:12px; padding:12px; margin-bottom:16px;">
+      <div style="font-size:11px; font-weight:700; color:#a855f7; letter-spacing:0.6px; margin-bottom:10px;">SYSTEM & SUPPORT</div>
+      
+      <div style="display:flex; gap:8px;">
+        <button onclick="resetAppSettings()" style="flex:1; padding:9px; background:#0f172a; border:1px solid #475569; color:#cbd5e1; border-radius:8px; font-size:12px; cursor:pointer;">Reset Defaults</button>
+        <button onclick="alert('OmniGrid Version: 2.0 (Global Build)\nSupport: support@omnigrid.app')" style="flex:1; padding:9px; background:#0f172a; border:1px solid #475569; color:#cbd5e1; border-radius:8px; font-size:12px; cursor:pointer;">About & Support</button>
+      </div>
+    </div>
+
+    <!-- Save Button -->
+    <button onclick="closeSettingsModal()" style="width:100%; padding:12px; background:#2563eb; color:#fff; border:none; border-radius:12px; font-weight:700; font-size:14px; cursor:pointer;">Save & Close</button>
+  </div>
+</div>
+<script>
+// ===== Professional Settings Control Engine =====
+function openSettingsModal() {
+  const s = JSON.parse(localStorage.getItem('omnigridSettings') || '{}');
+  document.getElementById('setAccountMode').value = s.accountMode || 'both';
+  document.getElementById('setPartnerOnline').checked = s.partnerOnline !== false;
+  document.getElementById('globalAppLang').value = s.lang || localStorage.getItem('omnigridUserLang') || 'en';
+  document.getElementById('setAutoTranslate').checked = s.autoTranslate !== false;
+  document.getElementById('setSoundAlert').checked = s.soundAlert !== false;
+  document.getElementById('setRadius').value = s.radius || '5';
+  document.getElementById('setAllowCalls').checked = s.allowCalls !== false;
+  document.getElementById('setLiveLoc').checked = s.liveLoc !== false;
+  document.getElementById('setHidePhone').checked = s.hidePhone === true;
+  document.getElementById('setDarkMode').checked = document.body.classList.contains('dark') || (s.darkMode !== false);
+
+  document.getElementById('settingsModal').classList.remove('hidden');
+}
+
+function closeSettingsModal() {
+  document.getElementById('settingsModal').classList.add('hidden');
+}
+
+function saveAllSettings() {
+  const settings = {
+    accountMode: document.getElementById('setAccountMode').value,
+    partnerOnline: document.getElementById('setPartnerOnline').checked,
+    lang: document.getElementById('globalAppLang').value,
+    autoTranslate: document.getElementById('setAutoTranslate').checked,
+    soundAlert: document.getElementById('setSoundAlert').checked,
+    radius: document.getElementById('setRadius').value,
+    allowCalls: document.getElementById('setAllowCalls').checked,
+    liveLoc: document.getElementById('setLiveLoc').checked,
+    hidePhone: document.getElementById('setHidePhone').checked,
+    darkMode: document.getElementById('setDarkMode').checked
+  };
+  localStorage.setItem('omnigridSettings', JSON.stringify(settings));
+  localStorage.setItem('omnigridUserLang', settings.lang);
+
+  const mediaSelect = document.getElementById('mediaLangSelect');
+  if (mediaSelect) {
+    mediaSelect.value = settings.lang;
+    if (typeof changeMediaLanguage === 'function') changeMediaLanguage();
+  }
+}
+
+function toggleDarkFromSettings() {
+  if (typeof toggleTheme === 'function') {
+    toggleTheme();
+  } else {
+    document.body.classList.toggle('dark');
+  }
+  saveAllSettings();
+}
+
+function resetAppSettings() {
+  if (confirm('Reset all settings to default values?')) {
+    localStorage.removeItem('omnigridSettings');
+    localStorage.setItem('omnigridUserLang', 'en');
+    openSettingsModal();
+    alert('Settings have been reset to defaults.');
+  }
+}
+</script>
 
 </body>
 </html>
