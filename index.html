@@ -2389,7 +2389,8 @@ async function omniUniversalTranslate(text, targetLang) {
 async function omniTranslateFullUI(targetLang) {
   if (!targetLang || targetLang === 'en') return;
 
-  const uiSelectors = 'button, h1, h2, h3, nav span, footer span, .bottom-nav span, #screen-partner p, #screen-partner label, #screen-partner .card-title';
+  const uiSelectors = 'button, h1, h2, h3, h4, p, label, span, strong, b, div, nav *, footer *, .bottom-nav *';
+  
   const elements = document.querySelectorAll(uiSelectors);
 
   for (const el of elements) {
