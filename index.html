@@ -2608,6 +2608,57 @@ setInterval(applyOmniMoreCatIcons, 800);
 
 
 // 2. Show subcategories list when clicking a category card
+// প্রতিটি সাব-ক্যাটাগরির জন্য আলাদা আলাদা প্রফেশনাল আইকন
+const OMNI_SUB_ICONS = {
+  // Mobile Repair
+  'Screen & Display Change': '<i class="fa-solid fa-mobile-screen" style="color:#38bdf8;"></i>',
+  'Battery Replacement': '<i class="fa-solid fa-battery-three-quarters" style="color:#22c55e;"></i>',
+  'Charging Port Repair': '<i class="fa-solid fa-bolt" style="color:#f59e0b;"></i>',
+  'Software & Unlocking': '<i class="fa-solid fa-unlock-keyhole" style="color:#a855f7;"></i>',
+  'Water Damage Repair': '<i class="fa-solid fa-droplet" style="color:#0ea5e9;"></i>',
+  'Mobile Accessories': '<i class="fa-solid fa-headphones" style="color:#ec4899;"></i>',
+
+  // Beauty & Salon
+  'Haircut & Styling': '<i class="fa-solid fa-scissors" style="color:#ec4899;"></i>',
+  'Bridal Makeup': '<i class="fa-solid fa-wand-magic-sparkles" style="color:#f43f5e;"></i>',
+  'Facial & Skin Care': '<i class="fa-solid fa-spa" style="color:#fb7185;"></i>',
+  "Men's Salon & Barber": '<i class="fa-solid fa-user-tie" style="color:#60a5fa;"></i>',
+  'Mehndi / Henna Artist': '<i class="fa-solid fa-hand-sparkles" style="color:#f59e0b;"></i>',
+  'Spa & Massage': '<i class="fa-solid fa-hot-tub-person" style="color:#14b8a6;"></i>',
+
+  // Food & Restaurant
+  'Tiffin & Home Food': '<i class="fa-solid fa-bowl-food" style="color:#f97316;"></i>',
+  'Restaurant & Fast Food': '<i class="fa-solid fa-burger" style="color:#ef4444;"></i>',
+  'Catering Service': '<i class="fa-solid fa-bell-concierge" style="color:#eab308;"></i>',
+  'Bakery & Cake Shop': '<i class="fa-solid fa-cake-candles" style="color:#ec4899;"></i>',
+  'Juice & Tea Stall': '<i class="fa-solid fa-mug-hot" style="color:#a16207;"></i>',
+  'Sweet Shop': '<i class="fa-solid fa-cookie-bite" style="color:#f59e0b;"></i>',
+
+  // Home Services
+  'AC Repair & Service': '<i class="fa-solid fa-snowflake" style="color:#38bdf8;"></i>',
+  'Refrigerator & Washing Machine': '<i class="fa-solid fa-temperature-low" style="color:#60a5fa;"></i>',
+  'RO Water Purifier Service': '<i class="fa-solid fa-faucet-drip" style="color:#0ea5e9;"></i>',
+  'Gas Stove & Chimney Repair': '<i class="fa-solid fa-fire-burner" style="color:#f97316;"></i>',
+  'Pest Control': '<i class="fa-solid fa-bug-slash" style="color:#22c55e;"></i>',
+  'Packers & Movers': '<i class="fa-solid fa-truck-moving" style="color:#8b5cf6;"></i>',
+
+  // Legal Services
+  'Advocate / Lawyer': '<i class="fa-solid fa-scale-balanced" style="color:#eab308;"></i>',
+  'Criminal & Bail Lawyer': '<i class="fa-solid fa-gavel" style="color:#f59e0b;"></i>',
+  'Civil & Property Lawyer': '<i class="fa-solid fa-house-lock" style="color:#10b981;"></i>',
+  'Family & Divorce Lawyer': '<i class="fa-solid fa-people-arrows" style="color:#ec4899;"></i>',
+  'Notary & Affidavit': '<i class="fa-solid fa-stamp" style="color:#38bdf8;"></i>',
+  'Deed Writer & Registration': '<i class="fa-solid fa-file-signature" style="color:#a855f7;"></i>',
+
+  // IT & Software
+  'Website Development': '<i class="fa-solid fa-globe" style="color:#3b82f6;"></i>',
+  'Mobile App Development': '<i class="fa-solid fa-mobile-screen-button" style="color:#8b5cf6;"></i>',
+  'Digital Marketing & SEO': '<i class="fa-solid fa-bullhorn" style="color:#f97316;"></i>',
+  'Graphic & Logo Design': '<i class="fa-solid fa-palette" style="color:#ec4899;"></i>',
+  'Video Editing': '<i class="fa-solid fa-video" style="color:#ef4444;"></i>',
+  'Computer & Laptop Repair': '<i class="fa-solid fa-screwdriver-wrench" style="color:#14b8a6;"></i>'
+};
+
 function openOmniMoreSubPopup(catName) {
   const cat = OMNI_MORE_CAT_DATA[catName];
   if (!cat) return;
@@ -2619,13 +2670,19 @@ function openOmniMoreSubPopup(catName) {
   modal.id = 'omni-subcat-modal';
   modal.style.cssText = 'position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:99999; display:flex; align-items:flex-end; justify-content:center;';
 
-  const listHtml = cat.subs.map(s => `
-    <div style="padding:12px 14px; margin:8px 0; border-radius:10px; background:#1e293b; color:#fff; display:flex; justify-content:space-between; align-items:center; font-size:14px; cursor:pointer;"
-         onclick="document.getElementById('omni-subcat-modal').remove(); alert('${s} — Selected!');">
-      <span style="display:flex; align-items:center; gap:10px;">${cat.icon} ${s}</span>
-      <span style="color:#38bdf8; font-weight:bold;">›</span>
-    </div>
-  `).join('');
+  const listHtml = cat.subs.map(s => {
+    const subIcon = OMNI_SUB_ICONS[s] || cat.icon;
+    return `
+      <div style="padding:12px 14px; margin:8px 0; border-radius:10px; background:#1e293b; color:#fff; display:flex; justify-content:space-between; align-items:center; font-size:14px; cursor:pointer;"
+           onclick="document.getElementById('omni-subcat-modal').remove(); alert('${s} — Selected!');">
+        <span style="display:flex; align-items:center; gap:12px;">
+          <span style="width:22px; text-align:center; font-size:16px;">${subIcon}</span>
+          ${s}
+        </span>
+        <span style="color:#38bdf8; font-weight:bold;">›</span>
+      </div>
+    `;
+  }).join('');
 
   modal.innerHTML = `
     <div style="width:100%; max-width:500px; max-height:75vh; overflow-y:auto; background:#0f172a; border-top-left-radius:18px; border-top-right-radius:18px; padding:18px; border-top:2px solid #2563eb;">
@@ -2640,6 +2697,7 @@ function openOmniMoreSubPopup(catName) {
   modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
   document.body.appendChild(modal);
 }
+
 
 // Auto-run icon replacement and click handler
 document.addEventListener('DOMContentLoaded', () => setTimeout(applyOmniMoreCatIcons, 300));
