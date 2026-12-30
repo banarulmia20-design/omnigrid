@@ -2574,24 +2574,38 @@ const OMNI_MORE_CAT_DATA = {
 
 // 1. Replace "+" icons with real professional Font Awesome icons
 function applyOmniMoreCatIcons() {
-  document.querySelectorAll('.card, div').forEach(card => {
-    const titleEl = card.querySelector('h3, h4, strong, .title, div');
-    if (!titleEl) return;
-    const text = titleEl.textContent.trim();
-    const cat = OMNI_MORE_CAT_DATA[text];
-    if (!cat) return;
+  document.querySelectorAll('*').forEach(el => {
+    if (el.children.length > 0) return;
+    const text = el.textContent.trim();
+    if (!OMNI_MORE_CAT_DATA[text]) return;
 
-    card.querySelectorAll('div, span').forEach(el => {
-      if (el.children.length === 0 && (el.textContent.trim() === '+' || el.textContent.trim() === '➕')) {
-        el.innerHTML = cat.icon;
-        el.style.fontSize = '22px';
-        el.style.display = 'flex';
-        el.style.alignItems = 'center';
-        el.style.justifyContent = 'center';
-      }
-    });
+    const cat = OMNI_MORE_CAT_DATA[text];
+    let card = el.parentElement;
+    for (let i = 0; i < 3; i++) {
+      if (!card) break;
+      const icons = card.querySelectorAll('div, span, i');
+      let replaced = false;
+      icons.forEach(ic => {
+        if (ic.children.length === 0) {
+          const t = ic.textContent.trim();
+          if (t === '➕' || t === '+' || t === '✚' || t === '＋') {
+            ic.innerHTML = cat.icon;
+            ic.style.fontSize = '24px';
+            ic.style.display = 'flex';
+            ic.style.alignItems = 'center';
+            ic.style.justifyContent = 'center';
+            replaced = true;
+          }
+        }
+      });
+      if (replaced) break;
+      card = card.parentElement;
+    }
   });
 }
+
+setInterval(applyOmniMoreCatIcons, 800);
+
 
 // 2. Show subcategories list when clicking a category card
 function openOmniMoreSubPopup(catName) {
