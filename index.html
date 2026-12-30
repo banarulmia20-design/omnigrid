@@ -2749,9 +2749,9 @@ const OMNI_PRO_ICONS_EXTRA = {
   '11. Roof, Shed & Steel': '<i class="fa-solid fa-warehouse" style="color:#64748b;"></i>',
   '12. Construction Materials': '<i class="fa-solid fa-cubes-stacked" style="color:#8b5cf6;"></i>'
     };
-// ===== OMNI-GRID: HOME, ALL CATEGORIES, CONSTRUCTION & SUBS - PRO ICONS =====
-const OMNI_PRO_ICONS_MAP = {
-  // হোম ও All Categories (9টি মেইন)
+// ===== OMNI-GRID: ALL-IN-ONE MASTER PRO VECTOR ICONS =====
+const OMNI_MASTER_ICONS = {
+  // ১. হোম পেজ এবং All Categories (9টি মেইন)
   'Building & Construction': '<i class="fa-solid fa-helmet-safety" style="color:#f59e0b;"></i>',
   'Wedding & Events': '<i class="fa-solid fa-ring" style="color:#ec4899;"></i>',
   'Transport & Driver': '<i class="fa-solid fa-taxi" style="color:#eab308;"></i>',
@@ -2762,8 +2762,8 @@ const OMNI_PRO_ICONS_MAP = {
   'Real Estate': '<i class="fa-solid fa-building" style="color:#0ea5e9;"></i>',
   'More': '<i class="fa-solid fa-grip" style="color:#38bdf8;"></i>',
 
-  // Construction-এর ১২টি মেইন ক্যাটাগরি
-  '1. Builder & Contractor': '<i class="fa-solid fa-user-helmet-safety" style="color:#f59e0b;"></i>',
+  // ২. Building & Construction-এর ১২টি মেইন ক্যাটাগরি
+  '1. Builder & Contractor': '<i class="fa-solid fa-helmet-safety" style="color:#f59e0b;"></i>',
   '2. Engineer & Architect': '<i class="fa-solid fa-compass-drafting" style="color:#3b82f6;"></i>',
   '3. Earthwork & Foundation': '<i class="fa-solid fa-tractor" style="color:#eab308;"></i>',
   '4. Mason & Labour': '<i class="fa-solid fa-trowel-bricks" style="color:#ef4444;"></i>',
@@ -2776,7 +2776,7 @@ const OMNI_PRO_ICONS_MAP = {
   '11. Roof, Shed & Steel': '<i class="fa-solid fa-warehouse" style="color:#64748b;"></i>',
   '12. Construction Materials': '<i class="fa-solid fa-cubes-stacked" style="color:#8b5cf6;"></i>',
 
-  // Builder & Contractor সাব-ক্যাটাগরি
+  // ৩. Builder & Contractor সাব-ক্যাটাগরি
   'Builder (বিল্ডার)': '<i class="fa-solid fa-city" style="color:#f59e0b;"></i>',
   'Main Contractor (প্রধান ঠিকাদার)': '<i class="fa-solid fa-user-tie" style="color:#3b82f6;"></i>',
   'Sub Contractor (সাব-ঠিকাদার)': '<i class="fa-solid fa-people-group" style="color:#10b981;"></i>',
@@ -2787,35 +2787,45 @@ const OMNI_PRO_ICONS_MAP = {
   'Site Supervisor': '<i class="fa-solid fa-eye" style="color:#14b8a6;"></i>'
 };
 
-function applyExtraProIcons() {
-  document.querySelectorAll('h1, h2, h3, h4, strong, div, span').forEach(el => {
-    if (el.children.length > 0) return;
-    const text = el.textContent.trim();
-    const iconHtml = OMNI_PRO_ICONS_MAP[text];
-    if (!iconHtml) return;
+// সরাসরি ইমোজি দেখে বদলে দেওয়ার ফাংশন (কোনো ভুল হবে না)
+const OMNI_EMOJI_MAP = {
+  '🏗️': '<i class="fa-solid fa-helmet-safety" style="color:#f59e0b;"></i>',
+  '👷': '<i class="fa-solid fa-helmet-safety" style="color:#f59e0b;"></i>',
+  '💍': '<i class="fa-solid fa-ring" style="color:#ec4899;"></i>',
+  '🚕': '<i class="fa-solid fa-taxi" style="color:#eab308;"></i>',
+  '🏥': '<i class="fa-solid fa-hospital" style="color:#ef4444;"></i>',
+  '🎓': '<i class="fa-solid fa-graduation-cap" style="color:#3b82f6;"></i>',
+  '🛒': '<i class="fa-solid fa-store" style="color:#8b5cf6;"></i>',
+  '🚜': '<i class="fa-solid fa-tractor" style="color:#22c55e;"></i>',
+  '🏠': '<i class="fa-solid fa-building" style="color:#0ea5e9;"></i>',
+  '➕': '<i class="fa-solid fa-grip" style="color:#38bdf8;"></i>',
+  '📐': '<i class="fa-solid fa-compass-drafting" style="color:#3b82f6;"></i>',
+  '🧱': '<i class="fa-solid fa-trowel-bricks" style="color:#ef4444;"></i>',
+  '⚡': '<i class="fa-solid fa-bolt" style="color:#f59e0b;"></i>',
+  '🪚': '<i class="fa-solid fa-hammer" style="color:#d97706;"></i>',
+  '🟫': '<i class="fa-solid fa-border-all" style="color:#06b6d4;"></i>',
+  '🎨': '<i class="fa-solid fa-paint-roller" style="color:#ec4899;"></i>'
+};
 
-    // শুধু ঠিক পাশের/ওপরের ১টি কার্ডের ভেতরেই খোঁজা (৩ ধাপ ওপরে যাওয়া বন্ধ)
-    const card = el.parentElement;
-    if (!card) return;
+function applyAllOmniIconsOnce() {
+  // ১. সরাসরি টেক্সট ম্যাচ করে বদলানো (নিরাপদ)
+  document.querySelectorAll('div, span, h3, h4, strong').forEach(el => {
+    if (el.children.length > 0 || el.dataset.omniFixed) return;
+    const t = el.textContent.trim();
 
-    const iconBox = Array.from(card.querySelectorAll('div, span')).find(box => {
-      if (box === el || box.children.length > 0 || box.dataset.proDone) return false;
-      const t = box.textContent.trim();
-      return t.length > 0 && t.length <= 4 && !/[a-zA-Z0-9\u0980-\u09FF]/.test(t);
-    });
-
-    if (iconBox) {
-      iconBox.innerHTML = iconHtml;
-      iconBox.style.fontSize = '24px';
-      iconBox.style.display = 'flex';
-      iconBox.style.alignItems = 'center';
-      iconBox.style.justifyContent = 'center';
-      iconBox.dataset.proDone = '1';
+    // যদি বক্সের ভেতরে সরাসরি ইমোজি থাকে, তবেই বদলাবে
+    if (OMNI_EMOJI_MAP[t]) {
+      el.innerHTML = OMNI_EMOJI_MAP[t];
+      el.style.fontSize = '24px';
+      el.style.display = 'inline-flex';
+      el.style.alignItems = 'center';
+      el.style.justifyContent = 'center';
+      el.dataset.omniFixed = '1';
     }
   });
 }
 
-setInterval(applyExtraProIcons, 700);
+setInterval(applyAllOmniIconsOnce, 500);
 
 
 
