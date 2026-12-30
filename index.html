@@ -2015,6 +2015,236 @@ if (_origLoadPartnerDashboard) {
     setTimeout(applyAutoTranslateToPartnerOrders, 300);
   };
 }
+// ===== Multi-Language UI Engine for Settings & Control Panel =====
+const SETTINGS_UI_DICT = {
+  en: {
+    title: 'Settings & Control Panel',
+    subtitle: 'Manage your OmniGrid account, language & privacy',
+    sec1: 'ACCOUNT & MODE',
+    modeTitle: 'Active Mode',
+    modeSub: 'Switch between Customer & Service Partner',
+    availTitle: 'Availability Status',
+    availSub: 'Receive nearby job alerts within radius',
+    sec2: 'LANGUAGE & TRANSLATION',
+    langLabel: 'App Display & Reading Language',
+    autoTransTitle: 'Auto-Translate Incoming Requests',
+    autoTransSub: 'Automatically translate chat & job posts to your language',
+    sec3: 'PREFERENCES & NOTIFICATIONS',
+    darkTheme: 'Dark Mode Theme',
+    soundAlert: 'Push & Job Alert Sounds',
+    radiusTitle: 'Preferred Service Radius',
+    radiusSub: 'Distance limit for nearby partner matching',
+    sec4: 'PRIVACY & SECURITY',
+    allowCalls: 'Allow In-App Audio/Video Calls',
+    liveLoc: 'Share Live Location on Active Jobs',
+    hidePhone: 'Hide Phone Number on Public Posts',
+    sec5: 'SYSTEM & SUPPORT',
+    resetBtn: 'Reset Defaults',
+    aboutBtn: 'About & Support',
+    saveBtn: 'Save & Close'
+  },
+  bn: {
+    title: 'সেটিংস ও কন্ট্রোল প্যানেল',
+    subtitle: 'আপনার OmniGrid অ্যাকাউন্ট, ভাষা ও প্রাইভেসি নিয়ন্ত্রণ করুন',
+    sec1: 'অ্যাকাউন্ট ও মোড',
+    modeTitle: 'অ্যাক্টিভ মোড',
+    modeSub: 'কাস্টমার এবং সার্ভিস পার্টনার পরিবর্তন করুন',
+    availTitle: 'উপস্থিতি স্ট্যাটাস',
+    availSub: 'নির্ধারিত দূরত্বের ভেতর কাজের অ্যালার্ট পান',
+    sec2: 'ভাষা ও অনুবাদ',
+    langLabel: 'অ্যাপের ভাষা ও পড়ার ভাষা',
+    autoTransTitle: 'আগত অর্ডার অটো-অনুবাদ করুন',
+    autoTransSub: 'চ্যাট ও কাজের পোস্ট স্বয়ংক্রিয়ভাবে আপনার ভাষায় অনুবাদ হবে',
+    sec3: 'পছন্দ ও নোটিফিকেশন',
+    darkTheme: 'ডার্ক মোড থিম',
+    soundAlert: 'পুশ ও জব অ্যালার্ট সাউন্ড',
+    radiusTitle: 'পছন্দের সার্ভিস দূরত্ব',
+    radiusSub: 'কাছাকাছি পার্টনার খোঁজার দূরত্বের সীমা',
+    sec4: 'প্রাইভেসি ও নিরাপত্তা',
+    allowCalls: 'অ্যাপের ভেতর অডিও/ভিডিও কল চালু রাখুন',
+    liveLoc: 'চলমান কাজে লাইভ লোকেশন শেয়ার করুন',
+    hidePhone: 'পাবলিক পোস্টে ফোন নম্বর লুকিয়ে রাখুন',
+    sec5: 'সিস্টেম ও সাপোর্ট',
+    resetBtn: 'ডিফল্ট রিসেট',
+    aboutBtn: 'অ্যাপ সম্পর্কে ও সাপোর্ট',
+    saveBtn: 'সেভ ও বন্ধ করুন'
+  },
+  hi: {
+    title: 'सेटिंग्स और कंट्रोल पैनल',
+    subtitle: 'अपना OmniGrid खाता, भाषा और गोपनीयता प्रबंधित करें',
+    sec1: 'खाता और मोड',
+    modeTitle: 'सक्रिय मोड',
+    modeSub: 'ग्राहक और सर्विस पार्टनर के बीच बदलें',
+    availTitle: 'उपलब्धता स्थिति',
+    availSub: 'दूरी के भीतर नजदीकी जॉब अलर्ट प्राप्त करें',
+    sec2: 'भाषा और अनुवाद',
+    langLabel: 'ऐप डिस्प्ले और पढ़ने की भाषा',
+    autoTransTitle: 'आने वाले अनुरोधों का ऑटो-अनुवाद',
+    autoTransSub: 'चैट और जॉब पोस्ट का स्वतः आपकी भाषा में अनुवाद करें',
+    sec3: 'प्राथमिकताएं और सूचनाएं',
+    darkTheme: 'डार्क मोड थीम',
+    soundAlert: 'पुश और जॉब अलर्ट साउंड',
+    radiusTitle: 'पसंदीदा सेवा दायरा',
+    radiusSub: 'नजदीकी पार्टनर मिलान के लिए दूरी सीमा',
+    sec4: 'गोपनीयता और सुरक्षा',
+    allowCalls: 'इन-ऐप ऑडियो/वीडियो कॉल की अनुमति दें',
+    liveLoc: 'सक्रिय काम पर लाइव लोकेशन साझा करें',
+    hidePhone: 'पब्लिक पोस्ट पर फोन नंबर छुपाएं',
+    sec5: 'सिस्टम और सहायता',
+    resetBtn: 'रीसेट डिफ़ॉल्ट',
+    aboutBtn: 'जानकारी और सहायता',
+    saveBtn: 'सहेजें और बंद करें'
+  },
+  te: {
+    title: 'సెట్టింగ్స్ & కంట్రోల్ ప్యానెల్',
+    subtitle: 'మీ OmniGrid ఖాతా, భాష & గోప్యతను నిర్వహించండి',
+    sec1: 'ఖాతా & మోడ్',
+    modeTitle: 'యాక్టివ్ మోడ్',
+    modeSub: 'కస్టమర్ & సర్వీస్ పార్ట్‌నర్ మధ్య మారండి',
+    availTitle: 'అందుబాటు స్థితి',
+    availSub: 'పరిధిలో సమీప ఉద్యోగ అలర్ట్‌లను పొందండి',
+    sec2: 'భాష & అనువాదం',
+    langLabel: 'యాప్ డిస్‌ప్లే & చదివే భాష',
+    autoTransTitle: 'వచ్చే అభ్యర్థనలను ఆటో-ట్రాన్స్‌లేట్ చేయండి',
+    autoTransSub: 'చాట్ & జాబ్ పోస్ట్‌లను మీ భాషలోకి ఆటోమేటిక్‌గా అనువదిస్తుంది',
+    sec3: 'ప్రాధాన్యతలు & నోటిఫికేషన్‌లు',
+    darkTheme: 'డార్క్ మోడ్ థీమ్',
+    soundAlert: 'పుష్ & జాబ్ అలర్ట్ సౌండ్స్',
+    radiusTitle: 'ప్రాధాన్యత సర్వీస్ పరిధి',
+    radiusSub: 'సమీప పార్ట్‌నర్ మ్యాచింగ్ కోసం దూర పరిమితి',
+    sec4: 'గోప్యత & భద్రత',
+    allowCalls: 'యాప్‌లో ఆడియో/వీడియో కాల్స్ అనుమతించండి',
+    liveLoc: 'యాక్టివ్ పనులలో లైవ్ లొకేషన్ షేర్ చేయండి',
+    hidePhone: 'పబ్లిక్ పోస్ట్‌లలో ఫోన్ నంబర్ దాచండి',
+    sec5: 'సిస్టమ్ & సపోర్ట్',
+    resetBtn: 'రీసెట్ డిఫాల్ట్',
+    aboutBtn: 'గురించి & సపోర్ట్',
+    saveBtn: 'సేవ్ & మూసివేయండి'
+  },
+  ta: {
+    title: 'அமைப்புகள் & கட்டுப்பாட்டு பலகம்',
+    subtitle: 'உங்கள் OmniGrid கணக்கு, மொழி & தனியுரிமையை நிர்வகிக்கவும்',
+    sec1: 'கணக்கு & முறை',
+    modeTitle: 'செயலில் உள்ள முறை',
+    modeSub: 'வாடிக்கையாளர் & சேவை பங்குதாரர் இடையே மாற்றவும்',
+    availTitle: 'கிடைக்கும் நிலை',
+    availSub: 'அருகிலுள்ள வேலை அறிவிப்புகளைப் பெறுங்கள்',
+    sec2: 'மொழி & மொழிபெயர்ப்பு',
+    langLabel: 'செயலி காட்சி & படிக்கும் மொழி',
+    autoTransTitle: 'வரும் கோரிக்கைகளை தானாக மொழிபெயர்க்கவும்',
+    autoTransSub: 'அரட்டை & வேலை பதிவுகளை உங்கள் மொழிக்கு மாற்றும்',
+    sec3: 'விருப்பங்கள் & அறிவிப்புகள்',
+    darkTheme: 'டார்க் மோட் தீம்',
+    soundAlert: 'புஷ் & வேலை அறிவிப்பு ஒலி',
+    radiusTitle: 'விருப்பமான சேவை தூரம்',
+    radiusSub: 'அருகிலுள்ள பங்குதாரர்களைக் கண்டறியும் தூர வரம்பு',
+    sec4: 'தனியுரிமை & பாதுகாப்பு',
+    allowCalls: 'செயலியில் ஆடியோ/வீடியோ அழைப்புகளை அனுமதிக்கவும்',
+    liveLoc: 'செயலில் உள்ள பணிகளில் நேரடி இருப்பிடத்தைப் பகிரவும்',
+    hidePhone: 'பொதுப் பதிவுகளில் தொலைபேசி எண்ணை மறைக்கவும்',
+    sec5: 'கணினி & ஆதரவு',
+    resetBtn: 'இயல்புநிலைக்கு மீட்டமை',
+    aboutBtn: 'பற்றி & ஆதரவு',
+    saveBtn: 'சேமி & மூடு'
+  },
+  ur: {
+    title: 'سیٹنگز اور کنٹرول پینل',
+    subtitle: 'اپنا OmniGrid اکاؤنٹ، زبان اور پرائیویسی منظم کریں',
+    sec1: 'اکاؤنٹ اور موڈ',
+    modeTitle: 'ایکٹو موڈ',
+    modeSub: 'کسٹمر اور سروس پارٹنر کے درمیان تبدیل کریں',
+    availTitle: 'دستیابی کی حیثیت',
+    availSub: 'قریبی کام کے الرٹس حاصل کریں',
+    sec2: 'زبان اور ترجمہ',
+    langLabel: 'ایپ کی زبان اور پڑھنے کی زبان',
+    autoTransTitle: 'آنے والی درخواستوں کا خودکار ترجمہ',
+    autoTransSub: 'چیٹ اور جاب پوسٹس کا خودبخود آپ کی زبان میں ترجمہ کریں',
+    sec3: 'ترجیحات اور اطلاعات',
+    darkTheme: 'ڈارک موڈ تھیم',
+    soundAlert: 'پش اور جاب الرٹ ساؤنڈز',
+    radiusTitle: 'پسندیدہ سروس دائرہ',
+    radiusSub: 'قریبی پارٹنر تلاش کرنے کی حد',
+    sec4: 'پرائیویسی اور سیکیورٹی',
+    allowCalls: 'ایپ میں آڈیو/ویڈیو کالز کی اجازت دیں',
+    liveLoc: 'جاری کاموں پر لائیو لوکیشن شیئر کریں',
+    hidePhone: 'پبلک پوسٹس پر فون نمبر چھپائیں',
+    sec5: 'سسٹم اور سپورٹ',
+    resetBtn: 'ری سیٹ ڈیفالٹ',
+    aboutBtn: 'تعارف اور سپورٹ',
+    saveBtn: 'محفوظ اور بند کریں'
+  },
+  ar: {
+    title: 'الإعدادات ولوحة التحكم',
+    subtitle: 'إدارة حساب OmniGrid واللغة والخصوصية',
+    sec1: 'الحساب والوضع',
+    modeTitle: 'الوضع النشط',
+    modeSub: 'التبديل بين العميل ومزود الخدمة',
+    availTitle: 'حالة التوفر',
+    availSub: 'تلقي تنبيهات الوظائف القريبة ضمن النطاق',
+    sec2: 'اللغة والترجمة',
+    langLabel: 'لغة عرض التطبيق والقراءة',
+    autoTransTitle: 'ترجمة الطلبات الواردة تلقائياً',
+    autoTransSub: 'ترجمة المحادثات والطلبات إلى لغتك تلقائياً',
+    sec3: 'التفضيلات والإشعارات',
+    darkTheme: 'الوضع الداكن',
+    soundAlert: 'أصوات التنبيهات والإشعارات',
+    radiusTitle: 'نطاق الخدمة المفضل',
+    radiusSub: 'حد المسافة لمطابقة الشركاء القريبين',
+    sec4: 'الخصوصية والأمان',
+    allowCalls: 'السماح بمكالمات الصوت والفيديو داخل التطبيق',
+    liveLoc: 'مشاركة الموقع المباشر أثناء المهام النشطة',
+    hidePhone: 'إخفاء رقم الهاتف في المنشورات العامة',
+    sec5: 'النظام والدعم',
+    resetBtn: 'إعادة الضبط',
+    aboutBtn: 'حول التطبيق والدعم',
+    saveBtn: 'حفظ وإغلاق'
+  }
+};
+
+function applySettingsLanguage(lang) {
+  const modal = document.getElementById('settingsModal');
+  if (!modal) return;
+  const t = SETTINGS_UI_DICT[lang] || SETTINGS_UI_DICT.en;
+
+  // Text direction for Arabic / Urdu
+  modal.dir = (lang === 'ar' || lang === 'ur') ? 'rtl' : 'ltr';
+
+  const replaceText = (oldTexts, newText) => {
+    const els = modal.querySelectorAll('strong, span, div, label, button');
+    for (const el of els) {
+      if (el.children.length === 0) {
+        const txt = el.textContent.trim();
+        if (oldTexts.includes(txt)) el.textContent = newText;
+      }
+    }
+  };
+
+  // Match any currently displayed language string
+  const allKeys = Object.keys(t);
+  for (const key of allKeys) {
+    const variants = Object.values(SETTINGS_UI_DICT).map(d => d[key]);
+    replaceText(variants, t[key]);
+  }
+}
+
+// Hook into openSettingsModal & saveAllSettings
+const _prevOpenSettingsModal = typeof openSettingsModal === 'function' ? openSettingsModal : null;
+if (_prevOpenSettingsModal) {
+  openSettingsModal = function() {
+    _prevOpenSettingsModal();
+    const s = JSON.parse(localStorage.getItem('omnigridSettings') || '{}');
+    applySettingsLanguage(s.lang || localStorage.getItem('omnigridUserLang') || 'en');
+  };
+}
+
+const _prevSaveAllSettingsLang = typeof saveAllSettings === 'function' ? saveAllSettings : null;
+if (_prevSaveAllSettingsLang) {
+  saveAllSettings = function() {
+    _prevSaveAllSettingsLang();
+    const langEl = document.getElementById('globalAppLang');
+    if (langEl) applySettingsLanguage(langEl.value);
+  };
+}
 
 </script>
 
