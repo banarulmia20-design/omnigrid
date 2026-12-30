@@ -2644,12 +2644,26 @@ function openOmniMoreSubPopup(catName) {
 // Auto-run icon replacement and click handler
 document.addEventListener('DOMContentLoaded', () => setTimeout(applyOmniMoreCatIcons, 300));
 document.addEventListener('click', (e) => {
-  setTimeout(applyOmniMoreCatIcons, 200);
-  const text = (e.target.closest('div')?.querySelector('h3, h4, strong, .title, div')?.textContent || e.target.textContent || '').trim();
-  if (OMNI_MORE_CAT_DATA[text] && !e.target.closest('#omni-subcat-modal')) {
-    openOmniMoreSubPopup(text);
+  if (e.target.closest('#omni-subcat-modal')) return;
+
+  // ক্লিক করা কার্ডের ভেতরে কোনো ক্যাটাগরির নাম আছে কি না তা খোঁজা
+  let node = e.target;
+  for (let i = 0; i < 4; i++) {
+    if (!node) break;
+    const textEl = node.querySelector && (node.querySelector('h3, h4, strong, .title') || node);
+    const title = textEl ? textEl.textContent.trim().split('\n')[0].trim() : '';
+
+    if (OMNI_MORE_CAT_DATA[title]) {
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      openOmniMoreSubPopup(title);
+      return;
+    }
+    node = node.parentElement;
   }
-});
+}, true); // true দেওয়ার ফলে পুরনো Service Profile খোলার আগেই এটি কাজ করবে
+
 
 </script>
 
