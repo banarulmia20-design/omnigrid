@@ -2259,6 +2259,101 @@ if (_prevSaveAllSettingsLang) {
     if (langEl) applySettingsLanguage(langEl.value);
   };
 }
+// ===== Global App Multi-Language Engine (Home, Map, Post, Chat, Profile & Partner) =====
+const GLOBAL_APP_UI_DICT = {
+  en: {
+    navHome: 'Home', navMap: 'Map', navPost: 'Post', navChat: 'Chat', navProfile: 'Profile',
+    partnerTitle: 'Partner Panel', partnerSub: 'Orders & Earnings',
+    acceptBtn: 'Accept (+₹1,000)', rejectBtn: 'Reject',
+    callCust: 'Call Customer', completeBtn: 'Complete',
+    online: 'Online (Available)', goOffline: 'Go Offline'
+  },
+  bn: {
+    navHome: 'হোম', navMap: 'ম্যাপ', navPost: 'পোস্ট', navChat: 'চ্যাট', navProfile: 'প্রোফাইল',
+    partnerTitle: 'পার্টনার প্যানেল', partnerSub: 'অর্ডার ও আয়',
+    acceptBtn: 'গ্রহণ করুন (+₹1,000)', rejectBtn: 'বাতিল করুন',
+    callCust: 'কল করুন', completeBtn: 'সম্পন্ন',
+    online: 'অনলাইন (উপলব্ধ)', goOffline: 'অফলাইন যান'
+  },
+  hi: {
+    navHome: 'होम', navMap: 'मैप', navPost: 'पोस्ट', navChat: 'चैट', navProfile: 'प्रोफ़ाइल',
+    partnerTitle: 'पार्टनर पैनल', partnerSub: 'ऑर्डर और कमाई',
+    acceptBtn: 'स्वीकार करें (+₹1,000)', rejectBtn: 'अस्वीकार करें',
+    callCust: 'कॉल करें', completeBtn: 'पूरा करें',
+    online: 'ऑनलाइन (उपलब्ध)', goOffline: 'ऑफ़लाइन जाएं'
+  },
+  te: {
+    navHome: 'హోమ్', navMap: 'మ్యాప్', navPost: 'పోస్ట్', navChat: 'చాట్', navProfile: 'ప్రొఫైల్',
+    partnerTitle: 'పార్ట్‌నర్ ప్యానెల్', partnerSub: 'ఆర్డర్లు & సంపాదన',
+    acceptBtn: 'అంగీకరించు (+₹1,000)', rejectBtn: 'తిరస్కరించు',
+    callCust: 'కాల్ చేయండి', completeBtn: 'పూర్తి',
+    online: 'ఆన్‌లైన్ (అందుబాటులో)', goOffline: 'ఆఫ్‌లైన్ వెళ్ళండి'
+  },
+  ta: {
+    navHome: 'முகப்பு', navMap: 'வரைபடம்', navPost: 'பதிவு', navChat: 'அரட்டை', navProfile: 'சுயவிவரம்',
+    partnerTitle: 'பங்குதாரர் பலகம்', partnerSub: 'ஆர்டர்கள் & வருமானம்',
+    acceptBtn: 'ஏற்கவும் (+₹1,000)', rejectBtn: 'நிராகரி',
+    callCust: 'அழைக்கவும்', completeBtn: 'முடிந்தது',
+    online: 'ஆன்லைன் (கிடைக்கும்)', goOffline: 'ஆஃப்லைன் செல்'
+  },
+  ur: {
+    navHome: 'ہوم', navMap: 'نقشہ', navPost: 'پوسٹ', navChat: 'چیٹ', navProfile: 'پروفائل',
+    partnerTitle: 'پارٹنر پینل', partnerSub: 'آرڈرز اور کمائی',
+    acceptBtn: 'قبول کریں (+₹1,000)', rejectBtn: 'مسترد کریں',
+    callCust: 'کال کریں', completeBtn: 'مکمل',
+    online: 'آن لائن (دستیاب)', goOffline: 'آف لائن جائیں'
+  },
+  ar: {
+    navHome: 'الرئيسية', navMap: 'الخريطة', navPost: 'نشر', navChat: 'دردشة', navProfile: 'الملف',
+    partnerTitle: 'لوحة الشريك', partnerSub: 'الطلبات والأرباح',
+    acceptBtn: 'قبول (+₹1,000)', rejectBtn: 'رفض',
+    callCust: 'اتصل بالعميل', completeBtn: 'مكتمل',
+    online: 'متصل (متاح)', goOffline: 'غير متصل'
+  }
+};
+
+function applyGlobalAppLanguage(lang) {
+  const t = GLOBAL_APP_UI_DICT[lang] || GLOBAL_APP_UI_DICT.en;
+  const allEls = document.querySelectorAll('nav *, footer *, .bottom-nav *, #screen-partner button, #screen-partner h1, #screen-partner h2, #screen-partner p, #screen-partner span, #screen-partner div');
+
+  const keys = Object.keys(t);
+  for (const key of keys) {
+    const variants = Object.values(GLOBAL_APP_UI_DICT).map(d => d[key]);
+    for (const el of allEls) {
+      if (el.children.length === 0) {
+        const txt = el.textContent.trim();
+        if (variants.includes(txt)) {
+          el.textContent = t[key];
+        }
+      }
+    }
+  }
+}
+
+// Auto-apply when page loads, Settings saves, or Partner Panel opens
+document.addEventListener('DOMContentLoaded', () => {
+  const s = JSON.parse(localStorage.getItem('omnigridSettings') || '{}');
+  applyGlobalAppLanguage(s.lang || localStorage.getItem('omnigridUserLang') || 'en');
+});
+
+const _origSaveGlobalLang = typeof saveAllSettings === 'function' ? saveAllSettings : null;
+if (_origSaveGlobalLang) {
+  saveAllSettings = function() {
+    _origSaveGlobalLang();
+    const langEl = document.getElementById('globalAppLang');
+    const lang = langEl ? langEl.value : 'en';
+    applyGlobalAppLanguage(lang);
+  };
+}
+
+const _origLoadPartnerGlobalLang = typeof loadPartnerDashboard === 'function' ? loadPartnerDashboard : null;
+if (_origLoadPartnerGlobalLang) {
+  loadPartnerDashboard = function() {
+    _origLoadPartnerGlobalLang();
+    const s = JSON.parse(localStorage.getItem('omnigridSettings') || '{}');
+    setTimeout(() => applyGlobalAppLanguage(s.lang || localStorage.getItem('omnigridUserLang') || 'en'), 100);
+  };
+}
 
 </script>
 
