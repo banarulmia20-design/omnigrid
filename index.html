@@ -2788,41 +2788,35 @@ const OMNI_PRO_ICONS_MAP = {
 };
 
 function applyExtraProIcons() {
-  // পেজের প্রতিটি টেক্সট এলিমেন্ট চেক করা
   document.querySelectorAll('h1, h2, h3, h4, strong, div, span').forEach(el => {
     if (el.children.length > 0) return;
     const text = el.textContent.trim();
     const iconHtml = OMNI_PRO_ICONS_MAP[text];
     if (!iconHtml) return;
 
-    // ওই লেখার ঠিক ওপরের বা পাশের কার্ডে গিয়ে ইমোজি বক্সটি খোঁজা
-    let card = el.parentElement;
-    for (let i = 0; i < 3; i++) {
-      if (!card) break;
-      const children = card.querySelectorAll('div, span');
-      let done = false;
-      for (const box of children) {
-        if (box === el || box.children.length > 0 || box.dataset.proDone) continue;
-        const t = box.textContent.trim();
-        // যদি বক্সে কোনো ইংরেজি/বাংলা বড় লেখা না থাকে (অর্থাৎ শুধু ইমোজি বা ছোট চিহ্ন থাকে)
-        if (t.length > 0 && t.length <= 4 && !/[a-zA-Z0-9\u0980-\u09FF]/.test(t)) {
-          box.innerHTML = iconHtml;
-          box.style.fontSize = '24px';
-          box.style.display = 'flex';
-          box.style.alignItems = 'center';
-          box.style.justifyContent = 'center';
-          box.dataset.proDone = '1';
-          done = true;
-          break;
-        }
-      }
-      if (done) break;
-      card = card.parentElement;
+    // শুধু ঠিক পাশের/ওপরের ১টি কার্ডের ভেতরেই খোঁজা (৩ ধাপ ওপরে যাওয়া বন্ধ)
+    const card = el.parentElement;
+    if (!card) return;
+
+    const iconBox = Array.from(card.querySelectorAll('div, span')).find(box => {
+      if (box === el || box.children.length > 0 || box.dataset.proDone) return false;
+      const t = box.textContent.trim();
+      return t.length > 0 && t.length <= 4 && !/[a-zA-Z0-9\u0980-\u09FF]/.test(t);
+    });
+
+    if (iconBox) {
+      iconBox.innerHTML = iconHtml;
+      iconBox.style.fontSize = '24px';
+      iconBox.style.display = 'flex';
+      iconBox.style.alignItems = 'center';
+      iconBox.style.justifyContent = 'center';
+      iconBox.dataset.proDone = '1';
     }
   });
 }
 
-setInterval(applyExtraProIcons, 600);
+setInterval(applyExtraProIcons, 700);
+
 
 
 </script>
