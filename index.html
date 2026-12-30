@@ -2911,6 +2911,19 @@ function applyAllOmniIconsOnce() {
     if (el.children.length > 0 || el.dataset.omniFixed) return;
     const t = el.textContent.trim();
 
+    // ১. সাব-ক্যাটাগরির নামের সাথে মিলিয়ে আলাদা আলাদা আইকন বসানো
+    if (typeof OMNI_MASTER_ICONS !== 'undefined' && OMNI_MASTER_ICONS[t]) {
+      const card = el.parentElement;
+      const prevEl = card && card.previousElementSibling;
+      if (prevEl && prevEl.textContent.trim().length <= 2) {
+        prevEl.innerHTML = OMNI_MASTER_ICONS[t];
+        prevEl.dataset.omniFixed = '1';
+        el.dataset.omniFixed = '1';
+        return;
+      }
+    }
+
+    // ২. সাধারণ ইমোজি বদলানো
     if (OMNI_EMOJI_MAP[t]) {
       el.innerHTML = OMNI_EMOJI_MAP[t];
       el.style.display = 'inline-flex';
@@ -2918,7 +2931,7 @@ function applyAllOmniIconsOnce() {
       el.style.justifyContent = 'center';
       el.dataset.omniFixed = '1';
 
-      // শুধু হোম পেজের মেইন ৯টি কার্ডেই স্টাইল হবে, নেভিগেশন বার বা অন্য কোথাও নয়
+      // শুধু হোম পেজের মেইন ৯টি কার্ডেই স্টাইল হবে
       const card = el.parentElement;
       if (card && !card.closest('nav') && !card.closest('.bottom-nav') && card.innerText.trim().length > 2) {
         const text = card.innerText;
@@ -2946,6 +2959,7 @@ function applyAllOmniIconsOnce() {
 }
 
 setInterval(applyAllOmniIconsOnce, 500);
+
 
 
 
