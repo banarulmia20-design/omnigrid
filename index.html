@@ -2722,6 +2722,56 @@ document.addEventListener('click', (e) => {
   }
 }, true); // true দেওয়ার ফলে পুরনো Service Profile খোলার আগেই এটি কাজ করবে
 
+// ===== OMNI-GRID: HOME PAGE & CONSTRUCTION - REAL PROFESSIONAL VECTOR ICONS =====
+const OMNI_PRO_ICONS_EXTRA = {
+  // হোম পেজের ৯টি মেইন কার্ড (1000042757.png)
+  'Building & Construction': '<i class="fa-solid fa-helmet-safety" style="color:#f59e0b;"></i>',
+  'Wedding & Events': '<i class="fa-solid fa-ring" style="color:#ec4899;"></i>',
+  'Transport & Driver': '<i class="fa-solid fa-taxi" style="color:#eab308;"></i>',
+  'Hospital & Health': '<i class="fa-solid fa-hospital" style="color:#ef4444;"></i>',
+  'Education': '<i class="fa-solid fa-graduation-cap" style="color:#3b82f6;"></i>',
+  'Marketplace': '<i class="fa-solid fa-store" style="color:#8b5cf6;"></i>',
+  'Agriculture': '<i class="fa-solid fa-tractor" style="color:#22c55e;"></i>',
+  'Real Estate': '<i class="fa-solid fa-building" style="color:#0ea5e9;"></i>',
+  'More': '<i class="fa-solid fa-grid-2" style="color:#38bdf8;"></i>',
+
+  // Construction-এর ১২টি ক্যাটাগরি (1000042756.png)
+  '1. Builder & Contractor': '<i class="fa-solid fa-user-helmet-safety" style="color:#f59e0b;"></i>',
+  '2. Engineer & Architect': '<i class="fa-solid fa-compass-drafting" style="color:#3b82f6;"></i>',
+  '3. Earthwork & Foundation': '<i class="fa-solid fa-tractor" style="color:#eab308;"></i>',
+  '4. Mason & Labour': '<i class="fa-solid fa-trowel-bricks" style="color:#ef4444;"></i>',
+  '5. Electrical & Plumbing': '<i class="fa-solid fa-bolt" style="color:#f59e0b;"></i>',
+  '6. Carpenter & Fabricator': '<i class="fa-solid fa-hammer" style="color:#d97706;"></i>',
+  '7. Tiles & Flooring': '<i class="fa-solid fa-border-all" style="color:#06b6d4;"></i>',
+  '8. Painting & Finishing': '<i class="fa-solid fa-paint-roller" style="color:#ec4899;"></i>',
+  '9. Glass, Aluminium & UPVC': '<i class="fa-solid fa-window-maximize" style="color:#38bdf8;"></i>',
+  '10. Waterproofing & Insulation': '<i class="fa-solid fa-shield-halved" style="color:#10b981;"></i>',
+  '11. Roof, Shed & Steel': '<i class="fa-solid fa-warehouse" style="color:#64748b;"></i>',
+  '12. Construction Materials': '<i class="fa-solid fa-cubes-stacked" style="color:#8b5cf6;"></i>'
+};
+
+function applyExtraProIcons() {
+  // হোম পেজের .tile কার্ডের আইকন বদলানো
+  document.querySelectorAll('.tile, .card, div').forEach(card => {
+    const titleEl = card.querySelector('h3, h4, strong, .title, div');
+    if (!titleEl) return;
+    const text = titleEl.textContent.trim();
+    const iconHtml = OMNI_PRO_ICONS_EXTRA[text];
+    if (!iconHtml) return;
+
+    const iconBox = card.querySelector('span, div');
+    if (iconBox && iconBox !== titleEl && iconBox.children.length === 0 && !iconBox.dataset.proDone) {
+      iconBox.innerHTML = iconHtml;
+      iconBox.style.fontSize = '24px';
+      iconBox.style.display = 'flex';
+      iconBox.style.alignItems = 'center';
+      iconBox.style.justifyContent = 'center';
+      iconBox.dataset.proDone = '1';
+    }
+  });
+}
+
+setInterval(applyExtraProIcons, 700);
 
 </script>
 
