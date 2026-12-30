@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OmniGrid - All-in-One Smart Super App</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
@@ -2486,6 +2488,154 @@ if (_prevMasterSave) {
     setTimeout(runOmniMasterTranslator, 200);
   };
 }
+// ===== OMNI-GRID: 9. MORE CATEGORIES - REAL PROFESSIONAL VECTOR ICONS =====
+const OMNI_MORE_CAT_DATA = {
+  'Beauty & Salon': {
+    icon: '<i class="fa-solid fa-scissors" style="color:#ec4899;"></i>',
+    subs: ['Haircut & Styling', 'Bridal Makeup', 'Facial & Skin Care', "Men's Salon & Barber", 'Mehndi / Henna Artist', 'Spa & Massage']
+  },
+  'Food & Restaurant': {
+    icon: '<i class="fa-solid fa-utensils" style="color:#f97316;"></i>',
+    subs: ['Tiffin & Home Food', 'Restaurant & Fast Food', 'Catering Service', 'Bakery & Cake Shop', 'Juice & Tea Stall', 'Sweet Shop']
+  },
+  'Home Services': {
+    icon: '<i class="fa-solid fa-house-chimney-crack" style="color:#0ea5e9;"></i>',
+    subs: ['AC Repair & Service', 'Refrigerator & Washing Machine', 'RO Water Purifier Service', 'Gas Stove & Chimney Repair', 'Pest Control', 'Packers & Movers']
+  },
+  'Jobs & Recruitment': {
+    icon: '<i class="fa-solid fa-briefcase" style="color:#6366f1;"></i>',
+    subs: ['Daily Labour & Helper', 'Factory & Warehouse Jobs', 'Delivery & Rider Jobs', 'Office & Computer Jobs', 'Driver & Operator Jobs', 'Sales & Marketing Jobs']
+  },
+  'Legal Services': {
+    icon: '<i class="fa-solid fa-scale-balanced" style="color:#eab308;"></i>',
+    subs: ['Advocate / Lawyer', 'Criminal & Bail Lawyer', 'Civil & Property Lawyer', 'Family & Divorce Lawyer', 'Notary & Affidavit', 'Deed Writer & Registration']
+  },
+  'Finance & Insurance': {
+    icon: '<i class="fa-solid fa-building-columns" style="color:#10b981;"></i>',
+    subs: ['Bank Loan & EMI Agent', 'Health & Life Insurance', 'Vehicle Insurance', 'Accountant & Bookkeeping', 'Tax & GST Return Filing', 'Money Transfer & AEPS']
+  },
+  'IT & Software': {
+    icon: '<i class="fa-solid fa-laptop-code" style="color:#3b82f6;"></i>',
+    subs: ['Website Development', 'Mobile App Development', 'Digital Marketing & SEO', 'Graphic & Logo Design', 'Video Editing', 'Computer & Laptop Repair']
+  },
+  'Mobile Repair': {
+    icon: '<i class="fa-solid fa-mobile-screen-button" style="color:#8b5cf6;"></i>',
+    subs: ['Screen & Display Change', 'Battery Replacement', 'Charging Port Repair', 'Software & Unlocking', 'Water Damage Repair', 'Mobile Accessories']
+  },
+  'Electronics Repair': {
+    icon: '<i class="fa-solid fa-plug-circle-bolt" style="color:#f59e0b;"></i>',
+    subs: ['TV & LED Repair', 'Fan & Cooler Repair', 'Inverter & Battery Service', 'Mixer & Grinder Repair', 'CCTV Camera Installation', 'Sound System & Speaker']
+  },
+  'Security Services': {
+    icon: '<i class="fa-solid fa-shield-halved" style="color:#14b8a6;"></i>',
+    subs: ['Security Guard', 'Watchman & Caretaker', 'Event Bouncer', 'CCTV Monitoring', 'Personal Bodyguard', 'Fire Safety Service']
+  },
+  'Hotels & Tourism': {
+    icon: '<i class="fa-solid fa-hotel" style="color:#06b6d4;"></i>',
+    subs: ['Hotel & Lodge Booking', 'PG & Hostel Rooms', 'Tour Guide & Planner', 'Flight & Train Ticket', 'Bus Ticket Booking', 'Holiday Packages']
+  },
+  'Fitness & Gym': {
+    icon: '<i class="fa-solid fa-dumbbell" style="color:#ef4444;"></i>',
+    subs: ['Gym & Weight Training', 'Personal Fitness Trainer', 'Yoga & Meditation', 'Zumba & Aerobics', 'Diet & Nutrition Coach', 'Martial Arts & Karate']
+  },
+  'Fashion & Tailoring': {
+    icon: '<i class="fa-solid fa-shirt" style="color:#d946ef;"></i>',
+    subs: ['Ladies Tailor & Boutique', 'Gents Tailor & Suiting', 'Blouse & Embroidery', 'Cloth Alteration', 'Saree Polishing & Fall', 'Uniform Stitching']
+  },
+  'Laundry Services': {
+    icon: '<i class="fa-solid fa-jug-detergent" style="color:#38bdf8;"></i>',
+    subs: ['Wash & Fold', 'Dry Cleaning', 'Steam Ironing', 'Shoe & Bag Cleaning', 'Curtain & Blanket Wash', 'Carpet Cleaning']
+  },
+  'House Cleaning': {
+    icon: '<i class="fa-solid fa-broom" style="color:#22c55e;"></i>',
+    subs: ['Full Home Deep Cleaning', 'Bathroom & Kitchen Cleaning', 'Sofa & Mattress Cleaning', 'Water Tank Cleaning', 'Office Cleaning', 'Post-Construction Cleaning']
+  },
+  'Pet Care': {
+    icon: '<i class="fa-solid fa-paw" style="color:#f97316;"></i>',
+    subs: ['Pet Grooming & Bath', 'Veterinary Doctor (Vet)', 'Pet Food & Accessories', 'Pet Walking & Sitting', 'Pet Training', 'Pet Boarding']
+  },
+  'Printing & Advertising': {
+    icon: '<i class="fa-solid fa-print" style="color:#64748b;"></i>',
+    subs: ['Flex & Banner Printing', 'Visiting Card & Flyer', 'Wedding Card Printing', 'Photocopy & Lamination', 'T-Shirt & Mug Printing', 'Signboard & Hoarding']
+  },
+  'Government Services': {
+    icon: '<i class="fa-solid fa-landmark" style="color:#94a3b8;"></i>',
+    subs: ['Aadhaar & PAN Card Help', 'Passport & Visa Service', 'Driving License & RC', 'Ration & Voter Card', 'Birth & Income Certificate', 'Online Form Fill-up (CSC)']
+  },
+  'Business Services': {
+    icon: '<i class="fa-solid fa-chart-line" style="color:#2563eb;"></i>',
+    subs: ['Shop & GST Registration', 'MSME / Udyam Registration', 'Trademark & Company Setup', 'Business Loan Assistance', 'Staffing & HR Service', 'Packaging & Wholesale']
+  },
+  'Religious Services': {
+    icon: '<i class="fa-solid fa-mosque" style="color:#10b981;"></i>',
+    subs: ['Imam / Qari / Nikah Khwan', 'Pandit / Pooja Services', 'Pastor / Church Services', 'Quran & Religious Teacher', 'Funeral & Last Rites', 'Religious Event Decoration']
+  }
+};
+
+// 1. Replace "+" icons with real professional Font Awesome icons
+function applyOmniMoreCatIcons() {
+  document.querySelectorAll('.card, div').forEach(card => {
+    const titleEl = card.querySelector('h3, h4, strong, .title, div');
+    if (!titleEl) return;
+    const text = titleEl.textContent.trim();
+    const cat = OMNI_MORE_CAT_DATA[text];
+    if (!cat) return;
+
+    card.querySelectorAll('div, span').forEach(el => {
+      if (el.children.length === 0 && (el.textContent.trim() === '+' || el.textContent.trim() === '➕')) {
+        el.innerHTML = cat.icon;
+        el.style.fontSize = '22px';
+        el.style.display = 'flex';
+        el.style.alignItems = 'center';
+        el.style.justifyContent = 'center';
+      }
+    });
+  });
+}
+
+// 2. Show subcategories list when clicking a category card
+function openOmniMoreSubPopup(catName) {
+  const cat = OMNI_MORE_CAT_DATA[catName];
+  if (!cat) return;
+
+  const old = document.getElementById('omni-subcat-modal');
+  if (old) old.remove();
+
+  const modal = document.createElement('div');
+  modal.id = 'omni-subcat-modal';
+  modal.style.cssText = 'position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:99999; display:flex; align-items:flex-end; justify-content:center;';
+
+  const listHtml = cat.subs.map(s => `
+    <div style="padding:12px 14px; margin:8px 0; border-radius:10px; background:#1e293b; color:#fff; display:flex; justify-content:space-between; align-items:center; font-size:14px; cursor:pointer;"
+         onclick="document.getElementById('omni-subcat-modal').remove(); alert('${s} — Selected!');">
+      <span style="display:flex; align-items:center; gap:10px;">${cat.icon} ${s}</span>
+      <span style="color:#38bdf8; font-weight:bold;">›</span>
+    </div>
+  `).join('');
+
+  modal.innerHTML = `
+    <div style="width:100%; max-width:500px; max-height:75vh; overflow-y:auto; background:#0f172a; border-top-left-radius:18px; border-top-right-radius:18px; padding:18px; border-top:2px solid #2563eb;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0; color:#fff; font-size:18px; display:flex; align-items:center; gap:10px;">${cat.icon} ${catName}</h3>
+        <button onclick="document.getElementById('omni-subcat-modal').remove()" style="background:#ef4444; color:#fff; border:none; border-radius:8px; padding:6px 12px; font-weight:bold; cursor:pointer;">✕</button>
+      </div>
+      ${listHtml}
+    </div>
+  `;
+
+  modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
+  document.body.appendChild(modal);
+}
+
+// Auto-run icon replacement and click handler
+document.addEventListener('DOMContentLoaded', () => setTimeout(applyOmniMoreCatIcons, 300));
+document.addEventListener('click', (e) => {
+  setTimeout(applyOmniMoreCatIcons, 200);
+  const text = (e.target.closest('div')?.querySelector('h3, h4, strong, .title, div')?.textContent || e.target.textContent || '').trim();
+  if (OMNI_MORE_CAT_DATA[text] && !e.target.closest('#omni-subcat-modal')) {
+    openOmniMoreSubPopup(text);
+  }
+});
 
 </script>
 
