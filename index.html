@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OmniGrid Pro - Global Super App</title>
+  <title>OmniGrid Pro - Complete Global Super App</title>
   <style>
     :root {
       --bg: #0b1020;
@@ -19,19 +19,20 @@
       --red: #ef4444;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 76px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 78px; }
     header {
       position: sticky; top: 0; z-index: 50;
       background: linear-gradient(135deg, #1d4ed8, #0f172a);
       padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
       border-bottom: 1px solid var(--border);
     }
-    .brand h1 { margin: 0; font-size: 18px; letter-spacing: 0.3px; }
+    .brand h1 { margin: 0; font-size: 18px; letter-spacing: 0.3px; display: flex; align-items: center; gap: 6px; }
     .brand p { margin: 2px 0 0; font-size: 11px; color: #dbeafe; }
     .header-actions { display: flex; gap: 6px; }
     .pill-btn {
       background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.22);
       border-radius: 999px; padding: 6px 10px; font-size: 12px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
     }
     main { max-width: 720px; margin: 0 auto; padding: 12px; }
     .screen { display: none; animation: fadeIn 0.2s ease; }
@@ -42,7 +43,7 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
       padding: 14px; margin-bottom: 12px;
     }
-    .card h3 { margin: 0 0 8px; font-size: 15px; }
+    .card h3 { margin: 0 0 8px; font-size: 15px; display: flex; align-items: center; gap: 6px; }
     .muted { color: var(--muted); font-size: 12px; }
 
     /* Story / Status Bar */
@@ -59,16 +60,12 @@
       background: linear-gradient(45deg, #f59e0b, #ef4444, #8b5cf6, #2563eb);
       display: flex; align-items: center; justify-content: center;
     }
-    .story-ring.add-ring {
-      background: var(--card-2); border: 2px dashed #60a5fa;
-    }
-    .story-ring.viewed {
-      background: #334155;
-    }
+    .story-ring.add-ring { background: var(--card-2); border: 2px dashed #60a5fa; }
+    .story-ring.viewed { background: #334155; }
     .story-avatar {
       width: 100%; height: 100%; border-radius: 50%; background: #0f172a;
       border: 2px solid var(--card); display: flex; align-items: center; justify-content: center;
-      font-size: 20px; font-weight: 700; color: #fff;
+      font-size: 18px; font-weight: 700; color: #fff;
     }
     .story-name {
       font-size: 11px; color: #e2e8f0; margin-top: 5px; max-width: 68px;
@@ -85,27 +82,41 @@
     .story-progress-wrap {
       height: 3px; background: rgba(255,255,255,0.25); border-radius: 99px; overflow: hidden; margin-bottom: 12px;
     }
-    .story-progress-bar {
-      height: 100%; width: 0%; background: #fff; transition: width 4s linear;
-    }
-    .story-header {
-      display: flex; align-items: center; justify-content: space-between;
-    }
+    .story-progress-bar { height: 100%; width: 0%; background: #fff; transition: width 4s linear; }
+    .story-header { display: flex; align-items: center; justify-content: space-between; }
     .story-body {
       flex: 1; display: flex; align-items: center; justify-content: center; text-align: center;
       padding: 24px; border-radius: 20px; margin: 16px 0;
       font-size: 22px; font-weight: 700; line-height: 1.4; color: #fff;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
     }
 
     /* Grid Categories */
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .cat-card {
       background: var(--card-2); border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px 8px; text-align: center; cursor: pointer;
+      padding: 12px 6px; text-align: center; cursor: pointer;
     }
-    .cat-icon { font-size: 22px; margin-bottom: 6px; }
-    .cat-title { font-size: 11px; font-weight: 600; color: #e2e8f0; }
+    .cat-card:active { transform: scale(0.98); }
+    .cat-icon {
+      width: 44px; height: 44px; border-radius: 12px; margin: 0 auto 6px;
+      background: #ffffff; display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+    }
+    .cat-icon.pro {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff; border: 1px solid rgba(255,255,255,0.18);
+    }
+    .cat-icon.pro svg { width: 22px; height: 22px; }
+    .cat-title { font-size: 11px; font-weight: 600; color: #e2e8f0; line-height: 1.25; }
+
+    /* Filter Chips */
+    .chips { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card-2); color: #dbeafe; font-size: 12px; white-space: nowrap; cursor: pointer;
+    }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
 
     /* Reels & Video */
     .reel-box {
@@ -117,17 +128,12 @@
     .reel-overlay { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
     .reel-actions { display: flex; flex-direction: column; gap: 10px; align-items: center; }
     .icon-circle {
-      width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.16);
-      border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 16px; cursor: pointer;
+      width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.22); color: #fff; font-size: 15px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
-    .video-card {
-      background: var(--card-2); border: 1px solid var(--border); border-radius: 14px;
-      overflow: hidden; margin-bottom: 10px;
-    }
-    .video-thumb {
-      height: 150px; background: linear-gradient(135deg, #1e293b, #0f172a);
-      display: flex; align-items: center; justify-content: center; font-size: 36px;
-    }
+    .video-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 10px; }
+    .video-thumb { height: 150px; background: linear-gradient(135deg, #1e293b, #0f172a); display: flex; align-items: center; justify-content: center; }
     .video-info { padding: 10px; }
 
     /* Forms & Inputs */
@@ -139,32 +145,22 @@
     .btn {
       width: 100%; padding: 11px; border: none; border-radius: 10px;
       font-weight: 600; font-size: 13px; cursor: pointer; color: #fff; background: var(--primary);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .btn-green { background: var(--green); }
     .btn-amber { background: var(--amber); color: #111827; }
-    .btn-red { background: var(--red); }
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    /* Marketplace OLX style */
+    /* Marketplace Buy & Sell */
     .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .product-card {
-      background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
-    }
-    .product-img {
-      height: 110px; background: #0f172a; display: flex; align-items: center; justify-content: center; font-size: 32px;
-    }
+    .product-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .product-img { height: 110px; background: #0f172a; display: flex; align-items: center; justify-content: center; color: #60a5fa; }
     .product-body { padding: 10px; }
     .price { color: #4ade80; font-weight: 700; font-size: 14px; }
 
     /* WhatsApp Chat */
-    .chat-list-item {
-      display: flex; align-items: center; gap: 10px; padding: 10px;
-      border-bottom: 1px solid var(--border); cursor: pointer;
-    }
-    .avatar {
-      width: 40px; height: 40px; border-radius: 50%; background: var(--primary);
-      display: flex; align-items: center; justify-content: center; font-weight: 700;
-    }
+    .chat-list-item { display: flex; align-items: center; gap: 10px; padding: 10px; border-bottom: 1px solid var(--border); cursor: pointer; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; }
     .chat-messages {
       background: #0b141a; border: 1px solid var(--border); border-radius: 12px;
       height: 220px; overflow-y: auto; padding: 10px; margin-bottom: 8px;
@@ -192,10 +188,10 @@
     }
     .nav-btn {
       background: none; border: none; color: var(--muted); font-size: 10px;
-      display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
     }
+    .nav-btn svg { width: 20px; height: 20px; }
     .nav-btn.active { color: #60a5fa; font-weight: 700; }
-    .nav-btn span.ico { font-size: 18px; }
   </style>
 </head>
 <body>
@@ -207,7 +203,7 @@
     </div>
     <div class="header-actions">
       <button class="pill-btn" onclick="openScreen('settings')">⚙️ <span id="langBadge">EN</span></button>
-      <button class="pill-btn" onclick="openScreen('profile')">👤 ID</button>
+      <button class="pill-btn" onclick="openScreen('profile')">👤 <span id="headerUserName">My ID</span></button>
     </div>
   </header>
 
@@ -230,24 +226,86 @@
         <button class="btn btn-amber" style="margin-top:8px; padding:8px;" onclick="openScreen('ads')">Create Sponsored Ad</button>
       </div>
 
+      <!-- Quick Features with Professional SVG Symbols -->
       <div class="card">
-        <h3>🔍 Quick Search & Global Services</h3>
-        <input type="text" id="homeSearch" placeholder="Search hospital, hotel, construction, OLX..." onkeyup="handleQuickSearch(event)" />
+        <h3>⚡ Quick Hub</h3>
         <div class="grid-3">
-          <div class="cat-card" onclick="openScreen('reels')"><div class="cat-icon">🎬</div><div class="cat-title">Short Reels</div></div>
-          <div class="cat-card" onclick="openScreen('videos')"><div class="cat-icon">📺</div><div class="cat-title">Long Videos</div></div>
-          <div class="cat-card" onclick="openScreen('market')"><div class="cat-icon">🛒</div><div class="cat-title">Buy & Sell (OLX)</div></div>
-          <div class="cat-card" onclick="openScreen('chat')"><div class="cat-icon">💬</div><div class="cat-title">WhatsApp Chat</div></div>
-          <div class="cat-card" onclick="openScreen('ads')"><div class="cat-icon">📢</div><div class="cat-title">Advertising</div></div>
-          <div class="cat-card" onclick="openScreen('profile')"><div class="cat-icon">🪪</div><div class="cat-title">User & Service ID</div></div>
+          <div class="cat-card" onclick="openScreen('reels')">
+            <div class="cat-icon pro" style="background:linear-gradient(135deg,#e11d48,#9333ea);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 3l3 6M15 3l3 6"/><polygon points="10,12 16,15.5 10,19" fill="currentColor"/></svg>
+            </div>
+            <div class="cat-title">Reels</div>
+          </div>
+          <div class="cat-card" onclick="openScreen('videos')">
+            <div class="cat-icon pro" style="background:linear-gradient(135deg,#dc2626,#ea580c);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><polygon points="10,9 16,12 10,15" fill="currentColor"/></svg>
+            </div>
+            <div class="cat-title">Videos</div>
+          </div>
+          <div class="cat-card" onclick="openScreen('market')">
+            <div class="cat-icon pro" style="background:linear-gradient(135deg,#059669,#0284c7);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
+            <div class="cat-title">Buy & Sell</div>
+          </div>
+          <div class="cat-card" onclick="openScreen('chat')">
+            <div class="cat-icon pro" style="background:linear-gradient(135deg,#16a34a,#0d9488);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <div class="cat-title">Chat</div>
+          </div>
+          <div class="cat-card" onclick="openScreen('ads')">
+            <div class="cat-icon pro" style="background:linear-gradient(135deg,#d97706,#b45309);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+            </div>
+            <div class="cat-title">Advertising</div>
+          </div>
+          <div class="cat-card" onclick="openScreen('profile')">
+            <div class="cat-icon pro" style="background:linear-gradient(135deg,#2563eb,#4f46e5);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8.5" cy="11" r="2.5"/><path d="M5 17c.5-2 2-3 3.5-3s3 1 3.5 3"/><line x1="14" y1="9" x2="19" y2="9"/><line x1="14" y1="13" x2="19" y2="13"/></svg>
+            </div>
+            <div class="cat-title">My ID</div>
+          </div>
         </div>
+      </div>
+
+      <!-- ALL 18 GLOBAL SERVICE CATEGORIES -->
+      <div class="card">
+        <h3>🌍 All Global Services (18 Categories)</h3>
+        <input type="text" id="homeSearch" placeholder="Search any service (e.g. hospital, hotel, mechanic)..." oninput="filterServices()" />
+        <div class="chips">
+          <button class="chip active" onclick="filterByGroup('all', this)">All (18)</button>
+          <button class="chip" onclick="filterByGroup('services', this)">Services</button>
+          <button class="chip" onclick="filterByGroup('business', this)">Business</button>
+          <button class="chip" onclick="filterByGroup('lifestyle', this)">Jobs & More</button>
+        </div>
+        <div id="allServicesGrid" class="grid-3"></div>
       </div>
 
       <div class="card">
         <h3>📞 Instant Official Support</h3>
         <div class="btn-row">
-          <a href="tel:+918509501401" class="btn" style="text-align:center; text-decoration:none;">📞 Audio Call</a>
-          <a href="https://wa.me/918509501401?text=Hello%20OmniGrid%20Support" target="_blank" class="btn btn-green" style="text-align:center; text-decoration:none;">💬 WhatsApp</a>
+          <a href="tel:+918509501401" class="btn" style="text-decoration:none;">📞 Audio Call</a>
+          <a href="https://wa.me/918509501401?text=Hello%20OmniGrid%20Support" target="_blank" class="btn btn-green" style="text-decoration:none;">💬 WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICE DETAIL SCREEN -->
+    <section id="screen-service-detail" class="screen">
+      <div class="card">
+        <button class="pill-btn" onclick="openScreen('home')" style="margin-bottom:10px;">← Back to Home</button>
+        <h3 id="srvDetailTitle">Service Category</h3>
+        <p class="muted" id="srvDetailDesc">Verified professionals & businesses near Hafeezpet, Hyderabad.</p>
+      </div>
+      <div class="card">
+        <h3>Book / Request This Service</h3>
+        <input type="text" id="srvReqName" placeholder="Your Name" />
+        <input type="text" id="srvReqLocation" placeholder="Area / Location" value="Hafeezpet, Hyderabad" />
+        <textarea id="srvReqNote" rows="2" placeholder="Describe the work or service you need..."></textarea>
+        <div class="btn-row">
+          <button class="btn" onclick="submitServiceReq()">Send Request</button>
+          <a href="https://wa.me/918509501401" target="_blank" class="btn btn-green" style="text-decoration:none;">💬 WhatsApp</a>
         </div>
       </div>
     </section>
@@ -255,7 +313,10 @@
     <!-- 2. SHORT REELS SYSTEM -->
     <section id="screen-reels" class="screen">
       <div class="card">
-        <h3>🎬 Multi Short Reels</h3>
+        <h3>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 3l3 6M15 3l3 6"/><polygon points="10,12 16,15.5 10,19" fill="#f43f5e"/></svg>
+          Reels
+        </h3>
         <p class="muted">Swipe / click next to browse short vertical videos.</p>
       </div>
       <div id="reelContainer" class="reel-box">
@@ -265,7 +326,7 @@
             <div style="font-size:12px; color:#e2e8f0;" id="reelDesc">Modern 3BHK House Construction Timelapse in Hyderabad 🏗️</div>
           </div>
           <div class="reel-actions">
-            <button class="icon-circle" onclick="likeReel()">❤️ <div style="font-size:10px;" id="reelLikes">124</div></button>
+            <button class="icon-circle" onclick="likeReel()">❤️ <span style="font-size:9px;" id="reelLikes">124</span></button>
             <button class="icon-circle" onclick="openScreen('chat')">💬</button>
             <button class="icon-circle" onclick="nextReel()">⏭️</button>
           </div>
@@ -277,17 +338,23 @@
     <!-- 3. LONG VIDEO SYSTEM -->
     <section id="screen-videos" class="screen">
       <div class="card">
-        <h3>📺 Long Videos & Tutorials</h3>
+        <h3>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><polygon points="10,9 16,12 10,15" fill="#ef4444"/></svg>
+          Videos & Tutorials
+        </h3>
         <input type="text" id="newVidTitle" placeholder="Video title..." />
         <button class="btn btn-green" onclick="addVideoItem()">+ Upload Video Entry</button>
       </div>
       <div id="videoList"></div>
     </section>
 
-    <!-- 4. OLX / E-COMMERCE BUY & SELL -->
+    <!-- 4. BUY & SELL MARKETPLACE -->
     <section id="screen-market" class="screen">
       <div class="card">
-        <h3>🛒 Buy & Sell Marketplace (OLX Style)</h3>
+        <h3>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Buy & Sell Marketplace
+        </h3>
         <input type="text" id="itemTitle" placeholder="Item name (e.g., Used Laptop, Cement Bags, Bike)" />
         <input type="number" id="itemPrice" placeholder="Price (₹)" />
         <select id="itemCondition">
@@ -308,7 +375,7 @@
       </div>
 
       <div class="card">
-        <h3>💬 Messages (WhatsApp Style)</h3>
+        <h3>💬 Messages</h3>
         <div class="chat-list-item" onclick="selectChat('OmniGrid Support')">
           <div class="avatar">OG</div>
           <div><div style="font-weight:700; font-size:13px;">OmniGrid Official Support</div><div class="muted">+91 8509501401 • Online</div></div>
@@ -356,8 +423,9 @@
     <!-- 7. USER & SERVICE ID SYSTEM -->
     <section id="screen-profile" class="screen">
       <div class="card">
-        <h3>🪪 Create User / Service Provider ID</h3>
-        <input type="text" id="userName" placeholder="Full Name" />
+        <h3>🪪 User & Service Provider ID</h3>
+        <p class="muted" style="margin-top:0;">আপনার নিজের নাম, মোবাইল নম্বর ও রোল দিয়ে ডিজিটাল আইডি তৈরি করুন।</p>
+        <input type="text" id="userName" placeholder="Your Full Name (আপনার নাম)" />
         <input type="text" id="userPhone" placeholder="Mobile Number" value="+91 8509501401" />
         <select id="userRole">
           <option value="Customer">Customer</option>
@@ -365,7 +433,7 @@
           <option value="Seller / Merchant">Seller / Merchant</option>
           <option value="Content Creator">Content Creator</option>
         </select>
-        <button class="btn" onclick="saveUserID()">Generate Digital ID</button>
+        <button class="btn" onclick="saveUserID()">Save & Generate My Digital ID</button>
       </div>
       <div id="idCardPreview" class="card" style="display:none; background:linear-gradient(135deg,#1e3a8a,#0f172a);"></div>
     </section>
@@ -420,16 +488,92 @@
     </div>
   </div>
 
+  <!-- BOTTOM NAVIGATION WITH PROFESSIONAL SVG ICONS -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="openScreen('home', this)"><span class="ico">🏠</span>Home</button>
-    <button class="nav-btn" onclick="openScreen('reels', this)"><span class="ico">🎬</span>Reels</button>
-    <button class="nav-btn" onclick="openScreen('videos', this)"><span class="ico">📺</span>Videos</button>
-    <button class="nav-btn" onclick="openScreen('market', this)"><span class="ico">🛒</span>OLX</button>
-    <button class="nav-btn" onclick="openScreen('chat', this)"><span class="ico">💬</span>Chat</button>
-    <button class="nav-btn" onclick="openScreen('settings', this)"><span class="ico">⚙️</span>Settings</button>
+    <button class="nav-btn active" onclick="openScreen('home', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Home
+    </button>
+    <button class="nav-btn" onclick="openScreen('reels', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 3l3 6M15 3l3 6"/><polygon points="10,12 16,15.5 10,19" fill="currentColor"/></svg>
+      Reels
+    </button>
+    <button class="nav-btn" onclick="openScreen('videos', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><polygon points="10,9 16,12 10,15" fill="currentColor"/></svg>
+      Videos
+    </button>
+    <button class="nav-btn" onclick="openScreen('market', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      Buy & Sell
+    </button>
+    <button class="nav-btn" onclick="openScreen('chat', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      Chat
+    </button>
+    <button class="nav-btn" onclick="openScreen('settings', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Settings
+    </button>
   </nav>
 
   <script>
+    // ALL 18 GLOBAL SERVICE CATEGORIES
+    const allServices = [
+      { title: "Building & Construction", icon: "👷", group: "services", desc: "Masons, slab-casting, civil engineers, architects & contractors." },
+      { title: "Real Estate & Property", icon: "🏢", group: "business", desc: "Buy, sell & rent flats, houses, land and commercial spaces." },
+      { title: "Hospital & Medical", icon: "🏥", group: "services", desc: "Doctors, multispeciality hospitals, clinics & pharmacies." },
+      { title: "Automobile & Mechanic", icon: "🔧", group: "services", desc: "Car/bike repair, towing, spare parts & washing services." },
+      { title: "Home Services & Repair", icon: "🏠", group: "services", desc: "Plumbers, electricians, AC repair, cleaning & painting." },
+      { title: "Electronics & Mobile", icon: "📱", group: "business", desc: "Phone repair, laptops, TV & appliance sales/service." },
+      { title: "IT, Software & Digital", icon: "💻", group: "business", desc: "Web development, digital marketing, SEO & tech support." },
+      { title: "Jobs & Recruitment", icon: "💼", group: "lifestyle", desc: "Daily wage, skilled worker, office & remote job listings." },
+      { title: "Food & Restaurant", icon: "🍴", group: "business", desc: "Local restaurants, catering, tiffin & food delivery." },
+      { title: "Beauty, Salon & Wellness", icon: "✂️", group: "lifestyle", desc: "Hair salons, spa, makeup artists & grooming at home." },
+      { title: "Finance & Insurance", icon: "🪙", group: "business", desc: "Loans, accounting, GST, tax filing & insurance agents." },
+      { title: "Legal & Documentation", icon: "⚖️", group: "business", desc: "Lawyers, notary, agreements, Aadhar/PAN & registration." },
+      { title: "Security Services", icon: "🛡️", group: "services", desc: "Watchmen, security guards, CCTV & smart lock installation." },
+      { title: "Hotels, Travel & Rides", icon: "🏨", group: "lifestyle", desc: "Hotels, rooms, drivers, cabs, wedding cars & tour packages." },
+      { title: "Fitness, Sports & Gym", icon: "🏋️", group: "lifestyle", desc: "Gyms, personal trainers, yoga & sports coaching." },
+      { title: "Education & Tutoring", icon: "🎓", group: "lifestyle", desc: "Schools, coaching centers, home tutors & online courses." },
+      { title: "Wedding & Events", icon: "💍", group: "lifestyle", desc: "Event planners, decoration, photographers & DJs." },
+      { title: "Agriculture & Farming", icon: "🚜", group: "services", desc: "Farm equipment, seeds, fertilizers & tractor rentals." }
+    ];
+
+    let activeGroup = 'all';
+    function renderAllServices() {
+      const q = (document.getElementById('homeSearch').value || '').toLowerCase().trim();
+      const filtered = allServices.filter(s => {
+        const matchGroup = activeGroup === 'all' || s.group === activeGroup;
+        const matchText = !q || s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q);
+        return matchGroup && matchText;
+      });
+      document.getElementById('allServicesGrid').innerHTML = filtered.map(s => `
+        <div class="cat-card" onclick="openServiceDetail('${s.title.replace(/'/g, "\'")}', '${s.desc.replace(/'/g, "\'")}')">
+          <div class="cat-icon">${s.icon}</div>
+          <div class="cat-title">${s.title}</div>
+        </div>
+      `).join('');
+    }
+    function filterServices() { renderAllServices(); }
+    function filterByGroup(grp, btn) {
+      activeGroup = grp;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderAllServices();
+    }
+    function openServiceDetail(title, desc) {
+      document.getElementById('srvDetailTitle').innerText = title;
+      document.getElementById('srvDetailDesc').innerText = desc;
+      openScreen('service-detail');
+    }
+    function submitServiceReq() {
+      const name = document.getElementById('srvReqName').value.trim() || 'Customer';
+      const title = document.getElementById('srvDetailTitle').innerText;
+      alert(`✅ Request sent for "${title}"!
+Thank you ${name}. We will contact you shortly.`);
+      openScreen('home');
+    }
+
     // Navigation
     function openScreen(name, btn) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -439,13 +583,14 @@
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
       }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // Status / Story System
     let stories = JSON.parse(localStorage.getItem('og_stories')) || [
-      { name: 'OmniGrid', icon: 'OG', text: '🚀 Welcome to OmniGrid Pro! Post your work, services & items today.', time: '10m ago', bg: 'linear-gradient(135deg, #1d4ed8, #7c3aed)', viewed: false },
+      { name: 'OmniGrid', icon: 'OG', text: '🚀 Welcome to OmniGrid Pro! All 18 Global Services are now live.', time: '10m ago', bg: 'linear-gradient(135deg, #1d4ed8, #7c3aed)', viewed: false },
       { name: 'Construction', icon: '🏗️', text: 'New masonry & slab-casting team available in Hafeezpet, Hyderabad!', time: '1h ago', bg: 'linear-gradient(135deg, #ea580c, #b91c1c)', viewed: false },
-      { name: 'OLX Deals', icon: '🛒', text: 'Laptop, Bike & Tools available at best used prices today.', time: '3h ago', bg: 'linear-gradient(135deg, #059669, #0f766e)', viewed: false }
+      { name: 'Buy & Sell', icon: '🛍️', text: 'Laptop, Bike & Tools available at best used prices today.', time: '3h ago', bg: 'linear-gradient(135deg, #059669, #0f766e)', viewed: false }
     ];
     let currentStoryIdx = 0;
     let storyTimer = null;
@@ -459,15 +604,12 @@
       `;
       html += stories.map((s, idx) => `
         <div class="story-item" onclick="openStory(${idx})">
-          <div class="story-ring ${s.viewed ? 'viewed' : ''}">
-            <div class="story-avatar">${s.icon}</div>
-          </div>
+          <div class="story-ring ${s.viewed ? 'viewed' : ''}"><div class="story-avatar">${s.icon}</div></div>
           <div class="story-name">${s.name}</div>
         </div>
       `).join('');
       return html;
     }
-
     function renderStories() {
       const html = buildStoriesHTML();
       const homeBar = document.getElementById('homeStoriesBar');
@@ -475,7 +617,6 @@
       if (homeBar) homeBar.innerHTML = html;
       if (chatBar) chatBar.innerHTML = html;
     }
-
     function addNewStory() {
       const text = prompt('আপনার নতুন স্ট্যাটাস / স্টোরি লিখুন:');
       if (!text || !text.trim()) return;
@@ -485,13 +626,13 @@
         'linear-gradient(135deg, #16a34a, #0d9488)',
         'linear-gradient(135deg, #d97706, #dc2626)'
       ];
-      const bg = colors[Math.floor(Math.random() * colors.length)];
-      stories.unshift({ name: 'You', icon: '🧑', text: text.trim(), time: 'Just now', bg, viewed: false });
+      const u = JSON.parse(localStorage.getItem('og_user_id') || 'null');
+      const author = u ? u.name : 'You';
+      stories.unshift({ name: author, icon: author.charAt(0).toUpperCase(), text: text.trim(), time: 'Just now', bg: colors[Math.floor(Math.random() * colors.length)], viewed: false });
       localStorage.setItem('og_stories', JSON.stringify(stories));
       renderStories();
       openStory(0);
     }
-
     function openStory(idx) {
       if (idx < 0 || idx >= stories.length) return;
       currentStoryIdx = idx;
@@ -499,62 +640,28 @@
       s.viewed = true;
       localStorage.setItem('og_stories', JSON.stringify(stories));
       renderStories();
-
       document.getElementById('modalStoryAvatar').innerText = s.icon;
       document.getElementById('modalStoryName').innerText = s.name;
       document.getElementById('modalStoryTime').innerText = s.time;
       const body = document.getElementById('modalStoryBody');
       body.innerText = s.text;
       body.style.background = s.bg;
-
       document.getElementById('storyModal').classList.add('open');
-
       const bar = document.getElementById('storyProgressBar');
-      bar.style.transition = 'none';
-      bar.style.width = '0%';
-      setTimeout(() => {
-        bar.style.transition = 'width 4s linear';
-        bar.style.width = '100%';
-      }, 30);
-
+      bar.style.transition = 'none'; bar.style.width = '0%';
+      setTimeout(() => { bar.style.transition = 'width 4s linear'; bar.style.width = '100%'; }, 30);
       clearTimeout(storyTimer);
-      storyTimer = setTimeout(() => {
-        if (currentStoryIdx < stories.length - 1) nextStory();
-        else closeStory();
-      }, 4100);
+      storyTimer = setTimeout(() => { if (currentStoryIdx < stories.length - 1) nextStory(); else closeStory(); }, 4100);
     }
-
-    function closeStory() {
-      clearTimeout(storyTimer);
-      document.getElementById('storyModal').classList.remove('open');
-    }
-    function nextStory() {
-      if (currentStoryIdx < stories.length - 1) openStory(currentStoryIdx + 1);
-      else closeStory();
-    }
-    function prevStory() {
-      if (currentStoryIdx > 0) openStory(currentStoryIdx - 1);
-    }
-
-    // Quick Search
-    function handleQuickSearch(e) {
-      if (e.key === 'Enter') {
-        const q = e.target.value.toLowerCase();
-        if (q.includes('reel')) openScreen('reels');
-        else if (q.includes('video')) openScreen('videos');
-        else if (q.includes('olx') || q.includes('buy') || q.includes('sell')) openScreen('market');
-        else if (q.includes('chat') || q.includes('whatsapp') || q.includes('status') || q.includes('story')) openScreen('chat');
-        else if (q.includes('ad')) openScreen('ads');
-        else if (q.includes('id') || q.includes('profile')) openScreen('profile');
-        else alert('Try searching: reels, videos, olx, chat, status, ads, profile');
-      }
-    }
+    function closeStory() { clearTimeout(storyTimer); document.getElementById('storyModal').classList.remove('open'); }
+    function nextStory() { if (currentStoryIdx < stories.length - 1) openStory(currentStoryIdx + 1); else closeStory(); }
+    function prevStory() { if (currentStoryIdx > 0) openStory(currentStoryIdx - 1); }
 
     // Reels Data
     const reels = [
       { title: '@omnigrid_construction', desc: 'Modern 3BHK House Construction Timelapse 🏗️', likes: 124 },
       { title: '@hyderabad_property', desc: 'Luxury Flat Tour in Hafeezpet 🏠', likes: 318 },
-      { title: '@omni_marketplace', desc: 'Best Used Electronics Deals Today 📱', likes: 89 }
+      { title: '@omni_buysell', desc: 'Best Used Electronics Deals Today 📱', likes: 89 }
     ];
     let reelIdx = 0;
     function renderReel() {
@@ -568,39 +675,39 @@
     // Long Videos
     let videos = JSON.parse(localStorage.getItem('og_videos')) || [
       { title: 'Complete House Construction Guide (2026)', author: 'OmniGrid Civil' },
-      { title: 'How to Buy & Sell Safely on OmniGrid OLX', author: 'OmniGrid Official' }
+      { title: 'How to Buy & Sell Safely on OmniGrid', author: 'OmniGrid Official' }
     ];
     function renderVideos() {
-      const el = document.getElementById('videoList');
-      el.innerHTML = videos.map(v => `
+      document.getElementById('videoList').innerHTML = videos.map(v => `
         <div class="video-card">
-          <div class="video-thumb">▶️</div>
-          <div class="video-info">
-            <div style="font-weight:700; font-size:14px;">${v.title}</div>
-            <div class="muted">${v.author}</div>
+          <div class="video-thumb">
+            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#ef4444"/></svg>
           </div>
+          <div class="video-info"><div style="font-weight:700; font-size:14px;">${v.title}</div><div class="muted">${v.author}</div></div>
         </div>
       `).join('');
     }
     function addVideoItem() {
       const t = document.getElementById('newVidTitle').value.trim();
       if (!t) return;
-      videos.unshift({ title: t, author: 'You' });
+      const u = JSON.parse(localStorage.getItem('og_user_id') || 'null');
+      videos.unshift({ title: t, author: u ? u.name : 'You' });
       localStorage.setItem('og_videos', JSON.stringify(videos));
       document.getElementById('newVidTitle').value = '';
       renderVideos();
     }
 
-    // OLX Marketplace
+    // Buy & Sell Marketplace
     let marketItems = JSON.parse(localStorage.getItem('og_market')) || [
       { title: 'Used Laptop (Core i5)', price: '18500', cond: 'Used - Good' },
       { title: 'Construction Ladder', price: '2200', cond: 'Like New' }
     ];
     function renderMarket() {
-      const el = document.getElementById('marketGrid');
-      el.innerHTML = marketItems.map(i => `
+      document.getElementById('marketGrid').innerHTML = marketItems.map(i => `
         <div class="product-card">
-          <div class="product-img">📦</div>
+          <div class="product-img">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </div>
           <div class="product-body">
             <div class="price">₹${i.price}</div>
             <div style="font-weight:600; font-size:12px; margin:2px 0;">${i.title}</div>
@@ -641,13 +748,8 @@
     // Ads System
     let ads = JSON.parse(localStorage.getItem('og_ads')) || [];
     function renderAds() {
-      const el = document.getElementById('adList');
-      el.innerHTML = ads.map(a => `
-        <div class="ad-banner">
-          <span class="badge">${a.plan}</span>
-          <div style="font-weight:700;">${a.business}</div>
-          <div class="muted">${a.headline}</div>
-        </div>
+      document.getElementById('adList').innerHTML = ads.map(a => `
+        <div class="ad-banner"><span class="badge">${a.plan}</span><div style="font-weight:700;">${a.business}</div><div class="muted">${a.headline}</div></div>
       `).join('');
     }
     function createAd() {
@@ -662,21 +764,28 @@
       renderAds();
     }
 
-    // User & Service ID
+    // User & Service ID (Saves & Persists Name)
+    function loadUserID() {
+      const u = JSON.parse(localStorage.getItem('og_user_id') || 'null');
+      if (!u) return;
+      document.getElementById('headerUserName').innerText = u.name.split(' ')[0];
+      document.getElementById('userName').value = u.name;
+      document.getElementById('userPhone').value = u.phone;
+      document.getElementById('userRole').value = u.role;
+      const card = document.getElementById('idCardPreview');
+      card.style.display = 'block';
+      card.innerHTML = `<span class="badge" style="background:#22c55e;">VERIFIED ID</span><h3 style="margin:6px 0;">${u.name}</h3><div style="font-size:13px;">ID Number: <strong>${u.uid}</strong></div><div style="font-size:13px;">Role: ${u.role}</div><div style="font-size:13px;">Phone: ${u.phone}</div>`;
+    }
     function saveUserID() {
       const name = document.getElementById('userName').value.trim() || 'OmniGrid User';
       const phone = document.getElementById('userPhone').value.trim();
       const role = document.getElementById('userRole').value;
-      const uid = 'OG-' + Math.floor(100000 + Math.random() * 900000);
-      const card = document.getElementById('idCardPreview');
-      card.style.display = 'block';
-      card.innerHTML = `
-        <span class="badge" style="background:#22c55e;">VERIFIED ID</span>
-        <h3 style="margin:6px 0;">${name}</h3>
-        <div style="font-size:13px;">ID Number: <strong>${uid}</strong></div>
-        <div style="font-size:13px;">Role: ${role}</div>
-        <div style="font-size:13px;">Phone: ${phone}</div>
-      `;
+      const prev = JSON.parse(localStorage.getItem('og_user_id') || 'null');
+      const uid = prev ? prev.uid : ('OG-' + Math.floor(100000 + Math.random() * 900000));
+      const userObj = { name, phone, role, uid };
+      localStorage.setItem('og_user_id', JSON.stringify(userObj));
+      loadUserID();
+      alert('✅ Your Digital ID is saved!');
     }
 
     // Language & Security PIN
@@ -691,28 +800,23 @@
       const status = document.getElementById('pinStatus');
       const ctrl = document.getElementById('privateControls');
       if (val === securityPin) {
-        status.innerText = '✅ Unlocked';
-        status.style.color = '#4ade80';
-        ctrl.style.display = 'block';
+        status.innerText = '✅ Unlocked'; status.style.color = '#4ade80'; ctrl.style.display = 'block';
       } else {
-        status.innerText = '❌ Wrong PIN';
-        status.style.color = '#f87171';
+        status.innerText = '❌ Wrong PIN'; status.style.color = '#f87171';
       }
     }
     function updatePin() {
       const p = prompt('Enter new PIN (min 4 digits):');
-      if (p && p.length >= 4) {
-        securityPin = p.trim();
-        localStorage.setItem('og_pin', securityPin);
-        alert('✅ PIN updated!');
-      }
+      if (p && p.length >= 4) { securityPin = p.trim(); localStorage.setItem('og_pin', securityPin); alert('✅ PIN updated!'); }
     }
 
     renderStories();
+    renderAllServices();
     renderReel();
     renderVideos();
     renderMarket();
     renderAds();
+    loadUserID();
   </script>
 </body>
 </html>
