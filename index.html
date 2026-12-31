@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OmniGrid Global Pro • All-in-One Super App</title>
+  <title>OmniGrid Global Pro • Master Super App</title>
   <style>
     :root {
       --bg: #040812;
-      --panel: rgba(12, 20, 42, 0.90);
+      --panel: rgba(12, 20, 42, 0.92);
       --card: rgba(18, 30, 58, 0.88);
       --border: rgba(56, 189, 248, 0.24);
       --text: #f0f7ff;
@@ -29,11 +29,11 @@
     body {
       margin: 0;
       background:
-        radial-gradient(circle at 12% 8%, rgba(56,189,248,0.15), transparent 35%),
-        radial-gradient(circle at 88% 15%, rgba(168,85,247,0.15), transparent 35%),
+        radial-gradient(circle at 12% 8%, rgba(56,189,248,0.16), transparent 35%),
+        radial-gradient(circle at 88% 15%, rgba(168,85,247,0.16), transparent 35%),
         radial-gradient(circle at 50% 92%, rgba(255,122,24,0.12), transparent 40%),
         var(--bg);
-      color: var(--text); padding-bottom: 92px; min-height: 100vh; overflow-x: hidden;
+      color: var(--text); padding-bottom: 94px; min-height: 100vh; overflow-x: hidden;
     }
     header {
       position: sticky; top: 0; z-index: 60;
@@ -82,6 +82,55 @@
     .panel h3 { margin: 0 0 8px; font-size: 14.5px; display: flex; align-items: center; gap: 7px; }
     .muted { color: var(--muted); font-size: 11.5px; }
 
+    /* Toast Notification */
+    #toast {
+      position: fixed; top: 68px; left: 50%; transform: translateX(-50%) translateY(-20px);
+      z-index: 300; background: #0f172a; border: 1px solid var(--cyan); color: #fff;
+      padding: 10px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.5); opacity: 0; pointer-events: none; transition: all 0.25s ease;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Status & Stories Bar */
+    .stories-bar { display: flex; gap: 11px; overflow-x: auto; padding: 4px 2px 6px; scrollbar-width: none; }
+    .stories-bar::-webkit-scrollbar { display: none; }
+    .story-item { min-width: 64px; text-align: center; cursor: pointer; }
+    .story-ring {
+      width: 58px; height: 58px; border-radius: 50%; padding: 3px; margin: 0 auto 4px;
+      background: linear-gradient(45deg, #ff7a18, #ec4899, #8b5cf6, #38bdf8);
+      display: grid; place-items: center;
+    }
+    .story-ring.add { background: var(--card); border: 2px dashed var(--cyan); }
+    .story-ring.ad { background: linear-gradient(45deg, #facc15, #f59e0b); }
+    .story-ring.viewed { background: #334155; }
+    .story-in {
+      width: 100%; height: 100%; border-radius: 50%; background: #0b1224;
+      display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 16px;
+    }
+    .story-lbl { font-size: 10.5px; color: var(--text); max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Voice Search Bar */
+    .voice-bar {
+      display: flex; align-items: center; gap: 6px; background: rgba(11,17,34,0.9);
+      border: 1px solid var(--border); border-radius: 999px; padding: 5px 6px 5px 14px; margin-bottom: 12px;
+    }
+    .voice-bar input { margin: 0; border: none; background: transparent; padding: 6px 4px; flex: 1; }
+    .voice-bar input:focus { outline: none; }
+    .mic-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: none; cursor: pointer;
+      background: linear-gradient(135deg,#2563eb,#0ea5e9); color: #fff; display: grid; place-items: center;
+    }
+    .mic-btn.listening { background: var(--red); animation: pulse 1s infinite; }
+    @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0.7);} 50%{box-shadow:0 0 0 8px rgba(239,68,68,0);} }
+
+    /* Sponsored Ad Banner */
+    .ad-banner {
+      background: linear-gradient(90deg, rgba(245,158,11,0.18), rgba(168,85,247,0.16));
+      border: 1px solid rgba(245,158,11,0.5); border-radius: 16px; padding: 11px 13px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;
+    }
+    .ad-tag { font-size: 9px; font-weight: 800; background: var(--amber); color: #111827; padding: 2px 6px; border-radius: 6px; display: inline-block; margin-bottom: 3px; }
+
     /* Neon Quick Hub */
     .neon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
     @media (min-width: 540px) { .neon-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -90,8 +139,8 @@
       border: 1px solid var(--c, var(--cyan)); border-radius: 16px; padding: 12px 8px; text-align: center; cursor: pointer;
     }
     .neon-card::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: 0; height: 2px; background: var(--c, var(--cyan)); }
-    .neon-ico { width: 34px; height: 34px; margin: 0 auto 6px; color: var(--c, var(--cyan)); display: grid; place-items: center; }
-    .neon-ico svg { width: 26px; height: 26px; }
+    .neon-ico { width: 32px; height: 32px; margin: 0 auto 6px; color: var(--c, var(--cyan)); display: grid; place-items: center; }
+    .neon-ico svg { width: 25px; height: 25px; }
     .neon-title { font-size: 12px; font-weight: 700; }
     .neon-sub { font-size: 10px; color: var(--muted); margin-top: 2px; }
 
@@ -126,18 +175,35 @@
     .btn-amber { background: linear-gradient(120deg, #f59e0b, #ea580c); }
     .btn-red { background: linear-gradient(120deg, #ef4444, #dc2626); }
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .btn-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
     .btn-sm { padding: 6px 10px; font-size: 11px; width: auto; }
 
+    /* WhatsApp-style Chat + Attachment Sheet */
     .chat-box {
       background: #0b141a; border: 1px solid var(--border); border-radius: 14px;
-      height: 220px; overflow-y: auto; padding: 10px; margin-bottom: 8px;
+      height: 250px; overflow-y: auto; padding: 10px; margin-bottom: 8px;
       display: flex; flex-direction: column; gap: 6px;
     }
     .msg { max-width: 82%; padding: 8px 12px; border-radius: 12px; font-size: 12.5px; color: #fff; }
     .msg.in { background: #202c33; align-self: flex-start; }
     .msg.out { background: #005c4b; align-self: flex-end; }
+    .chat-composer { display: flex; align-items: center; gap: 6px; }
+    .chat-plus-btn {
+      width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--card); color: var(--cyan); font-size: 20px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+    }
+    .attach-sheet {
+      display: none; background: #111827; border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px; margin-bottom: 8px;
+      grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center;
+    }
+    .attach-sheet.open { display: grid; }
+    .attach-opt {
+      background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;
+      padding: 10px 4px; font-size: 11px; cursor: pointer; color: #fff;
+    }
+    .attach-opt span { display: block; font-size: 20px; margin-bottom: 4px; }
 
+    /* Bottom Dock */
     nav.dock {
       position: fixed; bottom: 8px; left: 10px; right: 10px; z-index: 90; max-width: 680px; margin: 0 auto;
       background: rgba(11, 18, 38, 0.94); border: 1px solid rgba(56,189,248,0.34); border-radius: 22px;
@@ -153,15 +219,18 @@
       box-shadow: 0 0 24px rgba(255,122,24,0.85);
     }
 
-    .modal { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(3, 6, 15, 0.9); align-items: center; justify-content: center; padding: 14px; }
+    .modal { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(3, 6, 15, 0.92); align-items: center; justify-content: center; padding: 14px; }
     .modal.open { display: flex; }
     .modal-card { max-width: 440px; width: 100%; background: #0f172a; border: 1px solid rgba(56,189,248,0.35); border-radius: 20px; padding: 16px; }
     .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; margin: 8px 0; }
     .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; }
     .stat-box b { font-size: 16px; color: var(--cyan); display: block; }
+    .verified-badge { display: inline-block; background: #22c55e; color: #052e16; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; margin-left: 4px; }
   </style>
 </head>
 <body>
+
+  <div id="toast"></div>
 
   <header>
     <div class="brand" onclick="go('home')">
@@ -173,7 +242,7 @@
     </div>
     <div class="hdr-right">
       <button class="pill-btn" onclick="go('settings')" id="hdrLangBtn">EN</button>
-      <button class="icon-btn" onclick="go('notifications')" title="Notifications" aria-label="Notifications">
+      <button class="icon-btn" onclick="go('notifications')" aria-label="Notifications">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         <span class="badge-cnt" id="notifBadge">1</span>
       </button>
@@ -183,115 +252,143 @@
   <main>
     <!-- 1. HOME -->
     <section id="scr-home" class="screen active">
+      <!-- Voice + Text Search Engine -->
+      <div class="voice-bar">
+        <input id="homeVoiceInput" placeholder="Speak or type: doctor, heart, voltage, mason, school, car..." onkeydown="if(event.key==='Enter') smartGo(this.value)" />
+        <button class="mic-btn" id="micBtn" onclick="startVoiceSearch('homeVoiceInput')" title="Voice Search" aria-label="Voice Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+        </button>
+      </div>
+
+      <!-- Status / Stories Bar -->
+      <div class="panel" style="padding:10px 12px 8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+          <strong style="font-size:12.5px;">Status & Stories</strong>
+          <span class="muted">24h Updates • Ads</span>
+        </div>
+        <div id="storiesBar" class="stories-bar"></div>
+      </div>
+
+      <!-- Sponsored Ad Strip -->
+      <div class="ad-banner">
+        <div>
+          <span class="ad-tag">SPONSORED AD</span>
+          <div style="font-size:13px; font-weight:700;">Promote Your Business & Services</div>
+          <div class="muted">Reach local customers in Hyderabad & worldwide.</div>
+        </div>
+        <button class="btn btn-amber btn-sm" onclick="go('monetize')">Post Ad</button>
+      </div>
+
+      <!-- Quick Hub -->
       <div class="neon-grid">
         <div class="neon-card" style="--c:#0ea5e9" onclick="go('map')">
           <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-          <div class="neon-title" data-i18n="mapTitle">Map & Nearby</div>
-          <div class="neon-sub" data-i18n="mapSub">Workers & Services</div>
+          <div class="neon-title">Map & Nearby</div>
+          <div class="neon-sub">Workers & Services</div>
         </div>
         <div class="neon-card" style="--c:#22c55e" onclick="go('feed')">
           <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg></div>
-          <div class="neon-title" data-i18n="feedTitle">Social Feed</div>
-          <div class="neon-sub" data-i18n="feedSub">Posts & Followers</div>
+          <div class="neon-title">Social Feed</div>
+          <div class="neon-sub">Posts & Followers</div>
         </div>
         <div class="neon-card" style="--c:#ef4444" onclick="go('reels')">
-          <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 3l3 6M15 3l3 6"/><polygon points="10,12 16,15.5 10,19" fill="currentColor"/></svg></div>
-          <div class="neon-title" data-i18n="reelsTitle">Reels & Videos</div>
-          <div class="neon-sub" data-i18n="reelsSub">Shorts, Long & Live</div>
+          <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><polygon points="10,8 16,12 10,16" fill="currentColor"/></svg></div>
+          <div class="neon-title">Reels & Videos</div>
+          <div class="neon-sub">Shorts, Long & Live</div>
         </div>
         <div class="neon-card" style="--c:#facc15" onclick="go('market')">
-          <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div>
-          <div class="neon-title" data-i18n="mktTitle">Buy & Sell</div>
-          <div class="neon-sub" data-i18n="mktSub">Shop & Rentals</div>
+          <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/></svg></div>
+          <div class="neon-title">Buy & Sell</div>
+          <div class="neon-sub">Shop & Rentals</div>
         </div>
         <div class="neon-card" style="--c:#ec4899" onclick="go('wallet')">
           <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
-          <div class="neon-title" data-i18n="walletTitle">Wallet & Pay</div>
+          <div class="neon-title">Wallet & Pay</div>
           <div class="neon-sub">₹<span id="cardBal">50,000</span></div>
         </div>
         <div class="neon-card" style="--c:#a855f7" onclick="go('monetize')">
           <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-          <div class="neon-title" data-i18n="earnTitle">Earn & Ads</div>
-          <div class="neon-sub" data-i18n="earnSub">Monetization</div>
+          <div class="neon-title">Earn & Ads</div>
+          <div class="neon-sub">Monetization</div>
         </div>
         <div class="neon-card" style="--c:#f59e0b" onclick="go('orders')">
           <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
-          <div class="neon-title" data-i18n="ordersTitle">Orders Panel</div>
-          <div class="neon-sub" data-i18n="ordersSub">Booking Tracking</div>
+          <div class="neon-title">Orders Panel</div>
+          <div class="neon-sub">Booking Tracking</div>
         </div>
         <div class="neon-card" style="--c:#22d3ee" onclick="go('settings')">
-          <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
-          <div class="neon-title" data-i18n="settingsTitle">Settings & Lang</div>
-          <div class="neon-sub" data-i18n="settingsSub">Privacy & PIN</div>
+          <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4"/></svg></div>
+          <div class="neon-title">Settings & Lang</div>
+          <div class="neon-sub">Privacy & PIN</div>
         </div>
       </div>
 
       <div class="panel" style="margin-top:12px;">
-        <h3><span data-i18n="allCats">All Global Service Categories</span> (<span id="catCount">27</span>)</h3>
-        <input id="catSearch" placeholder="Search: lawyer, govt school, doctor, mason, car, fridge, video editing..." oninput="renderCats()" />
+        <h3>All Global Service Categories (<span id="catCount">27</span>)</h3>
+        <input id="catSearch" placeholder="Filter categories: heart, voltage, mason, lawyer, school, car..." oninput="renderCats()" />
         <div id="catGrid" class="cat-grid"></div>
       </div>
     </section>
 
     <!-- 2. CATEGORY DETAIL & BOOKING -->
     <section id="scr-detail" class="screen">
-      <button class="back-home-btn" onclick="go('home')" data-i18n="backHome">← Back to Home</button>
+      <button class="back-home-btn" onclick="go('home')">← Back to Home</button>
       <div class="panel">
         <h3 id="detTitle">Category</h3>
-        <p class="muted" data-i18n="selectSub">Select any sub-category below to schedule a booking or request a quote.</p>
+        <p class="muted">Select any sub-category below to schedule a booking.</p>
         <div id="detSubs" class="chips"></div>
       </div>
       <div class="panel">
-        <h3 data-i18n="bookPanel">Booking & Order Panel</h3>
+        <h3>Booking & Order Panel</h3>
         <input id="bkSub" readonly style="color:var(--cyan); font-weight:700;" />
         <input id="bkName" placeholder="Your Name" />
-        <input id="bkLoc" value="Hafeezpet, Hyderabad" placeholder="Location / Area" />
+        <input id="bkLoc" value="Hafeezpet, Hyderabad" placeholder="Location" />
         <input id="bkTime" type="datetime-local" />
-        <textarea id="bkNote" rows="2" placeholder="Describe work, workers needed, or questions..."></textarea>
+        <textarea id="bkNote" rows="2" placeholder="Describe work, issue, or workers needed..."></textarea>
         <div class="btn-row">
-          <button class="btn" onclick="saveBooking()" data-i18n="confirmBook">Confirm Booking</button>
+          <button class="btn" onclick="saveBooking()">Confirm Booking</button>
           <a href="https://wa.me/918509501401" target="_blank" class="btn btn-green">WhatsApp</a>
         </div>
       </div>
     </section>
 
-    <!-- 3. MAP & NEARBY WORKERS -->
+    <!-- 3. MAP & NEARBY -->
     <section id="scr-map" class="screen">
-      <button class="back-home-btn" onclick="go('home')" data-i18n="backHome">← Back to Home</button>
+      <button class="back-home-btn" onclick="go('home')">← Back to Home</button>
       <div class="panel">
-        <h3 data-i18n="mapTitle">Map & Nearby</h3>
+        <h3>Map & Nearby Workers</h3>
         <iframe title="OpenStreetMap" style="width:100%; height:240px; border:0; border-radius:14px;" loading="lazy"
           src="https://www.openstreetmap.org/export/embed.html?bbox=78.30%2C17.28%2C78.48%2C17.52&layer=mapnik"></iframe>
         <div class="btn-row" style="margin-top:8px;">
-          <button class="btn" onclick="findGPS()" data-i18n="myGps">Use My GPS</button>
-          <button class="btn btn-amber" onclick="go('profile')" data-i18n="addPin">+ Add My Service</button>
+          <button class="btn" onclick="findGPS()">Use My GPS</button>
+          <button class="btn btn-amber" onclick="go('profile')">+ Add My Service</button>
         </div>
-        <div id="gpsMsg" class="muted" style="margin-top:6px;">Showing nearby workers & professionals in Hafeezpet, Hyderabad</div>
+        <div id="gpsMsg" class="muted" style="margin-top:6px;">Showing nearby workers in Hafeezpet, Hyderabad</div>
       </div>
       <div class="panel"><h3>Available Nearby Workers & Experts</h3><div id="workersList"></div></div>
     </section>
 
     <!-- 4. SOCIAL FEED -->
     <section id="scr-feed" class="screen">
-      <button class="back-home-btn" onclick="go('home')" data-i18n="backHome">← Back to Home</button>
+      <button class="back-home-btn" onclick="go('home')">← Back to Home</button>
       <div class="panel">
-        <h3 data-i18n="newPost">Create Post</h3>
-        <input id="postSkill" placeholder="Skill / Category (e.g. Advocate, Mason, Video Editor)" />
+        <h3>Create Post</h3>
+        <input id="postSkill" placeholder="Skill / Category (e.g. Cardiologist, Electrician, Mason)" />
         <textarea id="postText" rows="2" placeholder="Share a work update, offer, or service post..."></textarea>
-        <button class="btn btn-green" onclick="createPost()" data-i18n="publish">Publish Post</button>
+        <button class="btn btn-green" onclick="createPost()">Publish Post</button>
       </div>
       <div id="feedList"></div>
     </section>
 
-    <!-- 5. REELS, LONG VIDEOS & LIVE -->
+    <!-- 5. REELS & VIDEOS -->
     <section id="scr-reels" class="screen">
-      <button class="back-home-btn" onclick="go('home')" data-i18n="backHome">← Back to Home</button>
-      <div class="panel" style="background:radial-gradient(circle at 30% 20%,#1e3a8a,#050814); height:240px; display:flex; flex-direction:column; justify-content:flex-end;">
+      <button class="back-home-btn" onclick="go('home')">← Back to Home</button>
+      <div class="panel" style="background:radial-gradient(circle at 30% 20%,#1e3a8a,#050814); height:230px; display:flex; flex-direction:column; justify-content:flex-end;">
         <strong>@omnigrid_global</strong>
-        <div class="muted" style="color:#dbeafe;">Short Reels, Construction Demos & Legal Tips</div>
+        <div class="muted" style="color:#dbeafe;">Short Reels, Construction Demos & Expert Tips</div>
         <div style="display:flex; gap:8px; margin-top:10px;">
-          <button class="chip active" onclick="alert('Liked!')">Like 1.2K</button>
-          <button class="chip" onclick="alert('Following!')">+ Follow</button>
+          <button class="chip active" onclick="showToast('Liked reel!')">Like 1.2K</button>
+          <button class="chip" onclick="toggleFollow('@omnigrid_global')">+ Follow</button>
           <button class="chip" onclick="openM('liveModal')">Go Live</button>
         </div>
       </div>
@@ -304,11 +401,11 @@
       </div>
     </section>
 
-    <!-- 6. BUY & SELL MARKETPLACE -->
+    <!-- 6. BUY & SELL -->
     <section id="scr-market" class="screen">
-      <button class="back-home-btn" onclick="go('home')" data-i18n="backHome">← Back to Home</button>
+      <button class="back-home-btn" onclick="go('home')">← Back to Home</button>
       <div class="panel">
-        <h3 data-i18n="mktTitle">Buy & Sell</h3>
+        <h3>Buy & Sell Marketplace</h3>
         <input id="mktTitle" placeholder="Item, property, vehicle, or equipment name" />
         <input id="mktPrice" type="number" placeholder="Price / Rent (₹)" />
         <button class="btn btn-green" onclick="addMarketItem()">+ Post Listing</button>
@@ -316,15 +413,15 @@
       <div id="marketList"></div>
     </section>
 
-    <!-- 7. WALLET & PAYMENT SYSTEM -->
+    <!-- 7. WALLET -->
     <section id="scr-wallet" class="screen">
-      <button class="back-home-btn" onclick="go('home')" data-i18n="backHome">← Back to Home</button>
+      <button class="back-home-btn" onclick="go('home')">← Back to Home</button>
       <div class="panel" style="background:linear-gradient(135deg,#064e3b,#0f172a); border-color:#22c55e;">
         <div class="muted" style="color:#a7f3d0;">OmniGrid Digital Wallet & Escrow (Demo)</div>
         <div style="font-size:28px; font-weight:800; margin:4px 0;">₹<span id="walBal">50,000.00</span></div>
         <div class="btn-row">
           <button class="btn btn-green" onclick="addMoney()">+ Add Money</button>
-          <button class="btn btn-amber" onclick="alert('Large property and construction deals are held in escrow until both parties confirm (Demo mode).')">Escrow Info</button>
+          <button class="btn btn-amber" onclick="showToast('Escrow protects large deals until work completes (Demo).')">Escrow Info</button>
         </div>
       </div>
       <div class="panel">
@@ -344,30 +441,41 @@
 
     <!-- 8. MONETIZATION & ADS -->
     <section id="scr-monetize" class="screen">
-      <button class="back-home-btn" onclick="go('home')" data-i18n="backHome">← Back to Home</button>
+      <button class="back-home-btn" onclick="go('home')">← Back to Home</button>
       <div class="panel" style="background:linear-gradient(135deg,#1e3a8a,#4c1d95);">
         <h3>Creator Monetization & Promotions</h3>
         <div class="stat-row">
-          <div class="stat-box"><b>2,450</b><span class="muted">Followers</span></div>
+          <div class="stat-box"><b id="monFollowers">2,450</b><span class="muted">Followers</span></div>
           <div class="stat-box"><b>₹18,900</b><span class="muted">Earnings</span></div>
           <div class="stat-box"><b>4.9 ★</b><span class="muted">Rating</span></div>
         </div>
-        <button class="btn btn-amber" onclick="alert('Sponsored ad campaign submitted (Demo)!')">Promote My Service / Create Ad</button>
+        <button class="btn btn-amber" onclick="showToast('Sponsored ad submitted for review (Demo)!')">Promote My Service / Create Ad</button>
       </div>
     </section>
 
-    <!-- 9. ORDERS PANEL -->
+    <!-- 9. ORDERS -->
     <section id="scr-orders" class="screen">
-      <button class="back-home-btn" onclick="go('home')" data-i18n="backHome">← Back to Home</button>
-      <div class="panel"><h3 data-i18n="ordersTitle">Orders Panel</h3><div id="ordersList" class="muted">No bookings yet.</div></div>
+      <button class="back-home-btn" onclick="go('home')">← Back to Home</button>
+      <div class="panel"><h3>Orders & Bookings Panel</h3><div id="ordersList" class="muted">No bookings yet.</div></div>
     </section>
 
-    <!-- 10. PROFILE (DYNAMIC MULTI-ROLE & SKILLS) -->
+    <!-- 10. PROFILE WITH MOBILE OTP VERIFICATION & FOLLOWERS -->
     <section id="scr-profile" class="screen">
-      <button class="back-home-btn" onclick="go('home')" data-i18n="backHome">← Back to Home</button>
+      <button class="back-home-btn" onclick="go('home')">← Back to Home</button>
       <div class="panel">
-        <h3 data-i18n="profile">Profile & Digital ID</h3>
-        <input id="uName" value="Banarul Mia" placeholder="Full Name / Business Name" />
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="margin:0;">Profile & Digital ID <span id="verBadge"></span></h3>
+          <span class="muted" id="followStat">Followers: 128 • Following: 0</span>
+        </div>
+        <input id="uName" value="Banarul Mia" placeholder="Full Name / Business Name" style="margin-top:8px;" />
+        <div style="display:flex; gap:6px; margin-bottom:8px;">
+          <input id="uPhone" placeholder="+91 Mobile Number" style="margin:0;" />
+          <button class="btn btn-amber btn-sm" style="white-space:nowrap;" onclick="sendOTP()">Send OTP</button>
+        </div>
+        <div id="otpBox" style="display:none; gap:6px; margin-bottom:8px;">
+          <input id="uOtpInput" placeholder="Enter 4-digit OTP" style="margin:0;" />
+          <button class="btn btn-green btn-sm" onclick="verifyOTP()">Verify</button>
+        </div>
         <select id="uMainRole" onchange="renderSkillPicker()">
           <option value="Customer / User">Customer / User</option>
           <option value="Service Provider / Worker">Service Provider / Skilled Worker</option>
@@ -377,45 +485,54 @@
           <option value="Driver / Delivery Partner">Driver / Delivery Partner</option>
         </select>
         <div id="skillPicker" class="chips"></div>
-        <input id="uEdu" placeholder="Qualification / Experience (e.g. LLB, B.Tech, 5 yrs)" />
-        <button class="btn btn-green" onclick="saveProfile()" data-i18n="save">Save Profile</button>
+        <input id="uEdu" placeholder="Qualification / Experience (e.g. MBBS, ITI, 5 yrs)" />
+        <button class="btn btn-green" onclick="saveProfile()">Save Profile</button>
       </div>
     </section>
 
-    <!-- 11. CHAT & AUTO-TRANSLATE -->
+    <!-- 11. WHATSAPP-STYLE CHAT WITH + ATTACHMENT SHEET -->
     <section id="scr-chat" class="screen">
-      <button class="back-home-btn" onclick="go('home')" data-i18n="backHome">← Back to Home</button>
+      <button class="back-home-btn" onclick="go('home')">← Back to Home</button>
       <div class="panel">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <h3 style="margin:0;" data-i18n="chat">Global Chat</h3>
+          <h3 style="margin:0;">Global Chat</h3>
           <span class="chip active" id="chatLangPill">EN</span>
         </div>
         <div id="chatBox" class="chat-box">
-          <div class="msg in">Hello! Send messages in English, Bengali, Hindi, Telugu, Tamil, or Arabic — common words auto-translate to your selected language (demo).</div>
+          <div class="msg in">Hello! Tap the + button to share photos, files, location, or voice notes.</div>
         </div>
-        <div class="btn-row-3" style="margin-bottom:6px;">
-          <button class="chip" onclick="alert('Audio call started (Demo)')">Audio Call</button>
-          <button class="chip" onclick="alert('Video call started (Demo)')">Video Call</button>
-          <a href="mailto:support@omnigrid.local" class="chip" style="text-align:center;text-decoration:none;">Email</a>
+        <div id="attachSheet" class="attach-sheet">
+          <div class="attach-opt" onclick="sendAttach('📷 Photo selected')"><span>📷</span>Photo</div>
+          <div class="attach-opt" onclick="sendAttach('📸 Camera captured')"><span>📸</span>Camera</div>
+          <div class="attach-opt" onclick="sendAttach('📎 Document attached')"><span>📎</span>File</div>
+          <div class="attach-opt" onclick="sendAttach('📍 Live Location shared')"><span>📍</span>Location</div>
+          <div class="attach-opt" onclick="sendAttach('📞 Audio Call started')"><span>📞</span>Audio</div>
+          <div class="attach-opt" onclick="sendAttach('📹 Video Call started')"><span>📹</span>Video</div>
+          <div class="attach-opt" onclick="sendAttach('👤 Contact card shared')"><span>👤</span>Contact</div>
+          <div class="attach-opt" onclick="openM('liveModal')"><span>🔴</span>Go Live</div>
         </div>
-        <div style="display:flex; gap:6px;">
-          <input id="chatInp" placeholder="Type message (e.g. hello, price, lawyer, వకీల్, عامل)..." style="margin:0;" />
-          <button class="btn btn-green" style="width:74px;" onclick="sendChat()" data-i18n="send">Send</button>
+        <div class="chat-composer">
+          <button class="chat-plus-btn" onclick="document.getElementById('attachSheet').classList.toggle('open')" title="Attachments">+</button>
+          <input id="chatInp" placeholder="Type message..." style="margin:0; flex:1;" onkeydown="if(event.key==='Enter') sendChat()" />
+          <button class="mic-btn" onclick="startVoiceSearch('chatInp')" title="Voice Message">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+          </button>
+          <button class="btn btn-green btn-sm" style="height:40px;" onclick="sendChat()">Send</button>
         </div>
       </div>
     </section>
 
     <!-- 12. NOTIFICATIONS -->
     <section id="scr-notifications" class="screen">
-      <button class="back-home-btn" onclick="go('home')" data-i18n="backHome">← Back to Home</button>
+      <button class="back-home-btn" onclick="go('home')">← Back to Home</button>
       <div class="panel"><h3>Notifications</h3><div id="notifList"></div></div>
     </section>
 
-    <!-- 13. SETTINGS & ADMIN (PIN: 5585) -->
+    <!-- 13. SETTINGS & ADMIN -->
     <section id="scr-settings" class="screen">
-      <button class="back-home-btn" onclick="go('home')" data-i18n="backHome">← Back to Home</button>
+      <button class="back-home-btn" onclick="go('home')">← Back to Home</button>
       <div class="panel">
-        <h3 data-i18n="langTitle">Global Language</h3>
+        <h3>Global Language</h3>
         <div class="chips">
           <button class="chip" onclick="setLang('en')">English (EN)</button>
           <button class="chip" onclick="setLang('bn')">বাংলা (BN)</button>
@@ -425,10 +542,6 @@
           <button class="chip" onclick="setLang('ar')">العربية (AR)</button>
           <button class="chip" onclick="setLang('ur')">اردو (UR)</button>
         </div>
-        <label style="display:flex; justify-content:space-between; font-size:12px; margin:8px 0;">
-          <span>Enable Auto-Translate (Demo Dictionary)</span>
-          <input type="checkbox" id="optAutoT" checked style="width:auto; margin:0;" />
-        </label>
         <button class="btn btn-amber" onclick="document.body.classList.toggle('light')">Toggle Dark / Light Mode</button>
       </div>
       <div class="panel">
@@ -439,8 +552,6 @@
         </div>
         <div id="pinMsg" class="muted" style="margin-top:6px;">Status: Locked</div>
         <div id="adminBox" style="display:none; margin-top:8px;">
-          <label style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;"><span>Hide Phone Number</span><input type="checkbox" checked style="width:auto; margin:0;" /></label>
-          <label style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:8px;"><span>2-Step Payment PIN Lock</span><input type="checkbox" checked style="width:auto; margin:0;" /></label>
           <button class="btn btn-red" onclick="if(confirm('Reset all local data?')){localStorage.clear();location.reload();}">Reset All Data</button>
         </div>
       </div>
@@ -448,75 +559,109 @@
   </main>
 
   <nav class="dock">
-    <button class="dock-btn active" onclick="go('home',this)"><span data-i18n="home">Home</span></button>
-    <button class="dock-btn" onclick="go('chat',this)"><span data-i18n="chat">Chat</span></button>
+    <button class="dock-btn active" onclick="go('home',this)"><span>Home</span></button>
+    <button class="dock-btn" onclick="go('chat',this)"><span>Chat</span></button>
     <button class="ai-orb" onclick="openM('aiModal')">Ai</button>
-    <button class="dock-btn" onclick="go('wallet',this)"><span data-i18n="wallet">Wallet</span></button>
-    <button class="dock-btn" onclick="go('profile',this)"><span data-i18n="profile">Profile</span></button>
+    <button class="dock-btn" onclick="go('wallet',this)"><span>Wallet</span></button>
+    <button class="dock-btn" onclick="go('profile',this)"><span>Profile</span></button>
   </nav>
 
-  <div id="liveModal" class="modal"><div class="modal-card"><h3>Live Stream (Demo)</h3><p class="muted">Preview of live broadcast room for followers & clients.</p><button class="btn btn-red" onclick="closeM('liveModal')">End Live</button></div></div>
-  <div id="aiModal" class="modal"><div class="modal-card"><div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;">OmniGrid AI Assistant</h3><button class="chip" onclick="closeM('aiModal')">Close</button></div><input id="aiInp" placeholder="Ask: lawyer, school, doctor, mason, car..." style="margin-top:8px;" /><button class="btn btn-amber" onclick="runAI()">Find Service</button><div id="aiOut" class="muted" style="margin-top:8px;color:#38bdf8;"></div></div></div>
+  <!-- Add Story Modal -->
+  <div id="addStoryModal" class="modal">
+    <div class="modal-card">
+      <h3 style="margin-top:0;">Post Status / Story</h3>
+      <textarea id="storyTextInp" rows="3" placeholder="Write your status update or work offer..."></textarea>
+      <div class="btn-row">
+        <button class="btn" style="background:#334155;" onclick="closeM('addStoryModal')">Cancel</button>
+        <button class="btn btn-green" onclick="postStory()">Post Status</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Story Viewer Modal -->
+  <div id="viewStoryModal" class="modal">
+    <div class="modal-card" style="text-align:center;">
+      <strong id="vStoryName" style="color:var(--cyan);">OmniGrid</strong>
+      <div id="vStoryText" style="margin:18px 0; font-size:17px; font-weight:600;"></div>
+      <button class="btn" onclick="closeM('viewStoryModal')">Close</button>
+    </div>
+  </div>
+
+  <!-- Live Modal -->
+  <div id="liveModal" class="modal"><div class="modal-card"><h3>Live Stream (Demo)</h3><p class="muted">Live broadcast preview for followers & clients.</p><button class="btn btn-red" onclick="closeM('liveModal')">End Live</button></div></div>
+
+  <!-- AI Assistant Modal -->
+  <div id="aiModal" class="modal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin:0;">OmniGrid AI Assistant</h3>
+        <button class="chip" onclick="closeM('aiModal')">Close</button>
+      </div>
+      <div style="display:flex; gap:6px; margin-top:8px;">
+        <input id="aiInp" placeholder="Speak or type: heart, voltage, mason, school, car..." style="margin:0;" onkeydown="if(event.key==='Enter') runAI()" />
+        <button class="mic-btn" onclick="startVoiceSearch('aiInp')" title="Speak">🎙️</button>
+      </div>
+      <button class="btn btn-amber" style="margin-top:8px;" onclick="runAI()">Find & Open Service</button>
+      <div id="aiOut" class="muted" style="margin-top:8px;color:#38bdf8;"></div>
+    </div>
+  </div>
 
   <script>
     const cats = [
-      {id:1,t:"Government & Civic Services",g:"linear-gradient(135deg,#475569,#1e293b)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M4 18h16M6 18V9m4 9V9m4 9V9m4 9V9M2 9l10-6 10 6z"/></svg>`,s:["Birth, Death & Marriage Registration","Passport, Visa & Citizenship","Voter ID Registration & Correction","National ID & Address Change","Driving License & Vehicle Reg.","Income, Property & Business Tax","Govt Pension, Welfare & Scholarship","Govt Jobs, Exams & Results","Trade License & Building Permits","Public Grievance & RTI","Govt Tenders & Auctions","Embassy & Consular Appointments"]},
-      {id:2,t:"Land, Building & Construction",g:"linear-gradient(135deg,#f59e0b,#ea580c)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20M4 20V8l8-5 8 5v12M9 20v-6h6v6"/></svg>`,s:["Land, Flat & House Buy/Sell","House, Office, Shop & Warehouse Rent","Land Survey, Valuation & Deed Check","Architect, Engineer & Contractor","Soil Testing, Excavation & Foundation","Steel, Cement, Bricks & Sand Supply","Mason, Carpenter, Tile & Marble","Electrician, Plumber & Welder","Roofing, Waterproofing & Insulation","Painting, Polish, Wallpaper & Ceiling","Interior Design & Modular Kitchen","Lift, Escalator & Fire Safety","Solar, Water & Rainwater Harvesting","Building Inspection & Renovation"]},
-      {id:3,t:"Hospital & Healthcare",g:"linear-gradient(135deg,#fb7185,#e11d48)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>`,s:["General & Specialist Doctor Booking","Hospital, Clinic & Telemedicine","Blood Test, X-Ray, MRI & CT Scan","Dental, Eye, ENT & Dermatology","Maternity, Child & Elderly Care","Nursing, Home Care & Patient Transport","Physiotherapy & Nutrition","Mental Health & Counselling","Ambulance & Emergency Transport","Prescription Medicine Delivery","Medical Equipment Rental","Health Insurance & Claims"]},
-      {id:4,t:"Rides, Vehicles & Transport",g:"linear-gradient(135deg,#38bdf8,#0284c7)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 14l2-5h10l2 5M3 14h18v4H3z"/><circle cx="7" cy="14" r="1"/><circle cx="17" cy="14" r="1"/></svg>`,s:["Bike Taxi, Auto & Cab Booking","Car, Bike, Cycle & Truck Rental","Bus, Train, Flight & Boat Tickets","School Bus & Office Commute","Freight, Courier & Parcel Delivery","Home & Office Relocation","Car Repair, Engine & Diagnostics","Tyres, Battery, Brakes & Parts","Car Wash & Detailing","Towing & Roadside Assistance","EV Charging & Inspection"]},
-      {id:5,t:"Education & Training",g:"linear-gradient(135deg,#4f46e5,#3730a3)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,s:["School, College & University Admission","Public / Govt School Admission Booking","Home Tutor & Online Teacher","Coaching, Language & Computer Training","Music, Dance, Art & Sports Coaching","Driving & Vocational Training","Online Courses & Certificates","Scholarships & Hostels","Books & Study Materials"]},
-      {id:6,t:"Jobs & Recruitment",g:"linear-gradient(135deg,#a855f7,#7c3aed)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>`,s:["Govt & Private Jobs","Full-Time, Part-Time & Remote","Daily Wage & Construction Labor","Domestic Help, Cleaners & Guards","Drivers, Cooks & Caregivers","Freelancers & Professionals","Resume Building & Interview Prep","Internships & Career Counselling"]},
-      {id:7,t:"Home Services & Repair",g:"linear-gradient(135deg,#10b981,#059669)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>`,s:["Home, Office & Water Tank Cleaning","Pest & Rodent Control","Fridge, AC, TV & Washing Machine Repair","Mobile, PC & Printer Repair","Gas Stove, Geyser & Pump Repair","Door, Lock, Window & Furniture Repair","Gardening & Landscaping","Laundry & Ironing","Cooking & Home Assistance"]},
-      {id:8,t:"Buy, Sell & Marketplace",g:"linear-gradient(135deg,#facc15,#ca8a04)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/></svg>`,s:["New & Used Goods","Retail, Wholesale & Global Trade","Clothing, Footwear, Jewellery","Mobile, Electronics & Computers","Furniture & Kitchenware","Agri Goods, Food & Beverages","Vehicles, Machinery & Parts","Books, Toys, Sports & Art","Auctions & Bids","Rentals, Leasing & Returns"]},
-      {id:9,t:"Banking, Finance & Insurance",g:"linear-gradient(135deg,#16a34a,#065f46)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`,s:["Bank Accounts & Digital Wallets","Money Transfer & Bill Pay","International Remittance & FX","Loan Application & EMI","Life, Health, Auto & Property Insurance","Claims & Renewals","Accounting, Audit & Tax","Business Invoices & Payments"]},
-      {id:10,t:"Legal & Professional",g:"linear-gradient(135deg,#64748b,#334155)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 7h14M8 21h8"/></svg>`,s:["Advocate / Lawyer Appointment","Deeds, Contracts & Notary","Business Registration & Incorporation","Trademark, Patent & Copyright","Translation & Interpretation","Land & Inheritance Legal Help","Court Cases & Schedules","Business, Tax & HR Advisory"]},
-      {id:11,t:"Travel, Hotels & Tourism",g:"linear-gradient(135deg,#06b6d4,#0369a1)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21 4 19.5 2.5S16 1 14.5 2.5L11 6 2.8 4.2 1 6l7 4-3 3-3-.5L1 14l4 2 2 4 1.5-1-.5-3 3-3 4 7z"/></svg>`,s:["Hotels, Resorts, Hostels & Homestays","Flight, Train, Bus & Cruise Booking","Tour Packages & Guides","Attractions & Park Tickets","Visa Help & Travel Insurance","Car Rental & Airport Transfer","Camping & Luggage Storage"]},
-      {id:12,t:"Food & Restaurants",g:"linear-gradient(135deg,#f97316,#dc2626)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>`,s:["Restaurant Table Booking","Food, Grocery & Drinks Delivery","Homemade Food & Tiffin","Catering, Chefs & Bakery","Cakes, Sweets & Events","Wholesale Food Markets"]},
-      {id:13,t:"Agriculture & Livestock",g:"linear-gradient(135deg,#22c55e,#15803d)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/></svg>`,s:["Seeds, Fertilizers & Farm Tools","Tractor & Harvester Rental","Farm Labor & Consultancy","Soil & Water Testing","Irrigation & Nurseries","Dairy, Poultry & Fish Farming","Veterinary & Animal Feed"]},
-      {id:14,t:"Digital, IT & AI",g:"linear-gradient(135deg,#6366f1,#4338ca)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,s:["Websites & Mobile Apps","Software, E-commerce & Databases","AI Chatbots, Automation & Analytics","Domains, Hosting & Cloud","Cybersecurity & Audits","Networks, Servers & IT Support","Graphic Design, UI/UX & 3D","Video Editing, Animation & Voiceover","SEO, Digital Marketing & Ads","Data Entry & Virtual Assistants"]},
-      {id:15,t:"Social Media & Content",g:"linear-gradient(135deg,#e11d48,#9333ea)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><polygon points="10,8 16,12 10,16" fill="currentColor"/></svg>`,s:["Profiles, Follow & Groups","Posts, Photos, Videos & Shorts","Live Streaming & Communities","Chat, Groups & File Sharing","Audio/Video Calls & Conferencing","Email, Alerts & Translation","News, Blogs & Podcasts"]},
-      {id:16,t:"Weddings, Events & Media",g:"linear-gradient(135deg,#d946ef,#a21caf)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,s:["Wedding & Venue Booking","Event Planners & Decoration","Makeup Artists & Bridal Wear","Photography, Video & Live Broadcast","DJ, Sound, Lighting & Stage","Flowers, Gifts & Invitations","Cinema & Concert Tickets"]},
-      {id:17,t:"Beauty & Personal Care",g:"linear-gradient(135deg,#ec4899,#be185d)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/></svg>`,s:["Salon & Beauty Parlour","Makeup, Skincare & Spa","Nail & Hair Care","Gym, Yoga & Personal Trainer","Tailoring & Fashion Design"]},
-      {id:18,t:"Industry & Wholesale",g:"linear-gradient(135deg,#52525b,#27272a)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20V8l-6 4V8l-6 4V4H2z"/></svg>`,s:["Factory Machinery & Raw Materials","Manufacturing & Packaging","Machine Repair & Maintenance","Warehousing & Cold Storage","Import, Export & Customs"]},
-      {id:19,t:"Energy, Water & Utilities",g:"linear-gradient(135deg,#eab308,#ca8a04)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,s:["Electricity, Gas, Water & Internet","Bill Payment & Meters","Broadband & Mobile Recharge","Solar Power & Battery Setup","Waste Collection & Complaints"]},
-      {id:20,t:"Security & Emergency",g:"linear-gradient(135deg,#1d4ed8,#1e3a8a)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,s:["Emergency Helplines","Fire & Disaster Response","Security Guards & Advisory","CCTV, Alarms & Smoke Detectors","Rescue & Lost Item Help"]},
-      {id:21,t:"Pets & Veterinary",g:"linear-gradient(135deg,#f59e0b,#b45309)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="14" r="4"/><circle cx="7" cy="9" r="1.5"/><circle cx="12" cy="7" r="1.5"/><circle cx="17" cy="9" r="1.5"/></svg>`,s:["Vet Care & Vaccinations","Pet Food & Supplies","Grooming, Training & Boarding","Adoption & Shelters"]},
-      {id:22,t:"Sports & Hobbies",g:"linear-gradient(135deg,#f43f5e,#be123c)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18"/></svg>`,s:["Ground, Court & Stadium Booking","Coaches, Trainers & Referees","Sports Equipment","Swimming, Cycling & Hiking","Gaming & Esports"]},
-      {id:23,t:"Business & Enterprise",g:"linear-gradient(135deg,#0284c7,#0f172a)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>`,s:["Business Registration & Licenses","Planning & Branding","Franchises & Investors","Advertising & Sales","CRM, ERP & Inventory"]},
-      {id:24,t:"Environment & Recycling",g:"linear-gradient(135deg,#16a34a,#047857)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>`,s:["Waste Collection & Recycling","Scrap & Used Machinery","Tree Plantation & Forestry","Water & Air Purification"]},
-      {id:25,t:"Social & Humanitarian",g:"linear-gradient(135deg,#7c3aed,#5b21b6)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>`,s:["Volunteers & Charities","Blood Donor Finder","Elderly & Disability Support","Childcare & Daycare"]},
-      {id:26,t:"Bookings & Rentals",g:"linear-gradient(135deg,#0d9488,#115e59)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,s:["Homes, Offices & Warehouses","Cars, Bikes & Boats","Construction & Farm Machinery","Cameras, Drones & Electronics","Meeting Rooms & Studios"]},
-      {id:27,t:"Platform Services",g:"linear-gradient(135deg,#2563eb,#7c3aed)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>`,s:["Search, Categories & Maps","Profiles & Ratings","Booking & Quotations","Payments & Refunds","Language & Auto-Translate","Admin & Security"]}
+      {id:1,t:"Government & Civic Services",g:"linear-gradient(135deg,#475569,#1e293b)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M4 18h16M6 18V9m4 9V9m4 9V9m4 9V9M2 9l10-6 10 6z"/></svg>`,s:["Birth, Death & Marriage Registration","Passport, Visa & Citizenship","Voter ID Registration & Correction","National ID & Address Change","Driving License & Vehicle Reg.","Income, Property & Business Tax","Govt Pension, Welfare & Scholarship","Govt Jobs, Exams & Results","Trade License & Building Permits","Public Grievance & RTI","Govt Tenders & Auctions","Embassy Appointments"]},
+      {id:2,t:"Land, Building & Construction",g:"linear-gradient(135deg,#f59e0b,#ea580c)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20M4 20V8l8-5 8 5v12M9 20v-6h6v6"/></svg>`,s:["Land, Flat & House Buy/Sell","House, Office & Shop Rent","Land Survey & Deed Check","Architect, Engineer & Contractor","Soil Testing & Foundation","Steel, Cement, Bricks & Sand","Mason, Carpenter, Tile & Marble","Electrician, Voltage & Wiring","Plumber & Welder","Roofing & Waterproofing","Painting, Polish & Ceiling","Interior Design & Kitchen","Lift & Fire Safety","Solar & Rainwater Harvesting","Building Inspection & Renovation"]},
+      {id:3,t:"Hospital & Heart / Health",g:"linear-gradient(135deg,#fb7185,#e11d48)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>`,s:["Heart Specialist (Cardiologist)","General Physician","Multispeciality Hospital","Blood Test, X-Ray, MRI & CT","Dental, Eye, ENT & Skin","Maternity, Child & Elderly Care","Nursing & Home Care","Physiotherapy & Nutrition","Mental Health & Counselling","Ambulance & Emergency","Medicine Delivery","Health Insurance"]},
+      {id:4,t:"Rides, Vehicles & Transport",g:"linear-gradient(135deg,#38bdf8,#0284c7)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 14l2-5h10l2 5M3 14h18v4H3z"/><circle cx="7" cy="14" r="1"/><circle cx="17" cy="14" r="1"/></svg>`,s:["Bike Taxi, Auto & Cab Booking","Car, Bike & Truck Rental","Bus, Train & Flight Tickets","Courier & Parcel Delivery","Home & Office Relocation","Car Repair & Diagnostics","Tyres, Battery & Brakes","Car Wash & Detailing","Towing & Roadside Help","EV Charging & Inspection"]},
+      {id:5,t:"Education & Public Schools",g:"linear-gradient(135deg,#4f46e5,#3730a3)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,s:["Public / Govt School Admission","School, College & University","Home Tutor & Online Teacher","Coaching & Computer Training","Language & Spoken English","Driving & Vocational Training","Online Courses & Certificates","Scholarships & Hostels"]},
+      {id:6,t:"Jobs & Recruitment",g:"linear-gradient(135deg,#a855f7,#7c3aed)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>`,s:["Govt & Private Jobs","Full-Time, Part-Time & Remote","Daily Wage & Construction Labor","Domestic Help & Guards","Drivers, Cooks & Caregivers","Freelancers & IT Jobs","Resume & Interview Prep"]},
+      {id:7,t:"Home Services & Repair",g:"linear-gradient(135deg,#10b981,#059669)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>`,s:["Voltage & High-Load Electrician","Plumber & Pipe Leak","Fridge, AC & Washing Machine","TV, Mobile & PC Repair","Gas Stove, Geyser & Pump","Home & Water Tank Cleaning","Pest Control","Laundry & Ironing"]},
+      {id:8,t:"Buy, Sell & Marketplace",g:"linear-gradient(135deg,#facc15,#ca8a04)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/></svg>`,s:["New & Used Goods","Retail & Wholesale Trade","Mobile, Electronics & PC","Furniture & Kitchenware","Vehicles, Tools & Machinery","Auctions & Bids"]},
+      {id:9,t:"Banking, Finance & Insurance",g:"linear-gradient(135deg,#16a34a,#065f46)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`,s:["Bank Accounts & Wallets","Money Transfer & Bills","Home, Personal & Business Loans","Health, Life & Auto Insurance","Accounting, Audit & Tax"]},
+      {id:10,t:"Legal & Advocates",g:"linear-gradient(135deg,#64748b,#334155)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 7h14M8 21h8"/></svg>`,s:["Advocate / Lawyer Booking","Deeds, Contracts & Notary","Company Registration","Trademark & Patent","Land & Inheritance Law"]},
+      {id:11,t:"Travel, Hotels & Tourism",g:"linear-gradient(135deg,#06b6d4,#0369a1)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21 4 19.5 2.5S16 1 14.5 2.5L11 6 2.8 4.2 1 6l7 4-3 3-3-.5L1 14l4 2 2 4 1.5-1-.5-3 3-3 4 7z"/></svg>`,s:["Hotels, Resorts & Homestays","Flight, Train & Bus Booking","Tour Packages & Guides","Visa & Travel Insurance"]},
+      {id:12,t:"Food & Restaurants",g:"linear-gradient(135deg,#f97316,#dc2626)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>`,s:["Restaurant Table Booking","Food & Grocery Delivery","Homemade Tiffin","Catering & Bakery"]},
+      {id:13,t:"Agriculture & Livestock",g:"linear-gradient(135deg,#22c55e,#15803d)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/></svg>`,s:["Seeds & Fertilizers","Tractor & Harvester Rental","Dairy, Poultry & Fish Farm","Veterinary & Feed"]},
+      {id:14,t:"Digital, IT & AI",g:"linear-gradient(135deg,#6366f1,#4338ca)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,s:["Websites & Mobile Apps","AI Chatbots & Automation","Video Editing & Animation","Graphic Design & UI/UX","SEO & Digital Marketing"]},
+      {id:15,t:"Social Media & Content",g:"linear-gradient(135deg,#e11d48,#9333ea)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><polygon points="10,8 16,12 10,16" fill="currentColor"/></svg>`,s:["Profiles & Followers","Posts, Reels & Shorts","Live Streaming","Chat & Calls"]},
+      {id:16,t:"Weddings & Events",g:"linear-gradient(135deg,#d946ef,#a21caf)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,s:["Wedding Planner","Decoration & Tent","Photography & Drone","DJ & Catering"]},
+      {id:17,t:"Beauty & Personal Care",g:"linear-gradient(135deg,#ec4899,#be185d)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/></svg>`,s:["Salon & Parlour","Bridal Makeup & Spa","Gym & Yoga","Tailoring"]},
+      {id:18,t:"Industry & Wholesale",g:"linear-gradient(135deg,#52525b,#27272a)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20V8l-6 4V8l-6 4V4H2z"/></svg>`,s:["Factory Machinery","Manufacturing","Warehousing","Import & Export"]},
+      {id:19,t:"Energy, Water & Utilities",g:"linear-gradient(135deg,#eab308,#ca8a04)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,s:["High-Voltage & Grid Work","Solar & Battery","Bill Pay & Meters","Water Supply"]},
+      {id:20,t:"Security & Emergency",g:"linear-gradient(135deg,#1d4ed8,#1e3a8a)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,s:["Emergency Helpline","Security Guards","CCTV & Alarms","Fire Safety"]},
+      {id:21,t:"Pets & Veterinary",g:"linear-gradient(135deg,#f59e0b,#b45309)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="14" r="4"/><circle cx="7" cy="9" r="1.5"/><circle cx="12" cy="7" r="1.5"/><circle cx="17" cy="9" r="1.5"/></svg>`,s:["Vet Doctor","Pet Food","Grooming & Boarding"]},
+      {id:22,t:"Sports & Hobbies",g:"linear-gradient(135deg,#f43f5e,#be123c)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg>`,s:["Ground Booking","Coaches","Sports Gear","Gaming"]},
+      {id:23,t:"Business & Enterprise",g:"linear-gradient(135deg,#0284c7,#0f172a)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>`,s:["Business Registration","Branding & Ads","CRM & ERP"]},
+      {id:24,t:"Environment & Recycling",g:"linear-gradient(135deg,#16a34a,#047857)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/></svg>`,s:["Waste Recycling","Scrap Dealers","Tree Plantation"]},
+      {id:25,t:"Social & Humanitarian",g:"linear-gradient(135deg,#7c3aed,#5b21b6)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>`,s:["Blood Donor","NGO & Charity","Elderly Support"]},
+      {id:26,t:"Bookings & Rentals",g:"linear-gradient(135deg,#0d9488,#115e59)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,s:["Property Rentals","Car & Bike Rental","Machinery Rental","Camera & Drone"]},
+      {id:27,t:"Platform Services",g:"linear-gradient(135deg,#2563eb,#7c3aed)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg>`,s:["Search & Maps","OTP Verification","Payments & Escrow","Admin & Security"]}
     ];
 
     const roleSkillsMap = {
       "Customer / User": ["Quick Booking","Shopping","Location Search"],
-      "Service Provider / Worker": ["Mason","Construction Labor","Electrician","Plumber","Fridge & AC Repair"],
-      "Digital Freelancer & Creator": ["Video Editing","Graphic Design","Web Development","Digital Marketing"],
-      "Professional / Expert": ["Advocate / Lawyer","Doctor","Civil Engineer","Teacher / Tutor"],
-      "Business Owner / Company": ["Contractor","Real Estate","Wholesaler","Retailer"],
-      "Driver / Delivery Partner": ["Auto / Toto Driver","Cab Driver","Truck Driver","Delivery"]
+      "Service Provider / Worker": ["Mason","Voltage / Electrician","Plumber","Fridge & AC Repair"],
+      "Digital Freelancer & Creator": ["Video Editing","Graphic Design","Web Dev","Digital Marketing"],
+      "Professional / Expert": ["Heart Specialist","Advocate","Civil Engineer","Teacher"],
+      "Business Owner / Company": ["Contractor","Real Estate","Wholesaler"],
+      "Driver / Delivery Partner": ["Auto / Toto","Cab Driver","Parcel Delivery"]
     };
 
-    const I18N = {
-      en: { hello:"Hello", home:"Home", chat:"Chat", wallet:"Wallet", profile:"Profile", mapTitle:"Map & Nearby", mapSub:"Workers & Services", feedTitle:"Social Feed", feedSub:"Posts & Followers", reelsTitle:"Reels & Videos", reelsSub:"Shorts, Long & Live", mktTitle:"Buy & Sell", mktSub:"Shop & Rentals", walletTitle:"Wallet & Pay", earnTitle:"Earn & Ads", earnSub:"Monetization", ordersTitle:"Orders Panel", ordersSub:"Booking Tracking", settingsTitle:"Settings & Lang", settingsSub:"Privacy & PIN", allCats:"All Global Service Categories", backHome:"← Back to Home", selectSub:"Select any sub-category below to schedule a booking or request a quote.", bookPanel:"Booking & Order Panel", confirmBook:"Confirm Booking", myGps:"Use My GPS", addPin:"+ Add My Service", newPost:"Create Post", publish:"Publish Post", send:"Send", save:"Save Profile", langTitle:"Global Language" },
-      bn: { hello:"হ্যালো", home:"হোম", chat:"চ্যাট", wallet:"ওয়ালেট", profile:"প্রোফাইল", mapTitle:"ম্যাপ ও নিয়ারবাই", mapSub:"লেবার ও সার্ভিস", feedTitle:"সোশ্যাল ফিড", feedSub:"পোস্ট ও ফলোয়ার", reelsTitle:"রিলস ও ভিডিও", reelsSub:"শর্টস ও লাইভ", mktTitle:"কেনাবেচা", mktSub:"বাই সেল ও ভাড়া", walletTitle:"ওয়ালেট ও পেমেন্ট", earnTitle:"আয় ও অ্যাড", earnSub:"মনিটাইজেশন", ordersTitle:"অর্ডার প্যানেল", ordersSub:"বুকিং ট্র্যাকিং", settingsTitle:"সেটিংস ও ভাষা", settingsSub:"প্রাইভেসি ও পিন", allCats:"সব গ্লোবাল সার্ভিস ক্যাটাগরি", backHome:"← হোমে ফিরুন", selectSub:"যেকোনো সাব-ক্যাটাগরি নির্বাচন করে বুকিং করুন।", bookPanel:"বুকিং ও অর্ডার প্যানেল", confirmBook:"বুকিং নিশ্চিত করুন", myGps:"আমার GPS লোকেশন", addPin:"+ নিজের সার্ভিস দিন", newPost:"নতুন পোস্ট", publish:"পোস্ট করুন", send:"পাঠান", save:"সেভ করুন", langTitle:"গ্লোবাল ভাষা" },
-      hi: { hello:"नमस्ते", home:"होम", chat:"चैट", wallet:"वॉलेट", profile:"प्रोफ़ाइल", mapTitle:"मैप और पास", mapSub:"वर्कर व सेवाएँ", feedTitle:"सोशल फ़ीड", feedSub:"पोस्ट व फ़ॉलोअर", reelsTitle:"रील्स व वीडियो", reelsSub:"शॉर्ट्स व लाइव", mktTitle:"खरीद-बिक्री", mktSub:"शॉप व किराया", walletTitle:"वॉलेट व पे", earnTitle:"कमाई व विज्ञापन", earnSub:"मोनेटाइज़ेशन", ordersTitle:"ऑर्डर पैनल", ordersSub:"बुकिंग ट्रैकिंग", settingsTitle:"सेटिंग्स व भाषा", settingsSub:"प्राइवेसी व पिन", allCats:"सभी वैश्विक सेवा श्रेणियाँ", backHome:"← होम पर वापस", selectSub:"बुकिंग के लिए सब-कैटेगरी चुनें।", bookPanel:"बुकिंग व ऑर्डर पैनल", confirmBook:"बुकिंग पक्की करें", myGps:"मेरा GPS", addPin:"+ मेरी सर्विस जोड़ें", newPost:"नई पोस्ट", publish:"पोस्ट करें", send:"भेजें", save:"सेव करें", langTitle:"वैश्विक भाषा" },
-      te: { hello:"నమస్కారం", home:"హోమ్", chat:"చాట్", wallet:"వాలెట్", profile:"ప్రొఫైల్", mapTitle:"మ్యాప్ & సమీపం", mapSub:"వర్కర్లు & సేవలు", feedTitle:"సోషల్ ఫీడ్", feedSub:"పోస్టులు", reelsTitle:"రీల్స్ & వీడియోలు", reelsSub:"షార్ట్స్ & లైవ్", mktTitle:"కొనుగోలు & అమ్మకం", mktSub:"షాప్ & అద్దె", walletTitle:"వాలెట్ & పే", earnTitle:"ఆదాయం & యాడ్స్", earnSub:"మానిటైజేషన్", ordersTitle:"ఆర్డర్ ప్యానెల్", ordersSub:"బుకింగ్ ట్రాకింగ్", settingsTitle:"సెట్టింగ్స్ & భాష", settingsSub:"ప్రైవసీ & పిన్", allCats:"అన్ని సర్వీస్ వర్గాలు", backHome:"← హోమ్‌కి వెళ్లండి", selectSub:"బుకింగ్ కోసం సబ్-కేటగిరీ ఎంచుకోండి.", bookPanel:"బుకింగ్ ప్యానెల్", confirmBook:"బుక్ చేయండి", myGps:"నా GPS", addPin:"+ నా సర్వీస్", newPost:"కొత్త పోస్ట్", publish:"పోస్ట్ చేయండి", send:"పంపండి", save:"సేవ్", langTitle:"భాష" },
-      ta: { hello:"வணக்கம்", home:"முகப்பு", chat:"அரட்டை", wallet:"வாலட்", profile:"சுயவிவரம்", mapTitle:"வரைபடம்", mapSub:"தொழிலாளர்கள்", feedTitle:"சமூக ஊட்டம்", feedSub:"பதிவுகள்", reelsTitle:"ரீல்ஸ்", reelsSub:"வீடியோ & லைவ்", mktTitle:"வாங்க விற்க", mktSub:"வாடகை", walletTitle:"வாலட்", earnTitle:"வருமானம்", earnSub:"விளம்பரம்", ordersTitle:"ஆர்டர் பேனல்", ordersSub:"கண்காணிப்பு", settingsTitle:"அமைப்புகள்", settingsSub:"மொழி & பின்", allCats:"அனைத்து சேவை வகைகள்", backHome:"← முகப்பு", selectSub:"துணை வகையைத் தேர்ந்தெடுக்கவும்.", bookPanel:"முன்பதிவு", confirmBook:"உறுதி செய்", myGps:"GPS", addPin:"+ சேவை சேர்", newPost:"புதிய பதிவு", publish:"வெளியிடு", send:"அனுப்பு", save:"சேமி", langTitle:"மொழி" },
-      ar: { hello:"مرحباً", home:"الرئيسية", chat:"الدردشة", wallet:"المحفظة", profile:"الملف", mapTitle:"الخريطة والقريب", mapSub:"عمال وخدمات", feedTitle:"المنشورات", feedSub:"متابعون", reelsTitle:"ريلز وفيديو", reelsSub:"بث مباشر", mktTitle:"بيع وشراء", mktSub:"متجر وإيجار", walletTitle:"المحفظة والدفع", earnTitle:"الأرباح", earnSub:"إعلانات", ordersTitle:"لوحة الطلبات", ordersSub:"تتبع الحجز", settingsTitle:"الإعدادات واللغة", settingsSub:"الخصوصية", allCats:"جميع فئات الخدمات العالمية", backHome:"← الرئيسية", selectSub:"اختر فئة فرعية للحجز.", bookPanel:"لوحة الحجز", confirmBook:"تأكيد الحجز", myGps:"موقعي", addPin:"+ أضف خدمتي", newPost:"منشور جديد", publish:"نشر", send:"إرسال", save:"حفظ", langTitle:"اللغة العالمية" },
-      ur: { hello:"سلام", home:"ہوم", chat:"چیٹ", wallet:"والٹ", profile:"پروفائل", mapTitle:"نقشہ اور قریب", mapSub:"ورکرز و خدمات", feedTitle:"سوشل فیڈ", feedSub:"پوسٹس", reelsTitle:"ریلز اور ویڈیو", reelsSub:"لائیو", mktTitle:"خرید و فروخت", mktSub:"کرایہ", walletTitle:"والٹ اور ادائیگی", earnTitle:"کمائی", earnSub:"اشتہارات", ordersTitle:"آرڈر پینل", ordersSub:"ٹریکنگ", settingsTitle:"ترتیبات و زبان", settingsSub:"رازداری", allCats:"تمام عالمی خدمات", backHome:"← ہوم", selectSub:"بکنگ کے لیے ذیلی زمرہ منتخب کریں۔", bookPanel:"بکنگ پینل", confirmBook:"بکنگ کنفرم کریں", myGps:"میرا GPS", addPin:"+ سروس شامل کریں", newPost:"نئی پوسٹ", publish:"شائع کریں", send:"بھیجیں", save:"محفوظ کریں", langTitle:"عالمی زبان" }
-    };
+    let stories = JSON.parse(localStorage.getItem('ogm_stories') || '[{"n":"OmniGrid","t":"Welcome to OmniGrid Global Pro! Voice Search & OTP live."},{"n":"Ad Spot","t":"Promote your business here! Tap Earn & Ads.", "ad":true},{"n":"Workers","t":"5 Masons & Electricians available near Hafeezpet."}]');
+    let orders = JSON.parse(localStorage.getItem('ogm_ord') || '[]');
+    let posts = JSON.parse(localStorage.getItem('ogm_posts') || '[{"name":"Md. Rahman","skill":"Mason / Slab Casting","text":"Accepting 3-floor residential building bookings in Hafeezpet."}]');
+    let videos = JSON.parse(localStorage.getItem('ogm_vids') || '[{"t":"Complete House Construction Guide","u":""}]');
+    let market = JSON.parse(localStorage.getItem('ogm_mkt') || '[{"t":"Used Laptop Core i5","p":"18500"},{"t":"JCB Daily Rental","p":"4500"}]');
+    let notifs = JSON.parse(localStorage.getItem('ogm_notifs') || '["OmniGrid Global Pro is ready!"]');
+    let follows = JSON.parse(localStorage.getItem('ogm_fol') || '[]');
+    let bal = parseFloat(localStorage.getItem('ogm_bal') || '50000');
+    let txns = JSON.parse(localStorage.getItem('ogm_tx') || '[]');
+    let generatedOTP = null, isVerified = localStorage.getItem('ogm_ver') === 'true';
 
-    let curLang = localStorage.getItem('ogg_lang') || 'en';
-    let orders = JSON.parse(localStorage.getItem('ogg_ord') || '[]');
-    let posts = JSON.parse(localStorage.getItem('ogg_posts') || '[{"name":"Md. Rahman","skill":"Mason / Slab Casting","text":"Accepting 3-floor residential building bookings in Hafeezpet."}]');
-    let videos = JSON.parse(localStorage.getItem('ogg_vids') || '[{"t":"Complete House Construction Guide","u":""}]');
-    let market = JSON.parse(localStorage.getItem('ogg_mkt') || '[{"t":"Used Laptop Core i5","p":"18500"},{"t":"JCB Daily Rental","p":"4500"}]');
-    let notifs = JSON.parse(localStorage.getItem('ogg_notifs') || '["OmniGrid Global Pro is ready!"]');
-    let bal = parseFloat(localStorage.getItem('ogg_bal') || '50000');
-    let txns = JSON.parse(localStorage.getItem('ogg_tx') || '[]');
-    let selectedSkills = [];
+    function showToast(msg){
+      const t = document.getElementById('toast');
+      t.innerText = msg; t.classList.add('show');
+      setTimeout(()=>t.classList.remove('show'), 2800);
+    }
 
     function go(name, btn){
       document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
@@ -527,42 +672,101 @@
     const openM=id=>document.getElementById(id).classList.add('open');
     const closeM=id=>document.getElementById(id).classList.remove('open');
 
-    function setLang(l){
-      curLang = l; localStorage.setItem('ogg_lang', l);
-      document.documentElement.lang = l;
-      document.body.dir = (l==='ar'||l==='ur') ? 'rtl' : 'ltr';
-      document.getElementById('hdrLangBtn').innerText = l.toUpperCase();
-      document.getElementById('chatLangPill').innerText = l.toUpperCase();
-      const d = I18N[l] || I18N.en;
-      const un = localStorage.getItem('ogg_name') || 'Banarul';
-      document.getElementById('helloTxt').innerText = `${d.hello}, ${un.split(' ')[0]}!`;
-      document.querySelectorAll('[data-i18n]').forEach(el => { const k=el.getAttribute('data-i18n'); if(d[k]) el.innerText=d[k]; });
-      renderCats();
+    // Voice Search Engine (Web Speech API)
+    function startVoiceSearch(targetInputId){
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if(!SR){ showToast('Voice search not supported on this browser.'); return; }
+      const rec = new SR();
+      rec.lang = 'en-IN';
+      rec.interimResults = false;
+      const btn = document.getElementById('micBtn');
+      if(btn) btn.classList.add('listening');
+      showToast('Listening... speak now');
+      rec.onresult = (e) => {
+        const text = e.results[0][0].transcript;
+        document.getElementById(targetInputId).value = text;
+        if(targetInputId === 'homeVoiceInput') smartGo(text);
+        else if(targetInputId === 'aiInp') runAI();
+      };
+      rec.onerror = () => showToast('Could not hear clearly. Try again.');
+      rec.onend = () => { if(btn) btn.classList.remove('listening'); };
+      rec.start();
     }
 
-    function autoTranslate(txt){
-      if(!document.getElementById('optAutoT')?.checked) return txt;
-      const dict = {
-        bn: { 'hello':'হ্যালো','price':'দাম','lawyer':'উকিল','doctor':'ডাক্তার','వకీల్':'উকিল','عامل':'শ্রমিক','مرحبا':'হ্যালো','வக்கீல்':'উকিল' },
-        en: { 'مرحبا':'Hello','عامل':'Worker','వకీల్':'Lawyer','வக்கீல்':'Lawyer','উকিল':'Lawyer','হ্যালো':'Hello' }
-      };
-      let out = txt;
-      if(dict[curLang]) Object.keys(dict[curLang]).forEach(k => { out = out.replace(new RegExp(k,'gi'), dict[curLang][k]); });
-      return out;
+    function smartGo(raw){
+      const q = (raw || '').toLowerCase().trim();
+      if(!q) return;
+      if(q.includes('heart')||q.includes('cardio')||q.includes('doctor')||q.includes('hospital')||q.includes('ডাক্তার')) return openCat(3);
+      if(q.includes('voltage')||q.includes('electric')||q.includes('ac')||q.includes('fridge')||q.includes('ফ্রিজ')) return openCat(7);
+      if(q.includes('mason')||q.includes('build')||q.includes('house')||q.includes('labor')||q.includes('রাজমিস্ত্রি')) return openCat(2);
+      if(q.includes('school')||q.includes('college')||q.includes('স্কুল')) return openCat(5);
+      if(q.includes('lawyer')||q.includes('advocate')||q.includes('উকিল')) return openCat(10);
+      if(q.includes('car')||q.includes('cab')||q.includes('auto')||q.includes('bike')) return openCat(4);
+      if(q.includes('map')||q.includes('near')) return go('map');
+      if(q.includes('chat')||q.includes('message')) return go('chat');
+      if(q.includes('wallet')||q.includes('pay')) return go('wallet');
+      if(q.includes('buy')||q.includes('sell')||q.includes('market')) return go('market');
+      document.getElementById('catSearch').value = q;
+      renderCats();
+      showToast('Filtered categories for: ' + q);
+    }
+
+    // Stories
+    function renderStories(){
+      document.getElementById('storiesBar').innerHTML =
+        `<div class="story-item" onclick="openM('addStoryModal')"><div class="story-ring add"><div class="story-in" style="color:var(--cyan);">+</div></div><div class="story-lbl">My Status</div></div>` +
+        stories.map((s,i)=>`<div class="story-item" onclick="viewStory(${i})"><div class="story-ring ${s.ad?'ad':''}"><div class="story-in">${s.ad?'AD':s.n[0]}</div></div><div class="story-lbl">${s.n}</div></div>`).join('');
+    }
+    function postStory(){
+      const t=document.getElementById('storyTextInp').value.trim(); if(!t) return;
+      stories.unshift({n:'You',t}); localStorage.setItem('ogm_stories',JSON.stringify(stories));
+      document.getElementById('storyTextInp').value=''; closeM('addStoryModal'); renderStories(); showToast('Status posted!');
+    }
+    function viewStory(i){
+      document.getElementById('vStoryName').innerText=stories[i].n;
+      document.getElementById('vStoryText').innerText=stories[i].t;
+      openM('viewStoryModal');
+    }
+
+    // Mobile OTP Verification (Demo)
+    function sendOTP(){
+      const ph = document.getElementById('uPhone').value.trim();
+      if(!ph || ph.length < 8) return showToast('Enter a valid mobile number');
+      generatedOTP = String(Math.floor(1000 + Math.random()*9000));
+      document.getElementById('otpBox').style.display = 'flex';
+      addNotif('OTP Sent to ' + ph + ': ' + generatedOTP);
+      showToast('Demo OTP: ' + generatedOTP + ' (also in Notifications)');
+    }
+    function verifyOTP(){
+      const inp = document.getElementById('uOtpInput').value.trim();
+      if(inp && inp === generatedOTP){
+        isVerified = true; localStorage.setItem('ogm_ver','true');
+        document.getElementById('otpBox').style.display = 'none';
+        renderProfileBadge(); showToast('Mobile number verified!');
+      } else showToast('Wrong OTP. Try again.');
+    }
+    function renderProfileBadge(){
+      document.getElementById('verBadge').innerHTML = isVerified ? '<span class="verified-badge">✓ VERIFIED</span>' : '';
+      document.getElementById('followStat').innerText = `Followers: ${128 + follows.length} • Following: ${follows.length}`;
+    }
+    function toggleFollow(name){
+      follows.includes(name) ? follows = follows.filter(x=>x!==name) : follows.push(name);
+      localStorage.setItem('ogm_fol', JSON.stringify(follows));
+      renderProfileBadge();
+      showToast(follows.includes(name) ? 'Following ' + name : 'Unfollowed ' + name);
     }
 
     function addNotif(m){
-      notifs.unshift(m); localStorage.setItem('ogg_notifs', JSON.stringify(notifs));
-      document.getElementById('notifBadge').innerText = notifs.length;
-      document.getElementById('notifList').innerHTML = notifs.map(n=>`<div class="panel" style="padding:9px;margin-bottom:6px;">${n}</div>`).join('');
+      notifs.unshift(m); localStorage.setItem('ogm_notifs',JSON.stringify(notifs));
+      document.getElementById('notifBadge').innerText=notifs.length;
+      document.getElementById('notifList').innerHTML=notifs.map(n=>`<div class="panel" style="padding:9px;margin-bottom:6px;">${n}</div>`).join('');
     }
 
     function renderCats(){
       const q=(document.getElementById('catSearch').value||'').toLowerCase();
       const list=cats.filter(c=>!q||c.t.toLowerCase().includes(q)||c.s.join(' ').toLowerCase().includes(q));
-      const unit = curLang==='bn' ? 'টি সাব-ক্যাটাগরি' : 'subcategories';
       document.getElementById('catCount').innerText=list.length;
-      document.getElementById('catGrid').innerHTML=list.map(c=>`<div class="cat-item" onclick="openCat(${c.id})"><div class="circle-3d" style="--g:${c.g}">${c.svg}</div><div class="cat-name">${c.t}</div><div class="cat-meta">${c.s.length} ${unit}</div></div>`).join('');
+      document.getElementById('catGrid').innerHTML=list.map(c=>`<div class="cat-item" onclick="openCat(${c.id})"><div class="circle-3d" style="--g:${c.g}">${c.svg}</div><div class="cat-name">${c.t}</div><div class="cat-meta">${c.s.length} services</div></div>`).join('');
     }
     function openCat(id){
       const c=cats.find(x=>x.id===id); if(!c) return;
@@ -575,70 +779,84 @@
     function saveBooking(){
       const s=document.getElementById('bkSub').value, n=document.getElementById('bkName').value||'Banarul Mia', l=document.getElementById('bkLoc').value;
       orders.unshift({s,n,l,d:new Date().toLocaleDateString()});
-      localStorage.setItem('ogg_ord', JSON.stringify(orders));
-      addNotif(`New Booking: ${s} (${n})`); renderOrders(); alert('Booking confirmed!'); go('orders');
+      localStorage.setItem('ogm_ord',JSON.stringify(orders));
+      addNotif('New Booking: ' + s + ' (' + n + ')'); renderOrders(); showToast('Booking confirmed!'); go('orders');
     }
     function renderOrders(){
-      document.getElementById('ordersList').innerHTML=orders.length?orders.map((o,i)=>`<div class="panel" style="padding:9px;margin-bottom:6px;"><div style="display:flex;justify-content:space-between;"><strong>${o.s}</strong><button onclick="orders.splice(${i},1);localStorage.setItem('ogg_ord',JSON.stringify(orders));renderOrders()" style="background:none;border:none;color:#f87171;cursor:pointer;">Cancel</button></div><div class="muted">${o.n} • ${o.l} • ${o.d}</div></div>`).join(''):'No bookings yet.';
+      document.getElementById('ordersList').innerHTML=orders.length?orders.map((o,i)=>`<div class="panel" style="padding:9px;margin-bottom:6px;"><div style="display:flex;justify-content:space-between;"><strong>${o.s}</strong><button onclick="orders.splice(${i},1);localStorage.setItem('ogm_ord',JSON.stringify(orders));renderOrders()" style="background:none;border:none;color:#f87171;cursor:pointer;">Cancel</button></div><div class="muted">${o.n} • ${o.l} • ${o.d}</div></div>`).join(''):'No bookings yet.';
     }
 
     function renderWorkers(){
-      const list=[{n:'Md. Rahman & Team',r:'Mason / Slab Casting',d:'0.8 km'},{n:'Adv. S. Rao',r:'Advocate / Lawyer (11 AM - 6 PM)',d:'1.5 km'},{n:'Raju Appliance Care',r:'Fridge & Washing Machine',d:'1.2 km'}];
-      document.getElementById('workersList').innerHTML=list.map(w=>`<div class="panel" style="padding:10px;margin-bottom:7px;"><strong>${w.n}</strong> <span class="muted">• ${w.d}</span><div class="muted">${w.r}</div><div class="btn-row" style="margin-top:6px;"><button class="btn btn-sm" style="width:100%;" onclick="orders.unshift({s:'${w.r}',n:'${w.n}',l:'Nearby',d:new Date().toLocaleDateString()});localStorage.setItem('ogg_ord',JSON.stringify(orders));renderOrders();addNotif('Nearby Booking: ${w.n}');alert('Booked!');">Book Now</button><a href="https://wa.me/918509501401" target="_blank" class="btn btn-green btn-sm" style="width:100%;">WhatsApp</a></div></div>`).join('');
+      const list=[{n:'Dr. A. Reddy',r:'Heart Specialist (Cardiologist)',d:'1.1 km'},{n:'Md. Rahman & Team',r:'Mason / Slab Casting',d:'0.8 km'},{n:'Raju High-Voltage Care',r:'Voltage & AC Electrician',d:'1.4 km'}];
+      document.getElementById('workersList').innerHTML=list.map(w=>`<div class="panel" style="padding:10px;margin-bottom:7px;"><strong>${w.n}</strong> <span class="muted">• ${w.d}</span><div class="muted">${w.r}</div><div class="btn-row" style="margin-top:6px;"><button class="btn btn-sm" style="width:100%;" onclick="orders.unshift({s:'${w.r}',n:'${w.n}',l:'Nearby',d:new Date().toLocaleDateString()});localStorage.setItem('ogm_ord',JSON.stringify(orders));renderOrders();showToast('Booked ${w.n}!');">Book Now</button><button class="btn btn-green btn-sm" style="width:100%;" onclick="toggleFollow('${w.n}')">+ Follow</button></div></div>`).join('');
     }
-    function findGPS(){ document.getElementById('gpsMsg').innerText='GPS set to Hafeezpet, Hyderabad'; }
+    function findGPS(){ document.getElementById('gpsMsg').innerText='GPS set to Hafeezpet, Hyderabad'; showToast('GPS location updated!'); }
 
     function createPost(){
-      const sk=document.getElementById('postSkill').value.trim()||'Service', tx=document.getElementById('postText').value.trim();
-      if(!tx) return;
-      posts.unshift({name:localStorage.getItem('ogg_name')||'Banarul',skill:sk,text:tx});
-      localStorage.setItem('ogg_posts',JSON.stringify(posts));
-      document.getElementById('postText').value=''; renderFeed();
+      const sk=document.getElementById('postSkill').value.trim()||'Service', tx=document.getElementById('postText').value.trim(); if(!tx) return;
+      posts.unshift({name:localStorage.getItem('ogm_name')||'Banarul',skill:sk,text:tx}); localStorage.setItem('ogm_posts',JSON.stringify(posts));
+      document.getElementById('postText').value=''; renderFeed(); showToast('Post published!');
     }
     function renderFeed(){
-      document.getElementById('feedList').innerHTML=posts.map(p=>`<div class="panel"><strong>${p.name}</strong> <span class="chip active" style="font-size:10px;padding:2px 8px;">${p.skill}</span><p style="margin:6px 0;font-size:13px;">${p.text}</p><button class="chip" onclick="alert('Following!')">+ Follow</button> <button class="chip" onclick="alert('Rated 5 stars!')">Rate 5★</button></div>`).join('');
+      document.getElementById('feedList').innerHTML=posts.map(p=>`<div class="panel"><strong>${p.name}</strong> <span class="chip active" style="font-size:10px;padding:2px 8px;">${p.skill}</span><p style="margin:6px 0;font-size:13px;">${p.text}</p><button class="chip" onclick="toggleFollow('${p.name}')">+ Follow</button> <button class="chip" onclick="showToast('Rated 5 stars!')">Rate 5★</button></div>`).join('');
     }
 
     function addVideo(){
-      const t=document.getElementById('vidTitle').value.trim(), u=document.getElementById('vidUrl').value.trim();
-      if(!t) return;
-      videos.unshift({t,u}); localStorage.setItem('ogg_vids',JSON.stringify(videos));
-      document.getElementById('vidTitle').value=''; document.getElementById('vidUrl').value=''; renderVideos();
+      const t=document.getElementById('vidTitle').value.trim(), u=document.getElementById('vidUrl').value.trim(); if(!t) return;
+      videos.unshift({t,u}); localStorage.setItem('ogm_vids',JSON.stringify(videos)); document.getElementById('vidTitle').value=''; document.getElementById('vidUrl').value=''; renderVideos(); showToast('Video added!');
     }
-    function renderVideos(){
-      document.getElementById('videosList').innerHTML=videos.map(v=>`<div class="panel" style="padding:9px;margin-bottom:6px;"><strong>${v.t}</strong>${v.u?`<div><a href="${v.u}" target="_blank" style="color:var(--cyan);font-size:12px;">Open Video ↗</a></div>`:''}</div>`).join('');
-    }
+    function renderVideos(){ document.getElementById('videosList').innerHTML=videos.map(v=>`<div class="panel" style="padding:9px;margin-bottom:6px;"><strong>${v.t}</strong>${v.u?`<div><a href="${v.u}" target="_blank" style="color:var(--cyan);font-size:12px;">Open Video ↗</a></div>`:''}</div>`).join(''); }
 
     function addMarketItem(){
-      const t=document.getElementById('mktTitle').value.trim(), p=document.getElementById('mktPrice').value.trim();
-      if(!t||!p) return;
-      market.unshift({t,p}); localStorage.setItem('ogg_mkt',JSON.stringify(market));
-      document.getElementById('mktTitle').value=''; document.getElementById('mktPrice').value=''; renderMarket();
+      const t=document.getElementById('mktTitle').value.trim(), p=document.getElementById('mktPrice').value.trim(); if(!t||!p) return;
+      market.unshift({t,p}); localStorage.setItem('ogm_mkt',JSON.stringify(market)); document.getElementById('mktTitle').value=''; document.getElementById('mktPrice').value=''; renderMarket(); showToast('Listing posted!');
     }
-    function renderMarket(){
-      document.getElementById('marketList').innerHTML=market.map(m=>`<div class="panel"><strong>${m.t}</strong><div style="color:#4ade80;font-weight:800;margin:4px 0;">₹${m.p}</div><button class="chip active" onclick="go('chat')">Chat Seller</button></div>`).join('');
-    }
+    function renderMarket(){ document.getElementById('marketList').innerHTML=market.map(m=>`<div class="panel"><strong>${m.t}</strong><div style="color:#4ade80;font-weight:800;margin:4px 0;">₹${m.p}</div><button class="chip active" onclick="go('chat')">Chat Seller</button></div>`).join(''); }
 
     function renderWallet(){
       document.getElementById('walBal').innerText=bal.toLocaleString('en-IN',{minimumFractionDigits:2});
       document.getElementById('cardBal').innerText=Math.round(bal).toLocaleString('en-IN');
       document.getElementById('txnList').innerHTML=txns.length?txns.map(x=>`<div class="panel" style="padding:8px;margin-bottom:6px;"><strong>${x.to}</strong> — ₹${x.amt}<div class="muted">${x.m}</div></div>`).join(''):'No transactions yet.';
     }
-    function addMoney(){ bal+=10000; localStorage.setItem('ogg_bal',bal); txns.unshift({to:'Wallet Top-up',amt:10000,m:'Demo'}); localStorage.setItem('ogg_tx',JSON.stringify(txns)); renderWallet(); }
-    function sendPay(){ const to=document.getElementById('payTo').value.trim(), amt=parseFloat(document.getElementById('payAmt').value), m=document.getElementById('payMode').value; if(!to||!amt||amt<=0)return; bal-=amt; localStorage.setItem('ogg_bal',bal); txns.unshift({to,amt,m}); localStorage.setItem('ogg_tx',JSON.stringify(txns)); renderWallet(); addNotif(`Payment sent: ₹${amt} → ${to}`); alert('Payment recorded (Demo)'); }
+    function addMoney(){ bal+=10000; localStorage.setItem('ogm_bal',bal); txns.unshift({to:'Wallet Top-up',amt:10000,m:'Demo'}); localStorage.setItem('ogm_tx',JSON.stringify(txns)); renderWallet(); showToast('₹10,000 added (Demo)'); }
+    function sendPay(){ const to=document.getElementById('payTo').value.trim(), amt=parseFloat(document.getElementById('payAmt').value), m=document.getElementById('payMode').value; if(!to||!amt||amt<=0)return; bal-=amt; localStorage.setItem('ogm_bal',bal); txns.unshift({to,amt,m}); localStorage.setItem('ogm_tx',JSON.stringify(txns)); renderWallet(); showToast('Payment sent (Demo)'); }
 
     function renderSkillPicker(){
       const r=document.getElementById('uMainRole').value;
-      document.getElementById('skillPicker').innerHTML=(roleSkillsMap[r]||[]).map(s=>`<button type="button" class="chip ${selectedSkills.includes(s)?'active':''}" onclick="this.classList.toggle('active')">${s}</button>`).join('');
+      document.getElementById('skillPicker').innerHTML=(roleSkillsMap[r]||[]).map(s=>`<button type="button" class="chip" onclick="this.classList.toggle('active')">${s}</button>`).join('');
     }
-    function saveProfile(){ const n=document.getElementById('uName').value.trim()||'Banarul'; localStorage.setItem('ogg_name',n); setLang(curLang); addNotif('Profile updated: '+n); alert('Profile saved!'); }
+    function saveProfile(){
+      const n=document.getElementById('uName').value.trim()||'Banarul';
+      localStorage.setItem('ogm_name',n); document.getElementById('helloTxt').innerText='Hello, '+n.split(' ')[0]+'!';
+      showToast('Profile saved!');
+    }
 
-    function sendChat(){ const i=document.getElementById('chatInp'), tx=i.value.trim(); if(!tx)return; const b=document.getElementById('chatBox'); b.innerHTML+=`<div class="msg out">${tx}</div>`; i.value=''; setTimeout(()=>{ b.innerHTML+=`<div class="msg in">${autoTranslate(tx)} • Auto-Reply (Demo)</div>`; b.scrollTop=b.scrollHeight; },350); }
-    function unlockPin(){ if(document.getElementById('pinInp').value.trim()==='5585'){ document.getElementById('pinMsg').innerText='Unlocked'; document.getElementById('adminBox').style.display='block'; } else document.getElementById('pinMsg').innerText='Wrong PIN'; }
-    function runAI(){ const q=document.getElementById('aiInp').value.toLowerCase(); document.getElementById('aiOut').innerText = q.includes('lawyer')||q.includes('উকিল') ? 'See Category 10: Legal & Professional → Advocate / Lawyer Appointment.' : q.includes('school')||q.includes('স্কুল') ? 'See Category 5: Education & Training → Public / Govt School Admission Booking.' : q.includes('doctor')||q.includes('ডাক্তার') ? 'See Category 3: Hospital & Healthcare.' : 'Search any service from Home or open Map & Nearby.'; }
+    function sendAttach(label){
+      const b=document.getElementById('chatBox'); b.innerHTML+=`<div class="msg out">${label}</div>`; b.scrollTop=b.scrollHeight;
+      document.getElementById('attachSheet').classList.remove('open');
+    }
+    function sendChat(){
+      const i=document.getElementById('chatInp'), tx=i.value.trim(); if(!tx)return;
+      const b=document.getElementById('chatBox'); b.innerHTML+=`<div class="msg out">${tx}</div>`; i.value='';
+      setTimeout(()=>{ b.innerHTML+=`<div class="msg in">Message received! Our team will respond shortly.</div>`; b.scrollTop=b.scrollHeight; },350);
+    }
 
-    setLang(curLang); renderCats(); renderWorkers(); renderFeed(); renderVideos(); renderMarket(); renderWallet(); renderOrders(); renderSkillPicker();
-    document.getElementById('notifList').innerHTML = notifs.map(n=>`<div class="panel" style="padding:9px;margin-bottom:6px;">${n}</div>`).join('');
+    function setLang(l){
+      localStorage.setItem('ogm_lang',l); document.getElementById('hdrLangBtn').innerText=l.toUpperCase(); document.getElementById('chatLangPill').innerText=l.toUpperCase();
+      document.body.dir=(l==='ar'||l==='ur')?'rtl':'ltr'; showToast('Language set to '+l.toUpperCase());
+    }
+    function unlockPin(){
+      if(document.getElementById('pinInp').value.trim()==='5585'){ document.getElementById('pinMsg').innerText='Unlocked'; document.getElementById('adminBox').style.display='block'; }
+      else document.getElementById('pinMsg').innerText='Wrong PIN';
+    }
+    function runAI(){
+      const q=document.getElementById('aiInp').value.toLowerCase();
+      closeM('aiModal');
+      smartGo(q);
+    }
+
+    renderStories(); renderCats(); renderWorkers(); renderFeed(); renderVideos(); renderMarket(); renderWallet(); renderOrders(); renderSkillPicker(); renderProfileBadge();
+    document.getElementById('notifList').innerHTML=notifs.map(n=>`<div class="panel" style="padding:9px;margin-bottom:6px;">${n}</div>`).join('');
   </script>
 </body>
 </html>
