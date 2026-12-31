@@ -9,6 +9,23 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
+      /* প্রতিটি আইকন বক্সকে প্রফেশনাল 3D ও গ্লাস-ইফেক্ট দেওয়া */
+  .omni-3d-icon-box {
+    background: linear-gradient(145deg, #ffffff, #e6ecf5) !important;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14), inset 0 2px 3px rgba(255, 255, 255, 0.9) !important;
+    border-radius: 14px !important;
+    border: 1px solid rgba(255, 255, 255, 0.85) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+  }
+
+  .omni-3d-icon-box i {
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.22));
+    font-size: 22px !important;
+  }
+
     * { box-sizing: border-box; }
     body { margin: 0; font-family: Arial, sans-serif; background: #f0f4fa; color: #1b2430; }
 
@@ -2907,31 +2924,39 @@ const OMNI_EMOJI_MAP = {
 };
 
 function applyAllOmniIconsOnce() {
-  document.querySelectorAll('div, span, h3, h4, strong').forEach(el => {
-    if (el.children.length > 0 || el.dataset.omniFixed) return;
+  // ১. সবার আগে সাব-ক্যাটাগরি ও ক্যাটাগরির আসল নাম ধরে আলাদা 3D আইকন বসানো
+  document.querySelectorAll('div, span, h3, h4, strong, p').forEach(el => {
+    if (el.children.length > 0) return;
     const t = el.textContent.trim();
 
-    // ১. সাব-ক্যাটাগরির নামের সাথে মিলিয়ে আলাদা আলাদা আইকন বসানো
     if (typeof OMNI_MASTER_ICONS !== 'undefined' && OMNI_MASTER_ICONS[t]) {
       const card = el.parentElement;
-      const prevEl = card && card.previousElementSibling;
-      if (prevEl && prevEl.textContent.trim().length <= 2) {
-        prevEl.innerHTML = OMNI_MASTER_ICONS[t];
-        prevEl.dataset.omniFixed = '1';
-        el.dataset.omniFixed = '1';
-        return;
+      const iconBox = card && (card.previousElementSibling || card.parentElement?.firstElementChild);
+
+      if (iconBox && iconBox !== card && !iconBox.dataset.omniMasterDone) {
+        if (iconBox.textContent.trim().length <= 4 || iconBox.querySelector('i')) {
+          iconBox.innerHTML = OMNI_MASTER_ICONS[t];
+          iconBox.classList.add('omni-3d-icon-box');
+          iconBox.dataset.omniMasterDone = '1';
+          iconBox.dataset.omniFixed = '1';
+        }
       }
     }
+  });
 
-    // ২. সাধারণ ইমোজি বদলানো
-    if (OMNI_EMOJI_MAP[t]) {
+  // ২. যেসব জায়গায় নাম মেলেনি, শুধু সেগুলোর সাধারণ ইমোজি বদলানো
+  document.querySelectorAll('div, span, h3, h4, strong').forEach(el => {
+    if (el.children.length > 0 || el.dataset.omniFixed || el.dataset.omniMasterDone) return;
+    const t = el.textContent.trim();
+
+    if (typeof OMNI_EMOJI_MAP !== 'undefined' && OMNI_EMOJI_MAP[t]) {
       el.innerHTML = OMNI_EMOJI_MAP[t];
       el.style.display = 'inline-flex';
       el.style.alignItems = 'center';
       el.style.justifyContent = 'center';
       el.dataset.omniFixed = '1';
 
-      // শুধু হোম পেজের মেইন ৯টি কার্ডেই স্টাইল হবে
+      // হোম পেজের ৯টি মেইন কার্ডকে এক সমান ও প্রফেশনাল রাখা
       const card = el.parentElement;
       if (card && !card.closest('nav') && !card.closest('.bottom-nav') && card.innerText.trim().length > 2) {
         const text = card.innerText;
@@ -2942,13 +2967,15 @@ function applyAllOmniIconsOnce() {
         ].some(name => text.includes(name));
 
         if (isHomeCard && card.offsetHeight < 130) {
-          el.style.fontSize = '26px';
+          el.classList.add('omni-3d-icon-box');
+          el.style.width = '46px';
+          el.style.height = '46px';
           el.style.marginBottom = '6px';
           card.style.display = 'flex';
           card.style.flexDirection = 'column';
           card.style.alignItems = 'center';
           card.style.justifyContent = 'center';
-          card.style.minHeight = '86px';
+          card.style.minHeight = '92px';
           card.style.fontWeight = '700';
           card.style.textAlign = 'center';
           card.style.lineHeight = '1.25';
@@ -2958,7 +2985,8 @@ function applyAllOmniIconsOnce() {
   });
 }
 
-setInterval(applyAllOmniIconsOnce, 500);
+setInterval(applyAllOmniIconsOnce, 300);
+
 
 
 
