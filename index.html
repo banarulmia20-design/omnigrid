@@ -45,6 +45,59 @@
     .card h3 { margin: 0 0 8px; font-size: 15px; }
     .muted { color: var(--muted); font-size: 12px; }
 
+    /* Story / Status Bar */
+    .stories-bar {
+      display: flex; gap: 12px; overflow-x: auto; padding: 6px 2px 10px;
+      scrollbar-width: none;
+    }
+    .stories-bar::-webkit-scrollbar { display: none; }
+    .story-item {
+      display: flex; flex-direction: column; align-items: center; min-width: 68px; cursor: pointer;
+    }
+    .story-ring {
+      width: 62px; height: 62px; border-radius: 50%; padding: 3px;
+      background: linear-gradient(45deg, #f59e0b, #ef4444, #8b5cf6, #2563eb);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .story-ring.add-ring {
+      background: var(--card-2); border: 2px dashed #60a5fa;
+    }
+    .story-ring.viewed {
+      background: #334155;
+    }
+    .story-avatar {
+      width: 100%; height: 100%; border-radius: 50%; background: #0f172a;
+      border: 2px solid var(--card); display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 700; color: #fff;
+    }
+    .story-name {
+      font-size: 11px; color: #e2e8f0; margin-top: 5px; max-width: 68px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center;
+    }
+
+    /* Fullscreen Story Viewer Modal */
+    .story-modal {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(5, 8, 20, 0.96); flex-direction: column; justify-content: space-between;
+      padding: 16px;
+    }
+    .story-modal.open { display: flex; }
+    .story-progress-wrap {
+      height: 3px; background: rgba(255,255,255,0.25); border-radius: 99px; overflow: hidden; margin-bottom: 12px;
+    }
+    .story-progress-bar {
+      height: 100%; width: 0%; background: #fff; transition: width 4s linear;
+    }
+    .story-header {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .story-body {
+      flex: 1; display: flex; align-items: center; justify-content: center; text-align: center;
+      padding: 24px; border-radius: 20px; margin: 16px 0;
+      font-size: 22px; font-weight: 700; line-height: 1.4; color: #fff;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    }
+
     /* Grid Categories */
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .cat-card {
@@ -161,6 +214,15 @@
   <main>
     <!-- 1. HOME SCREEN -->
     <section id="screen-home" class="screen active">
+      <!-- Status / Story Section -->
+      <div class="card" style="padding: 12px 12px 6px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <h3 style="margin:0;">✨ Status & Stories</h3>
+          <span class="muted">24h Updates</span>
+        </div>
+        <div id="homeStoriesBar" class="stories-bar"></div>
+      </div>
+
       <div class="ad-banner">
         <span class="badge">SPONSORED AD</span>
         <div style="font-weight:700; font-size:14px;">Promote Your Business on OmniGrid</div>
@@ -238,8 +300,13 @@
       <div id="marketGrid" class="product-grid"></div>
     </section>
 
-    <!-- 5. WHATSAPP-LIKE CHAT SYSTEM -->
+    <!-- 5. WHATSAPP-LIKE CHAT & STATUS SYSTEM -->
     <section id="screen-chat" class="screen">
+      <div class="card" style="padding: 12px 12px 6px;">
+        <h3 style="margin:0 0 6px;">🟢 Recent Status</h3>
+        <div id="chatStoriesBar" class="stories-bar"></div>
+      </div>
+
       <div class="card">
         <h3>💬 Messages (WhatsApp Style)</h3>
         <div class="chat-list-item" onclick="selectChat('OmniGrid Support')">
@@ -331,6 +398,28 @@
     </section>
   </main>
 
+  <!-- STORY VIEWER MODAL -->
+  <div id="storyModal" class="story-modal">
+    <div>
+      <div class="story-progress-wrap"><div id="storyProgressBar" class="story-progress-bar"></div></div>
+      <div class="story-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div id="modalStoryAvatar" class="avatar" style="width:36px; height:36px; font-size:16px;">OG</div>
+          <div>
+            <div id="modalStoryName" style="font-weight:700; font-size:14px;">OmniGrid</div>
+            <div id="modalStoryTime" class="muted">Just now</div>
+          </div>
+        </div>
+        <button class="pill-btn" onclick="closeStory()">✕ Close</button>
+      </div>
+    </div>
+    <div id="modalStoryBody" class="story-body"></div>
+    <div class="btn-row">
+      <button class="btn" style="background:rgba(255,255,255,0.14);" onclick="prevStory()">◀ Previous</button>
+      <button class="btn" onclick="nextStory()">Next ▶</button>
+    </div>
+  </div>
+
   <nav class="bottom-nav">
     <button class="nav-btn active" onclick="openScreen('home', this)"><span class="ico">🏠</span>Home</button>
     <button class="nav-btn" onclick="openScreen('reels', this)"><span class="ico">🎬</span>Reels</button>
@@ -352,6 +441,101 @@
       }
     }
 
+    // Status / Story System
+    let stories = JSON.parse(localStorage.getItem('og_stories')) || [
+      { name: 'OmniGrid', icon: 'OG', text: '🚀 Welcome to OmniGrid Pro! Post your work, services & items today.', time: '10m ago', bg: 'linear-gradient(135deg, #1d4ed8, #7c3aed)', viewed: false },
+      { name: 'Construction', icon: '🏗️', text: 'New masonry & slab-casting team available in Hafeezpet, Hyderabad!', time: '1h ago', bg: 'linear-gradient(135deg, #ea580c, #b91c1c)', viewed: false },
+      { name: 'OLX Deals', icon: '🛒', text: 'Laptop, Bike & Tools available at best used prices today.', time: '3h ago', bg: 'linear-gradient(135deg, #059669, #0f766e)', viewed: false }
+    ];
+    let currentStoryIdx = 0;
+    let storyTimer = null;
+
+    function buildStoriesHTML() {
+      let html = `
+        <div class="story-item" onclick="addNewStory()">
+          <div class="story-ring add-ring"><div class="story-avatar" style="background:transparent; color:#60a5fa;">+</div></div>
+          <div class="story-name">My Status</div>
+        </div>
+      `;
+      html += stories.map((s, idx) => `
+        <div class="story-item" onclick="openStory(${idx})">
+          <div class="story-ring ${s.viewed ? 'viewed' : ''}">
+            <div class="story-avatar">${s.icon}</div>
+          </div>
+          <div class="story-name">${s.name}</div>
+        </div>
+      `).join('');
+      return html;
+    }
+
+    function renderStories() {
+      const html = buildStoriesHTML();
+      const homeBar = document.getElementById('homeStoriesBar');
+      const chatBar = document.getElementById('chatStoriesBar');
+      if (homeBar) homeBar.innerHTML = html;
+      if (chatBar) chatBar.innerHTML = html;
+    }
+
+    function addNewStory() {
+      const text = prompt('আপনার নতুন স্ট্যাটাস / স্টোরি লিখুন:');
+      if (!text || !text.trim()) return;
+      const colors = [
+        'linear-gradient(135deg, #2563eb, #06b6d4)',
+        'linear-gradient(135deg, #db2777, #7c3aed)',
+        'linear-gradient(135deg, #16a34a, #0d9488)',
+        'linear-gradient(135deg, #d97706, #dc2626)'
+      ];
+      const bg = colors[Math.floor(Math.random() * colors.length)];
+      stories.unshift({ name: 'You', icon: '🧑', text: text.trim(), time: 'Just now', bg, viewed: false });
+      localStorage.setItem('og_stories', JSON.stringify(stories));
+      renderStories();
+      openStory(0);
+    }
+
+    function openStory(idx) {
+      if (idx < 0 || idx >= stories.length) return;
+      currentStoryIdx = idx;
+      const s = stories[idx];
+      s.viewed = true;
+      localStorage.setItem('og_stories', JSON.stringify(stories));
+      renderStories();
+
+      document.getElementById('modalStoryAvatar').innerText = s.icon;
+      document.getElementById('modalStoryName').innerText = s.name;
+      document.getElementById('modalStoryTime').innerText = s.time;
+      const body = document.getElementById('modalStoryBody');
+      body.innerText = s.text;
+      body.style.background = s.bg;
+
+      document.getElementById('storyModal').classList.add('open');
+
+      const bar = document.getElementById('storyProgressBar');
+      bar.style.transition = 'none';
+      bar.style.width = '0%';
+      setTimeout(() => {
+        bar.style.transition = 'width 4s linear';
+        bar.style.width = '100%';
+      }, 30);
+
+      clearTimeout(storyTimer);
+      storyTimer = setTimeout(() => {
+        if (currentStoryIdx < stories.length - 1) nextStory();
+        else closeStory();
+      }, 4100);
+    }
+
+    function closeStory() {
+      clearTimeout(storyTimer);
+      document.getElementById('storyModal').classList.remove('open');
+    }
+    function nextStory() {
+      if (currentStoryIdx < stories.length - 1) openStory(currentStoryIdx + 1);
+      else closeStory();
+    }
+    function prevStory() {
+      if (currentStoryIdx > 0) openStory(currentStoryIdx - 1);
+    }
+
     // Quick Search
     function handleQuickSearch(e) {
       if (e.key === 'Enter') {
@@ -359,10 +543,10 @@
         if (q.includes('reel')) openScreen('reels');
         else if (q.includes('video')) openScreen('videos');
         else if (q.includes('olx') || q.includes('buy') || q.includes('sell')) openScreen('market');
-        else if (q.includes('chat') || q.includes('whatsapp')) openScreen('chat');
+        else if (q.includes('chat') || q.includes('whatsapp') || q.includes('status') || q.includes('story')) openScreen('chat');
         else if (q.includes('ad')) openScreen('ads');
         else if (q.includes('id') || q.includes('profile')) openScreen('profile');
-        else alert('Try searching: reels, videos, olx, chat, ads, profile');
+        else alert('Try searching: reels, videos, olx, chat, status, ads, profile');
       }
     }
 
@@ -524,6 +708,7 @@
       }
     }
 
+    renderStories();
     renderReel();
     renderVideos();
     renderMarket();
