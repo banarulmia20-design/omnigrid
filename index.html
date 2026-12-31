@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>OmniGrid - All-in-One Smart Super App</title>
+<title>OmniGrid - Global All-in-One Super App</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -11,12 +11,15 @@
   :root {
     --bg: #0b1120;
     --card: #151e32;
-    --card-border: rgba(255,255,255,0.08);
+    --card-border: rgba(255,255,255,0.09);
     --text: #f8fafc;
     --muted: #94a3b8;
     --primary: #0a58ca;
     --accent: #38bdf8;
     --nav-bg: #0f172a;
+    --success: #16a34a;
+    --warning: #f59e0b;
+    --danger: #ef4444;
   }
   body.light {
     --bg: #f1f5f9;
@@ -29,7 +32,7 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0; font-family: system-ui, -apple-system, sans-serif;
-    background: var(--bg); color: var(--text); padding-bottom: 82px;
+    background: var(--bg); color: var(--text); padding-bottom: 84px;
   }
   header {
     background: linear-gradient(135deg, #0645c8, #1d4ed8);
@@ -48,18 +51,24 @@
   .header-right { display: flex; gap: 6px; align-items: center; }
   .icon-btn {
     background: rgba(255,255,255,0.18); border: none; color: #fff;
-    min-width: 34px; height: 34px; border-radius: 17px; padding: 0 8px; cursor: pointer;
+    min-width: 34px; height: 34px; border-radius: 17px; padding: 0 9px; cursor: pointer;
     display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
   }
-  .screen { display: none; padding: 14px; }
+  .screen { display: none; padding: 14px; max-width: 720px; margin: 0 auto; }
   .screen.active { display: block; }
   .hero {
     background: linear-gradient(135deg, #0037a5, #0ea5e9);
-    color: #fff; padding: 18px; border-radius: 18px; margin-bottom: 14px;
+    color: #fff; padding: 18px; border-radius: 18px; margin-bottom: 12px;
     box-shadow: 0 10px 24px rgba(14,165,233,0.25);
   }
-  .hero h2 { margin: 0 0 5px; font-size: 19px; }
+  .hero h2 { margin: 0 0 4px; font-size: 19px; }
   .hero p { margin: 0; font-size: 12.5px; opacity: 0.92; }
+  .loc-bar {
+    display: flex; align-items: center; gap: 8px; background: var(--card);
+    border: 1px solid var(--card-border); border-radius: 12px; padding: 8px 12px;
+    margin-bottom: 10px; font-size: 12px; color: var(--muted); cursor: pointer;
+  }
+  .loc-bar strong { color: var(--text); }
   .search-box {
     width: 100%; padding: 12px 15px; border-radius: 12px;
     border: 1px solid var(--card-border); background: var(--card);
@@ -67,29 +76,29 @@
   }
   .tabs { display: flex; gap: 8px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 2px; }
   .tab {
-    padding: 7px 15px; border-radius: 20px; border: 1px solid var(--card-border);
-    background: var(--card); color: var(--text); font-size: 12.5px; font-weight: 600;
+    padding: 7px 14px; border-radius: 20px; border: 1px solid var(--card-border);
+    background: var(--card); color: var(--text); font-size: 12px; font-weight: 600;
     white-space: nowrap; cursor: pointer;
   }
   .tab.active { background: #0a58ca; color: #fff; border-color: #0a58ca; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .tile {
     background: var(--card); border: 1px solid var(--card-border);
-    border-radius: 16px; padding: 13px 6px; display: flex; flex-direction: column;
+    border-radius: 16px; padding: 12px 6px; display: flex; flex-direction: column;
     align-items: center; justify-content: center; text-align: center;
     min-height: 98px; cursor: pointer; color: var(--text); font-weight: 700;
-    font-size: 12px; line-height: 1.25; transition: transform 0.15s;
+    font-size: 11.5px; line-height: 1.25; transition: transform 0.15s;
   }
   .tile:active { transform: scale(0.96); }
   .omni-3d-icon-box {
-    width: 46px; height: 46px; border-radius: 14px;
+    width: 44px; height: 44px; border-radius: 14px;
     background: linear-gradient(145deg, #ffffff, #e6ecf5);
     box-shadow: 0 6px 14px rgba(0,0,0,0.16), inset 0 2px 3px rgba(255,255,255,0.95);
     border: 1px solid rgba(255,255,255,0.85);
     display: inline-flex; align-items: center; justify-content: center;
     margin-bottom: 7px; flex-shrink: 0;
   }
-  .omni-3d-icon-box i { font-size: 21px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.18)); }
+  .omni-3d-icon-box i { font-size: 20px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.18)); }
   .list-card {
     background: var(--card); border: 1px solid var(--card-border);
     border-radius: 14px; padding: 11px 12px; margin-bottom: 10px;
@@ -97,12 +106,40 @@
   }
   .list-card .omni-3d-icon-box { margin-bottom: 0; width: 44px; height: 44px; }
   .list-info { flex: 1; }
-  .list-info h4 { margin: 0 0 2px; font-size: 14.5px; }
+  .list-info h4 { margin: 0 0 2px; font-size: 14px; }
   .list-info p { margin: 0; font-size: 11.5px; color: var(--muted); }
   .card-box {
     background: var(--card); border: 1px solid var(--card-border);
-    border-radius: 16px; padding: 16px; margin-bottom: 12px;
+    border-radius: 16px; padding: 15px; margin-bottom: 12px;
   }
+  .biz-card {
+    background: var(--card); border: 1px solid var(--card-border);
+    border-radius: 18px; overflow: hidden; margin-bottom: 14px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+  }
+  .biz-banner {
+    height: 115px; display: flex; align-items: center; justify-content: space-between;
+    padding: 16px; color: #fff; position: relative;
+  }
+  .biz-banner .omni-3d-icon-box { width: 58px; height: 58px; margin: 0; }
+  .biz-banner .omni-3d-icon-box i { font-size: 26px; }
+  .biz-body { padding: 14px 16px; }
+  .biz-verified {
+    background: rgba(22,163,74,0.2); color: #22c55e; font-size: 11px;
+    font-weight: 700; padding: 3px 9px; border-radius: 12px; display: inline-flex;
+    align-items: center; gap: 4px; margin-left: 6px;
+  }
+  .biz-meta { font-size: 12.5px; color: var(--muted); margin: 5px 0; display: flex; align-items: center; gap: 6px; }
+  .biz-actions {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px;
+  }
+  .action-pill {
+    background: rgba(255,255,255,0.06); border: 1px solid var(--card-border);
+    color: var(--text); border-radius: 10px; padding: 8px 4px; font-size: 11px;
+    font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 4px;
+    cursor: pointer; text-decoration: none;
+  }
+  .action-pill i { font-size: 15px; }
   .stats-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
   .stat-tile {
     background: var(--card); border: 1px solid var(--card-border);
@@ -120,12 +157,13 @@
   .btn-wa { background: #22c55e; }
   .btn-chat { background: #1d4ed8; }
   .btn-danger { background: #ef4444; }
-  .btn-hire { background: #0a58ca; width: 100%; margin-top: 8px; padding: 13px; }
+  .btn-warn { background: #d97706; }
+  .btn-hire { background: linear-gradient(135deg,#0a58ca,#2563eb); width: 100%; margin-top: 8px; padding: 13px; }
   #liveMap { width: 100%; height: 320px; border-radius: 14px; margin-top: 10px; border: 1px solid var(--card-border); }
   input, select, textarea {
     width: 100%; padding: 11px 12px; border-radius: 10px;
     border: 1px solid var(--card-border); background: var(--card);
-    color: var(--text); font-size: 14px; margin-bottom: 10px;
+    color: var(--text); font-size: 14px; margin-bottom: 10px; outline: none;
   }
   .bottom-nav {
     position: fixed; bottom: 0; left: 0; right: 0;
@@ -150,7 +188,7 @@
     cursor: pointer; z-index: 120; display: flex; align-items: center; justify-content: center;
   }
   .modal-bg {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+    position: fixed; inset: 0; background: rgba(0,0,0,0.72);
     display: none; align-items: flex-end; justify-content: center; z-index: 200;
   }
   .modal-bg.open { display: flex; }
@@ -158,33 +196,46 @@
     background: var(--bg); width: 100%; max-width: 480px; border-radius: 20px 20px 0 0;
     padding: 16px; border-top: 1px solid var(--card-border);
   }
-  .badge { padding: 3px 8px; border-radius: 12px; font-size: 10.5px; font-weight: 700; color: #fff; }
+  .call-overlay {
+    position: fixed; inset: 0; background: linear-gradient(180deg, #0f172a, #020617);
+    z-index: 400; display: none; flex-direction: column; align-items: center;
+    justify-content: space-between; padding: 50px 20px; color: #fff;
+  }
+  .call-overlay.open { display: flex; }
+  .badge { padding: 3px 8px; border-radius: 12px; font-size: 10px; font-weight: 700; color: #fff; }
   .badge.pending { background: #f59e0b; }
   .badge.accepted { background: #16a34a; }
   .badge.rejected { background: #ef4444; }
   .badge.posted { background: #2563eb; }
+  .badge.sponsored { background: #eab308; color: #0f172a; }
   .toast {
     position: fixed; top: 72px; left: 50%; transform: translateX(-50%);
     background: #16a34a; color: #fff; padding: 10px 18px; border-radius: 30px;
-    font-size: 12.5px; font-weight: 700; z-index: 300; display: none;
+    font-size: 12.5px; font-weight: 700; z-index: 500; display: none;
     box-shadow: 0 8px 20px rgba(0,0,0,0.35); white-space: nowrap;
+  }
+  .ad-banner {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    border: 1px solid rgba(234,179,8,0.4); border-radius: 14px;
+    padding: 12px 14px; margin-bottom: 12px; display: flex;
+    align-items: center; justify-content: space-between; gap: 10px;
   }
 </style>
 </head>
 <body>
 
-<div id="toast" class="toast"><i class="fa-solid fa-bell"></i> Nearby professionals notified!</div>
+<div id="toast" class="toast"><i class="fa-solid fa-bell"></i> Notification</div>
 
 <header>
   <div class="header-left">
     <button class="back-btn" id="backBtn" onclick="goBack()"><i class="fa-solid fa-arrow-left"></i></button>
     <div class="brand">
       <h1 id="headerTitle">OmniGrid</h1>
-      <p id="headerSub">All-in-One Smart Super App</p>
+      <p id="headerSub">Global All-in-One Super App</p>
     </div>
   </div>
   <div class="header-right">
-    <button class="icon-btn" id="langBtn" onclick="toggleLang()" title="Language">EN</button>
+    <button class="icon-btn" id="langBtn" onclick="showScreen('screen-settings')" title="Settings">EN</button>
     <button class="icon-btn" onclick="document.body.classList.toggle('light')" title="Theme"><i class="fa-solid fa-sun"></i></button>
     <button class="icon-btn" onclick="showScreen('screen-account')" title="Profile"><i class="fa-solid fa-user-shield"></i></button>
   </div>
@@ -192,16 +243,29 @@
 
 <!-- 1. HOME -->
 <div id="screen-home" class="screen active">
+  <div class="loc-bar" onclick="showScreen('screen-map')">
+    <i class="fa-solid fa-location-dot" style="color:#ef4444;"></i>
+    <span id="globalLocText">India • Telangana • <strong>Hyderabad (500049)</strong></span>
+    <i class="fa-solid fa-chevron-right" style="margin-left:auto;font-size:11px;"></i>
+  </div>
   <div class="hero">
     <h2 id="heroTitle">Find Trusted Professionals</h2>
-    <p id="heroSub">Rides, Construction, Education, Home Services & 20+ Categories near you.</p>
+    <p id="heroSub">Construction, Hospitals, Real Estate, Mechanics, Jobs, Rides & 18+ Global Categories.</p>
   </div>
-  <input class="search-box" id="searchInput" placeholder="Search any service, ride or worker..." oninput="renderHome()">
+  <div class="ad-banner" id="featuredAdBanner" onclick="showScreen('screen-ads')">
+    <div>
+      <span class="badge sponsored">SPONSORED</span>
+      <div style="font-size:13px;font-weight:700;margin-top:4px;" id="adBannerTitle">Promote Your Business on OmniGrid</div>
+      <div style="font-size:11px;color:var(--muted);" id="adBannerSub">Tap to create Featured Listing or Sponsored Ad</div>
+    </div>
+    <i class="fa-solid fa-bullhorn" style="font-size:22px;color:#eab308;"></i>
+  </div>
+  <input class="search-box" id="searchInput" placeholder="Search any business, doctor, mechanic, job..." oninput="renderHome()">
   <div class="tabs">
-    <button class="tab active" onclick="setFilter('All', this)">All</button>
+    <button class="tab active" onclick="setFilter('All', this)">All (18)</button>
     <button class="tab" onclick="setFilter('Services', this)">Services</button>
     <button class="tab" onclick="setFilter('Business', this)">Business</button>
-    <button class="tab" onclick="setFilter('More', this)">More</button>
+    <button class="tab" onclick="setFilter('Jobs & More', this)">Jobs & More</button>
   </div>
   <div class="grid" id="homeGrid"></div>
 </div>
@@ -212,70 +276,96 @@
   <div id="listContainer"></div>
 </div>
 
-<!-- 3. SERVICE PROFILE -->
+<!-- 3. BUSINESS CARD & SERVICE PROFILE -->
 <div id="screen-profile" class="screen">
-  <div class="card-box" style="display:flex;align-items:center;gap:14px;">
-    <div class="omni-3d-icon-box" id="proIcon" style="width:60px;height:60px;margin:0;"></div>
-    <div>
-      <h3 id="proName" style="margin:0;">Md. Rahman</h3>
-      <p id="proRole" style="margin:2px 0;color:#38bdf8;font-size:13px;font-weight:600;"></p>
-      <p style="margin:0;font-size:12px;color:#eab308;"><i class="fa-solid fa-star"></i> 4.9 (2.5k Reviews) • <span style="color:#22c55e;">Verified</span></p>
+  <div class="biz-card">
+    <div class="biz-banner" id="proBanner" style="background:linear-gradient(135deg,#0645c8,#0ea5e9);">
+      <div class="omni-3d-icon-box" id="proIcon"></div>
+      <span class="badge sponsored" style="position:absolute;top:12px;right:12px;"><i class="fa-solid fa-circle-check"></i> VERIFIED</span>
+    </div>
+    <div class="biz-body">
+      <div style="display:flex;align-items:center;flex-wrap:wrap;">
+        <h2 id="proName" style="margin:0;font-size:19px;">City Care Hospital</h2>
+        <span class="biz-verified"><i class="fa-solid fa-check"></i> Verified</span>
+      </div>
+      <p id="proRole" style="margin:4px 0 6px;color:#38bdf8;font-size:13px;font-weight:700;"></p>
+      <div class="biz-meta"><i class="fa-solid fa-star" style="color:#eab308;"></i> <span id="proRating">4.8 (256 Reviews)</span></div>
+      <div class="biz-meta"><i class="fa-solid fa-location-dot" style="color:#ef4444;"></i> <span id="proLocation">Hafeezpet, Hyderabad, Telangana, India</span></div>
+      <div class="biz-meta"><i class="fa-solid fa-clock" style="color:#22c55e;"></i> <span id="proHours" style="color:#22c55e;font-weight:600;">Open 24 Hours</span></div>
+      <div class="biz-actions">
+        <button class="action-pill" onclick="startCall('Audio Call')"><i class="fa-solid fa-phone" style="color:#22c55e;"></i>Audio Call</button>
+        <button class="action-pill" onclick="startCall('Video Call')"><i class="fa-solid fa-video" style="color:#38bdf8;"></i>Video Call</button>
+        <button class="action-pill" onclick="openChat()"><i class="fa-solid fa-comment-dots" style="color:#818cf8;"></i>Chat</button>
+        <button class="action-pill" onclick="sendEmail()"><i class="fa-solid fa-envelope" style="color:#f59e0b;"></i>Email</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-wa" onclick="notifyToast('Opening WhatsApp...')"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
+        <button class="btn btn-chat" onclick="showScreen('screen-map')"><i class="fa-solid fa-diamond-turn-right"></i> Directions</button>
+      </div>
+      <button class="btn btn-hire" onclick="bookService()"><i class="fa-solid fa-calendar-check"></i> Book Appointment / Hire Now</button>
     </div>
   </div>
   <div class="card-box">
-    <h4 style="margin:0 0 6px;">About Professional</h4>
-    <p style="margin:0;font-size:13px;color:var(--muted);">Verified expert with on-time service guarantee. Available nearby via PIN Code matching.</p>
+    <h4 style="margin:0 0 6px;">About Business / Professional</h4>
+    <p id="proAbout" style="margin:0;font-size:13px;color:var(--muted);">Verified service provider listed under OmniGrid Global Marketplace structure with transparent pricing, direct calling, video consultation and instant chat support.</p>
   </div>
-  <div class="btn-row">
-    <button class="btn btn-call" onclick="notifyToast('Calling professional...')"><i class="fa-solid fa-phone"></i> Call</button>
-    <button class="btn btn-wa" onclick="notifyToast('Opening WhatsApp...')"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
-    <button class="btn btn-chat" onclick="openChat()"><i class="fa-solid fa-comment"></i> Chat</button>
-  </div>
-  <button class="btn btn-hire" onclick="bookService()">Hire / Book Now</button>
 </div>
 
 <!-- 4. LIVE MAP WITH PIN CODE SEARCH -->
 <div id="screen-map" class="screen">
-  <h3 style="margin:0 0 6px;">Live Map & PIN Code Search</h3>
+  <h3 style="margin:0 0 6px;">Live Map & Global Location</h3>
   <div style="display:flex;gap:8px;margin-bottom:8px;">
-    <input id="pinInput" placeholder="Enter PIN Code (e.g. 500049, 736158)" style="margin:0;">
-    <button class="btn btn-chat" style="flex:0 0 85px;" onclick="searchPin()">Go</button>
+    <input id="pinInput" placeholder="Enter PIN Code (500049, 736158, 700001)" style="margin:0;">
+    <button class="btn btn-chat" style="flex:0 0 75px;" onclick="searchPin()">Go</button>
   </div>
-  <p id="mapInfo" style="margin:0 0 4px;font-size:12px;color:var(--muted);">Showing nearby professionals around Hafeezpet (500049)</p>
+  <p id="mapInfo" style="margin:0 0 4px;font-size:12px;color:var(--muted);">India → Telangana → Hyderabad (500049)</p>
   <div id="liveMap"></div>
 </div>
 
-<!-- 5. POST JOB -->
+<!-- 5. MULTI-MEDIA POST SYSTEM (TEXT / PHOTO / VIDEO) -->
 <div id="screen-post" class="screen">
   <div class="card-box">
-    <h3 style="margin:0 0 12px;" id="postHeading">Post a New Job / Request</h3>
-    <input id="jobTitle" placeholder="Work Title (e.g., Mason / Bike Ride / Tutor)">
-    <select id="jobCat">
-      <option>Building & Construction</option>
-      <option>Transport & Driver (Rapido/Ola)</option>
-      <option>Education & Coaching</option>
-      <option>Wedding & Events</option>
-      <option>Hospital & Health</option>
-      <option>More Categories</option>
+    <h3 style="margin:0 0 10px;" id="postHeading">Post Job, Service or Video</h3>
+    <select id="postType">
+      <option value="Job Post">Job / Work Requirement</option>
+      <option value="Service Ad">Business / Service Listing</option>
+      <option value="Video Reel">Video Post / Portfolio</option>
+      <option value="Property">Real Estate Property Post</option>
     </select>
-    <input id="jobPin" placeholder="Your PIN Code (e.g., 500049)">
-    <textarea id="jobDesc" rows="3" placeholder="Describe work details & budget..."></textarea>
-    <button class="btn btn-hire" onclick="submitJob()">Post & Notify Nearby</button>
+    <input id="jobTitle" placeholder="Title (e.g., Need Rajmistri / Hospital Ad / Flat Rent)">
+    <select id="jobCat"></select>
+    <input id="jobPin" placeholder="PIN Code / City (e.g., 500049, Hyderabad)">
+    <textarea id="jobDesc" rows="3" placeholder="Details, salary/budget, contact info..."></textarea>
+    <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;"><i class="fa-solid fa-photo-film"></i> Attach Photo or Video (Optional)</label>
+    <input type="file" id="postMedia" accept="image/*,video/*" style="padding:8px;">
+    <button class="btn btn-hire" onclick="submitJob()"><i class="fa-solid fa-paper-plane"></i> Publish & Notify Nearby</button>
   </div>
+  <h4 style="margin:12px 0 8px;">Recent Community & Video Posts</h4>
+  <div id="feedPosts"></div>
 </div>
 
-<!-- 6. CHAT -->
+<!-- 6. CHAT & MESSAGES -->
 <div id="screen-chat" class="screen">
+  <div class="card-box" style="padding:10px 14px;display:flex;justify-content:space-between;align-items:center;">
+    <div>
+      <strong id="chatTargetName">OmniGrid Support</strong><br>
+      <small style="color:#22c55e;">● Online</small>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button class="icon-btn" style="background:#15803d;" onclick="startCall('Audio Call')"><i class="fa-solid fa-phone"></i></button>
+      <button class="icon-btn" style="background:#1d4ed8;" onclick="startCall('Video Call')"><i class="fa-solid fa-video"></i></button>
+    </div>
+  </div>
   <div class="chat-box" id="chatBox">
-    <div class="msg in">Hello! How can I help you today?</div>
+    <div class="msg in">Hello! How can we help you today? You can chat, send voice/video calls or email directly.</div>
   </div>
   <div style="display:flex;gap:8px;">
     <input id="chatInput" placeholder="Type a message..." style="margin:0;">
-    <button class="btn btn-chat" style="flex:0 0 64px;" onclick="sendMsg()"><i class="fa-solid fa-paper-plane"></i></button>
+    <button class="btn btn-chat" style="flex:0 0 60px;" onclick="sendMsg()"><i class="fa-solid fa-paper-plane"></i></button>
   </div>
 </div>
 
-<!-- 7. ACCOUNT & PROFILE CREATION HUB -->
+<!-- 7. ACCOUNT & MULTI-PANEL HUB -->
 <div id="screen-account" class="screen">
   <div class="card-box" style="display:flex;align-items:center;gap:12px;">
     <div class="omni-3d-icon-box" style="margin:0;width:54px;height:54px;">
@@ -288,76 +378,143 @@
   </div>
   <div class="list-card" onclick="showScreen('screen-register')">
     <div class="omni-3d-icon-box"><i class="fa-solid fa-user-plus" style="color:#8b5cf6;"></i></div>
-    <div class="list-info"><h4>Create / Edit My Profile</h4><p>Register as User or Service Partner</p></div>
+    <div class="list-info"><h4>Create / Edit Profile</h4><p>Customer, Business Owner or Worker</p></div>
     <i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>
   </div>
   <div class="list-card" onclick="showScreen('screen-bookings')">
     <div class="omni-3d-icon-box"><i class="fa-solid fa-calendar-check" style="color:#0ea5e9;"></i></div>
-    <div class="list-info"><h4>Booking Hub</h4><p>Your bookings & posted jobs</p></div>
+    <div class="list-info"><h4>Booking Hub</h4><p>All bookings, appointments & posted jobs</p></div>
     <i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>
   </div>
   <div class="list-card" onclick="showScreen('screen-partner')">
     <div class="omni-3d-icon-box"><i class="fa-solid fa-briefcase" style="color:#16a34a;"></i></div>
-    <div class="list-info"><h4>Partner Dashboard</h4><p>Accept/Reject orders & earnings</p></div>
+    <div class="list-info"><h4>Partner & Worker Panel</h4><p>Accept/Reject orders & earnings</p></div>
+    <i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>
+  </div>
+  <div class="list-card" onclick="showScreen('screen-ads')">
+    <div class="omni-3d-icon-box"><i class="fa-solid fa-bullhorn" style="color:#eab308;"></i></div>
+    <div class="list-info"><h4>Advertisement & Monetization Panel</h4><p>Create Sponsored Business Cards & Boost Ads</p></div>
+    <i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>
+  </div>
+  <div class="list-card" onclick="showScreen('screen-settings')">
+    <div class="omni-3d-icon-box"><i class="fa-solid fa-gear" style="color:#64748b;"></i></div>
+    <div class="list-info"><h4>Global Settings & Languages</h4><p>EN, BN, HI, TE, TA, UR, AR, ES & Theme</p></div>
     <i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>
   </div>
   <div class="list-card" onclick="openAdminPin()">
     <div class="omni-3d-icon-box"><i class="fa-solid fa-shield-halved" style="color:#ef4444;"></i></div>
-    <div class="list-info"><h4>Admin Panel (PIN Lock)</h4><p>Platform overview & controls</p></div>
+    <div class="list-info"><h4>Admin Panel (PIN: 1234)</h4><p>Platform stats, categories & controls</p></div>
     <i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>
   </div>
 </div>
 
-<!-- 8. USER & PARTNER REGISTRATION -->
+<!-- 8. SETTINGS & GLOBAL LANGUAGE -->
+<div id="screen-settings" class="screen">
+  <div class="card-box">
+    <h3 style="margin:0 0 12px;"><i class="fa-solid fa-language" style="color:#38bdf8;"></i> App Language (Global)</h3>
+    <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">Choose your preferred language. Interface updates immediately across the app.</p>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
+      <button class="btn btn-chat" onclick="setLang('EN')">English (EN)</button>
+      <button class="btn btn-chat" onclick="setLang('BN')">বাংলা (BN)</button>
+      <button class="btn btn-chat" onclick="setLang('HI')">हिन्दी (HI)</button>
+      <button class="btn btn-chat" onclick="setLang('TE')">తెలుగు (TE)</button>
+      <button class="btn btn-chat" onclick="setLang('TA')">தமிழ் (TA)</button>
+      <button class="btn btn-chat" onclick="setLang('UR')">اردو (UR)</button>
+      <button class="btn btn-chat" onclick="setLang('AR')">العربية (AR)</button>
+      <button class="btn btn-chat" onclick="setLang('ES')">Español (ES)</button>
+    </div>
+  </div>
+  <div class="card-box">
+    <h4 style="margin:0 0 10px;">Display & Region</h4>
+    <button class="btn btn-warn" style="width:100%;" onclick="document.body.classList.toggle('light')"><i class="fa-solid fa-circle-half-stroke"></i> Toggle Dark / Light Theme</button>
+  </div>
+</div>
+
+<!-- 9. ADVERTISEMENT & SPONSORSHIP PANEL -->
+<div id="screen-ads" class="screen">
+  <div class="card-box">
+    <h3 style="margin:0 0 8px;"><i class="fa-solid fa-bullhorn" style="color:#eab308;"></i> Advertisement Panel</h3>
+    <p style="margin:0 0 12px;font-size:12px;color:var(--muted);">Launch a Free, Featured or Sponsored Business Card on the OmniGrid Home screen.</p>
+    <input id="adTitle" placeholder="Business Name / Ad Headline">
+    <select id="adPlan">
+      <option value="Free Business Listing">Free Business Listing (₹0)</option>
+      <option value="Featured Business">Featured Business (₹499/mo)</option>
+      <option value="Sponsored Business Card">Sponsored Business Card (₹999/mo)</option>
+    </select>
+    <input id="adTargetPin" placeholder="Target City / PIN Code (e.g., 500049)">
+    <button class="btn btn-warn" style="width:100%;" onclick="createAd()">Publish Ad Campaign</button>
+  </div>
+  <h4 style="margin:10px 0;">Active Campaigns</h4>
+  <div id="adsList"></div>
+</div>
+
+<!-- 10. REGISTRATION -->
 <div id="screen-register" class="screen">
   <div class="card-box">
     <h3 style="margin:0 0 12px;">Create / Update Profile</h3>
-    <input id="regName" placeholder="Full Name">
+    <input id="regName" placeholder="Full Name / Business Name">
     <input id="regPhone" placeholder="Mobile Number">
+    <input id="regEmail" placeholder="Email Address">
     <select id="regRole">
       <option value="Customer">Customer (Looking for Services)</option>
+      <option value="Business Owner">Business Owner (List Shop/Hospital/Company)</option>
       <option value="Partner / Worker">Partner / Worker (Providing Services)</option>
     </select>
     <input id="regPin" placeholder="Area PIN Code (e.g., 500049)">
-    <input id="regSkill" placeholder="Skill / Business (if Partner, e.g. Mason, Driver)">
     <button class="btn btn-hire" onclick="saveProfile()">Save Profile</button>
   </div>
 </div>
 
-<!-- 9. BOOKING HUB -->
+<!-- 11. BOOKING HUB -->
 <div id="screen-bookings" class="screen">
   <h3 style="margin:0 0 12px;">My Bookings & Jobs</h3>
   <div id="bookingsList"></div>
 </div>
 
-<!-- 10. PARTNER PANEL -->
+<!-- 12. PARTNER PANEL -->
 <div id="screen-partner" class="screen">
   <div class="card-box" style="display:flex;justify-content:space-between;align-items:center;">
     <div>
       <h4 style="margin:0;">Partner Status</h4>
-      <p id="partnerStatusText" style="margin:2px 0 0;font-size:12px;color:#22c55e;">Online • Receiving Nearby Alerts</p>
+      <p id="partnerStatusText" style="margin:2px 0 0;font-size:12px;color:#22c55e;">Online • Receiving Alerts</p>
     </div>
     <button class="btn btn-call" id="partnerToggleBtn" style="flex:0 0 auto;padding:8px 14px;" onclick="togglePartnerStatus()">Go Offline</button>
   </div>
   <div class="stats-row">
     <div class="stat-tile"><h3 id="statOrders">0</h3><p>Total Orders</p></div>
-    <div class="stat-tile"><h3 id="statEarn">₹12,500</h3><p>Est. Earnings</p></div>
+    <div class="stat-tile"><h3>₹18,500</h3><p>Est. Earnings</p></div>
   </div>
-  <h4 style="margin:8px 0;">Incoming Nearby Orders</h4>
   <div id="partnerOrdersList"></div>
   <button class="btn btn-danger" style="width:100%;margin-top:8px;" onclick="clearPartnerOrders()">Clear All Orders</button>
 </div>
 
-<!-- 11. ADMIN PANEL -->
+<!-- 13. ADMIN PANEL -->
 <div id="screen-admin" class="screen">
   <div class="stats-row">
-    <div class="stat-tile"><h3>9</h3><p>Main Categories</p></div>
-    <div class="stat-tile"><h3>60+</h3><p>Total Services</p></div>
+    <div class="stat-tile"><h3>18</h3><p>Main Categories</p></div>
+    <div class="stat-tile"><h3>250+</h3><p>Subcategories</p></div>
   </div>
   <div class="card-box">
-    <h4 style="margin:0 0 6px;">System Overview</h4>
-    <p style="margin:0;font-size:13px;color:#22c55e;"><i class="fa-solid fa-circle-check"></i> OmniGrid Ultimate 3D Active</p>
-    <p style="margin:4px 0 0;font-size:12px;color:var(--muted);">PIN Code Routing: Ready • Storage: localStorage • Admin PIN: 1234</p>
+    <h4 style="margin:0 0 6px;">Global Architecture</h4>
+    <p style="margin:0;font-size:12.5px;color:#22c55e;"><i class="fa-solid fa-circle-check"></i> Country → State → City → Area → Category → Subcategory → Business Card</p>
+    <p style="margin:6px 0 0;font-size:12px;color:var(--muted);">Monetization: Free / Featured / Sponsored • Multi-Language: 8 Languages • Admin PIN: 1234</p>
+  </div>
+</div>
+
+<!-- CALL OVERLAY -->
+<div id="callOverlay" class="call-overlay">
+  <div style="text-align:center;">
+    <p id="callTypeText" style="color:#38bdf8;font-weight:700;margin:0 0 6px;">Video Call</p>
+    <h2 id="callPersonName" style="margin:0;">Connecting...</h2>
+    <p id="callStatus" style="color:#94a3b8;margin:6px 0 0;">Ringing...</p>
+  </div>
+  <div class="omni-3d-icon-box" style="width:110px;height:110px;border-radius:50%;">
+    <i class="fa-solid fa-user-tie" style="font-size:50px;color:#0a58ca;"></i>
+  </div>
+  <div style="display:flex;gap:18px;">
+    <button class="icon-btn" style="width:58px;height:58px;background:#334155;" onclick="notifyToast('Mic toggled')"><i class="fa-solid fa-microphone-slash" style="font-size:20px;"></i></button>
+    <button class="icon-btn" style="width:58px;height:58px;background:#ef4444;" onclick="endCall()"><i class="fa-solid fa-phone-slash" style="font-size:20px;"></i></button>
+    <button class="icon-btn" style="width:58px;height:58px;background:#334155;" onclick="notifyToast('Speaker toggled')"><i class="fa-solid fa-volume-high" style="font-size:20px;"></i></button>
   </div>
 </div>
 
@@ -370,15 +527,15 @@
 <div class="modal-bg" id="aiModal">
   <div class="modal-box">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h4 style="margin:0;"><i class="fa-solid fa-robot" style="color:#38bdf8;"></i> OmniGrid AI Assistant</h4>
+      <h4 style="margin:0;"><i class="fa-solid fa-robot" style="color:#38bdf8;"></i> OmniGrid Smart AI</h4>
       <button onclick="toggleAI(false)" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:4px 10px;cursor:pointer;">X</button>
     </div>
-    <div class="chat-box" id="aiChatBox" style="min-height:140px;max-height:220px;">
-      <div class="msg in">Hi! Ask me to find a bike ride, mason, doctor, tutor, or how to search by PIN code.</div>
+    <div class="chat-box" id="aiChatBox" style="min-height:130px;max-height:210px;">
+      <div class="msg in">Hi! Tell me what you need (e.g., "Hospital", "Doctor", "Mechanic", "Job", "Post", "Map", "Ads", "Settings") and I will take you directly there!</div>
     </div>
     <div style="display:flex;gap:8px;">
-      <input id="aiInput" placeholder="Ask OmniGrid AI..." style="margin:0;">
-      <button class="btn btn-chat" style="flex:0 0 64px;" onclick="sendAI()"><i class="fa-solid fa-paper-plane"></i></button>
+      <input id="aiInput" placeholder="Ask AI in any language..." style="margin:0;">
+      <button class="btn btn-chat" style="flex:0 0 60px;" onclick="sendAI()"><i class="fa-solid fa-paper-plane"></i></button>
     </div>
   </div>
 </div>
@@ -394,147 +551,225 @@
 
 <script>
 const PIN_COORDS = {
-  '500049': [17.4918, 78.3568, 'Hafeezpet, Hyderabad'],
-  '500081': [17.4435, 78.3772, 'Madhapur, Hyderabad'],
-  '500072': [17.4849, 78.3886, 'Kukatpally, Hyderabad'],
-  '736158': [26.2055, 89.2081, 'Sitalkuchi, Coochbehar'],
-  '736101': [26.3242, 89.4510, 'Coochbehar Town, WB'],
-  '700001': [22.5726, 88.3639, 'Kolkata, West Bengal'],
-  '110001': [28.6139, 77.2090, 'New Delhi']
+  '500049': [17.4918, 78.3568, 'India → Telangana → Hyderabad (Hafeezpet)'],
+  '500081': [17.4435, 78.3772, 'India → Telangana → Hyderabad (Madhapur)'],
+  '500072': [17.4849, 78.3886, 'India → Telangana → Hyderabad (Kukatpally)'],
+  '736158': [26.2055, 89.2081, 'India → West Bengal → Coochbehar (Sitalkuchi)'],
+  '736101': [26.3242, 89.4510, 'India → West Bengal → Coochbehar Town'],
+  '700001': [22.5726, 88.3639, 'India → West Bengal → Kolkata'],
+  '110001': [28.6139, 77.2090, 'India → Delhi → New Delhi']
 };
 
 const OMNI_DATA = [
-  {
-    id: 'construction', name: 'Building & Construction', group: 'Services',
-    icon: 'fa-helmet-safety', color: '#f59e0b',
-    subs: [
-      { name: '1. Builder & Contractor', icon: 'fa-city', color: '#f59e0b', items: [
-        ['Builder', 'fa-building', '#f59e0b'], ['Main Contractor', 'fa-user-tie', '#2563eb'],
-        ['Sub Contractor', 'fa-users-gear', '#10b981'], ['Civil Contractor', 'fa-helmet-safety', '#f97316'],
-        ['Labour Contractor', 'fa-person-digging', '#ef4444'], ['House Construction', 'fa-house-chimney', '#0ea5e9'],
-        ['Construction Manager', 'fa-clipboard-list', '#8b5cf6'], ['Site Supervisor', 'fa-eye', '#14b8a6']
-      ]},
-      { name: '2. Engineer & Architect', icon: 'fa-compass-drafting', color: '#2563eb', items: [
-        ['Civil Engineer', 'fa-compass-drafting', '#2563eb'], ['Structural Engineer', 'fa-cubes', '#4f46e5'],
-        ['Architect', 'fa-ruler-combined', '#0891b2'], ['Site Engineer', 'fa-helmet-safety', '#f59e0b'],
-        ['Surveyor', 'fa-location-crosshairs', '#10b981'], ['Estimator', 'fa-calculator', '#8b5cf6'],
-        ['Interior Designer', 'fa-couch', '#ec4899']
-      ]},
-      { name: '3. Earthwork & Foundation', icon: 'fa-tractor', color: '#eab308', items: [
-        ['JCB & Excavator', 'fa-truck-monster', '#eab308'], ['Piling Contractor', 'fa-layer-group', '#475569'],
-        ['Soil Testing', 'fa-flask', '#10b981']
-      ]},
-      { name: '4. Mason & Labour', icon: 'fa-trowel-bricks', color: '#ef4444', items: [
-        ['Rajmistri / Mason', 'fa-trowel-bricks', '#ef4444'], ['Tile Mason', 'fa-border-all', '#0284c7'],
-        ['Helper / Labour', 'fa-people-carry-box', '#f97316']
-      ]},
-      { name: '5. Electrical & Plumbing', icon: 'fa-bolt', color: '#facc15', items: [
-        ['Electrician', 'fa-bolt', '#facc15'], ['Plumber', 'fa-faucet-drip', '#0ea5e9'],
-        ['Solar Panel Expert', 'fa-solar-panel', '#16a34a']
-      ]},
-      { name: '6. Carpenter & Fabricator', icon: 'fa-hammer', color: '#d97706', items: [
-        ['Carpenter', 'fa-hammer', '#d97706'], ['Welder & Grill', 'fa-fire-burner', '#ef4444'],
-        ['Shuttering Mistri', 'fa-cubes-stacked', '#64748b']
-      ]},
-      { name: '7. Tiles & Flooring', icon: 'fa-border-all', color: '#0284c7', items: [
-        ['Marble & Granite', 'fa-gem', '#06b6d4'], ['Tiles Fitting', 'fa-border-all', '#0284c7']
-      ]},
-      { name: '8. Painting & Finishing', icon: 'fa-paint-roller', color: '#ec4899', items: [
-        ['House Painter', 'fa-paint-roller', '#ec4899'], ['POP & False Ceiling', 'fa-layer-group', '#6366f1']
-      ]},
-      { name: '9. Roofing & Exterior', icon: 'fa-house-chimney', color: '#0ea5e9', items: [
-        ['Roofing Shed', 'fa-warehouse', '#0ea5e9'], ['Waterproofing', 'fa-droplet-slash', '#14b8a6']
-      ]},
-      { name: '10. Machinery & Operator', icon: 'fa-truck-monster', color: '#f97316', items: [
-        ['Crane Operator', 'fa-truck-pickup', '#f97316'], ['Concrete Mixer', 'fa-gears', '#475569']
-      ]},
-      { name: '11. Interior & Decoration', icon: 'fa-couch', color: '#6366f1', items: [
-        ['Interior Decorator', 'fa-wand-magic-sparkles', '#ec4899'], ['Modular Kitchen', 'fa-kitchen-set', '#f97316'],
-        ['Lighting Designer', 'fa-lightbulb', '#eab308']
-      ]},
-      { name: '12. Additional Services', icon: 'fa-screwdriver-wrench', color: '#14b8a6', items: [
-        ['Watchman / Security', 'fa-shield-halved', '#1d4ed8'], ['Debris Removal', 'fa-broom', '#14b8a6'],
-        ['Material Supplier', 'fa-truck-loading', '#d97706'], ['Pest Control', 'fa-bug-slash', '#ef4444']
-      ]}
-    ]
-  },
-  { id: 'transport', name: 'Transport & Rides', group: 'Services', icon: 'fa-taxi', color: '#eab308', subs: [
-    { name: 'Bike Taxi (Rapido Style)', icon: 'fa-motorcycle', color: '#f59e0b' },
-    { name: 'Auto Rickshaw', icon: 'fa-car-rear', color: '#16a34a' },
-    { name: 'Car & Cab (Ola Style)', icon: 'fa-taxi', color: '#eab308' },
-    { name: 'Acting Driver / Chauffeur', icon: 'fa-id-card', color: '#2563eb' },
-    { name: 'Truck & Goods Shifting', icon: 'fa-truck', color: '#475569' }
+  { id:'construction', name:'Building & Construction', group:'Services', icon:'fa-helmet-safety', color:'#f59e0b', subs:[
+    ['Builder & Contractor','fa-city','#f59e0b'], ['Engineer & Architect','fa-compass-drafting','#2563eb'],
+    ['Earthwork & Foundation','fa-tractor','#eab308'], ['Mason & Labour','fa-trowel-bricks','#ef4444'],
+    ['Electrical & Plumbing','fa-bolt','#facc15'], ['Carpenter & Fabricator','fa-hammer','#d97706'],
+    ['Tiles & Flooring','fa-border-all','#0284c7'], ['Painting & Finishing','fa-paint-roller','#ec4899'],
+    ['Roofing & Exterior','fa-house-chimney','#0ea5e9'], ['Machinery & Operator','fa-truck-monster','#f97316'],
+    ['Interior & Decoration','fa-couch','#6366f1'], ['Construction Materials','fa-cubes','#78716c'],
+    ['Hardware & Tools','fa-toolbox','#f59e0b'], ['Glass & Aluminium','fa-border-none','#06b6d4'],
+    ['Welding & Steel Works','fa-fire-burner','#dc2626'], ['Waterproofing','fa-droplet-slash','#14b8a6'],
+    ['Demolition Services','fa-hammer','#475569'], ['Surveying Services','fa-location-crosshairs','#10b981'],
+    ['Building Maintenance','fa-screwdriver-wrench','#0284c7'], ['Additional Services','fa-circle-plus','#8b5cf6']
   ]},
-  { id: 'education', name: 'Education System', group: 'Services', icon: 'fa-graduation-cap', color: '#3b82f6', subs: [
-    { name: 'Home Tutor (Class 1–12)', icon: 'fa-chalkboard-user', color: '#3b82f6' },
-    { name: 'School & College Coaching', icon: 'fa-school', color: '#6366f1' },
-    { name: 'Digital Marketing & IT', icon: 'fa-laptop-code', color: '#0ea5e9' },
-    { name: 'Spoken English & Exam Prep', icon: 'fa-book-open-reader', color: '#10b981' },
-    { name: 'Online Courses & Skills', icon: 'fa-certificate', color: '#f59e0b' }
+  { id:'realestate', name:'Real Estate & Property', group:'Business', icon:'fa-building', color:'#0ea5e9', subs:[
+    ['Property Dealer & Agent','fa-user-tie','#0ea5e9'], ['House & Villa','fa-house-chimney','#16a34a'],
+    ['Apartment & Flat','fa-building','#2563eb'], ['Plot & Land','fa-map-location-dot','#10b981'],
+    ['Commercial Property','fa-city','#4f46e5'], ['Agricultural Land','fa-wheat-awn','#eab308'],
+    ['Property Rental','fa-key','#f59e0b'], ['PG & Hostel','fa-bed','#ec4899'],
+    ['Office Space','fa-briefcase','#6366f1'], ['Warehouse & Godown','fa-warehouse','#64748b'],
+    ['Industrial Property','fa-industry','#475569'], ['Property Management','fa-list-check','#14b8a6'],
+    ['Property Valuation','fa-calculator','#8b5cf6'], ['Home Loan Services','fa-hand-holding-dollar','#059669'],
+    ['Property Documentation','fa-file-contract','#0284c7'], ['Real Estate Developer','fa-helmet-safety','#f97316'],
+    ['Housing Projects','fa-building-columns','#1d4ed8']
   ]},
-  { id: 'wedding', name: 'Wedding & Events', group: 'Services', icon: 'fa-ring', color: '#ec4899', subs: [
-    { name: 'Wedding Venue & Hall', icon: 'fa-archway', color: '#ec4899' },
-    { name: 'Stage & Gate Decoration', icon: 'fa-fan', color: '#f43f5e' },
-    { name: 'Food & Catering Service', icon: 'fa-utensils', color: '#f97316' },
-    { name: 'Photography & Videography', icon: 'fa-camera', color: '#3b82f6' },
-    { name: 'Bridal Makeup & Mehendi', icon: 'fa-wand-magic-sparkles', color: '#d946ef' }
+  { id:'medical', name:'Hospital & Medical', group:'Services', icon:'fa-hospital', color:'#ef4444', subs:[
+    ['Hospital','fa-hospital','#ef4444'], ['Clinic','fa-house-medical','#f43f5e'],
+    ['General Physician','fa-user-doctor','#dc2626'], ['Emergency Care','fa-truck-medical','#b91c1c'],
+    ['Cardiologist','fa-heart-pulse','#ef4444'], ['Neurologist','fa-brain','#8b5cf6'],
+    ['Orthopedic Doctor','fa-bone','#0284c7'], ['Dermatologist','fa-hand-sparkles','#ec4899'],
+    ['Pediatrician','fa-baby','#0ea5e9'], ['Gynecologist','fa-person-pregnant','#d946ef'],
+    ['Dentist','fa-tooth','#06b6d4'], ['Eye Specialist','fa-eye','#2563eb'],
+    ['ENT Specialist','fa-ear-listen','#14b8a6'], ['Psychiatrist','fa-head-side-virus','#6366f1'],
+    ['Psychologist','fa-comments','#10b981'], ['Urologist','fa-stethoscope','#0891b2'],
+    ['Gastroenterologist','fa-notes-medical','#f97316'], ['Pulmonologist','fa-lungs','#0ea5e9'],
+    ['Endocrinologist','fa-vial','#a855f7'], ['Nephrologist','fa-droplet','#3b82f6'],
+    ['Oncologist','fa-ribbon','#e11d48'], ['General Surgeon','fa-scalpel','#dc2626'],
+    ['Plastic Surgeon','fa-wand-magic-sparkles','#ec4899'], ['Physiotherapist','fa-person-walking','#16a34a'],
+    ['Homeopathy','fa-pills','#22c55e'], ['Ayurveda','fa-leaf','#15803d'],
+    ['Unani','fa-mortar-pestle','#ca8a04'], ['Pharmacy & Medical Store','fa-prescription-bottle-medical','#10b981'],
+    ['Diagnostic Centre','fa-microscope','#6366f1'], ['Blood Test Laboratory','fa-vials','#ef4444'],
+    ['X-Ray & MRI Centre','fa-x-ray','#475569'], ['Ultrasound Centre','fa-wave-square','#0284c7'],
+    ['Ambulance Services','fa-truck-medical','#dc2626'], ['Nursing Services','fa-user-nurse','#ec4899'],
+    ['Home Healthcare','fa-house-medical-flag','#14b8a6'], ['Medical Equipment','fa-wheelchair','#3b82f6'],
+    ['Blood Bank','fa-droplet','#b91c1c'], ['Veterinary Hospital','fa-paw','#f97316']
   ]},
-  { id: 'health', name: 'Hospital & Health', group: 'Services', icon: 'fa-hospital', color: '#ef4444', subs: [
-    { name: 'General Physician / Doctor', icon: 'fa-user-doctor', color: '#ef4444' },
-    { name: 'Home Nurse & Caretaker', icon: 'fa-user-nurse', color: '#ec4899' },
-    { name: 'Pharmacy / Medicine', icon: 'fa-pills', color: '#10b981' },
-    { name: 'Blood Test & Lab', icon: 'fa-vial', color: '#8b5cf6' },
-    { name: 'Emergency Ambulance', icon: 'fa-truck-medical', color: '#dc2626' }
+  { id:'auto', name:'Automobile & Mechanic', group:'Services', icon:'fa-car-wrench', color:'#f97316', subs:[
+    ['Car Mechanic','fa-car','#f97316'], ['Bike Mechanic','fa-motorcycle','#eab308'],
+    ['Scooter Repair','fa-screwdriver-wrench','#0ea5e9'], ['Truck Mechanic','fa-truck','#475569'],
+    ['Bus Mechanic','fa-bus','#2563eb'], ['Tractor Mechanic','fa-tractor','#16a34a'],
+    ['Diesel Mechanic','fa-oil-can','#64748b'], ['Petrol Engine Repair','fa-gas-pump','#ef4444'],
+    ['Electric Vehicle Repair','fa-charging-station','#10b981'], ['Auto Electrician','fa-bolt','#facc15'],
+    ['Battery Services','fa-car-battery','#22c55e'], ['Tyre & Puncture','fa-ring','#334155'],
+    ['Wheel Alignment','fa-compass','#0284c7'], ['Car AC Repair','fa-snowflake','#06b6d4'],
+    ['Car Denting & Painting','fa-spray-can','#ec4899'], ['Car Washing','fa-soap','#38bdf8'],
+    ['Car Detailing','fa-sparkles','#8b5cf6'], ['Spare Parts','fa-gears','#f59e0b'],
+    ['Vehicle Accessories','fa-toolbox','#6366f1'], ['Vehicle Inspection','fa-clipboard-check','#14b8a6'],
+    ['Roadside Assistance','fa-triangle-exclamation','#dc2626'], ['Towing Services','fa-truck-pickup','#f97316'],
+    ['Vehicle Rental','fa-key','#eab308'], ['Car Dealer','fa-car-side','#1d4ed8'],
+    ['Driving School','fa-id-card','#059669']
   ]},
-  { id: 'market', name: 'Marketplace', group: 'Business', icon: 'fa-store', color: '#8b5cf6', subs: [
-    { name: 'Hardware & Tools', icon: 'fa-toolbox', color: '#f59e0b' },
-    { name: 'Furniture Shop', icon: 'fa-chair', color: '#d97706' },
-    { name: 'Electronics Store', icon: 'fa-tv', color: '#2563eb' }
+  { id:'home', name:'Home Services & Repair', group:'Services', icon:'fa-house-chimney-user', color:'#0ea5e9', subs:[
+    ['Electrician','fa-bolt','#facc15'], ['Plumber','fa-faucet-drip','#0ea5e9'],
+    ['Carpenter','fa-hammer','#d97706'], ['AC Repair','fa-snowflake','#06b6d4'],
+    ['Refrigerator Repair','fa-temperature-low','#3b82f6'], ['Washing Machine Repair','fa-shirt','#6366f1'],
+    ['Microwave Repair','fa-fire-burner','#f97316'], ['Geyser Repair','fa-temperature-high','#ef4444'],
+    ['Water Purifier Repair','fa-droplet','#0284c7'], ['RO Installation','fa-filter','#14b8a6'],
+    ['Gas Stove Repair','fa-fire','#dc2626'], ['Inverter Repair','fa-car-battery','#16a34a'],
+    ['UPS Repair','fa-plug','#475569'], ['Solar Installation','fa-solar-panel','#22c55e'],
+    ['CCTV Installation','fa-video','#1e40af'], ['Door & Lock Repair','fa-lock','#f59e0b'],
+    ['Furniture Repair','fa-chair','#b45309'], ['Sofa Repair','fa-couch','#ec4899'],
+    ['Pest Control','fa-bug-slash','#ef4444'], ['Water Tank Cleaning','fa-water','#0ea5e9'],
+    ['Garden Maintenance','fa-seedling','#16a34a'], ['Home Renovation','fa-paint-roller','#8b5cf6'],
+    ['Home Appliance Repair','fa-screwdriver-wrench','#64748b'], ['Handyman Services','fa-tools','#0284c7']
   ]},
-  { id: 'agri', name: 'Agriculture', group: 'Business', icon: 'fa-tractor', color: '#16a34a', subs: [
-    { name: 'Tractor & Harvester Rental', icon: 'fa-tractor', color: '#16a34a' },
-    { name: 'Seeds & Fertilizer Shop', icon: 'fa-seedling', color: '#22c55e' },
-    { name: 'Crop Buyer / Wholesale', icon: 'fa-wheat-awn', color: '#eab308' },
-    { name: 'Farm Labour / Worker', icon: 'fa-people-carry-box', color: '#f97316' }
+  { id:'electronics', name:'Electronics & Mobile', group:'Business', icon:'fa-mobile-screen-button', color:'#10b981', subs:[
+    ['Mobile Repair','fa-mobile-screen-button','#10b981'], ['Mobile Store','fa-store','#2563eb'],
+    ['Laptop Repair','fa-laptop','#6366f1'], ['Desktop Computer Repair','fa-desktop','#0284c7'],
+    ['Computer Accessories','fa-keyboard','#64748b'], ['TV Repair','fa-tv','#ef4444'],
+    ['LED & LCD Repair','fa-display','#f97316'], ['Electronics Repair','fa-plug-circle-bolt','#f59e0b'],
+    ['CCTV Services','fa-video','#1d4ed8'], ['Networking Services','fa-network-wired','#0891b2'],
+    ['Wi-Fi Installation','fa-wifi','#0ea5e9'], ['Printer Repair','fa-print','#8b5cf6'],
+    ['Smart Home Automation','fa-house-signal','#14b8a6'], ['Gaming Console Repair','fa-gamepad','#ec4899'],
+    ['Software Installation','fa-download','#16a34a'], ['Data Recovery','fa-hard-drive','#dc2626'],
+    ['Mobile Accessories','fa-headphones','#a855f7'], ['Electronics Wholesale','fa-boxes-stacked','#475569']
   ]},
-  { id: 'realestate', name: 'Real Estate', group: 'Business', icon: 'fa-building', color: '#0ea5e9', subs: [
-    { name: 'Buy / Sell Plot', icon: 'fa-map-location-dot', color: '#16a34a' },
-    { name: 'Flat & House Rent', icon: 'fa-house-user', color: '#0ea5e9' },
-    { name: 'Commercial Property', icon: 'fa-building', color: '#4f46e5' }
+  { id:'it', name:'IT, Software & Digital', group:'Business', icon:'fa-laptop-code', color:'#2563eb', subs:[
+    ['Website Development','fa-globe','#2563eb'], ['Mobile App Development','fa-mobile-screen','#10b981'],
+    ['Software Development','fa-code','#4f46e5'], ['E-commerce Development','fa-cart-shopping','#f97316'],
+    ['AI & Automation','fa-robot','#06b6d4'], ['Graphic Designing','fa-palette','#ec4899'],
+    ['UI/UX Designing','fa-pen-ruler','#8b5cf6'], ['Digital Marketing','fa-bullhorn','#f59e0b'],
+    ['SEO Services','fa-magnifying-glass-chart','#16a34a'], ['Social Media Marketing','fa-share-nodes','#0ea5e9'],
+    ['Video Editing','fa-film','#ef4444'], ['Animation & VFX','fa-wand-magic-sparkles','#d946ef'],
+    ['Cloud Computing','fa-cloud','#3b82f6'], ['Cybersecurity','fa-shield-halved','#1e40af'],
+    ['IT Support','fa-headset','#14b8a6'], ['ERP & CRM','fa-diagram-project','#6366f1'],
+    ['Data Analytics','fa-chart-line','#059669'], ['Domain & Hosting','fa-server','#475569'],
+    ['IT Consultancy','fa-user-tie','#0284c7'], ['Software Training','fa-chalkboard-user','#f59e0b']
   ]},
-  { id: 'more', name: 'More Categories', group: 'More', icon: 'fa-grip', color: '#06b6d4', subs: [
-    { name: 'Beauty & Salon', icon: 'fa-scissors', color: '#ec4899' },
-    { name: 'Food & Restaurant', icon: 'fa-utensils', color: '#f97316' },
-    { name: 'Home Services', icon: 'fa-house-chimney-user', color: '#0ea5e9' },
-    { name: 'Jobs & Recruitment', icon: 'fa-briefcase', color: '#6366f1' },
-    { name: 'Legal Services', icon: 'fa-scale-balanced', color: '#475569' },
-    { name: 'Finance & Insurance', icon: 'fa-coins', color: '#eab308' },
-    { name: 'IT & Software', icon: 'fa-laptop-code', color: '#2563eb' },
-    { name: 'Mobile Repair', icon: 'fa-mobile-screen-button', color: '#10b981' },
-    { name: 'Electronics Repair', icon: 'fa-plug-circle-bolt', color: '#f59e0b' },
-    { name: 'Security Services', icon: 'fa-shield-halved', color: '#1e40af' },
-    { name: 'Hotels & Tourism', icon: 'fa-hotel', color: '#06b6d4' },
-    { name: 'Fitness & Gym', icon: 'fa-dumbbell', color: '#ef4444' },
-    { name: 'Fashion & Tailoring', icon: 'fa-shirt', color: '#d946ef' },
-    { name: 'Laundry Services', icon: 'fa-jug-detergent', color: '#0ea5e9' },
-    { name: 'House Cleaning', icon: 'fa-broom', color: '#14b8a6' },
-    { name: 'Pet Care', icon: 'fa-paw', color: '#f97316' },
-    { name: 'Printing & Advertising', icon: 'fa-print', color: '#8b5cf6' },
-    { name: 'Government Services', icon: 'fa-landmark', color: '#0284c7' },
-    { name: 'Business Services', icon: 'fa-building-columns', color: '#059669' },
-    { name: 'Religious Services', icon: 'fa-hands-praying', color: '#ca8a04' }
+  { id:'jobs', name:'Jobs & Recruitment', group:'Jobs & More', icon:'fa-briefcase', color:'#6366f1', subs:[
+    ['Full-Time Jobs','fa-briefcase','#2563eb'], ['Part-Time Jobs','fa-clock','#f59e0b'],
+    ['Government Jobs','fa-landmark','#0284c7'], ['Private Jobs','fa-building','#4f46e5'],
+    ['Work From Home','fa-house-laptop','#10b981'], ['Freelance Jobs','fa-laptop-code','#8b5cf6'],
+    ['Daily Wage Jobs','fa-person-digging','#f97316'], ['Construction Jobs','fa-helmet-safety','#eab308'],
+    ['Factory Jobs','fa-industry','#64748b'], ['Hospital Jobs','fa-user-doctor','#ef4444'],
+    ['IT Jobs','fa-code','#0ea5e9'], ['Teaching Jobs','fa-chalkboard-user','#16a34a'],
+    ['Driver Jobs','fa-taxi','#ca8a04'], ['Security Guard Jobs','fa-shield-halved','#1e40af'],
+    ['Hotel Jobs','fa-hotel','#06b6d4'], ['Restaurant Jobs','fa-utensils','#f97316'],
+    ['Delivery Jobs','fa-motorcycle','#22c55e'], ['Domestic Helper Jobs','fa-broom','#14b8a6'],
+    ['International Jobs','fa-plane','#3b82f6'], ['Internship','fa-graduation-cap','#a855f7'],
+    ['Recruitment Agency','fa-users','#475569'], ['Labour Supply','fa-people-carry-box','#dc2626'],
+    ['Placement Services','fa-handshake','#059669'], ['Apprenticeship','fa-screwdriver-wrench','#d97706']
+  ]},
+  { id:'food', name:'Food & Restaurant', group:'Business', icon:'fa-utensils', color:'#f97316', subs:[
+    ['Restaurants','fa-utensils','#f97316'], ['Hotels & Dhaba','fa-bowl-food','#ef4444'],
+    ['Street Food','fa-hotdog','#f59e0b'], ['Fast Food','fa-burger','#eab308'],
+    ['Bakery','fa-cake-candles','#ec4899'], ['Cafe & Tea Shop','fa-mug-hot','#78350f'],
+    ['Juice Centre','fa-glass-water','#10b981'], ['Ice Cream Shop','fa-ice-cream','#06b6d4'],
+    ['Catering Services','fa-champagne-glasses','#8b5cf6'], ['Cloud Kitchen','fa-kitchen-set','#2563eb'],
+    ['Home Food','fa-house','#16a34a'], ['Tiffin Services','fa-box-open','#f97316'],
+    ['Sweet Shop','fa-cookie','#d946ef'], ['Grocery Store','fa-basket-shopping','#22c55e'],
+    ['Supermarket','fa-cart-shopping','#0ea5e9'], ['Meat Shop','fa-drumstick-bite','#dc2626'],
+    ['Fish Market','fa-fish','#0284c7'], ['Fruit & Vegetable','fa-apple-whole','#16a34a'],
+    ['Food Wholesale','fa-boxes-stacked','#475569'], ['Food Delivery','fa-motorcycle','#ef4444'],
+    ['Event Catering','fa-wine-glass','#6366f1']
+  ]},
+  { id:'beauty', name:'Beauty, Salon & Wellness', group:'Services', icon:'fa-scissors', color:'#ec4899', subs:[
+    ["Men's Salon",'fa-user-tie','#2563eb'], ["Women's Salon",'fa-scissors','#ec4899'],
+    ['Beauty Parlour','fa-wand-magic-sparkles','#d946ef'], ['Makeup Artist','fa-paintbrush','#f43f5e'],
+    ['Bridal Makeup','fa-gem','#eab308'], ['Hair Stylist','fa-scissors','#8b5cf6'],
+    ['Hair Treatment','fa-droplet','#06b6d4'], ['Nail Artist','fa-hand-sparkles','#ec4899'],
+    ['Spa','fa-spa','#14b8a6'], ['Massage Centre','fa-hands','#10b981'],
+    ['Skincare','fa-sun','#f59e0b'], ['Mehndi Artist','fa-leaf','#ca8a04'],
+    ['Home Beauty Services','fa-house','#0ea5e9'], ['Cosmetic Store','fa-bag-shopping','#e11d48']
+  ]},
+  { id:'finance', name:'Finance & Insurance', group:'Business', icon:'fa-coins', color:'#eab308', subs:[
+    ['Bank','fa-building-columns','#1d4ed8'], ['Loan Agent','fa-hand-holding-dollar','#16a34a'],
+    ['Home Loan','fa-house-chimney','#0ea5e9'], ['Business Loan','fa-briefcase','#6366f1'],
+    ['Personal Loan','fa-wallet','#f59e0b'], ['Insurance Agent','fa-shield-halved','#2563eb'],
+    ['Life Insurance','fa-heart','#ef4444'], ['Health Insurance','fa-notes-medical','#10b981'],
+    ['Vehicle Insurance','fa-car','#f97316'], ['Tax Consultant','fa-file-invoice-dollar','#475569'],
+    ['Chartered Accountant','fa-calculator','#059669'], ['GST Services','fa-percent','#8b5cf6'],
+    ['Accounting','fa-book','#0284c7'], ['Financial Consultancy','fa-chart-pie','#ca8a04'],
+    ['Investment Services','fa-arrow-trend-up','#16a34a'], ['Microfinance','fa-coins','#eab308'],
+    ['Audit Services','fa-magnifying-glass','#334155'], ['Bookkeeping','fa-pen','#64748b']
+  ]},
+  { id:'legal', name:'Legal & Documentation', group:'Business', icon:'fa-scale-balanced', color:'#475569', subs:[
+    ['Lawyer','fa-scale-balanced','#475569'], ['Legal Consultant','fa-user-tie','#1e40af'],
+    ['Notary','fa-stamp','#ca8a04'], ['Property Lawyer','fa-house-chimney','#0ea5e9'],
+    ['Criminal Lawyer','fa-gavel','#dc2626'], ['Civil Lawyer','fa-file-lines','#2563eb'],
+    ['Family Lawyer','fa-people-roof','#ec4899'], ['Corporate Lawyer','fa-building','#4f46e5'],
+    ['Court Documentation','fa-folder-open','#64748b'], ['Agreement Services','fa-file-signature','#10b981'],
+    ['Passport Services','fa-passport','#0284c7'], ['Visa Consultancy','fa-plane','#3b82f6'],
+    ['Business Registration','fa-registered','#16a34a'], ['Licence Services','fa-id-card','#f59e0b'],
+    ['Affidavit Services','fa-scroll','#8b5cf6'], ['Document Verification','fa-check-double','#059669']
+  ]},
+  { id:'security', name:'Security Services', group:'Services', icon:'fa-shield-halved', color:'#1e40af', subs:[
+    ['Security Agency','fa-shield-halved','#1e40af'], ['Security Guard','fa-user-shield','#2563eb'],
+    ['CCTV Monitoring','fa-video','#0284c7'], ['Home Security','fa-house-lock','#10b981'],
+    ['Office Security','fa-building-shield','#4f46e5'], ['Event Security','fa-users-viewfinder','#f97316'],
+    ['Fire Safety','fa-fire-extinguisher','#dc2626'], ['Fire Equipment','fa-bell','#ef4444'],
+    ['Access Control','fa-fingerprint','#6366f1'], ['Alarm Installation','fa-volume-high','#f59e0b'],
+    ['Security System','fa-lock','#475569'], ['Facility Security','fa-eye','#14b8a6']
+  ]},
+  { id:'travel', name:'Hotels, Travel & Rides', group:'Services', icon:'fa-hotel', color:'#06b6d4', subs:[
+    ['Bike Taxi (Rapido)','fa-motorcycle','#f59e0b'], ['Cab & Auto (Ola)','fa-taxi','#eab308'],
+    ['Hotels','fa-hotel','#06b6d4'], ['Resorts','fa-umbrella-beach','#0ea5e9'],
+    ['Lodges','fa-bed','#8b5cf6'], ['Guest Houses','fa-house','#16a34a'],
+    ['Homestays','fa-house-user','#10b981'], ['Travel Agency','fa-suitcase-rolling','#2563eb'],
+    ['Tour Operators','fa-map-location-dot','#f97316'], ['Car Rental','fa-car-side','#4f46e5'],
+    ['Bus Services','fa-bus','#64748b'], ['Flight Booking','fa-plane','#0284c7'],
+    ['Train Booking','fa-train','#ef4444'], ['Tour Guides','fa-person-hiking','#14b8a6'],
+    ['Adventure Tourism','fa-mountain','#059669'], ['Holiday Packages','fa-gift','#ec4899']
+  ]},
+  { id:'fitness', name:'Fitness, Sports & Gym', group:'Jobs & More', icon:'fa-dumbbell', color:'#ef4444', subs:[
+    ['Gym','fa-dumbbell','#ef4444'], ['Personal Trainer','fa-person-running','#f97316'],
+    ['Yoga Centre','fa-spa','#10b981'], ['Fitness Centre','fa-heart-pulse','#ec4899'],
+    ['Sports Academy','fa-trophy','#eab308'], ['Martial Arts','fa-hand-fist','#dc2626'],
+    ['Swimming Pool','fa-person-swimming','#0ea5e9'], ['Dance Academy','fa-music','#8b5cf6'],
+    ['Nutrition Consultant','fa-apple-whole','#16a34a']
+  ]},
+  { id:'education', name:'Education & Coaching', group:'Jobs & More', icon:'fa-graduation-cap', color:'#3b82f6', subs:[
+    ['Home Tutor','fa-chalkboard-user','#3b82f6'], ['School & College','fa-school','#4f46e5'],
+    ['Coaching Center','fa-book-open-reader','#0ea5e9'], ['Digital Marketing Training','fa-laptop-code','#f59e0b'],
+    ['Coding & IT Institute','fa-code','#10b981'], ['Spoken English','fa-comments','#ec4899']
+  ]},
+  { id:'wedding', name:'Wedding & Events', group:'Jobs & More', icon:'fa-ring', color:'#d946ef', subs:[
+    ['Wedding Venue & Hall','fa-archway','#d946ef'], ['Stage Decoration','fa-fan','#ec4899'],
+    ['Photography & Video','fa-camera','#2563eb'], ['DJ & Sound System','fa-music','#8b5cf6'],
+    ['Event Planner','fa-calendar-star','#f59e0b']
+  ]},
+  { id:'agri', name:'Agriculture & Farming', group:'Jobs & More', icon:'fa-tractor', color:'#16a34a', subs:[
+    ['Tractor & Harvester','fa-tractor','#16a34a'], ['Seeds & Fertilizer','fa-seedling','#22c55e'],
+    ['Crop Wholesale','fa-wheat-awn','#eab308'], ['Farm Labour','fa-people-carry-box','#f97316'],
+    ['Dairy & Poultry','fa-egg','#f59e0b']
   ]}
 ];
 
+const PRO_NAMES = ['City Care Hospital','Apex Builders','TechNova Solutions','GreenField Realty','Prime Auto Works','Royal Salon & Spa','Metro Diagnostics','Sunrise Academy','Global Travels','SecureGuard Agency'];
 const LANGS = {
-  EN: { hero:'Find Trusted Professionals', sub:'Rides, Construction, Education, Home Services & 20+ Categories near you.', search:'Search any service, ride or worker...', home:'Home', map:'Map', post:'Post', chat:'Chat', profile:'Profile' },
-  BN: { hero:'বিশ্বস্ত প্রফেশনাল খুঁজে নিন', sub:'বাইক রাইড, কনস্ট্রাকশন, শিক্ষা, হোম সার্ভিস ও ২০+ ক্যাটাগরি আপনার কাছেই।', search:'যেকোনো সার্ভিস, রাইড বা মিস্ত্রি খুঁজুন...', home:'হোম', map:'ম্যাপ', post:'পোস্ট', chat:'চ্যাট', profile:'প্রোফাইল' },
-  HI: { hero:'विश्वसनीय प्रोफेशनल खोजें', sub:'राइड, कंस्ट्रक्शन, शिक्षा, होम सर्विस और 20+ कैटेगरी आपके पास।', search:'कोई भी सर्विस या वर्कर खोजें...', home:'होम', map:'मैप', post:'पोस्ट', chat:'चैट', profile:'प्रोफाइल' }
+  EN:{ hero:'Find Trusted Professionals', sub:'Construction, Hospitals, Real Estate, Mechanics, Jobs, Rides & 18+ Global Categories.', search:'Search any business, doctor, mechanic, job...', home:'Home', map:'Map', post:'Post', chat:'Chat', profile:'Profile' },
+  BN:{ hero:'বিশ্বস্ত প্রফেশনাল খুঁজে নিন', sub:'কনস্ট্রাকশন, হাসপাতাল, রিয়েল এস্টেট, মেকানিক, চাকরি ও ১৮+ গ্লোবাল ক্যাটাগরি।', search:'যেকোনো ব্যবসা, ডাক্তার, মেকানিক বা চাকরি খুঁজুন...', home:'হোম', map:'ম্যাপ', post:'পোস্ট', chat:'চ্যাট', profile:'প্রোফাইল' },
+  HI:{ hero:'विश्वसनीय प्रोफेशनल खोजें', sub:'कंस्ट्रक्शन, अस्पताल, रियल एस्टेट, मैकेनिक, नौकरी और 18+ ग्लोबल कैटेगरी।', search:'कोई भी बिजनेस, डॉक्टर या नौकरी खोजें...', home:'होम', map:'मैप', post:'पोस्ट', chat:'चैट', profile:'प्रोफाइल' },
+  TE:{ hero:'నమ్మకమైన నిపుణులను కనుగొనండి', sub:'కన్స్ట్రక్షన్, ఆసుపత్రులు, రియల్ ఎస్టేట్, మెకానిక్, ఉద్యోగాలు & 18+ విభాగాలు.', search:'ఏదైనా సేవ, డాక్టర్ లేదా ఉద్యోగాన్ని వెతకండి...', home:'హోమ్', map:'మ్యాప్', post:'పోస్ట్', chat:'చాట్', profile:'ప్రొఫైల్' },
+  TA:{ hero:'நம்பகமான நிபுணர்களைக் கண்டறியுங்கள்', sub:'கட்டுமானம், மருத்துவமனைகள், ரியல் எஸ்டேட், மெக்கானிக் & 18+ பிரிவுகள்.', search:'எந்த சேவை அல்லது வேலையையும் தேடுங்கள்...', home:'முகப்பு', map:'வரைபடம்', post:'பதிவு', chat:'அரட்டை', profile:'சுயவிவரம்' },
+  UR:{ hero:'قابل اعتماد ماہرین تلاش کریں', sub:'تعمیرات، ہسپتال، رئیل اسٹیٹ، مکینک، نوکریاں اور 18+ کیٹیگریز۔', search:'کوئی بھی کاروبار، ڈاکٹر یا نوکری تلاش کریں...', home:'ہوم', map:'نقشہ', post:'پوسٹ', chat:'چیٹ', profile:'پروفائل' },
+  AR:{ hero:'ابحث عن محترفين موثوقين', sub:'البناء، المستشفيات، العقارات، الميكانيك، الوظائف وأكثر من 18 فئة.', search:'ابحث عن أي خدمة أو طبيب أو وظيفة...', home:'الرئيسية', map:'الخريطة', post:'نشر', chat:'دردشة', profile:'الحساب' },
+  ES:{ hero:'Encuentra Profesionales de Confianza', sub:'Construcción, Hospitales, Bienes Raíces, Mecánicos y 18+ Categorías.', search:'Busca cualquier servicio, médico o empleo...', home:'Inicio', map:'Mapa', post:'Publicar', chat:'Chat', profile:'Perfil' }
 };
-const LANG_ORDER = ['EN', 'BN', 'HI'];
-let langIdx = 0;
 
 let currentFilter = 'All';
+let currentLang = localStorage.getItem('omni_lang') || 'EN';
 let partnerOnline = true;
 let historyStack = [];
 let selectedRole = '';
@@ -544,17 +779,17 @@ function notifyToast(text) {
   const t = document.getElementById('toast');
   t.innerHTML = `<i class="fa-solid fa-bell"></i> ${text}`;
   t.style.display = 'block';
-  setTimeout(() => { t.style.display = 'none'; }, 2800);
+  setTimeout(() => { t.style.display = 'none'; }, 2600);
 }
 
 function iconHTML(icon, color) {
   return `<div class="omni-3d-icon-box"><i class="fa-solid ${icon}" style="color:${color};"></i></div>`;
 }
 
-function toggleLang() {
-  langIdx = (langIdx + 1) % LANG_ORDER.length;
-  const code = LANG_ORDER[langIdx];
-  const d = LANGS[code];
+function setLang(code) {
+  currentLang = code;
+  localStorage.setItem('omni_lang', code);
+  const d = LANGS[code] || LANGS.EN;
   document.getElementById('langBtn').textContent = code;
   document.getElementById('heroTitle').textContent = d.hero;
   document.getElementById('heroSub').textContent = d.sub;
@@ -564,6 +799,7 @@ function toggleLang() {
   document.getElementById('navPost').textContent = d.post;
   document.getElementById('navChat').textContent = d.chat;
   document.getElementById('navProfile').textContent = d.profile;
+  notifyToast(`Language set to ${code}`);
 }
 
 function setFilter(group, btn) {
@@ -595,46 +831,122 @@ function openCategory(cat) {
   cat.subs.forEach(s => {
     const card = document.createElement('div');
     card.className = 'list-card';
-    card.innerHTML = iconHTML(s.icon, s.color) + `<div class="list-info"><h4>${s.name}</h4><p>${s.items ? s.items.length + ' Subcategories' : 'Tap to view verified professionals'}</p></div><i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>`;
-    card.onclick = () => s.items ? openSubItems(s) : openProfile(s.name, s.icon, s.color);
+    card.innerHTML = iconHTML(s[1], s[2]) + `<div class="list-info"><h4>${s[0]}</h4><p>Tap to open Verified Business Card</p></div><i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>`;
+    card.onclick = () => openProfile(s[0], s[1], s[2], cat.name);
     cont.appendChild(card);
   });
-  switchView('screen-list', cat.name, 'Choose Category');
+  switchView('screen-list', cat.name, `${cat.subs.length} Subcategories`);
 }
 
-function openSubItems(sub) {
-  historyStack.push('screen-list');
-  document.getElementById('listTitle').textContent = sub.name;
-  const cont = document.getElementById('listContainer');
-  cont.innerHTML = '';
-  sub.items.forEach(i => {
-    const card = document.createElement('div');
-    card.className = 'list-card';
-    card.innerHTML = iconHTML(i[1], i[2]) + `<div class="list-info"><h4>${i[0]}</h4><p>Tap to view verified professionals</p></div><i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>`;
-    card.onclick = () => openProfile(i[0], i[1], i[2]);
-    cont.appendChild(card);
-  });
-  switchView('screen-list', 'Subcategories', sub.name);
-}
-
-function openProfile(role, icon, color) {
+function openProfile(role, icon, color, catName) {
   historyStack.push('screen-list');
   selectedRole = role;
-  document.getElementById('proIcon').innerHTML = `<i class="fa-solid ${icon}" style="color:${color};font-size:28px;"></i>`;
-  document.getElementById('proRole').textContent = role;
-  switchView('screen-profile', 'Service Profile', 'Verified Professional');
+  const namePick = PRO_NAMES[role.length % PRO_NAMES.length];
+  document.getElementById('proIcon').innerHTML = `<i class="fa-solid ${icon}" style="color:${color};font-size:26px;"></i>`;
+  document.getElementById('proName').textContent = role.includes('Hospital') ? 'City Care Hospital' : `${namePick} (${role})`;
+  document.getElementById('proRole').textContent = `${catName} • ${role}`;
+  document.getElementById('proBanner').style.background = `linear-gradient(135deg, ${color}, #0f172a)`;
+  document.getElementById('chatTargetName').textContent = role;
+  switchView('screen-profile', 'Business Card', 'Verified Listing');
+}
+
+function startCall(type) {
+  document.getElementById('callTypeText').textContent = type;
+  document.getElementById('callPersonName').textContent = selectedRole || 'Verified Professional';
+  document.getElementById('callOverlay').classList.add('open');
+}
+function endCall() { document.getElementById('callOverlay').classList.remove('open'); }
+function sendEmail() { window.location.href = `mailto:support@omnigrid.app?subject=Inquiry for ${encodeURIComponent(selectedRole || 'OmniGrid Service')}`; }
+
+function openChat() { switchView('screen-chat', 'Messages', selectedRole || 'Support'); }
+
+function sendMsg() {
+  const inp = document.getElementById('chatInput');
+  if (!inp.value.trim()) return;
+  const box = document.getElementById('chatBox');
+  box.innerHTML += `<div class="msg out">${inp.value}</div>`;
+  inp.value = '';
+  box.scrollTop = box.scrollHeight;
+  setTimeout(() => {
+    box.innerHTML += `<div class="msg in">Thanks for contacting us! Our nearby partner will reply shortly.</div>`;
+    box.scrollTop = box.scrollHeight;
+  }, 400);
+}
+
+function bookService() {
+  const p = JSON.parse(localStorage.getItem('omni_user_profile') || '{"pin":"500049"}');
+  const bookings = JSON.parse(localStorage.getItem('omni_bookings') || '[]');
+  bookings.unshift({ title: selectedRole, loc: 'PIN: ' + (p.pin || '500049'), status: 'Pending' });
+  localStorage.setItem('omni_bookings', JSON.stringify(bookings));
+  notifyToast('Appointment Booked & Nearby Notified!');
+  showScreen('screen-bookings');
+}
+
+function submitJob() {
+  const type = document.getElementById('postType').value;
+  const t = document.getElementById('jobTitle').value.trim();
+  const pin = document.getElementById('jobPin').value.trim() || '500049';
+  const desc = document.getElementById('jobDesc').value.trim();
+  const fileInput = document.getElementById('postMedia');
+  if (!t) return notifyToast('Please enter a title');
+  const mediaName = fileInput.files && fileInput.files[0] ? fileInput.files[0].name : '';
+  const bookings = JSON.parse(localStorage.getItem('omni_bookings') || '[]');
+  bookings.unshift({ title: `[${type}] ${t}`, loc: 'PIN: ' + pin, desc, mediaName, status: 'Posted' });
+  localStorage.setItem('omni_bookings', JSON.stringify(bookings));
+  document.getElementById('jobTitle').value = '';
+  document.getElementById('jobDesc').value = '';
+  notifyToast(`Published & Sent to PIN ${pin}!`);
+  renderFeed();
+}
+
+function renderFeed() {
+  const bookings = JSON.parse(localStorage.getItem('omni_bookings') || '[]');
+  const cont = document.getElementById('feedPosts');
+  if (!cont) return;
+  if (!bookings.length) { cont.innerHTML = '<div class="card-box">No posts yet. Publish your first job or video!</div>'; return; }
+  cont.innerHTML = bookings.map(b => `
+    <div class="card-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>${b.title}</strong>
+        <span class="badge ${b.status.toLowerCase()}">${b.status}</span>
+      </div>
+      <p style="margin:4px 0;font-size:12px;color:var(--muted);">${b.desc || 'Verified community listing.'}</p>
+      ${b.mediaName ? `<p style="margin:4px 0;font-size:11.5px;color:#38bdf8;"><i class="fa-solid fa-paperclip"></i> Media: ${b.mediaName}</p>` : ''}
+      <small style="color:var(--muted);"><i class="fa-solid fa-location-dot"></i> ${b.loc}</small>
+    </div>
+  `).join('');
+}
+
+function createAd() {
+  const title = document.getElementById('adTitle').value.trim();
+  const plan = document.getElementById('adPlan').value;
+  const pin = document.getElementById('adTargetPin').value.trim() || '500049';
+  if (!title) return notifyToast('Enter business name');
+  const ads = JSON.parse(localStorage.getItem('omni_ads') || '[]');
+  ads.unshift({ title, plan, pin });
+  localStorage.setItem('omni_ads', JSON.stringify(ads));
+  document.getElementById('adBannerTitle').textContent = title;
+  document.getElementById('adBannerSub').textContent = `${plan} • PIN ${pin}`;
+  document.getElementById('adTitle').value = '';
+  notifyToast('Ad Campaign Published!');
+  loadAds();
+}
+
+function loadAds() {
+  const ads = JSON.parse(localStorage.getItem('omni_ads') || '[]');
+  const cont = document.getElementById('adsList');
+  if (!ads.length) { cont.innerHTML = '<div class="card-box">No active campaigns yet.</div>'; return; }
+  cont.innerHTML = ads.map(a => `<div class="card-box"><span class="badge sponsored">${a.plan}</span><h4 style="margin:6px 0 2px;">${a.title}</h4><small style="color:var(--muted);">Target PIN: ${a.pin}</small></div>`).join('');
 }
 
 function saveProfile() {
   const name = document.getElementById('regName').value.trim();
-  const phone = document.getElementById('regPhone').value.trim();
   const role = document.getElementById('regRole').value;
   const pin = document.getElementById('regPin').value.trim() || '500049';
-  if (!name) return notifyToast('Please enter your name');
-  const p = { name, phone, role, pin };
-  localStorage.setItem('omni_user_profile', JSON.stringify(p));
+  if (!name) return notifyToast('Enter your name');
+  localStorage.setItem('omni_user_profile', JSON.stringify({ name, role, pin }));
   loadUserProfile();
-  notifyToast('Profile saved successfully!');
+  notifyToast('Profile Saved!');
   showScreen('screen-account');
 }
 
@@ -646,46 +958,10 @@ function loadUserProfile() {
   }
 }
 
-function openChat() { switchView('screen-chat', 'Chat', selectedRole || 'Support'); }
-
-function sendMsg() {
-  const inp = document.getElementById('chatInput');
-  if (!inp.value.trim()) return;
-  const box = document.getElementById('chatBox');
-  box.innerHTML += `<div class="msg out">${inp.value}</div>`;
-  inp.value = '';
-  box.scrollTop = box.scrollHeight;
-  setTimeout(() => {
-    box.innerHTML += `<div class="msg in">Thanks! Nearby partner received your message and will reply shortly.</div>`;
-    box.scrollTop = box.scrollHeight;
-  }, 450);
-}
-
-function bookService() {
-  const p = JSON.parse(localStorage.getItem('omni_user_profile') || '{"pin":"500049"}');
-  const bookings = JSON.parse(localStorage.getItem('omni_bookings') || '[]');
-  bookings.unshift({ title: selectedRole, loc: 'PIN: ' + (p.pin || '500049'), status: 'Pending' });
-  localStorage.setItem('omni_bookings', JSON.stringify(bookings));
-  notifyToast('Nearby professionals notified!');
-  showScreen('screen-bookings');
-}
-
-function submitJob() {
-  const t = document.getElementById('jobTitle').value.trim();
-  const pin = document.getElementById('jobPin').value.trim() || '500049';
-  if (!t) return notifyToast('Please enter a work title');
-  const bookings = JSON.parse(localStorage.getItem('omni_bookings') || '[]');
-  bookings.unshift({ title: t, loc: 'PIN: ' + pin, status: 'Posted' });
-  localStorage.setItem('omni_bookings', JSON.stringify(bookings));
-  document.getElementById('jobTitle').value = '';
-  notifyToast(`Job sent to partners in PIN ${pin}!`);
-  showScreen('screen-bookings');
-}
-
 function loadBookings() {
   const bookings = JSON.parse(localStorage.getItem('omni_bookings') || '[]');
   const cont = document.getElementById('bookingsList');
-  if (!bookings.length) { cont.innerHTML = '<div class="card-box">No bookings or posted jobs yet.</div>'; return; }
+  if (!bookings.length) { cont.innerHTML = '<div class="card-box">No bookings or jobs yet.</div>'; return; }
   cont.innerHTML = bookings.map((b, i) => `
     <div class="card-box" style="display:flex;justify-content:space-between;align-items:center;">
       <div><strong>${b.title}</strong><br><small style="color:var(--muted);">${b.loc}</small> <span class="badge ${b.status.toLowerCase()}">${b.status}</span></div>
@@ -705,14 +981,11 @@ function loadPartnerOrders() {
   const bookings = JSON.parse(localStorage.getItem('omni_bookings') || '[]');
   document.getElementById('statOrders').textContent = bookings.length;
   const cont = document.getElementById('partnerOrdersList');
-  if (!bookings.length) { cont.innerHTML = '<div class="card-box">No incoming nearby orders.</div>'; return; }
+  if (!bookings.length) { cont.innerHTML = '<div class="card-box">No incoming orders.</div>'; return; }
   cont.innerHTML = bookings.map((b, i) => `
     <div class="card-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong>${b.title}</strong>
-        <span class="badge ${b.status.toLowerCase()}">${b.status}</span>
-      </div>
-      <p style="margin:4px 0 8px;font-size:12px;color:var(--muted);"><i class="fa-solid fa-location-dot"></i> ${b.loc}</p>
+      <div style="display:flex;justify-content:space-between;"><strong>${b.title}</strong><span class="badge ${b.status.toLowerCase()}">${b.status}</span></div>
+      <p style="margin:4px 0 8px;font-size:12px;color:var(--muted);">${b.loc}</p>
       <div class="btn-row" style="margin-top:0;">
         <button class="btn btn-call" onclick="updateOrder(${i},'Accepted')">Accept</button>
         <button class="btn btn-danger" onclick="updateOrder(${i},'Rejected')">Reject</button>
@@ -725,12 +998,12 @@ function updateOrder(i, status) {
   const bookings = JSON.parse(localStorage.getItem('omni_bookings') || '[]');
   if (bookings[i]) bookings[i].status = status;
   localStorage.setItem('omni_bookings', JSON.stringify(bookings));
-  notifyToast(`Order ${status}!`);
+  notifyToast(`Order ${status}`);
   loadPartnerOrders();
 }
 
 function clearPartnerOrders() {
-  if (!confirm('Clear all partner orders?')) return;
+  if (!confirm('Clear all orders?')) return;
   localStorage.removeItem('omni_bookings');
   loadPartnerOrders();
 }
@@ -739,17 +1012,12 @@ function togglePartnerStatus() {
   partnerOnline = !partnerOnline;
   const txt = document.getElementById('partnerStatusText');
   const btn = document.getElementById('partnerToggleBtn');
-  if (partnerOnline) {
-    txt.textContent = 'Online • Receiving Nearby Alerts'; txt.style.color = '#22c55e';
-    btn.textContent = 'Go Offline'; btn.className = 'btn btn-call';
-  } else {
-    txt.textContent = 'Offline • Orders Paused'; txt.style.color = '#ef4444';
-    btn.textContent = 'Go Online'; btn.className = 'btn btn-danger';
-  }
+  if (partnerOnline) { txt.textContent='Online • Receiving Alerts'; txt.style.color='#22c55e'; btn.textContent='Go Offline'; btn.className='btn btn-call'; }
+  else { txt.textContent='Offline • Paused'; txt.style.color='#ef4444'; btn.textContent='Go Online'; btn.className='btn btn-danger'; }
 }
 
 function openAdminPin() {
-  const pin = prompt('Enter Admin PIN (default: 1234):');
+  const pin = prompt('Enter Admin PIN (1234):');
   if (pin === '1234') showScreen('screen-admin');
   else if (pin !== null) notifyToast('Incorrect PIN');
 }
@@ -760,9 +1028,9 @@ function searchPin() {
   if (!data) return notifyToast('Try 500049, 500081, 736158, 700001 or 110001');
   if (mapObj) {
     mapObj.setView([data[0], data[1]], 13);
-    L.marker([data[0], data[1]]).addTo(mapObj).bindPopup(`<b>${data[2]} (${code})</b><br>Verified Partners Nearby`).openPopup();
-    document.getElementById('mapInfo').textContent = `Showing nearby professionals around ${data[2]} (${code})`;
-    notifyToast(`Map moved to PIN ${code}`);
+    L.marker([data[0], data[1]]).addTo(mapObj).bindPopup(`<b>${data[2]} (${code})</b>`).openPopup();
+    document.getElementById('mapInfo').textContent = `${data[2]} (${code})`;
+    document.getElementById('globalLocText').innerHTML = `${data[2]} <strong>(${code})</strong>`;
   }
 }
 
@@ -775,29 +1043,39 @@ function sendAI() {
   const box = document.getElementById('aiChatBox');
   box.innerHTML += `<div class="msg out">${q}</div>`;
   inp.value = '';
+  const l = q.toLowerCase();
   setTimeout(() => {
-    let reply = 'Use Home categories or post a job with your PIN code to notify nearby professionals.';
-    if (q.toLowerCase().includes('pin')) reply = 'Open Map tab and enter a PIN code like 500049 or 736158 to jump there.';
-    else if (q.toLowerCase().includes('ride') || q.toLowerCase().includes('bike')) reply = 'Open Transport & Rides to book Bike Taxi, Auto, or Cab.';
+    let reply = 'Opening matching section for you!';
+    if (l.includes('hospital') || l.includes('doctor') || l.includes('medical')) { openCategory(OMNI_DATA.find(c=>c.id==='medical')); toggleAI(false); }
+    else if (l.includes('build') || l.includes('mason') || l.includes('construct')) { openCategory(OMNI_DATA.find(c=>c.id==='construction')); toggleAI(false); }
+    else if (l.includes('mechanic') || l.includes('car') || l.includes('bike')) { openCategory(OMNI_DATA.find(c=>c.id==='auto')); toggleAI(false); }
+    else if (l.includes('job')) { openCategory(OMNI_DATA.find(c=>c.id==='jobs')); toggleAI(false); }
+    else if (l.includes('post') || l.includes('video')) { showScreen('screen-post'); toggleAI(false); }
+    else if (l.includes('map') || l.includes('pin')) { showScreen('screen-map'); toggleAI(false); }
+    else if (l.includes('ad') || l.includes('sponsor')) { showScreen('screen-ads'); toggleAI(false); }
+    else if (l.includes('setting') || l.includes('lang')) { showScreen('screen-settings'); toggleAI(false); }
+    else { reply = 'Try typing: hospital, construction, mechanic, jobs, real estate, post, map, ads or settings.'; }
     box.innerHTML += `<div class="msg in">${reply}</div>`;
     box.scrollTop = box.scrollHeight;
-  }, 350);
+  }, 300);
 }
 
 function switchView(id, title, sub) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   document.getElementById('headerTitle').textContent = title || 'OmniGrid';
-  document.getElementById('headerSub').textContent = sub || 'All-in-One Smart Super App';
+  document.getElementById('headerSub').textContent = sub || 'Global All-in-One Super App';
   document.getElementById('backBtn').style.display = id === 'screen-home' ? 'none' : 'flex';
   if (id === 'screen-bookings') loadBookings();
   if (id === 'screen-partner') loadPartnerOrders();
   if (id === 'screen-account') loadUserProfile();
+  if (id === 'screen-post') renderFeed();
+  if (id === 'screen-ads') loadAds();
   if (id === 'screen-map' && !mapObj) {
     setTimeout(() => {
       mapObj = L.map('liveMap').setView([17.4918, 78.3568], 13);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(mapObj);
-      L.marker([17.4918, 78.3568]).addTo(mapObj).bindPopup('<b>Hafeezpet, Hyderabad (500049)</b><br>Verified Partners Nearby').openPopup();
+      L.marker([17.4918, 78.3568]).addTo(mapObj).bindPopup('<b>Hafeezpet, Hyderabad (500049)</b>').openPopup();
     }, 200);
   }
 }
@@ -809,20 +1087,23 @@ function showScreen(id, btn) {
     btn.classList.add('active');
   }
   const titles = {
-    'screen-home':'OmniGrid', 'screen-map':'Live Map', 'screen-post':'Post Job',
-    'screen-chat':'Messages', 'screen-account':'Account Hub',
-    'screen-register':'Create Profile', 'screen-bookings':'Booking Hub',
+    'screen-home':'OmniGrid', 'screen-map':'Global Map', 'screen-post':'Post & Video',
+    'screen-chat':'Messages', 'screen-account':'Account Hub', 'screen-settings':'Settings',
+    'screen-ads':'Ads Panel', 'screen-register':'Create Profile', 'screen-bookings':'Booking Hub',
     'screen-partner':'Partner Panel', 'screen-admin':'Admin Panel'
   };
-  switchView(id, titles[id], 'All-in-One Smart Super App');
+  switchView(id, titles[id], 'Global All-in-One Super App');
 }
 
 function goBack() {
   const prev = historyStack.pop() || 'screen-home';
-  switchView(prev, prev === 'screen-home' ? 'OmniGrid' : 'Back', 'All-in-One Smart Super App');
+  switchView(prev, prev === 'screen-home' ? 'OmniGrid' : 'Back', 'Global All-in-One Super App');
 }
 
+// Populate Post Category dropdown
+document.getElementById('jobCat').innerHTML = OMNI_DATA.map(c => `<option>${c.name}</option>`).join('');
 loadUserProfile();
+setLang(currentLang);
 renderHome();
 </script>
 </body>
