@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OmniGrid Ultimate • Global All-in-One Super App</title>
+  <title>OmniGrid Global Pro • All-in-One Super App</title>
   <style>
     :root {
       --bg: #040812;
-      --panel: rgba(12, 20, 42, 0.88);
-      --card: rgba(18, 30, 58, 0.86);
+      --panel: rgba(12, 20, 42, 0.90);
+      --card: rgba(18, 30, 58, 0.88);
       --border: rgba(56, 189, 248, 0.24);
       --text: #f0f7ff;
       --muted: #93a7c8;
@@ -22,15 +22,15 @@
       --red: #ef4444;
     }
     body.light {
-      --bg: #eef2ff; --panel: rgba(255,255,255,0.95); --card: rgba(241,245,249,0.96);
+      --bg: #eef2ff; --panel: rgba(255,255,255,0.96); --card: rgba(241,245,249,0.98);
       --border: rgba(37,99,235,0.22); --text: #0f172a; --muted: #475569;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       background:
-        radial-gradient(circle at 12% 8%, rgba(56,189,248,0.16), transparent 35%),
-        radial-gradient(circle at 88% 15%, rgba(168,85,247,0.16), transparent 35%),
+        radial-gradient(circle at 12% 8%, rgba(56,189,248,0.15), transparent 35%),
+        radial-gradient(circle at 88% 15%, rgba(168,85,247,0.15), transparent 35%),
         radial-gradient(circle at 50% 92%, rgba(255,122,24,0.12), transparent 40%),
         var(--bg);
       color: var(--text); padding-bottom: 92px; min-height: 100vh; overflow-x: hidden;
@@ -48,8 +48,8 @@
       display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 13px;
       box-shadow: 0 0 18px rgba(56,189,248,0.45);
     }
-    .brand h1 { margin: 0; font-size: 14.5px; }
-    .brand p { margin: 0; font-size: 10px; color: var(--muted); }
+    .brand h1 { margin: 0; font-size: 14.5px; color: #fff; }
+    .brand p { margin: 0; font-size: 10px; color: #93a7c8; }
     .hdr-right { display: flex; gap: 6px; align-items: center; }
     .pill-btn {
       padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border);
@@ -66,23 +66,23 @@
     }
 
     main { max-width: 820px; margin: 0 auto; padding: 12px; }
-    .screen { display: none; animation: slideUp 0.22s ease; }
+    .screen { display: none; animation: slideUp 0.2s ease; }
     .screen.active { display: block; }
-    @keyframes slideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     .back-home-btn {
       display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
       border-radius: 999px; border: 1px solid var(--cyan); background: rgba(56,189,248,0.14);
       color: var(--cyan); font-weight: 700; font-size: 12px; cursor: pointer; margin-bottom: 10px;
     }
-
     .panel {
       background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
       padding: 13px; margin-bottom: 12px; backdrop-filter: blur(14px);
     }
-    .panel h3 { margin: 0 0 8px; font-size: 14.5px; display: flex; align-items: center; gap: 6px; }
+    .panel h3 { margin: 0 0 8px; font-size: 14.5px; display: flex; align-items: center; gap: 7px; }
     .muted { color: var(--muted); font-size: 11.5px; }
 
+    /* Neon Quick Hub */
     .neon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
     @media (min-width: 540px) { .neon-grid { grid-template-columns: repeat(4, 1fr); } }
     .neon-card {
@@ -90,18 +90,21 @@
       border: 1px solid var(--c, var(--cyan)); border-radius: 16px; padding: 12px 8px; text-align: center; cursor: pointer;
     }
     .neon-card::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: 0; height: 2px; background: var(--c, var(--cyan)); }
-    .neon-ico { font-size: 24px; margin-bottom: 4px; }
+    .neon-ico { width: 34px; height: 34px; margin: 0 auto 6px; color: var(--c, var(--cyan)); display: grid; place-items: center; }
+    .neon-ico svg { width: 26px; height: 26px; }
     .neon-title { font-size: 12px; font-weight: 700; }
     .neon-sub { font-size: 10px; color: var(--muted); margin-top: 2px; }
 
+    /* 3D Category Grid */
     .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
     @media (min-width: 560px) { .cat-grid { grid-template-columns: repeat(4, 1fr); } }
     .cat-item { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 15px; padding: 11px 6px; text-align: center; cursor: pointer; }
     .circle-3d {
-      width: 46px; height: 46px; border-radius: 50%; margin: 0 auto 6px; display: grid; place-items: center;
-      color: #fff; font-size: 20px; background: var(--g, linear-gradient(135deg,#38bdf8,#2563eb));
+      width: 44px; height: 44px; border-radius: 50%; margin: 0 auto 6px; display: grid; place-items: center;
+      color: #fff; background: var(--g, linear-gradient(135deg,#38bdf8,#2563eb));
       box-shadow: 0 6px 14px rgba(0,0,0,0.35), inset 0 2px 5px rgba(255,255,255,0.4);
     }
+    .circle-3d svg { width: 21px; height: 21px; }
     .cat-name { font-size: 10.5px; font-weight: 600; line-height: 1.25; }
     .cat-meta { font-size: 9.5px; color: var(--muted); margin-top: 2px; }
 
@@ -164,13 +167,16 @@
     <div class="brand" onclick="go('home')">
       <div class="logo-3d">OG</div>
       <div>
-        <h1 id="helloTxt">হ্যালো, Banarul! 📍</h1>
-        <p id="subLoc">Hafeezpet, Hyderabad • OmniGrid Ultimate</p>
+        <h1 id="helloTxt">Hello, Banarul!</h1>
+        <p id="subLoc">Hafeezpet, Hyderabad • OmniGrid Global Pro</p>
       </div>
     </div>
     <div class="hdr-right">
-      <button class="pill-btn" onclick="go('settings')" id="hdrLangBtn">BN</button>
-      <button class="icon-btn" onclick="go('notifications')" title="Notifications">🔔<span class="badge-cnt" id="notifBadge">1</span></button>
+      <button class="pill-btn" onclick="go('settings')" id="hdrLangBtn">EN</button>
+      <button class="icon-btn" onclick="go('notifications')" title="Notifications" aria-label="Notifications">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="badge-cnt" id="notifBadge">1</span>
+      </button>
     </div>
   </header>
 
@@ -178,202 +184,241 @@
     <!-- 1. HOME -->
     <section id="scr-home" class="screen active">
       <div class="neon-grid">
-        <div class="neon-card" style="--c:#0ea5e9" onclick="go('map')"><div class="neon-ico">📍</div><div class="neon-title" data-i18n="mapTitle">ম্যাপ ও নিয়ারবাই</div><div class="neon-sub">লেবার ও সার্ভিস</div></div>
-        <div class="neon-card" style="--c:#22c55e" onclick="go('feed')"><div class="neon-ico">📰</div><div class="neon-title" data-i18n="feedTitle">সোশ্যাল ফিড</div><div class="neon-sub">পোস্ট ও ফলোয়ার</div></div>
-        <div class="neon-card" style="--c:#ef4444" onclick="go('reels')"><div class="neon-ico">🎬</div><div class="neon-title" data-i18n="reelsTitle">রিলস ও লাইভ</div><div class="neon-sub">ভিডিও ও স্টোরি</div></div>
-        <div class="neon-card" style="--c:#facc15" onclick="go('market')"><div class="neon-ico">🛍️</div><div class="neon-title" data-i18n="mktTitle">কেনাবেচা</div><div class="neon-sub">বাই সেল ও ভাড়া</div></div>
-        <div class="neon-card" style="--c:#ec4899" onclick="go('wallet')"><div class="neon-ico">💳</div><div class="neon-title" data-i18n="walletTitle">ওয়ালেট ও পেমেন্ট</div><div class="neon-sub">₹<span id="cardBal">50,000</span></div></div>
-        <div class="neon-card" style="--c:#a855f7" onclick="go('monetize')"><div class="neon-ico">💰</div><div class="neon-title" data-i18n="earnTitle">আয় ও অ্যাড</div><div class="neon-sub">মনিটাইজেশন</div></div>
-        <div class="neon-card" style="--c:#f59e0b" onclick="go('orders')"><div class="neon-ico">📦</div><div class="neon-title" data-i18n="ordersTitle">অর্ডার প্যানেল</div><div class="neon-sub">বুকিং ট্র্যাকিং</div></div>
-        <div class="neon-card" style="--c:#22d3ee" onclick="go('settings')"><div class="neon-ico">⚙️</div><div class="neon-title" data-i18n="settingsTitle">সেটিংস ও ভাষা</div><div class="neon-sub">প্রাইভেসি ও পিন</div></div>
+        <div class="neon-card" style="--c:#0ea5e9" onclick="go('map')">
+          <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="neon-title" data-i18n="mapTitle">Map & Nearby</div>
+          <div class="neon-sub" data-i18n="mapSub">Workers & Services</div>
+        </div>
+        <div class="neon-card" style="--c:#22c55e" onclick="go('feed')">
+          <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg></div>
+          <div class="neon-title" data-i18n="feedTitle">Social Feed</div>
+          <div class="neon-sub" data-i18n="feedSub">Posts & Followers</div>
+        </div>
+        <div class="neon-card" style="--c:#ef4444" onclick="go('reels')">
+          <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 3l3 6M15 3l3 6"/><polygon points="10,12 16,15.5 10,19" fill="currentColor"/></svg></div>
+          <div class="neon-title" data-i18n="reelsTitle">Reels & Videos</div>
+          <div class="neon-sub" data-i18n="reelsSub">Shorts, Long & Live</div>
+        </div>
+        <div class="neon-card" style="--c:#facc15" onclick="go('market')">
+          <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div>
+          <div class="neon-title" data-i18n="mktTitle">Buy & Sell</div>
+          <div class="neon-sub" data-i18n="mktSub">Shop & Rentals</div>
+        </div>
+        <div class="neon-card" style="--c:#ec4899" onclick="go('wallet')">
+          <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
+          <div class="neon-title" data-i18n="walletTitle">Wallet & Pay</div>
+          <div class="neon-sub">₹<span id="cardBal">50,000</span></div>
+        </div>
+        <div class="neon-card" style="--c:#a855f7" onclick="go('monetize')">
+          <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <div class="neon-title" data-i18n="earnTitle">Earn & Ads</div>
+          <div class="neon-sub" data-i18n="earnSub">Monetization</div>
+        </div>
+        <div class="neon-card" style="--c:#f59e0b" onclick="go('orders')">
+          <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+          <div class="neon-title" data-i18n="ordersTitle">Orders Panel</div>
+          <div class="neon-sub" data-i18n="ordersSub">Booking Tracking</div>
+        </div>
+        <div class="neon-card" style="--c:#22d3ee" onclick="go('settings')">
+          <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+          <div class="neon-title" data-i18n="settingsTitle">Settings & Lang</div>
+          <div class="neon-sub" data-i18n="settingsSub">Privacy & PIN</div>
+        </div>
       </div>
 
       <div class="panel" style="margin-top:12px;">
-        <h3>🧭 <span data-i18n="allCats">পৃথিবীর সব সার্ভিস ক্যাটাগরি</span> (<span id="catCount">27</span>)</h3>
-        <input id="catSearch" placeholder="খুঁজুন: উকিল, সরকারি স্কুল, ডাক্তার, রাজমিস্ত্রি, গাড়ি, ফ্রিজ, ভিডিও এডিটিং..." oninput="renderCats()" />
+        <h3><span data-i18n="allCats">All Global Service Categories</span> (<span id="catCount">27</span>)</h3>
+        <input id="catSearch" placeholder="Search: lawyer, govt school, doctor, mason, car, fridge, video editing..." oninput="renderCats()" />
         <div id="catGrid" class="cat-grid"></div>
       </div>
     </section>
 
     <!-- 2. CATEGORY DETAIL & BOOKING -->
     <section id="scr-detail" class="screen">
-      <button class="back-home-btn" onclick="go('home')">← Back to Home</button>
+      <button class="back-home-btn" onclick="go('home')" data-i18n="backHome">← Back to Home</button>
       <div class="panel">
         <h3 id="detTitle">Category</h3>
-        <p class="muted">যেকোনো সাব-ক্যাটাগরি নির্বাচন করে সময়, তারিখ ও কোটেশনসহ বুকিং করুন।</p>
+        <p class="muted" data-i18n="selectSub">Select any sub-category below to schedule a booking or request a quote.</p>
         <div id="detSubs" class="chips"></div>
       </div>
       <div class="panel">
-        <h3>📋 বুকিং ও অর্ডার প্যানেল</h3>
+        <h3 data-i18n="bookPanel">Booking & Order Panel</h3>
         <input id="bkSub" readonly style="color:var(--cyan); font-weight:700;" />
-        <input id="bkName" placeholder="আপনার নাম" />
-        <input id="bkLoc" value="Hafeezpet, Hyderabad" placeholder="ঠিকানা / এলাকা" />
+        <input id="bkName" placeholder="Your Name" />
+        <input id="bkLoc" value="Hafeezpet, Hyderabad" placeholder="Location / Area" />
         <input id="bkTime" type="datetime-local" />
-        <textarea id="bkNote" rows="2" placeholder="কাজের বিবরণ বা প্রশ্ন লিখুন..."></textarea>
+        <textarea id="bkNote" rows="2" placeholder="Describe work, workers needed, or questions..."></textarea>
         <div class="btn-row">
-          <button class="btn" onclick="saveBooking()">বুকিং নিশ্চিত করুন</button>
-          <a href="https://wa.me/918509501401" target="_blank" class="btn btn-green">💬 WhatsApp</a>
+          <button class="btn" onclick="saveBooking()" data-i18n="confirmBook">Confirm Booking</button>
+          <a href="https://wa.me/918509501401" target="_blank" class="btn btn-green">WhatsApp</a>
         </div>
       </div>
     </section>
 
     <!-- 3. MAP & NEARBY WORKERS -->
     <section id="scr-map" class="screen">
-      <button class="back-home-btn" onclick="go('home')">← Back to Home</button>
+      <button class="back-home-btn" onclick="go('home')" data-i18n="backHome">← Back to Home</button>
       <div class="panel">
-        <h3>📍 নিয়ারবাই ডিজিটাল ম্যাপ ও লাইভ পিন</h3>
+        <h3 data-i18n="mapTitle">Map & Nearby</h3>
         <iframe title="OpenStreetMap" style="width:100%; height:240px; border:0; border-radius:14px;" loading="lazy"
           src="https://www.openstreetmap.org/export/embed.html?bbox=78.30%2C17.28%2C78.48%2C17.52&layer=mapnik"></iframe>
         <div class="btn-row" style="margin-top:8px;">
-          <button class="btn" onclick="findGPS()">📡 আমার GPS লোকেশন</button>
-          <button class="btn btn-amber" onclick="go('profile')">+ নিজের সার্ভিস পিন দিন</button>
+          <button class="btn" onclick="findGPS()" data-i18n="myGps">Use My GPS</button>
+          <button class="btn btn-amber" onclick="go('profile')" data-i18n="addPin">+ Add My Service</button>
         </div>
-        <div id="gpsMsg" class="muted" style="margin-top:6px;">Hafeezpet, Hyderabad-এর আশেপাশে থাকা দক্ষ কর্মী ও সার্ভিস:</div>
+        <div id="gpsMsg" class="muted" style="margin-top:6px;">Showing nearby workers & professionals in Hafeezpet, Hyderabad</div>
       </div>
-      <div class="panel"><h3>👷 আশেপাশে উপলব্ধ কর্মী ও প্রফেশনাল</h3><div id="workersList"></div></div>
+      <div class="panel"><h3>Available Nearby Workers & Experts</h3><div id="workersList"></div></div>
     </section>
 
-    <!-- 4. SOCIAL FEED (FACEBOOK STYLE POSTS, FOLLOWERS, RATINGS) -->
+    <!-- 4. SOCIAL FEED -->
     <section id="scr-feed" class="screen">
-      <button class="back-home-btn" onclick="go('home')">← Back to Home</button>
+      <button class="back-home-btn" onclick="go('home')" data-i18n="backHome">← Back to Home</button>
       <div class="panel">
-        <h3>📝 নতুন পোস্ট তৈরি করুন (ফেসবুক স্টাইল)</h3>
-        <input id="postSkill" placeholder="কোন কাজের দক্ষতা / ক্যাটাগরি? (যেমন: Advocate, Mason, Video Editor)" />
-        <textarea id="postText" rows="2" placeholder="আপনার কাজের আপডেট, অফার বা সার্ভিস সম্পর্কে লিখুন..."></textarea>
-        <button class="btn btn-green" onclick="createPost()">পোস্ট পাবলিশ করুন</button>
+        <h3 data-i18n="newPost">Create Post</h3>
+        <input id="postSkill" placeholder="Skill / Category (e.g. Advocate, Mason, Video Editor)" />
+        <textarea id="postText" rows="2" placeholder="Share a work update, offer, or service post..."></textarea>
+        <button class="btn btn-green" onclick="createPost()" data-i18n="publish">Publish Post</button>
       </div>
       <div id="feedList"></div>
     </section>
 
-    <!-- 5. REELS, VIDEOS & LIVE -->
+    <!-- 5. REELS, LONG VIDEOS & LIVE -->
     <section id="scr-reels" class="screen">
-      <button class="back-home-btn" onclick="go('home')">← Back to Home</button>
-      <div class="panel" style="background:radial-gradient(circle at 30% 20%,#1e3a8a,#050814); height:260px; display:flex; flex-direction:column; justify-content:flex-end;">
+      <button class="back-home-btn" onclick="go('home')" data-i18n="backHome">← Back to Home</button>
+      <div class="panel" style="background:radial-gradient(circle at 30% 20%,#1e3a8a,#050814); height:240px; display:flex; flex-direction:column; justify-content:flex-end;">
         <strong>@omnigrid_global</strong>
-        <div class="muted" style="color:#dbeafe;">লাইভ কনস্ট্রাকশন, আইন পরামর্শ ও ডিজিটাল স্কিল রিলস</div>
+        <div class="muted" style="color:#dbeafe;">Short Reels, Construction Demos & Legal Tips</div>
         <div style="display:flex; gap:8px; margin-top:10px;">
-          <button class="chip active" onclick="alert('❤️ লাইক দেওয়া হয়েছে!')">❤️ 1.2K</button>
-          <button class="chip" onclick="alert('➕ ফলো করা হয়েছে!')">+ Follow</button>
-          <button class="chip" onclick="openM('liveModal')">🔴 Go Live</button>
+          <button class="chip active" onclick="alert('Liked!')">Like 1.2K</button>
+          <button class="chip" onclick="alert('Following!')">+ Follow</button>
+          <button class="chip" onclick="openM('liveModal')">Go Live</button>
         </div>
+      </div>
+      <div class="panel">
+        <h3>Long Videos</h3>
+        <input id="vidTitle" placeholder="Video title..." />
+        <input id="vidUrl" type="url" placeholder="Video link (optional)" />
+        <button class="btn btn-amber" onclick="addVideo()">+ Upload Video Entry</button>
+        <div id="videosList" style="margin-top:10px;"></div>
       </div>
     </section>
 
     <!-- 6. BUY & SELL MARKETPLACE -->
     <section id="scr-market" class="screen">
-      <button class="back-home-btn" onclick="go('home')">← Back to Home</button>
+      <button class="back-home-btn" onclick="go('home')" data-i18n="backHome">← Back to Home</button>
       <div class="panel">
-        <h3>🛍️ কেনাবেচা ও ভাড়া মার্কেটপ্লেস</h3>
-        <input id="mktTitle" placeholder="পণ্য, জমি, ফ্ল্যাট, গাড়ি বা যন্ত্রপাতির নাম" />
-        <input id="mktPrice" type="number" placeholder="দাম / ভাড়া (₹)" />
-        <button class="btn btn-green" onclick="addMarketItem()">+ বিজ্ঞাপন পোস্ট করুন</button>
+        <h3 data-i18n="mktTitle">Buy & Sell</h3>
+        <input id="mktTitle" placeholder="Item, property, vehicle, or equipment name" />
+        <input id="mktPrice" type="number" placeholder="Price / Rent (₹)" />
+        <button class="btn btn-green" onclick="addMarketItem()">+ Post Listing</button>
       </div>
       <div id="marketList"></div>
     </section>
 
     <!-- 7. WALLET & PAYMENT SYSTEM -->
     <section id="scr-wallet" class="screen">
-      <button class="back-home-btn" onclick="go('home')">← Back to Home</button>
+      <button class="back-home-btn" onclick="go('home')" data-i18n="backHome">← Back to Home</button>
       <div class="panel" style="background:linear-gradient(135deg,#064e3b,#0f172a); border-color:#22c55e;">
-        <div class="muted" style="color:#a7f3d0;">OmniGrid ডিজিটাল ওয়ালেট ও এসক্রো (ডেমো)</div>
+        <div class="muted" style="color:#a7f3d0;">OmniGrid Digital Wallet & Escrow (Demo)</div>
         <div style="font-size:28px; font-weight:800; margin:4px 0;">₹<span id="walBal">50,000.00</span></div>
         <div class="btn-row">
-          <button class="btn btn-green" onclick="addMoney()">+ টাকা যোগ করুন</button>
-          <button class="btn btn-amber" onclick="alert('বড় প্রপার্টি ও কাজের ডিলের টাকা এসক্রো সিস্টেমে নিরাপদ থাকে (ডেমো)।')">🛡️ এসক্রো তথ্য</button>
+          <button class="btn btn-green" onclick="addMoney()">+ Add Money</button>
+          <button class="btn btn-amber" onclick="alert('Large property and construction deals are held in escrow until both parties confirm (Demo mode).')">Escrow Info</button>
         </div>
       </div>
       <div class="panel">
-        <h3>💸 পেমেন্ট পাঠান</h3>
-        <input id="payTo" placeholder="প্রাপকের নাম / UPI / অ্যাকাউন্ট" />
-        <input id="payAmt" type="number" placeholder="পরিমাণ (₹)" />
+        <h3>Send Payment</h3>
+        <input id="payTo" placeholder="Receiver Name / UPI / Account" />
+        <input id="payAmt" type="number" placeholder="Amount (₹)" />
         <select id="payMode">
           <option>UPI / QR (PhonePe, GPay, Paytm)</option>
-          <option>এসক্রো লক (বড় প্রপার্টি ও নির্মাণ কাজ)</option>
-          <option>ব্যাংক ট্রান্সফার / কার্ড</option>
-          <option>আন্তর্জাতিক রেমিট্যান্স (SWIFT)</option>
+          <option>Escrow Lock (Property & Construction)</option>
+          <option>Bank Transfer / Card</option>
+          <option>Global Wire (SWIFT)</option>
         </select>
-        <button class="btn btn-green" onclick="sendPay()">পেমেন্ট সম্পন্ন করুন (ডেমো)</button>
+        <button class="btn btn-green" onclick="sendPay()">Pay Now (Demo)</button>
       </div>
-      <div class="panel"><h3>🧾 লেনদেনের ইতিহাস</h3><div id="txnList" class="muted">কোনো লেনদেন নেই।</div></div>
+      <div class="panel"><h3>Transaction History</h3><div id="txnList" class="muted">No transactions yet.</div></div>
     </section>
 
     <!-- 8. MONETIZATION & ADS -->
     <section id="scr-monetize" class="screen">
-      <button class="back-home-btn" onclick="go('home')">← Back to Home</button>
+      <button class="back-home-btn" onclick="go('home')" data-i18n="backHome">← Back to Home</button>
       <div class="panel" style="background:linear-gradient(135deg,#1e3a8a,#4c1d95);">
-        <h3>💰 ক্রিয়েটর মনিটাইজেশন ও অ্যাডভার্টাইজমেন্ট</h3>
+        <h3>Creator Monetization & Promotions</h3>
         <div class="stat-row">
           <div class="stat-box"><b>2,450</b><span class="muted">Followers</span></div>
-          <div class="stat-box"><b>₹18,900</b><span class="muted">Income</span></div>
+          <div class="stat-box"><b>₹18,900</b><span class="muted">Earnings</span></div>
           <div class="stat-box"><b>4.9 ★</b><span class="muted">Rating</span></div>
         </div>
-        <button class="btn btn-amber" onclick="alert('✅ স্পনসরড অ্যাড ক্যাম্পেইন সাবমিট হয়েছে (ডেমো)!')">📢 বিজ্ঞাপন (Ad) চালান</button>
+        <button class="btn btn-amber" onclick="alert('Sponsored ad campaign submitted (Demo)!')">Promote My Service / Create Ad</button>
       </div>
     </section>
 
-    <!-- 9. ORDERS & BOOKINGS PANEL -->
+    <!-- 9. ORDERS PANEL -->
     <section id="scr-orders" class="screen">
-      <button class="back-home-btn" onclick="go('home')">← Back to Home</button>
-      <div class="panel"><h3>📦 আমার অর্ডার ও বুকিং প্যানেল</h3><div id="ordersList" class="muted">কোনো বুকিং নেই।</div></div>
+      <button class="back-home-btn" onclick="go('home')" data-i18n="backHome">← Back to Home</button>
+      <div class="panel"><h3 data-i18n="ordersTitle">Orders Panel</h3><div id="ordersList" class="muted">No bookings yet.</div></div>
     </section>
 
-    <!-- 10. PROFILE (2-STEP DYNAMIC ROLE & SKILLS) -->
+    <!-- 10. PROFILE (DYNAMIC MULTI-ROLE & SKILLS) -->
     <section id="scr-profile" class="screen">
-      <button class="back-home-btn" onclick="go('home')">← Back to Home</button>
+      <button class="back-home-btn" onclick="go('home')" data-i18n="backHome">← Back to Home</button>
       <div class="panel">
-        <h3>🪪 আমার প্রোফাইল ও দক্ষতা</h3>
-        <input id="uName" value="Banarul Mia" placeholder="আপনার পুরো নাম" />
+        <h3 data-i18n="profile">Profile & Digital ID</h3>
+        <input id="uName" value="Banarul Mia" placeholder="Full Name / Business Name" />
         <select id="uMainRole" onchange="renderSkillPicker()">
-          <option value="Customer / User">Customer / User (সার্ভিস নেবেন)</option>
-          <option value="Service Provider / Worker">Service Provider / Worker (মিস্ত্রি/লেবার/মেকানিক)</option>
-          <option value="Digital Freelancer & Creator">Digital Freelancer & Creator (আইটি/ভিডিও এডিটর)</option>
-          <option value="Professional / Expert">Professional / Expert (উকিল/ডাক্তার/ইঞ্জিনিয়ার/শিক্ষক)</option>
-          <option value="Business Owner / Company">Business Owner / Company (দোকান/ঠিকাদার)</option>
-          <option value="Driver / Delivery Partner">Driver / Delivery Partner (গাড়ি/অটো/ডেলিভারি)</option>
+          <option value="Customer / User">Customer / User</option>
+          <option value="Service Provider / Worker">Service Provider / Skilled Worker</option>
+          <option value="Digital Freelancer & Creator">Digital Freelancer & Creator</option>
+          <option value="Professional / Expert">Professional / Expert</option>
+          <option value="Business Owner / Company">Business Owner / Company</option>
+          <option value="Driver / Delivery Partner">Driver / Delivery Partner</option>
         </select>
         <div id="skillPicker" class="chips"></div>
-        <input id="uEdu" placeholder="শিক্ষাগত যোগ্যতা / অভিজ্ঞতা (যেমন: LLB, B.Tech, 5 yrs)" />
-        <button class="btn btn-green" onclick="saveProfile()">প্রোফাইল সেভ করুন</button>
+        <input id="uEdu" placeholder="Qualification / Experience (e.g. LLB, B.Tech, 5 yrs)" />
+        <button class="btn btn-green" onclick="saveProfile()" data-i18n="save">Save Profile</button>
       </div>
     </section>
 
-    <!-- 11. CHAT, WHATSAPP, EMAIL, CALL & AUTO-TRANSLATE -->
+    <!-- 11. CHAT & AUTO-TRANSLATE -->
     <section id="scr-chat" class="screen">
-      <button class="back-home-btn" onclick="go('home')">← Back to Home</button>
+      <button class="back-home-btn" onclick="go('home')" data-i18n="backHome">← Back to Home</button>
       <div class="panel">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <h3 style="margin:0;">💬 গ্লোবাল চ্যাট ও অটো-ট্রান্সলেট</h3>
-          <span class="chip active" id="chatLangPill">BN</span>
+          <h3 style="margin:0;" data-i18n="chat">Global Chat</h3>
+          <span class="chip active" id="chatLangPill">EN</span>
         </div>
         <div id="chatBox" class="chat-box">
-          <div class="msg in">తెలుగు / தமிழ் / العربية / English-এ মেসেজ লিখুন — আপনার সেটিংসের ভাষায় অটো-অনুবাদ (ডেমো) হবে!</div>
+          <div class="msg in">Hello! Send messages in English, Bengali, Hindi, Telugu, Tamil, or Arabic — common words auto-translate to your selected language (demo).</div>
         </div>
         <div class="btn-row-3" style="margin-bottom:6px;">
-          <button class="chip" onclick="alert('📞 অডিও কল চালু হচ্ছে (ডেমো)...')">📞 কল</button>
-          <button class="chip" onclick="alert('📹 ভিডিও কল চালু হচ্ছে (ডেমো)...')">📹 ভিডিও কল</button>
-          <a href="mailto:support@omnigrid.local" class="chip" style="text-align:center;text-decoration:none;">📧 ইমেইল</a>
+          <button class="chip" onclick="alert('Audio call started (Demo)')">Audio Call</button>
+          <button class="chip" onclick="alert('Video call started (Demo)')">Video Call</button>
+          <a href="mailto:support@omnigrid.local" class="chip" style="text-align:center;text-decoration:none;">Email</a>
         </div>
         <div style="display:flex; gap:6px;">
-          <input id="chatInp" placeholder="মেসেজ লিখুন (e.g. hello, వకీల్, عامل, price)..." style="margin:0;" />
-          <button class="btn btn-green" style="width:74px;" onclick="sendChat()">পাঠান</button>
+          <input id="chatInp" placeholder="Type message (e.g. hello, price, lawyer, వకీల్, عامل)..." style="margin:0;" />
+          <button class="btn btn-green" style="width:74px;" onclick="sendChat()" data-i18n="send">Send</button>
         </div>
       </div>
     </section>
 
     <!-- 12. NOTIFICATIONS -->
     <section id="scr-notifications" class="screen">
-      <button class="back-home-btn" onclick="go('home')">← Back to Home</button>
-      <div class="panel"><h3>🔔 লাইভ নোটিফিকেশন</h3><div id="notifList"></div></div>
+      <button class="back-home-btn" onclick="go('home')" data-i18n="backHome">← Back to Home</button>
+      <div class="panel"><h3>Notifications</h3><div id="notifList"></div></div>
     </section>
 
-    <!-- 13. SETTINGS, PRIVACY, LANGUAGES & ADMIN (PIN: 5585) -->
+    <!-- 13. SETTINGS & ADMIN (PIN: 5585) -->
     <section id="scr-settings" class="screen">
-      <button class="back-home-btn" onclick="go('home')">← Back to Home</button>
+      <button class="back-home-btn" onclick="go('home')" data-i18n="backHome">← Back to Home</button>
       <div class="panel">
-        <h3>🌐 গ্লোবাল ভাষা (ভারত ও আন্তর্জাতিক)</h3>
+        <h3 data-i18n="langTitle">Global Language</h3>
         <div class="chips">
-          <button class="chip" onclick="setLang('bn')">বাংলা (BN)</button>
           <button class="chip" onclick="setLang('en')">English (EN)</button>
+          <button class="chip" onclick="setLang('bn')">বাংলা (BN)</button>
           <button class="chip" onclick="setLang('hi')">हिन्दी (HI)</button>
           <button class="chip" onclick="setLang('te')">తెలుగు (TE)</button>
           <button class="chip" onclick="setLang('ta')">தமிழ் (TA)</button>
@@ -381,97 +426,96 @@
           <button class="chip" onclick="setLang('ur')">اردو (UR)</button>
         </div>
         <label style="display:flex; justify-content:space-between; font-size:12px; margin:8px 0;">
-          <span>অটো-ট্রান্সলেট চালু রাখুন (তেলুগু/তামিল/আরবি → বাংলা/ইংরেজি)</span>
+          <span>Enable Auto-Translate (Demo Dictionary)</span>
           <input type="checkbox" id="optAutoT" checked style="width:auto; margin:0;" />
         </label>
-        <button class="btn btn-amber" onclick="document.body.classList.toggle('light')">🌗 Dark / Light Mode</button>
+        <button class="btn btn-amber" onclick="document.body.classList.toggle('light')">Toggle Dark / Light Mode</button>
       </div>
       <div class="panel">
-        <h3>🔒 প্রাইভেসি ও সুপার অ্যাডমিন (PIN: 5585)</h3>
+        <h3>Privacy & Super Admin (PIN: 5585)</h3>
         <div style="display:flex; gap:8px;">
-          <input id="pinInp" type="password" placeholder="পিন দিন (5585)" style="margin:0;" />
+          <input id="pinInp" type="password" placeholder="Enter PIN (5585)" style="margin:0;" />
           <button class="btn" style="width:95px;" onclick="unlockPin()">Unlock</button>
         </div>
         <div id="pinMsg" class="muted" style="margin-top:6px;">Status: Locked</div>
         <div id="adminBox" style="display:none; margin-top:8px;">
-          <label style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;"><span>মোবাইল নম্বর হাইড করুন</span><input type="checkbox" checked style="width:auto; margin:0;" /></label>
-          <label style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:8px;"><span>২-স্টেপ পেমেন্ট পিন লক</span><input type="checkbox" checked style="width:auto; margin:0;" /></label>
-          <button class="btn btn-red" onclick="if(confirm('সব লোকাল ডেটা মুছবেন?')){localStorage.clear();location.reload();}">Reset All Data</button>
+          <label style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;"><span>Hide Phone Number</span><input type="checkbox" checked style="width:auto; margin:0;" /></label>
+          <label style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:8px;"><span>2-Step Payment PIN Lock</span><input type="checkbox" checked style="width:auto; margin:0;" /></label>
+          <button class="btn btn-red" onclick="if(confirm('Reset all local data?')){localStorage.clear();location.reload();}">Reset All Data</button>
         </div>
       </div>
     </section>
   </main>
 
   <nav class="dock">
-    <button class="dock-btn active" onclick="go('home',this)">🏠Home</button>
-    <button class="dock-btn" onclick="go('chat',this)">💬Chat</button>
+    <button class="dock-btn active" onclick="go('home',this)"><span data-i18n="home">Home</span></button>
+    <button class="dock-btn" onclick="go('chat',this)"><span data-i18n="chat">Chat</span></button>
     <button class="ai-orb" onclick="openM('aiModal')">Ai</button>
-    <button class="dock-btn" onclick="go('wallet',this)">💳Wallet</button>
-    <button class="dock-btn" onclick="go('profile',this)">👤Profile</button>
+    <button class="dock-btn" onclick="go('wallet',this)"><span data-i18n="wallet">Wallet</span></button>
+    <button class="dock-btn" onclick="go('profile',this)"><span data-i18n="profile">Profile</span></button>
   </nav>
 
-  <!-- Live Modal -->
-  <div id="liveModal" class="modal"><div class="modal-card"><h3>🔴 লাইভ স্ট্রিম (ডেমো)</h3><p class="muted">আপনার ফলোয়ার ও কাস্টমারদের সাথে লাইভ সেশন প্রিভিউ।</p><button class="btn btn-red" onclick="closeM('liveModal')">লাইভ বন্ধ করুন</button></div></div>
-  <!-- AI Modal -->
-  <div id="aiModal" class="modal"><div class="modal-card"><div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;">✨ OmniGrid AI অ্যাসিস্ট্যান্ট</h3><button class="chip" onclick="closeM('aiModal')">✕</button></div><input id="aiInp" placeholder="যেমন: উকিল, সরকারি স্কুল, ডাক্তার, রাজমিস্ত্রি, গাড়ি..." style="margin-top:8px;" /><button class="btn btn-amber" onclick="runAI()">সার্ভিস খুঁজুন</button><div id="aiOut" class="muted" style="margin-top:8px;color:#38bdf8;"></div></div></div>
+  <div id="liveModal" class="modal"><div class="modal-card"><h3>Live Stream (Demo)</h3><p class="muted">Preview of live broadcast room for followers & clients.</p><button class="btn btn-red" onclick="closeM('liveModal')">End Live</button></div></div>
+  <div id="aiModal" class="modal"><div class="modal-card"><div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;">OmniGrid AI Assistant</h3><button class="chip" onclick="closeM('aiModal')">Close</button></div><input id="aiInp" placeholder="Ask: lawyer, school, doctor, mason, car..." style="margin-top:8px;" /><button class="btn btn-amber" onclick="runAI()">Find Service</button><div id="aiOut" class="muted" style="margin-top:8px;color:#38bdf8;"></div></div></div>
 
   <script>
     const cats = [
-      {id:1,t:"১. সরকারি ও নাগরিক সেবা",i:"🏛️",g:"linear-gradient(135deg,#475569,#1e293b)",s:["জন্ম, মৃত্যু ও বিবাহ নিবন্ধন","পাসপোর্ট, ভিসা ও নাগরিকত্ব আবেদন","ভোটার নিবন্ধন ও সংশোধন","জাতীয় পরিচয়পত্র ও ঠিকানা পরিবর্তন","ড্রাইভিং লাইসেন্স ও যানবাহন নিবন্ধন","আয়কর, সম্পত্তিকর ও ব্যবসায়িক কর","সরকারি ভাতা, পেনশন ও বৃত্তি","সরকারি চাকরি, পরীক্ষা ও ফলাফল","ট্রেড লাইসেন্স ও নির্মাণ অনুমোদন","সরকারি অভিযোগ ও তথ্য অধিকার","সরকারি টেন্ডার ও নিলাম","দূতাবাস ও কনস্যুলার অ্যাপয়েন্টমেন্ট"]},
-      {id:2,t:"২. জমি, বাড়ি ও নির্মাণ",i:"🏗️",g:"linear-gradient(135deg,#f59e0b,#ea580c)",s:["জমি, ফ্ল্যাট ও বাড়ি কেনাবেচা","বাসা, অফিস, দোকান ও গুদাম ভাড়া","জমির জরিপ ও দলিল যাচাই","স্থপতি, প্রকৌশলী ও ঠিকাদার বুকিং","মাটি পরীক্ষা, খনন ও ভিত্তি নির্মাণ","রড, সিমেন্ট, ইট ও বালু সরবরাহ","রাজমিস্ত্রি, কাঠমিস্ত্রি ও টাইলস মিস্ত্রি","ইলেকট্রিশিয়ান, প্লাম্বার ও ওয়েল্ডার","ছাদ, জলরোধী ও তাপ নিরোধক","রং, পলিশ, ওয়ালপেপার ও ফলস সিলিং","ইন্টেরিয়র ডিজাইন ও রান্নাঘর তৈরি","লিফট ও অগ্নিনিরাপত্তা স্থাপন","সৌরবিদ্যুৎ ও পানি নিষ্কাশন","ভবন পরিদর্শন ও রক্ষণাবেক্ষণ"]},
-      {id:3,t:"৩. হাসপাতাল ও স্বাস্থ্যসেবা",i:"🏥",g:"linear-gradient(135deg,#fb7185,#e11d48)",s:["সাধারণ ও বিশেষজ্ঞ চিকিৎসক বুকিং","হাসপাতাল, ক্লিনিক ও অনলাইন পরামর্শ","রক্ত পরীক্ষা, এক্স-রে, MRI ও CT Scan","দন্তচিকিৎসা, চোখ, কান ও ত্বক","প্রসূতি, শিশু ও প্রবীণ চিকিৎসা","নার্স ও হোম কেয়ার","ফিজিওথেরাপি ও পুষ্টি পরামর্শ","মানসিক স্বাস্থ্য ও কাউন্সেলিং","অ্যাম্বুলেন্স ও জরুরি পরিবহন","প্রেসক্রিপশনভিত্তিক ওষুধ অর্ডার","চিকিৎসা সরঞ্জাম ভাড়া","স্বাস্থ্যবিমা ও দাবি"]},
-      {id:4,t:"৪. রাইড, যানবাহন ও পরিবহন",i:"🚕",g:"linear-gradient(135deg,#38bdf8,#0284c7)",s:["বাইক ট্যাক্সি, অটো ও ক্যাব বুকিং","গাড়ি, বাইক, সাইকেল ও ট্রাক ভাড়া","বাস, ট্রেন, বিমান ও নৌযানের টিকিট","স্কুল বাস ও অফিস যাতায়াত","পণ্য পরিবহন ও কুরিয়ার ডেলিভারি","বাসা ও অফিস স্থানান্তর","গাড়ি মেরামত ও ডায়াগনস্টিক","টায়ার, ব্যাটারি, ব্রেক ও যন্ত্রাংশ","গাড়ি ধোয়া ও ডিটেইলিং","টোয়িং ও রোডসাইড অ্যাসিস্ট্যান্স","ইভি চার্জিং ও পরিদর্শন"]},
-      {id:5,t:"৫. শিক্ষা ও প্রশিক্ষণ",i:"🎓",g:"linear-gradient(135deg,#4f46e5,#3730a3)",s:["স্কুল, কলেজ ও বিশ্ববিদ্যালয়ে ভর্তি","পাবলিক/সরকারি স্কুল অ্যাডমিশন বুকিং","গৃহশিক্ষক ও অনলাইন শিক্ষক বুকিং","কোচিং, ভাষা ও কম্পিউটার প্রশিক্ষণ","সংগীত, নৃত্য ও খেলাধুলা প্রশিক্ষণ","ড্রাইভিং ও কারিগরি প্রশিক্ষণ","অনলাইন কোর্স ও সার্টিফিকেট","শিক্ষাবৃত্তি ও হোস্টেল","বই ও শিক্ষাসামগ্রী কেনাবেচা"]},
-      {id:6,t:"৬. চাকরি ও কর্মী নিয়োগ",i:"💼",g:"linear-gradient(135deg,#a855f7,#7c3aed)",s:["সরকারি ও বেসরকারি চাকরি","পূর্ণকালীন, খণ্ডকালীন ও রিমোট কাজ","দৈনিক মজুর ও নির্মাণকর্মী নিয়োগ","গৃহকর্মী ও নিরাপত্তাকর্মী","ড্রাইভার, বাবুর্চি ও পরিচর্যাকারী","ফ্রিল্যান্সার ও পেশাজীবী নিয়োগ","জীবনবৃত্তান্ত তৈরি ও ইন্টারভিউ প্রস্তুতি","ইন্টার্নশিপ ও ক্যারিয়ার পরামর্শ"]},
-      {id:7,t:"৭. গৃহস্থালি ও মেরামত",i:"🏠",g:"linear-gradient(135deg,#10b981,#059669)",s:["বাসা, অফিস ও পানির ট্যাংক পরিষ্কার","পোকামাকড় ও ইঁদুর নিয়ন্ত্রণ","ফ্রিজ, এসি, টিভি ও ওয়াশিং মেশিন মেরামত","মোবাইল, কম্পিউটার ও প্রিন্টার মেরামত","গ্যাসের চুলা, গিজার ও পাম্প মেরামত","দরজা, তালা, জানালা ও আসবাব মেরামত","বাগান পরিচর্যা ও ল্যান্ডস্কেপিং","লন্ড্রি ও ইস্ত্রি","রান্না ও গৃহস্থালি সহায়তা"]},
-      {id:8,t:"৮. কেনাবেচা ও মার্কেটপ্লেস",i:"🛍️",g:"linear-gradient(135deg,#facc15,#ca8a04)",s:["নতুন ও পুরোনো পণ্য কেনাবেচা","খুচরা, পাইকারি ও আন্তর্জাতিক বাণিজ্য","পোশাক, জুতা, গয়না ও প্রসাধনী","মোবাইল, ইলেকট্রনিকস ও কম্পিউটার","আসবাব ও রান্নাঘরের পণ্য","কৃষিপণ্য, খাদ্য ও পানীয়","যানবাহন ও যন্ত্রপাতি","বই, খেলনা ও ক্রীড়াসামগ্রী","নিলাম ও দরপত্র","পণ্য ভাড়া ও রিটার্ন"]},
-      {id:9,t:"৯. ব্যাংকিং, অর্থ ও বিমা",i:"💰",g:"linear-gradient(135deg,#16a34a,#065f46)",s:["ব্যাংক অ্যাকাউন্ট ও ডিজিটাল ওয়ালেট","অর্থ স্থানান্তর ও বিল পরিশোধ","আন্তর্জাতিক রেমিট্যান্স ও মুদ্রা বিনিময়","ঋণ আবেদন ও কিস্তি","জীবন, স্বাস্থ্য, গাড়ি ও সম্পত্তি বিমা","হিসাবরক্ষণ, অডিট ও কর পরামর্শ","ব্যবসায়িক পেমেন্ট ও ইনভয়েস"]},
-      {id:10,t:"১০. আইন ও পেশাদার সেবা",i:"⚖️",g:"linear-gradient(135deg,#64748b,#334155)",s:["আইনজীবী / অ্যাডভোকেট অ্যাপয়েন্টমেন্ট","দলিল, চুক্তি ও নোটারি","ব্যবসা নিবন্ধন ও কোম্পানি গঠন","ট্রেডমার্ক, পেটেন্ট ও কপিরাইট","অনুবাদ ও দোভাষী","জমি ও উত্তরাধিকার আইনি সহায়তা","আদালতের মামলা ও সময়সূচি","ব্যবসা, কর ও মানবসম্পদ পরামর্শ"]},
-      {id:11,t:"১১. ভ্রমণ, হোটেল ও পর্যটন",i:"✈️",g:"linear-gradient(135deg,#06b6d4,#0369a1)",s:["হোটেল, রিসোর্ট ও হোমস্টে","বিমান, ট্রেন, বাস ও ক্রুজ বুকিং","ট্যুর প্যাকেজ ও গাইড","দর্শনীয় স্থান ও পার্ক টিকিট","ভিসা সহায়তা ও ভ্রমণবিমা","গাড়ি ভাড়া ও এয়ারপোর্ট ট্রান্সফার","ক্যাম্পিং ও লাগেজ সংরক্ষণ"]},
-      {id:12,t:"১২. খাবার ও রেস্তোরাঁ",i:"🍔",g:"linear-gradient(135deg,#f97316,#dc2626)",s:["রেস্তোরাঁ টেবিল বুকিং","খাবার, মুদি ও পানীয় অর্ডার","হোমমেড খাবার ও টিফিন","ক্যাটারিং, বাবুর্চি ও বেকারি","কেক ও মিষ্টি","পাইকারি খাদ্য বাজার"]},
-      {id:13,t:"১৩. কৃষি, পশুপালন ও মৎস্য",i:"🚜",g:"linear-gradient(135deg,#22c55e,#15803d)",s:["বীজ, সার ও কৃষিযন্ত্র","ট্রাক্টর ও হারভেস্টার ভাড়া","কৃষিশ্রমিক ও পরামর্শ","মাটি ও পানি পরীক্ষা","সেচ ও নার্সারি","গবাদিপশু, হাঁস-মুরগি ও মাছ চাষ","পশুচিকিৎসক ও পশুখাদ্য"]},
-      {id:14,t:"১৪. ডিজিটাল, আইটি ও AI",i:"💻",g:"linear-gradient(135deg,#6366f1,#4338ca)",s:["ওয়েবসাইট ও মোবাইল অ্যাপ","সফটওয়্যার ও ই-কমার্স","AI চ্যাটবট ও অটোমেশন","ডোমেইন, হোস্টিং ও ক্লাউড","সাইবার নিরাপত্তা","গ্রাফিক ডিজাইন ও UI/UX","ভিডিও এডিটিং ও অ্যানিমেশন","SEO ও ডিজিটাল মার্কেটিং"]},
-      {id:15,t:"১৫. সামাজিক যোগাযোগ ও মিডিয়া",i:"📱",g:"linear-gradient(135deg,#e11d48,#9333ea)",s:["প্রোফাইল, ফলো ও গ্রুপ","পোস্ট, ছবি, ভিডিও ও শর্টস","লাইভ স্ট্রিমিং","চ্যাট ও ফাইল শেয়ার","অডিও ও ভিডিও কল","ইমেইল ও অনুবাদ","সংবাদ, ব্লগ ও পডকাস্ট"]},
-      {id:16,t:"১৬. বিয়ে, অনুষ্ঠান ও বিনোদন",i:"🎉",g:"linear-gradient(135deg,#d946ef,#a21caf)",s:["বিয়ে ও অনুষ্ঠানস্থল বুকিং","ইভেন্ট প্ল্যানার ও ডেকোরেশন","মেকআপ আর্টিস্ট ও পোশাক","ফটোগ্রাফি ও ভিডিও","DJ, সাউন্ড ও মঞ্চ","সিনেমা ও কনসার্ট টিকিট"]},
-      {id:17,t:"১৭. সৌন্দর্য ও ব্যক্তিগত পরিচর্যা",i:"✂️",g:"linear-gradient(135deg,#ec4899,#be185d)",s:["সেলুন ও বিউটি পার্লার","মেকআপ, স্কিন কেয়ার ও স্পা","জিম, যোগ ও ব্যক্তিগত প্রশিক্ষক","পোশাক তৈরি ও সেলাই"]},
-      {id:18,t:"১৮. শিল্পকারখানা ও পাইকারি",i:"🏭",g:"linear-gradient(135deg,#52525b,#27272a)",s:["কারখানার যন্ত্রপাতি ও কাঁচামাল","উৎপাদন ও প্যাকেজিং","মেশিন মেরামত","গুদাম ও কোল্ড স্টোরেজ","আমদানি ও রপ্তানি"]},
-      {id:19,t:"১৯. বিদ্যুৎ, পানি ও ইউটিলিটি",i:"⚡",g:"linear-gradient(135deg,#eab308,#ca8a04)",s:["বিদ্যুৎ, গ্যাস, পানি ও ইন্টারনেট","বিল পরিশোধ ও মিটার","ব্রডব্যান্ড ও রিচার্জ","সৌরবিদ্যুৎ ও ব্যাটারি","বর্জ্য সংগ্রহ ও অভিযোগ"]},
-      {id:20,t:"২০. নিরাপত্তা ও জরুরি সহায়তা",i:"🛡️",g:"linear-gradient(135deg,#1d4ed8,#1e3a8a)",s:["জরুরি হেল্পলাইন","অগ্নিনির্বাপণ ও দুর্যোগ সহায়তা","নিরাপত্তারক্ষী","সিসিটিভি ও অ্যালার্ম","উদ্ধার সহায়তা"]},
-      {id:21,t:"২১. পশুপাখি ও পোষা প্রাণী",i:"🐾",g:"linear-gradient(135deg,#f59e0b,#b45309)",s:["পশুচিকিৎসা ও টিকা","খাবার ও সরঞ্জাম","গ্রুমিং ও বোর্ডিং","দত্তক ও আশ্রয়কেন্দ্র"]},
-      {id:22,t:"২২. খেলাধুলা ও শখ",i:"⚽",g:"linear-gradient(135deg,#f43f5e,#be123c)",s:["মাঠ, কোর্ট ও স্টেডিয়াম বুকিং","কোচ ও রেফারি","ক্রীড়াসামগ্রী","সাঁতার ও সাইক্লিং","গেমিং ও ই-স্পোর্টস"]},
-      {id:23,t:"২৩. ব্যবসা ও উদ্যোক্তা সেবা",i:"📊",g:"linear-gradient(135deg,#0284c7,#0f172a)",s:["ব্যবসা নিবন্ধন ও লাইসেন্স","ব্যবসা পরিকল্পনা ও ব্র্যান্ডিং","ফ্র্যাঞ্চাইজি ও বিনিয়োগকারী","বিজ্ঞাপন ও বিক্রয়","CRM, ERP ও স্টক"]},
-      {id:24,t:"২৪. পরিবেশ ও পুনর্ব্যবহার",i:"🌿",g:"linear-gradient(135deg,#16a34a,#047857)",s:["বর্জ্য সংগ্রহ ও পুনর্ব্যবহার","স্ক্র্যাপ কেনাবেচা","বৃক্ষরোপণ","পানি ও বায়ু পরিশোধন"]},
-      {id:25,t:"২৫. সামাজিক ও মানবিক সেবা",i:"🤝",g:"linear-gradient(135deg,#7c3aed,#5b21b6)",s:["স্বেচ্ছাসেবক ও দাতব্য","রক্তদাতা খোঁজা","প্রবীণ ও প্রতিবন্ধী সহায়তা","শিশু পরিচর্যা ও ডে-কেয়ার"]},
-      {id:26,t:"২৬. বুকিং ও ভাড়া",i:"🔑",g:"linear-gradient(135deg,#0d9488,#115e59)",s:["বাড়ি, অফিস ও গুদাম ভাড়া","গাড়ি ও বাইক ভাড়া","নির্মাণযন্ত্র ও কৃষিযন্ত্র","ক্যামেরা ও ড্রোন ভাড়া"]},
-      {id:27,t:"২৭. প্ল্যাটফর্মের নিজস্ব সার্ভিস",i:"🌐",g:"linear-gradient(135deg,#2563eb,#7c3aed)",s:["সার্চ ও লোকেশন ম্যাপ","প্রোফাইল ও রেটিং","বুকিং ও কোটেশন","পেমেন্ট ও রিফান্ড","ভাষা ও অটো-অনুবাদ","অ্যাডমিন ও নিরাপত্তা"]}
+      {id:1,t:"Government & Civic Services",g:"linear-gradient(135deg,#475569,#1e293b)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M4 18h16M6 18V9m4 9V9m4 9V9m4 9V9M2 9l10-6 10 6z"/></svg>`,s:["Birth, Death & Marriage Registration","Passport, Visa & Citizenship","Voter ID Registration & Correction","National ID & Address Change","Driving License & Vehicle Reg.","Income, Property & Business Tax","Govt Pension, Welfare & Scholarship","Govt Jobs, Exams & Results","Trade License & Building Permits","Public Grievance & RTI","Govt Tenders & Auctions","Embassy & Consular Appointments"]},
+      {id:2,t:"Land, Building & Construction",g:"linear-gradient(135deg,#f59e0b,#ea580c)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20M4 20V8l8-5 8 5v12M9 20v-6h6v6"/></svg>`,s:["Land, Flat & House Buy/Sell","House, Office, Shop & Warehouse Rent","Land Survey, Valuation & Deed Check","Architect, Engineer & Contractor","Soil Testing, Excavation & Foundation","Steel, Cement, Bricks & Sand Supply","Mason, Carpenter, Tile & Marble","Electrician, Plumber & Welder","Roofing, Waterproofing & Insulation","Painting, Polish, Wallpaper & Ceiling","Interior Design & Modular Kitchen","Lift, Escalator & Fire Safety","Solar, Water & Rainwater Harvesting","Building Inspection & Renovation"]},
+      {id:3,t:"Hospital & Healthcare",g:"linear-gradient(135deg,#fb7185,#e11d48)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>`,s:["General & Specialist Doctor Booking","Hospital, Clinic & Telemedicine","Blood Test, X-Ray, MRI & CT Scan","Dental, Eye, ENT & Dermatology","Maternity, Child & Elderly Care","Nursing, Home Care & Patient Transport","Physiotherapy & Nutrition","Mental Health & Counselling","Ambulance & Emergency Transport","Prescription Medicine Delivery","Medical Equipment Rental","Health Insurance & Claims"]},
+      {id:4,t:"Rides, Vehicles & Transport",g:"linear-gradient(135deg,#38bdf8,#0284c7)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 14l2-5h10l2 5M3 14h18v4H3z"/><circle cx="7" cy="14" r="1"/><circle cx="17" cy="14" r="1"/></svg>`,s:["Bike Taxi, Auto & Cab Booking","Car, Bike, Cycle & Truck Rental","Bus, Train, Flight & Boat Tickets","School Bus & Office Commute","Freight, Courier & Parcel Delivery","Home & Office Relocation","Car Repair, Engine & Diagnostics","Tyres, Battery, Brakes & Parts","Car Wash & Detailing","Towing & Roadside Assistance","EV Charging & Inspection"]},
+      {id:5,t:"Education & Training",g:"linear-gradient(135deg,#4f46e5,#3730a3)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,s:["School, College & University Admission","Public / Govt School Admission Booking","Home Tutor & Online Teacher","Coaching, Language & Computer Training","Music, Dance, Art & Sports Coaching","Driving & Vocational Training","Online Courses & Certificates","Scholarships & Hostels","Books & Study Materials"]},
+      {id:6,t:"Jobs & Recruitment",g:"linear-gradient(135deg,#a855f7,#7c3aed)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>`,s:["Govt & Private Jobs","Full-Time, Part-Time & Remote","Daily Wage & Construction Labor","Domestic Help, Cleaners & Guards","Drivers, Cooks & Caregivers","Freelancers & Professionals","Resume Building & Interview Prep","Internships & Career Counselling"]},
+      {id:7,t:"Home Services & Repair",g:"linear-gradient(135deg,#10b981,#059669)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>`,s:["Home, Office & Water Tank Cleaning","Pest & Rodent Control","Fridge, AC, TV & Washing Machine Repair","Mobile, PC & Printer Repair","Gas Stove, Geyser & Pump Repair","Door, Lock, Window & Furniture Repair","Gardening & Landscaping","Laundry & Ironing","Cooking & Home Assistance"]},
+      {id:8,t:"Buy, Sell & Marketplace",g:"linear-gradient(135deg,#facc15,#ca8a04)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/></svg>`,s:["New & Used Goods","Retail, Wholesale & Global Trade","Clothing, Footwear, Jewellery","Mobile, Electronics & Computers","Furniture & Kitchenware","Agri Goods, Food & Beverages","Vehicles, Machinery & Parts","Books, Toys, Sports & Art","Auctions & Bids","Rentals, Leasing & Returns"]},
+      {id:9,t:"Banking, Finance & Insurance",g:"linear-gradient(135deg,#16a34a,#065f46)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`,s:["Bank Accounts & Digital Wallets","Money Transfer & Bill Pay","International Remittance & FX","Loan Application & EMI","Life, Health, Auto & Property Insurance","Claims & Renewals","Accounting, Audit & Tax","Business Invoices & Payments"]},
+      {id:10,t:"Legal & Professional",g:"linear-gradient(135deg,#64748b,#334155)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 7h14M8 21h8"/></svg>`,s:["Advocate / Lawyer Appointment","Deeds, Contracts & Notary","Business Registration & Incorporation","Trademark, Patent & Copyright","Translation & Interpretation","Land & Inheritance Legal Help","Court Cases & Schedules","Business, Tax & HR Advisory"]},
+      {id:11,t:"Travel, Hotels & Tourism",g:"linear-gradient(135deg,#06b6d4,#0369a1)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21 4 19.5 2.5S16 1 14.5 2.5L11 6 2.8 4.2 1 6l7 4-3 3-3-.5L1 14l4 2 2 4 1.5-1-.5-3 3-3 4 7z"/></svg>`,s:["Hotels, Resorts, Hostels & Homestays","Flight, Train, Bus & Cruise Booking","Tour Packages & Guides","Attractions & Park Tickets","Visa Help & Travel Insurance","Car Rental & Airport Transfer","Camping & Luggage Storage"]},
+      {id:12,t:"Food & Restaurants",g:"linear-gradient(135deg,#f97316,#dc2626)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>`,s:["Restaurant Table Booking","Food, Grocery & Drinks Delivery","Homemade Food & Tiffin","Catering, Chefs & Bakery","Cakes, Sweets & Events","Wholesale Food Markets"]},
+      {id:13,t:"Agriculture & Livestock",g:"linear-gradient(135deg,#22c55e,#15803d)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/></svg>`,s:["Seeds, Fertilizers & Farm Tools","Tractor & Harvester Rental","Farm Labor & Consultancy","Soil & Water Testing","Irrigation & Nurseries","Dairy, Poultry & Fish Farming","Veterinary & Animal Feed"]},
+      {id:14,t:"Digital, IT & AI",g:"linear-gradient(135deg,#6366f1,#4338ca)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,s:["Websites & Mobile Apps","Software, E-commerce & Databases","AI Chatbots, Automation & Analytics","Domains, Hosting & Cloud","Cybersecurity & Audits","Networks, Servers & IT Support","Graphic Design, UI/UX & 3D","Video Editing, Animation & Voiceover","SEO, Digital Marketing & Ads","Data Entry & Virtual Assistants"]},
+      {id:15,t:"Social Media & Content",g:"linear-gradient(135deg,#e11d48,#9333ea)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><polygon points="10,8 16,12 10,16" fill="currentColor"/></svg>`,s:["Profiles, Follow & Groups","Posts, Photos, Videos & Shorts","Live Streaming & Communities","Chat, Groups & File Sharing","Audio/Video Calls & Conferencing","Email, Alerts & Translation","News, Blogs & Podcasts"]},
+      {id:16,t:"Weddings, Events & Media",g:"linear-gradient(135deg,#d946ef,#a21caf)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,s:["Wedding & Venue Booking","Event Planners & Decoration","Makeup Artists & Bridal Wear","Photography, Video & Live Broadcast","DJ, Sound, Lighting & Stage","Flowers, Gifts & Invitations","Cinema & Concert Tickets"]},
+      {id:17,t:"Beauty & Personal Care",g:"linear-gradient(135deg,#ec4899,#be185d)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/></svg>`,s:["Salon & Beauty Parlour","Makeup, Skincare & Spa","Nail & Hair Care","Gym, Yoga & Personal Trainer","Tailoring & Fashion Design"]},
+      {id:18,t:"Industry & Wholesale",g:"linear-gradient(135deg,#52525b,#27272a)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20V8l-6 4V8l-6 4V4H2z"/></svg>`,s:["Factory Machinery & Raw Materials","Manufacturing & Packaging","Machine Repair & Maintenance","Warehousing & Cold Storage","Import, Export & Customs"]},
+      {id:19,t:"Energy, Water & Utilities",g:"linear-gradient(135deg,#eab308,#ca8a04)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,s:["Electricity, Gas, Water & Internet","Bill Payment & Meters","Broadband & Mobile Recharge","Solar Power & Battery Setup","Waste Collection & Complaints"]},
+      {id:20,t:"Security & Emergency",g:"linear-gradient(135deg,#1d4ed8,#1e3a8a)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,s:["Emergency Helplines","Fire & Disaster Response","Security Guards & Advisory","CCTV, Alarms & Smoke Detectors","Rescue & Lost Item Help"]},
+      {id:21,t:"Pets & Veterinary",g:"linear-gradient(135deg,#f59e0b,#b45309)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="14" r="4"/><circle cx="7" cy="9" r="1.5"/><circle cx="12" cy="7" r="1.5"/><circle cx="17" cy="9" r="1.5"/></svg>`,s:["Vet Care & Vaccinations","Pet Food & Supplies","Grooming, Training & Boarding","Adoption & Shelters"]},
+      {id:22,t:"Sports & Hobbies",g:"linear-gradient(135deg,#f43f5e,#be123c)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18"/></svg>`,s:["Ground, Court & Stadium Booking","Coaches, Trainers & Referees","Sports Equipment","Swimming, Cycling & Hiking","Gaming & Esports"]},
+      {id:23,t:"Business & Enterprise",g:"linear-gradient(135deg,#0284c7,#0f172a)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>`,s:["Business Registration & Licenses","Planning & Branding","Franchises & Investors","Advertising & Sales","CRM, ERP & Inventory"]},
+      {id:24,t:"Environment & Recycling",g:"linear-gradient(135deg,#16a34a,#047857)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>`,s:["Waste Collection & Recycling","Scrap & Used Machinery","Tree Plantation & Forestry","Water & Air Purification"]},
+      {id:25,t:"Social & Humanitarian",g:"linear-gradient(135deg,#7c3aed,#5b21b6)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>`,s:["Volunteers & Charities","Blood Donor Finder","Elderly & Disability Support","Childcare & Daycare"]},
+      {id:26,t:"Bookings & Rentals",g:"linear-gradient(135deg,#0d9488,#115e59)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,s:["Homes, Offices & Warehouses","Cars, Bikes & Boats","Construction & Farm Machinery","Cameras, Drones & Electronics","Meeting Rooms & Studios"]},
+      {id:27,t:"Platform Services",g:"linear-gradient(135deg,#2563eb,#7c3aed)",svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>`,s:["Search, Categories & Maps","Profiles & Ratings","Booking & Quotations","Payments & Refunds","Language & Auto-Translate","Admin & Security"]}
     ];
 
     const roleSkillsMap = {
-      "Customer / User": ["বুকিং","শপিং","লোকেশন সার্চ"],
-      "Service Provider / Worker": ["রাজমিস্ত্রি","লেবার","ইলেকট্রিশিয়ান","প্লাম্বার","ফ্রিজ ও এসি মেরামত"],
-      "Digital Freelancer & Creator": ["ভিডিও এডিটিং","গ্রাফিক ডিজাইন","ওয়েব ডেভেলপমেন্ট","ডিজিটাল মার্কেটিং"],
-      "Professional / Expert": ["আইনজীবী / অ্যাডভোকেট","চিকিৎসক","প্রকৌশলী","শিক্ষক"],
-      "Business Owner / Company": ["ঠিকাদার","রিয়েল এস্টেট","পাইকারি বিক্রেতা","দোকানদার"],
-      "Driver / Delivery Partner": ["অটো/টোটো ড্রাইভার","ক্যাব ড্রাইভার","ট্রাক ড্রাইভার","ডেলিভারি"]
+      "Customer / User": ["Quick Booking","Shopping","Location Search"],
+      "Service Provider / Worker": ["Mason","Construction Labor","Electrician","Plumber","Fridge & AC Repair"],
+      "Digital Freelancer & Creator": ["Video Editing","Graphic Design","Web Development","Digital Marketing"],
+      "Professional / Expert": ["Advocate / Lawyer","Doctor","Civil Engineer","Teacher / Tutor"],
+      "Business Owner / Company": ["Contractor","Real Estate","Wholesaler","Retailer"],
+      "Driver / Delivery Partner": ["Auto / Toto Driver","Cab Driver","Truck Driver","Delivery"]
     };
 
     const I18N = {
-      bn: { hello:"হ্যালো", mapTitle:"ম্যাপ ও নিয়ারবাই", feedTitle:"সোশ্যাল ফিড", reelsTitle:"রিলস ও লাইভ", mktTitle:"কেনাবেচা", walletTitle:"ওয়ালেট ও পেমেন্ট", earnTitle:"আয় ও অ্যাড", ordersTitle:"অর্ডার প্যানেল", settingsTitle:"সেটিংস ও ভাষা", allCats:"পৃথিবীর সব সার্ভিস ক্যাটাগরি" },
-      en: { hello:"Hello", mapTitle:"Map & Nearby", feedTitle:"Social Feed", reelsTitle:"Reels & Live", mktTitle:"Buy & Sell", walletTitle:"Wallet & Pay", earnTitle:"Earn & Ads", ordersTitle:"Orders Panel", settingsTitle:"Settings & Lang", allCats:"All Global Service Categories" },
-      hi: { hello:"नमस्ते", mapTitle:"मैप और पास", feedTitle:"सोशल फ़ीड", reelsTitle:"रील्स व लाइव", mktTitle:"खरीद-बिक्री", walletTitle:"वॉलेट और पेमेंट", earnTitle:"कमाई व विज्ञापन", ordersTitle:"ऑर्डर पैनल", settingsTitle:"सेटिंग्स व भाषा", allCats:"सभी वैश्विक सेवा श्रेणियाँ" },
-      te: { hello:"నమస్కారం", mapTitle:"మ్యాప్ & సమీపం", feedTitle:"సోషల్ ఫీడ్", reelsTitle:"రీల్స్ & లైవ్", mktTitle:"కొనుగోలు & అమ్మకం", walletTitle:"వాలెట్ & పే", earnTitle:"ఆదాయం & యాడ్స్", ordersTitle:"ఆర్డర్ ప్యానెల్", settingsTitle:"సెట్టింగ్స్ & భాష", allCats:"అన్ని గ్లోబల్ సర్వీస్ వర్గాలు" },
-      ta: { hello:"வணக்கம்", mapTitle:"வரைபடம்", feedTitle:"சமூக ஊட்டம்", reelsTitle:"ரீல்ஸ் & லைவ்", mktTitle:"வாங்க விற்க", walletTitle:"வாலட் & பே", earnTitle:"வருமானம்", ordersTitle:"ஆர்டர் பேனல்", settingsTitle:"அமைப்புகள்", allCats:"அனைத்து சேவை வகைகள்" },
-      ar: { hello:"مرحباً", mapTitle:"الخريطة والقريب", feedTitle:"المنشورات", reelsTitle:"ريلز ولايف", mktTitle:"بيع وشراء", walletTitle:"المحفظة والدفع", earnTitle:"الأرباح والإعلانات", ordersTitle:"لوحة الطلبات", settingsTitle:"الإعدادات واللغة", allCats:"جميع فئات الخدمات العالمية" },
-      ur: { hello:"سلام", mapTitle:"نقشہ اور قریب", feedTitle:"سوشل فیڈ", reelsTitle:"ریلز اور لائیو", mktTitle:"خرید و فروخت", walletTitle:"والٹ اور ادائیگی", earnTitle:"کمائی اور اشتہارات", ordersTitle:"آرڈر پینل", settingsTitle:"ترتیبات اور زبان", allCats:"تمام عالمی خدمات" }
+      en: { hello:"Hello", home:"Home", chat:"Chat", wallet:"Wallet", profile:"Profile", mapTitle:"Map & Nearby", mapSub:"Workers & Services", feedTitle:"Social Feed", feedSub:"Posts & Followers", reelsTitle:"Reels & Videos", reelsSub:"Shorts, Long & Live", mktTitle:"Buy & Sell", mktSub:"Shop & Rentals", walletTitle:"Wallet & Pay", earnTitle:"Earn & Ads", earnSub:"Monetization", ordersTitle:"Orders Panel", ordersSub:"Booking Tracking", settingsTitle:"Settings & Lang", settingsSub:"Privacy & PIN", allCats:"All Global Service Categories", backHome:"← Back to Home", selectSub:"Select any sub-category below to schedule a booking or request a quote.", bookPanel:"Booking & Order Panel", confirmBook:"Confirm Booking", myGps:"Use My GPS", addPin:"+ Add My Service", newPost:"Create Post", publish:"Publish Post", send:"Send", save:"Save Profile", langTitle:"Global Language" },
+      bn: { hello:"হ্যালো", home:"হোম", chat:"চ্যাট", wallet:"ওয়ালেট", profile:"প্রোফাইল", mapTitle:"ম্যাপ ও নিয়ারবাই", mapSub:"লেবার ও সার্ভিস", feedTitle:"সোশ্যাল ফিড", feedSub:"পোস্ট ও ফলোয়ার", reelsTitle:"রিলস ও ভিডিও", reelsSub:"শর্টস ও লাইভ", mktTitle:"কেনাবেচা", mktSub:"বাই সেল ও ভাড়া", walletTitle:"ওয়ালেট ও পেমেন্ট", earnTitle:"আয় ও অ্যাড", earnSub:"মনিটাইজেশন", ordersTitle:"অর্ডার প্যানেল", ordersSub:"বুকিং ট্র্যাকিং", settingsTitle:"সেটিংস ও ভাষা", settingsSub:"প্রাইভেসি ও পিন", allCats:"সব গ্লোবাল সার্ভিস ক্যাটাগরি", backHome:"← হোমে ফিরুন", selectSub:"যেকোনো সাব-ক্যাটাগরি নির্বাচন করে বুকিং করুন।", bookPanel:"বুকিং ও অর্ডার প্যানেল", confirmBook:"বুকিং নিশ্চিত করুন", myGps:"আমার GPS লোকেশন", addPin:"+ নিজের সার্ভিস দিন", newPost:"নতুন পোস্ট", publish:"পোস্ট করুন", send:"পাঠান", save:"সেভ করুন", langTitle:"গ্লোবাল ভাষা" },
+      hi: { hello:"नमस्ते", home:"होम", chat:"चैट", wallet:"वॉलेट", profile:"प्रोफ़ाइल", mapTitle:"मैप और पास", mapSub:"वर्कर व सेवाएँ", feedTitle:"सोशल फ़ीड", feedSub:"पोस्ट व फ़ॉलोअर", reelsTitle:"रील्स व वीडियो", reelsSub:"शॉर्ट्स व लाइव", mktTitle:"खरीद-बिक्री", mktSub:"शॉप व किराया", walletTitle:"वॉलेट व पे", earnTitle:"कमाई व विज्ञापन", earnSub:"मोनेटाइज़ेशन", ordersTitle:"ऑर्डर पैनल", ordersSub:"बुकिंग ट्रैकिंग", settingsTitle:"सेटिंग्स व भाषा", settingsSub:"प्राइवेसी व पिन", allCats:"सभी वैश्विक सेवा श्रेणियाँ", backHome:"← होम पर वापस", selectSub:"बुकिंग के लिए सब-कैटेगरी चुनें।", bookPanel:"बुकिंग व ऑर्डर पैनल", confirmBook:"बुकिंग पक्की करें", myGps:"मेरा GPS", addPin:"+ मेरी सर्विस जोड़ें", newPost:"नई पोस्ट", publish:"पोस्ट करें", send:"भेजें", save:"सेव करें", langTitle:"वैश्विक भाषा" },
+      te: { hello:"నమస్కారం", home:"హోమ్", chat:"చాట్", wallet:"వాలెట్", profile:"ప్రొఫైల్", mapTitle:"మ్యాప్ & సమీపం", mapSub:"వర్కర్లు & సేవలు", feedTitle:"సోషల్ ఫీడ్", feedSub:"పోస్టులు", reelsTitle:"రీల్స్ & వీడియోలు", reelsSub:"షార్ట్స్ & లైవ్", mktTitle:"కొనుగోలు & అమ్మకం", mktSub:"షాప్ & అద్దె", walletTitle:"వాలెట్ & పే", earnTitle:"ఆదాయం & యాడ్స్", earnSub:"మానిటైజేషన్", ordersTitle:"ఆర్డర్ ప్యానెల్", ordersSub:"బుకింగ్ ట్రాకింగ్", settingsTitle:"సెట్టింగ్స్ & భాష", settingsSub:"ప్రైవసీ & పిన్", allCats:"అన్ని సర్వీస్ వర్గాలు", backHome:"← హోమ్‌కి వెళ్లండి", selectSub:"బుకింగ్ కోసం సబ్-కేటగిరీ ఎంచుకోండి.", bookPanel:"బుకింగ్ ప్యానెల్", confirmBook:"బుక్ చేయండి", myGps:"నా GPS", addPin:"+ నా సర్వీస్", newPost:"కొత్త పోస్ట్", publish:"పోస్ట్ చేయండి", send:"పంపండి", save:"సేవ్", langTitle:"భాష" },
+      ta: { hello:"வணக்கம்", home:"முகப்பு", chat:"அரட்டை", wallet:"வாலட்", profile:"சுயவிவரம்", mapTitle:"வரைபடம்", mapSub:"தொழிலாளர்கள்", feedTitle:"சமூக ஊட்டம்", feedSub:"பதிவுகள்", reelsTitle:"ரீல்ஸ்", reelsSub:"வீடியோ & லைவ்", mktTitle:"வாங்க விற்க", mktSub:"வாடகை", walletTitle:"வாலட்", earnTitle:"வருமானம்", earnSub:"விளம்பரம்", ordersTitle:"ஆர்டர் பேனல்", ordersSub:"கண்காணிப்பு", settingsTitle:"அமைப்புகள்", settingsSub:"மொழி & பின்", allCats:"அனைத்து சேவை வகைகள்", backHome:"← முகப்பு", selectSub:"துணை வகையைத் தேர்ந்தெடுக்கவும்.", bookPanel:"முன்பதிவு", confirmBook:"உறுதி செய்", myGps:"GPS", addPin:"+ சேவை சேர்", newPost:"புதிய பதிவு", publish:"வெளியிடு", send:"அனுப்பு", save:"சேமி", langTitle:"மொழி" },
+      ar: { hello:"مرحباً", home:"الرئيسية", chat:"الدردشة", wallet:"المحفظة", profile:"الملف", mapTitle:"الخريطة والقريب", mapSub:"عمال وخدمات", feedTitle:"المنشورات", feedSub:"متابعون", reelsTitle:"ريلز وفيديو", reelsSub:"بث مباشر", mktTitle:"بيع وشراء", mktSub:"متجر وإيجار", walletTitle:"المحفظة والدفع", earnTitle:"الأرباح", earnSub:"إعلانات", ordersTitle:"لوحة الطلبات", ordersSub:"تتبع الحجز", settingsTitle:"الإعدادات واللغة", settingsSub:"الخصوصية", allCats:"جميع فئات الخدمات العالمية", backHome:"← الرئيسية", selectSub:"اختر فئة فرعية للحجز.", bookPanel:"لوحة الحجز", confirmBook:"تأكيد الحجز", myGps:"موقعي", addPin:"+ أضف خدمتي", newPost:"منشور جديد", publish:"نشر", send:"إرسال", save:"حفظ", langTitle:"اللغة العالمية" },
+      ur: { hello:"سلام", home:"ہوم", chat:"چیٹ", wallet:"والٹ", profile:"پروفائل", mapTitle:"نقشہ اور قریب", mapSub:"ورکرز و خدمات", feedTitle:"سوشل فیڈ", feedSub:"پوسٹس", reelsTitle:"ریلز اور ویڈیو", reelsSub:"لائیو", mktTitle:"خرید و فروخت", mktSub:"کرایہ", walletTitle:"والٹ اور ادائیگی", earnTitle:"کمائی", earnSub:"اشتہارات", ordersTitle:"آرڈر پینل", ordersSub:"ٹریکنگ", settingsTitle:"ترتیبات و زبان", settingsSub:"رازداری", allCats:"تمام عالمی خدمات", backHome:"← ہوم", selectSub:"بکنگ کے لیے ذیلی زمرہ منتخب کریں۔", bookPanel:"بکنگ پینل", confirmBook:"بکنگ کنفرم کریں", myGps:"میرا GPS", addPin:"+ سروس شامل کریں", newPost:"نئی پوسٹ", publish:"شائع کریں", send:"بھیجیں", save:"محفوظ کریں", langTitle:"عالمی زبان" }
     };
 
-    let curLang = localStorage.getItem('ogu_lang') || 'bn';
-    let orders = JSON.parse(localStorage.getItem('ogu_ord') || '[]');
-    let posts = JSON.parse(localStorage.getItem('ogu_posts') || '[{"name":"Md. Rahman","skill":"Mason / Slab Casting","text":"Hafeezpet এলাকায় নতুন ৩-তলা ভবনের কাজের জন্য বুকিং নেওয়া হচ্ছে।"}]');
-    let market = JSON.parse(localStorage.getItem('ogu_mkt') || '[{"t":"ব্যবহৃত ল্যাপটপ Core i5","p":"18500"},{"t":"JCB দৈনিক ভাড়া","p":"4500"}]');
-    let notifs = JSON.parse(localStorage.getItem('ogu_notifs') || '["OmniGrid Ultimate চালু হয়েছে!"]');
-    let bal = parseFloat(localStorage.getItem('ogu_bal') || '50000');
-    let txns = JSON.parse(localStorage.getItem('ogu_tx') || '[]');
+    let curLang = localStorage.getItem('ogg_lang') || 'en';
+    let orders = JSON.parse(localStorage.getItem('ogg_ord') || '[]');
+    let posts = JSON.parse(localStorage.getItem('ogg_posts') || '[{"name":"Md. Rahman","skill":"Mason / Slab Casting","text":"Accepting 3-floor residential building bookings in Hafeezpet."}]');
+    let videos = JSON.parse(localStorage.getItem('ogg_vids') || '[{"t":"Complete House Construction Guide","u":""}]');
+    let market = JSON.parse(localStorage.getItem('ogg_mkt') || '[{"t":"Used Laptop Core i5","p":"18500"},{"t":"JCB Daily Rental","p":"4500"}]');
+    let notifs = JSON.parse(localStorage.getItem('ogg_notifs') || '["OmniGrid Global Pro is ready!"]');
+    let bal = parseFloat(localStorage.getItem('ogg_bal') || '50000');
+    let txns = JSON.parse(localStorage.getItem('ogg_tx') || '[]');
     let selectedSkills = [];
 
     function go(name, btn){
@@ -484,21 +528,22 @@
     const closeM=id=>document.getElementById(id).classList.remove('open');
 
     function setLang(l){
-      curLang = l; localStorage.setItem('ogu_lang', l);
+      curLang = l; localStorage.setItem('ogg_lang', l);
       document.documentElement.lang = l;
       document.body.dir = (l==='ar'||l==='ur') ? 'rtl' : 'ltr';
       document.getElementById('hdrLangBtn').innerText = l.toUpperCase();
       document.getElementById('chatLangPill').innerText = l.toUpperCase();
-      const d = I18N[l] || I18N.bn;
-      const un = localStorage.getItem('ogu_name') || 'Banarul';
-      document.getElementById('helloTxt').innerText = `${d.hello}, ${un.split(' ')[0]}! 📍`;
+      const d = I18N[l] || I18N.en;
+      const un = localStorage.getItem('ogg_name') || 'Banarul';
+      document.getElementById('helloTxt').innerText = `${d.hello}, ${un.split(' ')[0]}!`;
       document.querySelectorAll('[data-i18n]').forEach(el => { const k=el.getAttribute('data-i18n'); if(d[k]) el.innerText=d[k]; });
+      renderCats();
     }
 
     function autoTranslate(txt){
       if(!document.getElementById('optAutoT')?.checked) return txt;
       const dict = {
-        bn: { 'hello':'হ্যালো','price':'দাম','lawyer':'উকিল','doctor':'ডাক্তার','వకీల్':'উকিল','डॉक्टर':'ডাক্তার','عامل':'শ্রমিক','مرحبا':'হ্যালো','வக்கீல்':'উকিল' },
+        bn: { 'hello':'হ্যালো','price':'দাম','lawyer':'উকিল','doctor':'ডাক্তার','వకీల్':'উকিল','عامل':'শ্রমিক','مرحبا':'হ্যালো','வக்கீல்':'উকিল' },
         en: { 'مرحبا':'Hello','عامل':'Worker','వకీల్':'Lawyer','வக்கீல்':'Lawyer','উকিল':'Lawyer','হ্যালো':'Hello' }
       };
       let out = txt;
@@ -507,7 +552,7 @@
     }
 
     function addNotif(m){
-      notifs.unshift(m); localStorage.setItem('ogu_notifs', JSON.stringify(notifs));
+      notifs.unshift(m); localStorage.setItem('ogg_notifs', JSON.stringify(notifs));
       document.getElementById('notifBadge').innerText = notifs.length;
       document.getElementById('notifList').innerHTML = notifs.map(n=>`<div class="panel" style="padding:9px;margin-bottom:6px;">${n}</div>`).join('');
     }
@@ -515,73 +560,84 @@
     function renderCats(){
       const q=(document.getElementById('catSearch').value||'').toLowerCase();
       const list=cats.filter(c=>!q||c.t.toLowerCase().includes(q)||c.s.join(' ').toLowerCase().includes(q));
+      const unit = curLang==='bn' ? 'টি সাব-ক্যাটাগরি' : 'subcategories';
       document.getElementById('catCount').innerText=list.length;
-      document.getElementById('catGrid').innerHTML=list.map(c=>`<div class="cat-item" onclick="openCat(${c.id})"><div class="circle-3d" style="--g:${c.g}">${c.i}</div><div class="cat-name">${c.t}</div><div class="cat-meta">${c.s.length}টি সাব-ক্যাটাগরি</div></div>`).join('');
+      document.getElementById('catGrid').innerHTML=list.map(c=>`<div class="cat-item" onclick="openCat(${c.id})"><div class="circle-3d" style="--g:${c.g}">${c.svg}</div><div class="cat-name">${c.t}</div><div class="cat-meta">${c.s.length} ${unit}</div></div>`).join('');
     }
     function openCat(id){
       const c=cats.find(x=>x.id===id); if(!c) return;
-      document.getElementById('detTitle').innerText=c.i+' '+c.t;
+      document.getElementById('detTitle').innerText=c.t;
       document.getElementById('bkSub').value=c.s[0];
-      document.getElementById('detSubs').innerHTML=c.s.map((s,i)=>`<button type="button" class="chip ${i===0?'active':''}" onclick="document.querySelectorAll('#detSubs .chip').forEach(x=>x.classList.remove('active'));this.classList.add('active');document.getElementById('bkSub').value='${s}'">${s}</button>`).join('');
+      document.getElementById('detSubs').innerHTML=c.s.map((s,i)=>`<button type="button" class="chip ${i===0?'active':''}" onclick="document.querySelectorAll('#detSubs .chip').forEach(x=>x.classList.remove('active'));this.classList.add('active');document.getElementById('bkSub').value='${s.replace(/'/g,"\\'")}'">${s}</button>`).join('');
       go('detail');
     }
 
     function saveBooking(){
       const s=document.getElementById('bkSub').value, n=document.getElementById('bkName').value||'Banarul Mia', l=document.getElementById('bkLoc').value;
       orders.unshift({s,n,l,d:new Date().toLocaleDateString()});
-      localStorage.setItem('ogu_ord', JSON.stringify(orders));
-      addNotif(`✅ নতুন বুকিং: ${s} (${n})`); renderOrders(); alert('✅ বুকিং সফল হয়েছে!'); go('orders');
+      localStorage.setItem('ogg_ord', JSON.stringify(orders));
+      addNotif(`New Booking: ${s} (${n})`); renderOrders(); alert('Booking confirmed!'); go('orders');
     }
     function renderOrders(){
-      document.getElementById('ordersList').innerHTML=orders.length?orders.map((o,i)=>`<div class="panel" style="padding:9px;margin-bottom:6px;"><div style="display:flex;justify-content:space-between;"><strong>${o.s}</strong><button onclick="orders.splice(${i},1);localStorage.setItem('ogu_ord',JSON.stringify(orders));renderOrders()" style="background:none;border:none;color:#f87171;cursor:pointer;">Cancel</button></div><div class="muted">${o.n} • ${o.l} • ${o.d}</div></div>`).join(''):'কোনো বুকিং নেই।';
+      document.getElementById('ordersList').innerHTML=orders.length?orders.map((o,i)=>`<div class="panel" style="padding:9px;margin-bottom:6px;"><div style="display:flex;justify-content:space-between;"><strong>${o.s}</strong><button onclick="orders.splice(${i},1);localStorage.setItem('ogg_ord',JSON.stringify(orders));renderOrders()" style="background:none;border:none;color:#f87171;cursor:pointer;">Cancel</button></div><div class="muted">${o.n} • ${o.l} • ${o.d}</div></div>`).join(''):'No bookings yet.';
     }
 
     function renderWorkers(){
-      const list=[{n:'Md. Rahman & Team',r:'রাজমিস্ত্রি / ঢালাই',d:'0.8 km'},{n:'Adv. S. Rao',r:'আইনজীবী / অ্যাডভোকেট (11 AM - 6 PM)',d:'1.5 km'},{n:'Raju Appliance Care',r:'ফ্রিজ ও ওয়াশিং মেশিন',d:'1.2 km'}];
-      document.getElementById('workersList').innerHTML=list.map(w=>`<div class="panel" style="padding:10px;margin-bottom:7px;"><strong>${w.n}</strong> <span class="muted">• ${w.d}</span><div class="muted">${w.r}</div><div class="btn-row" style="margin-top:6px;"><button class="btn btn-sm" style="width:100%;" onclick="orders.unshift({s:'${w.r}',n:'${w.n}',l:'Nearby',d:new Date().toLocaleDateString()});localStorage.setItem('ogu_ord',JSON.stringify(orders));renderOrders();addNotif('📍 নিয়ারবাই বুকিং: ${w.n}');alert('✅ বুক হয়েছে!');">Book Now</button><a href="https://wa.me/918509501401" target="_blank" class="btn btn-green btn-sm" style="width:100%;">WhatsApp</a></div></div>`).join('');
+      const list=[{n:'Md. Rahman & Team',r:'Mason / Slab Casting',d:'0.8 km'},{n:'Adv. S. Rao',r:'Advocate / Lawyer (11 AM - 6 PM)',d:'1.5 km'},{n:'Raju Appliance Care',r:'Fridge & Washing Machine',d:'1.2 km'}];
+      document.getElementById('workersList').innerHTML=list.map(w=>`<div class="panel" style="padding:10px;margin-bottom:7px;"><strong>${w.n}</strong> <span class="muted">• ${w.d}</span><div class="muted">${w.r}</div><div class="btn-row" style="margin-top:6px;"><button class="btn btn-sm" style="width:100%;" onclick="orders.unshift({s:'${w.r}',n:'${w.n}',l:'Nearby',d:new Date().toLocaleDateString()});localStorage.setItem('ogg_ord',JSON.stringify(orders));renderOrders();addNotif('Nearby Booking: ${w.n}');alert('Booked!');">Book Now</button><a href="https://wa.me/918509501401" target="_blank" class="btn btn-green btn-sm" style="width:100%;">WhatsApp</a></div></div>`).join('');
     }
-    function findGPS(){ document.getElementById('gpsMsg').innerText='✅ Hafeezpet, Hyderabad-এ লোকেশন সেট হয়েছে'; }
+    function findGPS(){ document.getElementById('gpsMsg').innerText='GPS set to Hafeezpet, Hyderabad'; }
 
     function createPost(){
       const sk=document.getElementById('postSkill').value.trim()||'Service', tx=document.getElementById('postText').value.trim();
       if(!tx) return;
-      posts.unshift({name:localStorage.getItem('ogu_name')||'Banarul',skill:sk,text:tx});
-      localStorage.setItem('ogu_posts',JSON.stringify(posts));
+      posts.unshift({name:localStorage.getItem('ogg_name')||'Banarul',skill:sk,text:tx});
+      localStorage.setItem('ogg_posts',JSON.stringify(posts));
       document.getElementById('postText').value=''; renderFeed();
     }
     function renderFeed(){
-      document.getElementById('feedList').innerHTML=posts.map(p=>`<div class="panel"><strong>${p.name}</strong> <span class="chip active" style="font-size:10px;padding:2px 8px;">${p.skill}</span><p style="margin:6px 0;font-size:13px;">${p.text}</p><button class="chip" onclick="alert('➕ ফলো করা হয়েছে!')">+ Follow</button> <button class="chip" onclick="alert('⭐ 5★ রেটিং দেওয়া হয়েছে!')">⭐ Rate</button></div>`).join('');
+      document.getElementById('feedList').innerHTML=posts.map(p=>`<div class="panel"><strong>${p.name}</strong> <span class="chip active" style="font-size:10px;padding:2px 8px;">${p.skill}</span><p style="margin:6px 0;font-size:13px;">${p.text}</p><button class="chip" onclick="alert('Following!')">+ Follow</button> <button class="chip" onclick="alert('Rated 5 stars!')">Rate 5★</button></div>`).join('');
+    }
+
+    function addVideo(){
+      const t=document.getElementById('vidTitle').value.trim(), u=document.getElementById('vidUrl').value.trim();
+      if(!t) return;
+      videos.unshift({t,u}); localStorage.setItem('ogg_vids',JSON.stringify(videos));
+      document.getElementById('vidTitle').value=''; document.getElementById('vidUrl').value=''; renderVideos();
+    }
+    function renderVideos(){
+      document.getElementById('videosList').innerHTML=videos.map(v=>`<div class="panel" style="padding:9px;margin-bottom:6px;"><strong>${v.t}</strong>${v.u?`<div><a href="${v.u}" target="_blank" style="color:var(--cyan);font-size:12px;">Open Video ↗</a></div>`:''}</div>`).join('');
     }
 
     function addMarketItem(){
       const t=document.getElementById('mktTitle').value.trim(), p=document.getElementById('mktPrice').value.trim();
       if(!t||!p) return;
-      market.unshift({t,p}); localStorage.setItem('ogu_mkt',JSON.stringify(market));
+      market.unshift({t,p}); localStorage.setItem('ogg_mkt',JSON.stringify(market));
       document.getElementById('mktTitle').value=''; document.getElementById('mktPrice').value=''; renderMarket();
     }
     function renderMarket(){
-      document.getElementById('marketList').innerHTML=market.map(m=>`<div class="panel"><strong>${m.t}</strong><div style="color:#4ade80;font-weight:800;margin:4px 0;">₹${m.p}</div><button class="chip active" onclick="go('chat')">সেলারকে মেসেজ</button></div>`).join('');
+      document.getElementById('marketList').innerHTML=market.map(m=>`<div class="panel"><strong>${m.t}</strong><div style="color:#4ade80;font-weight:800;margin:4px 0;">₹${m.p}</div><button class="chip active" onclick="go('chat')">Chat Seller</button></div>`).join('');
     }
 
     function renderWallet(){
       document.getElementById('walBal').innerText=bal.toLocaleString('en-IN',{minimumFractionDigits:2});
       document.getElementById('cardBal').innerText=Math.round(bal).toLocaleString('en-IN');
-      document.getElementById('txnList').innerHTML=txns.length?txns.map(x=>`<div class="panel" style="padding:8px;margin-bottom:6px;"><strong>${x.to}</strong> — ₹${x.amt}<div class="muted">${x.m}</div></div>`).join(''):'কোনো লেনদেন নেই।';
+      document.getElementById('txnList').innerHTML=txns.length?txns.map(x=>`<div class="panel" style="padding:8px;margin-bottom:6px;"><strong>${x.to}</strong> — ₹${x.amt}<div class="muted">${x.m}</div></div>`).join(''):'No transactions yet.';
     }
-    function addMoney(){ bal+=10000; localStorage.setItem('ogu_bal',bal); txns.unshift({to:'Wallet Top-up',amt:10000,m:'Demo'}); localStorage.setItem('ogu_tx',JSON.stringify(txns)); renderWallet(); }
-    function sendPay(){ const to=document.getElementById('payTo').value.trim(), amt=parseFloat(document.getElementById('payAmt').value), m=document.getElementById('payMode').value; if(!to||!amt||amt<=0)return; bal-=amt; localStorage.setItem('ogu_bal',bal); txns.unshift({to,amt,m}); localStorage.setItem('ogu_tx',JSON.stringify(txns)); renderWallet(); addNotif(`💳 পেমেন্ট সম্পন্ন: ₹${amt} → ${to}`); alert('✅ পেমেন্ট সম্পন্ন (ডেমো)'); }
+    function addMoney(){ bal+=10000; localStorage.setItem('ogg_bal',bal); txns.unshift({to:'Wallet Top-up',amt:10000,m:'Demo'}); localStorage.setItem('ogg_tx',JSON.stringify(txns)); renderWallet(); }
+    function sendPay(){ const to=document.getElementById('payTo').value.trim(), amt=parseFloat(document.getElementById('payAmt').value), m=document.getElementById('payMode').value; if(!to||!amt||amt<=0)return; bal-=amt; localStorage.setItem('ogg_bal',bal); txns.unshift({to,amt,m}); localStorage.setItem('ogg_tx',JSON.stringify(txns)); renderWallet(); addNotif(`Payment sent: ₹${amt} → ${to}`); alert('Payment recorded (Demo)'); }
 
     function renderSkillPicker(){
       const r=document.getElementById('uMainRole').value;
       document.getElementById('skillPicker').innerHTML=(roleSkillsMap[r]||[]).map(s=>`<button type="button" class="chip ${selectedSkills.includes(s)?'active':''}" onclick="this.classList.toggle('active')">${s}</button>`).join('');
     }
-    function saveProfile(){ const n=document.getElementById('uName').value.trim()||'Banarul'; localStorage.setItem('ogu_name',n); setLang(curLang); addNotif('🪪 প্রোফাইল আপডেট: '+n); alert('✅ প্রোফাইল সেভ হয়েছে!'); }
+    function saveProfile(){ const n=document.getElementById('uName').value.trim()||'Banarul'; localStorage.setItem('ogg_name',n); setLang(curLang); addNotif('Profile updated: '+n); alert('Profile saved!'); }
 
-    function sendChat(){ const i=document.getElementById('chatInp'), tx=i.value.trim(); if(!tx)return; const b=document.getElementById('chatBox'); b.innerHTML+=`<div class="msg out">${tx}</div>`; i.value=''; setTimeout(()=>{ b.innerHTML+=`<div class="msg in">${autoTranslate(tx)} • অনুবাদিত রিপ্লাই (ডেমো)</div>`; b.scrollTop=b.scrollHeight; },350); }
-    function unlockPin(){ if(document.getElementById('pinInp').value.trim()==='5585'){ document.getElementById('pinMsg').innerText='✅ Unlocked'; document.getElementById('adminBox').style.display='block'; } else document.getElementById('pinMsg').innerText='❌ ভুল পিন'; }
-    function runAI(){ const q=document.getElementById('aiInp').value.toLowerCase(); document.getElementById('aiOut').innerText = q.includes('উকিল')||q.includes('lawyer') ? '১০. আইন ও পেশাদার সেবা → আইনজীবী / অ্যাডভোকেট অ্যাপয়েন্টমেন্ট দেখুন।' : q.includes('স্কুল')||q.includes('school') ? '৫. শিক্ষা ও প্রশিক্ষণ → পাবলিক/সরকারি স্কুল অ্যাডমিশন বুকিং দেখুন।' : q.includes('ডাক্তার')||q.includes('hospital') ? '৩. হাসপাতাল ও স্বাস্থ্যসেবা দেখুন।' : 'সার্চ বক্সে যেকোনো সার্ভিসের নাম লিখুন অথবা ম্যাপ ট্যাবে যান।'; }
+    function sendChat(){ const i=document.getElementById('chatInp'), tx=i.value.trim(); if(!tx)return; const b=document.getElementById('chatBox'); b.innerHTML+=`<div class="msg out">${tx}</div>`; i.value=''; setTimeout(()=>{ b.innerHTML+=`<div class="msg in">${autoTranslate(tx)} • Auto-Reply (Demo)</div>`; b.scrollTop=b.scrollHeight; },350); }
+    function unlockPin(){ if(document.getElementById('pinInp').value.trim()==='5585'){ document.getElementById('pinMsg').innerText='Unlocked'; document.getElementById('adminBox').style.display='block'; } else document.getElementById('pinMsg').innerText='Wrong PIN'; }
+    function runAI(){ const q=document.getElementById('aiInp').value.toLowerCase(); document.getElementById('aiOut').innerText = q.includes('lawyer')||q.includes('উকিল') ? 'See Category 10: Legal & Professional → Advocate / Lawyer Appointment.' : q.includes('school')||q.includes('স্কুল') ? 'See Category 5: Education & Training → Public / Govt School Admission Booking.' : q.includes('doctor')||q.includes('ডাক্তার') ? 'See Category 3: Hospital & Healthcare.' : 'Search any service from Home or open Map & Nearby.'; }
 
-    setLang(curLang); renderCats(); renderWorkers(); renderFeed(); renderMarket(); renderWallet(); renderOrders(); renderSkillPicker();
+    setLang(curLang); renderCats(); renderWorkers(); renderFeed(); renderVideos(); renderMarket(); renderWallet(); renderOrders(); renderSkillPicker();
     document.getElementById('notifList').innerHTML = notifs.map(n=>`<div class="panel" style="padding:9px;margin-bottom:6px;">${n}</div>`).join('');
   </script>
 </body>
