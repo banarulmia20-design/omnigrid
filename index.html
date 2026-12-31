@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OmniGrid Pro • Neon 3D Global Super App</title>
+  <title>OmniGrid Pro v12 • Neon 3D Global Super App</title>
   <style>
     :root {
       --bg: #050914;
-      --panel: rgba(13, 21, 42, 0.82);
-      --card: rgba(19, 30, 58, 0.78);
-      --border: rgba(56, 189, 248, 0.22);
+      --panel: rgba(13, 21, 42, 0.85);
+      --card: rgba(19, 30, 58, 0.82);
+      --border: rgba(56, 189, 248, 0.24);
       --text: #f0f7ff;
       --muted: #93a7c8;
       --cyan: #38bdf8;
@@ -23,8 +23,8 @@
     }
     body.light {
       --bg: #eef2ff;
-      --panel: rgba(255,255,255,0.92);
-      --card: rgba(241,245,249,0.95);
+      --panel: rgba(255,255,255,0.94);
+      --card: rgba(241,245,249,0.96);
       --border: rgba(37,99,235,0.22);
       --text: #0f172a;
       --muted: #475569;
@@ -38,35 +38,37 @@
         radial-gradient(circle at 50% 90%, rgba(255,122,24,0.12), transparent 40%),
         var(--bg);
       color: var(--text);
-      padding-bottom: 92px;
+      padding-bottom: 94px;
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    /* Header */
     header {
       position: sticky; top: 0; z-index: 60;
-      background: rgba(8, 13, 28, 0.86);
+      background: rgba(8, 13, 28, 0.88);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
-      padding: 11px 14px;
+      padding: 10px 14px;
       display: flex; align-items: center; justify-content: space-between;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 9px; }
     .logo-3d {
       width: 38px; height: 38px; border-radius: 12px;
       background: linear-gradient(145deg, #38bdf8, #2563eb 55%, #9333ea);
       display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 13px;
       box-shadow: 0 0 18px rgba(56,189,248,0.45), inset 0 2px 4px rgba(255,255,255,0.4);
     }
-    .brand h1 { margin: 0; font-size: 15.5px; letter-spacing: 0.2px; }
-    .brand p { margin: 0; font-size: 10.5px; color: var(--muted); }
+    .brand h1 { margin: 0; font-size: 15px; }
+    .brand p { margin: 0; font-size: 10px; color: var(--muted); }
     .hdr-right { display: flex; gap: 6px; align-items: center; }
+    .pill-btn {
+      padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer;
+    }
     .icon-btn {
       width: 36px; height: 36px; border-radius: 12px;
       border: 1px solid var(--border); background: var(--card);
-      color: var(--text); display: grid; place-items: center; cursor: pointer;
-      position: relative;
+      color: var(--text); display: grid; place-items: center; cursor: pointer; position: relative;
     }
     .dot-notif {
       position: absolute; top: 6px; right: 7px; width: 7px; height: 7px;
@@ -74,106 +76,58 @@
     }
 
     main { max-width: 780px; margin: 0 auto; padding: 12px; }
-    .screen { display: none; animation: slideUp 0.28s cubic-bezier(.22,.8,.36,1); }
+    .screen { display: none; animation: slideUp 0.25s ease; }
     .screen.active { display: block; }
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(10px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Segmented Top Toggle (Nearby | Services | Products) */
     .seg-wrap {
       display: grid; grid-template-columns: repeat(3, 1fr);
       background: linear-gradient(90deg, #ff9966, #a855f7, #6366f1);
-      padding: 3px; border-radius: 999px; margin: 8px 0 14px;
+      padding: 3px; border-radius: 999px; margin: 6px 0 12px;
       box-shadow: 0 8px 24px rgba(168,85,247,0.28);
     }
     .seg-btn {
-      border: none; background: transparent; color: #fff; font-weight: 600; font-size: 12.5px;
-      padding: 8px 6px; border-radius: 999px; cursor: pointer; transition: all .22s ease;
+      border: none; background: transparent; color: #fff; font-weight: 600; font-size: 12px;
+      padding: 8px 6px; border-radius: 999px; cursor: pointer; transition: all .2s ease;
     }
-    .seg-btn.active {
-      background: #ffffff; color: #0f172a;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-    }
+    .seg-btn.active { background: #fff; color: #0f172a; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
 
-    /* Glass Panel */
     .panel {
       background: var(--panel); border: 1px solid var(--border);
-      border-radius: 20px; padding: 14px; margin-bottom: 12px;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 12px 30px rgba(0,0,0,0.32);
+      border-radius: 18px; padding: 13px; margin-bottom: 12px;
+      backdrop-filter: blur(14px); box-shadow: 0 10px 26px rgba(0,0,0,0.28);
     }
-    .panel h3 { margin: 0 0 8px; font-size: 15px; display: flex; align-items: center; gap: 7px; }
+    .panel h3 { margin: 0 0 8px; font-size: 14.5px; display: flex; align-items: center; gap: 6px; }
     .muted { color: var(--muted); font-size: 11.5px; }
 
-    /* Neon Quick Hub Cards (4x2 style from Screenshot 1) */
-    .neon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    /* Neon Quick Hub */
+    .neon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
     @media (min-width: 520px) { .neon-grid { grid-template-columns: repeat(4, 1fr); } }
     .neon-card {
       position: relative; overflow: hidden;
-      background: rgba(16, 25, 48, 0.85);
-      border: 1px solid var(--c, var(--cyan));
-      border-radius: 18px; padding: 14px 10px; text-align: center; cursor: pointer;
-      box-shadow: 0 0 16px color-mix(in srgb, var(--c, var(--cyan)) 20%, transparent), inset 0 1px 0 rgba(255,255,255,0.08);
-      transition: transform .18s ease, box-shadow .18s ease;
+      background: rgba(16, 25, 48, 0.85); border: 1px solid var(--c, var(--cyan));
+      border-radius: 16px; padding: 12px 8px; text-align: center; cursor: pointer;
+      box-shadow: 0 0 14px color-mix(in srgb, var(--c, var(--cyan)) 20%, transparent);
+      transition: transform .16s ease;
     }
+    .neon-card:active { transform: scale(0.96); }
     .neon-card::after {
       content: ""; position: absolute; left: 18%; right: 18%; bottom: 0; height: 2px;
-      background: var(--c, var(--cyan)); box-shadow: 0 0 12px var(--c, var(--cyan));
+      background: var(--c, var(--cyan)); box-shadow: 0 0 10px var(--c, var(--cyan));
     }
-    .neon-card:hover { transform: translateY(-3px) scale(1.01); box-shadow: 0 0 24px color-mix(in srgb, var(--c, var(--cyan)) 38%, transparent); }
-    .neon-card:active { transform: scale(0.96); }
     .neon-ico {
-      width: 44px; height: 44px; margin: 0 auto 8px;
-      display: grid; place-items: center; color: var(--c, var(--cyan));
-      filter: drop-shadow(0 0 8px color-mix(in srgb, var(--c, var(--cyan)) 60%, transparent));
+      width: 38px; height: 38px; margin: 0 auto 6px; display: grid; place-items: center;
+      color: var(--c, var(--cyan)); font-size: 24px;
     }
-    .neon-ico svg { width: 32px; height: 32px; }
-    .neon-title { font-size: 13px; font-weight: 700; color: var(--text); }
-    .neon-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+    .neon-title { font-size: 12.5px; font-weight: 700; color: var(--text); }
+    .neon-sub { font-size: 10px; color: var(--muted); margin-top: 2px; }
 
-    /* Live Tracking Card */
-    .track-card {
-      background: linear-gradient(145deg, rgba(14,24,48,0.92), rgba(8,14,29,0.96));
-      border: 1px solid rgba(56,189,248,0.35);
-      border-radius: 18px; padding: 13px; margin: 12px 0;
-      box-shadow: 0 0 24px rgba(56,189,248,0.12);
-    }
-    .track-head { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; margin-bottom: 8px; }
-    .live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; margin-right: 5px; animation: pulse 1.4s infinite; }
-    @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.7); } 50% { box-shadow: 0 0 0 7px rgba(34,197,94,0); } }
-    .route-svg { width: 100%; height: 68px; background: rgba(15,23,42,0.7); border-radius: 12px; border: 1px solid rgba(255,255,255,0.06); }
-    .route-dash { stroke-dasharray: 8 6; animation: dashMove 1.4s linear infinite; }
-    @keyframes dashMove { to { stroke-dashoffset: -28; } }
-
-    /* 3D Glossy Circle Category Icons (Screenshot 3 style) */
-    .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    @media (min-width: 560px) { .cat-grid { grid-template-columns: repeat(4, 1fr); } }
-    .cat-item {
-      background: var(--card); border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 16px; padding: 12px 6px; text-align: center; cursor: pointer;
-      transition: transform .18s ease, border-color .18s ease;
-    }
-    .cat-item:hover { transform: translateY(-3px); border-color: var(--cyan); }
-    .cat-item:active { transform: scale(0.95); }
-    .circle-3d {
-      width: 50px; height: 50px; border-radius: 50%; margin: 0 auto 7px;
-      display: grid; place-items: center; color: #fff; font-size: 22px;
-      background: var(--g, linear-gradient(135deg,#38bdf8,#2563eb));
-      box-shadow: 0 8px 18px rgba(0,0,0,0.35), inset 0 2px 6px rgba(255,255,255,0.45);
-      border: 2px solid rgba(255,255,255,0.2);
-    }
-    .circle-3d svg { width: 24px; height: 24px; }
-    .cat-name { font-size: 11px; font-weight: 600; line-height: 1.25; }
-    .cat-meta { font-size: 9.5px; color: var(--muted); margin-top: 2px; }
-
-    /* Stories Bar */
-    .stories-bar { display: flex; gap: 11px; overflow-x: auto; padding: 4px 2px 6px; scrollbar-width: none; }
+    /* Stories */
+    .stories-bar { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px; scrollbar-width: none; }
     .stories-bar::-webkit-scrollbar { display: none; }
-    .story { min-width: 62px; text-align: center; cursor: pointer; }
+    .story { min-width: 60px; text-align: center; cursor: pointer; }
     .story-ring {
-      width: 56px; height: 56px; border-radius: 50%; padding: 3px; margin: 0 auto 4px;
+      width: 54px; height: 54px; border-radius: 50%; padding: 3px; margin: 0 auto 4px;
       background: linear-gradient(45deg, #ff7a18, #ec4899, #8b5cf6, #38bdf8);
       display: grid; place-items: center;
     }
@@ -183,80 +137,106 @@
       display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 15px;
     }
 
+    /* Live Tracking Card */
+    .track-card {
+      background: linear-gradient(145deg, rgba(14,24,48,0.92), rgba(8,14,29,0.96));
+      border: 1px solid rgba(56,189,248,0.35);
+      border-radius: 18px; padding: 12px; margin: 12px 0;
+    }
+    .live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; margin-right: 5px; animation: pulse 1.4s infinite; }
+    @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.7); } 50% { box-shadow: 0 0 0 7px rgba(34,197,94,0); } }
+    .route-svg { width: 100%; height: 60px; background: rgba(15,23,42,0.7); border-radius: 12px; margin-top: 6px; }
+    .route-dash { stroke-dasharray: 8 6; animation: dashMove 1.4s linear infinite; }
+    @keyframes dashMove { to { stroke-dashoffset: -28; } }
+
+    /* 3D Circle Categories */
+    .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    @media (min-width: 560px) { .cat-grid { grid-template-columns: repeat(4, 1fr); } }
+    .cat-item {
+      background: var(--card); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 15px; padding: 11px 6px; text-align: center; cursor: pointer;
+    }
+    .cat-item:active { transform: scale(0.95); }
+    .circle-3d {
+      width: 46px; height: 46px; border-radius: 50%; margin: 0 auto 6px;
+      display: grid; place-items: center; color: #fff; font-size: 20px;
+      background: var(--g, linear-gradient(135deg,#38bdf8,#2563eb));
+      box-shadow: 0 6px 14px rgba(0,0,0,0.35), inset 0 2px 5px rgba(255,255,255,0.4);
+    }
+    .cat-name { font-size: 10.5px; font-weight: 600; line-height: 1.25; }
+    .cat-meta { font-size: 9.5px; color: var(--muted); margin-top: 2px; }
+
     /* Chips */
     .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
     .chip {
-      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+      padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border);
       background: var(--card); color: var(--text); font-size: 11.5px; cursor: pointer;
     }
-    .chip.active {
-      background: linear-gradient(120deg, #2563eb, #0891b2); border-color: transparent; color: #fff; font-weight: 700;
-    }
+    .chip.active { background: linear-gradient(120deg, #2563eb, #0891b2); border-color: transparent; color: #fff; font-weight: 700; }
 
     /* Inputs & Buttons */
     input, select, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 12px;
+      width: 100%; padding: 10px 12px; border-radius: 11px;
       border: 1px solid var(--border); background: rgba(11,17,34,0.88); color: #fff;
-      margin-bottom: 8px; font-size: 13px;
+      margin-bottom: 8px; font-size: 12.5px;
     }
     body.light input, body.light select, body.light textarea { background: #fff; color: #0f172a; }
     .btn {
-      width: 100%; padding: 11px; border: none; border-radius: 12px; cursor: pointer;
-      font-weight: 700; font-size: 13px; color: #fff;
+      width: 100%; padding: 10px; border: none; border-radius: 11px; cursor: pointer;
+      font-weight: 700; font-size: 12.5px; color: #fff;
       background: linear-gradient(120deg, #2563eb, #0ea5e9);
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px; text-decoration: none;
     }
     .btn-green { background: linear-gradient(120deg, #16a34a, #059669); }
     .btn-amber { background: linear-gradient(120deg, #f59e0b, #ea580c); color: #fff; }
+    .btn-red { background: linear-gradient(120deg, #ef4444, #dc2626); }
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-sm { padding: 6px 10px; font-size: 11px; width: auto; }
 
     /* Chat */
     .chat-box {
       background: #0b141a; border: 1px solid var(--border); border-radius: 14px;
-      height: 240px; overflow-y: auto; padding: 10px; margin-bottom: 8px;
+      height: 230px; overflow-y: auto; padding: 10px; margin-bottom: 8px;
       display: flex; flex-direction: column; gap: 6px;
     }
     .msg { max-width: 82%; padding: 8px 12px; border-radius: 12px; font-size: 12.5px; color: #fff; }
     .msg.in { background: #202c33; align-self: flex-start; }
     .msg.out { background: #005c4b; align-self: flex-end; }
 
-    /* Bottom Glass Dock with Glowing 3D AI Center Button */
+    /* Floating Glass Bottom Dock with Glowing AI Button */
     nav.dock {
       position: fixed; bottom: 8px; left: 10px; right: 10px; z-index: 90;
       max-width: 680px; margin: 0 auto;
-      background: rgba(11, 18, 38, 0.92);
-      border: 1px solid rgba(56,189,248,0.32);
+      background: rgba(11, 18, 38, 0.94);
+      border: 1px solid rgba(56,189,248,0.34);
       border-radius: 22px; padding: 7px 6px;
       display: grid; grid-template-columns: 1fr 1fr 1.15fr 1fr 1fr;
       align-items: center; backdrop-filter: blur(18px);
-      box-shadow: 0 12px 32px rgba(0,0,0,0.55), 0 0 20px rgba(56,189,248,0.16);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.55);
     }
     .dock-btn {
       background: none; border: none; color: #94a3b8; font-size: 10px;
-      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
     }
-    .dock-btn svg { width: 20px; height: 20px; }
     .dock-btn.active { color: var(--cyan); font-weight: 700; }
     .ai-orb {
-      width: 58px; height: 58px; border-radius: 50%; margin: -28px auto 0;
-      border: 2px solid #fde047; cursor: pointer; color: #fff; font-weight: 900; font-size: 17px;
+      width: 56px; height: 56px; border-radius: 50%; margin: -26px auto 0;
+      border: 2px solid #fde047; cursor: pointer; color: #fff; font-weight: 900; font-size: 16px;
       background: radial-gradient(circle at 30% 30%, #fde047, #ff7a18 55%, #ea580c);
-      box-shadow: 0 0 26px rgba(255,122,24,0.85), inset 0 2px 6px rgba(255,255,255,0.65);
+      box-shadow: 0 0 24px rgba(255,122,24,0.85);
       animation: orbFloat 2.6s ease-in-out infinite;
     }
     @keyframes orbFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 
-    /* Modals */
     .modal {
       display: none; position: fixed; inset: 0; z-index: 200;
-      background: rgba(3, 6, 15, 0.88); backdrop-filter: blur(8px);
+      background: rgba(3, 6, 15, 0.9); backdrop-filter: blur(8px);
       align-items: center; justify-content: center; padding: 14px;
     }
     .modal.open { display: flex; }
     .modal-card {
       max-width: 440px; width: 100%; background: #0f172a;
       border: 1px solid rgba(56,189,248,0.35); border-radius: 20px; padding: 16px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.65);
     }
   </style>
 </head>
@@ -266,142 +246,209 @@
     <div class="brand">
       <div class="logo-3d">OG</div>
       <div>
-        <h1 id="helloTxt">Hello, Banarul! 📍</h1>
+        <h1 id="helloTxt">হ্যালো, Banarul! 📍</h1>
         <p id="subLoc">Hafeezpet, Hyderabad • OmniGrid Pro</p>
       </div>
     </div>
     <div class="hdr-right">
+      <button class="pill-btn" onclick="go('settings')" id="hdrLangBtn">BN</button>
       <button class="icon-btn" onclick="go('settings')" title="Settings">⚙️</button>
-      <button class="icon-btn" onclick="alert('All services & notifications are up to date!')" title="Notifications">
-        🔔<span class="dot-notif"></span>
-      </button>
+      <button class="icon-btn" onclick="alert(t('notifOk'))" title="Notifications">🔔<span class="dot-notif"></span></button>
     </div>
   </header>
 
   <main>
     <!-- 1. HOME SCREEN -->
     <section id="scr-home" class="screen active">
-      <!-- Segmented Pill Switcher -->
       <div class="seg-wrap">
-        <button class="seg-btn" onclick="setMode('nearby', this)">Nearby</button>
-        <button class="seg-btn active" onclick="setMode('services', this)">Services</button>
-        <button class="seg-btn" onclick="setMode('products', this)">Products</button>
+        <button class="seg-btn" data-i18n="nearby" onclick="go('map')">Nearby</button>
+        <button class="seg-btn active" data-i18n="services" onclick="setMode('services', this)">Services</button>
+        <button class="seg-btn" data-i18n="products" onclick="setMode('products', this)">Products</button>
       </div>
 
-      <!-- Status / Stories -->
-      <div class="panel" style="padding:10px 12px 8px;">
+      <!-- Stories / Status -->
+      <div class="panel" style="padding:10px 12px 6px;">
         <div class="stories-bar" id="storiesBar"></div>
       </div>
 
-      <!-- Neon 3D Quick Hub (8 cards) -->
+      <!-- Neon 3D Quick Hub (8+ features) -->
       <div class="neon-grid">
-        <div class="neon-card" style="--c:#22c55e" onclick="openCat(9)">
-          <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11h16M5 11a7 7 0 0 1 14 0M4 15h16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg></div>
-          <div class="neon-title">Food</div>
-          <div class="neon-sub">Order meals</div>
+        <div class="neon-card" style="--c:#0ea5e9" onclick="go('map')">
+          <div class="neon-ico">📍</div>
+          <div class="neon-title" data-i18n="mapTitle">Map & Labor</div>
+          <div class="neon-sub" data-i18n="mapSub">Nearby workers</div>
         </div>
-        <div class="neon-card" style="--c:#a855f7" onclick="go('profile')">
-          <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 10.5a2 2 0 0 0 2 1.5h7.8a2 2 0 0 0 2-1.5L21 8H7"/></svg></div>
-          <div class="neon-title">Orders</div>
-          <div class="neon-sub">Track & manage</div>
+        <div class="neon-card" style="--c:#a855f7" onclick="go('post')">
+          <div class="neon-ico">➕</div>
+          <div class="neon-title" data-i18n="newPost">New Post</div>
+          <div class="neon-sub" data-i18n="postSub">Video, Story, Work</div>
         </div>
-        <div class="neon-card" style="--c:#38bdf8" onclick="openCat(14)">
-          <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 14l2-5h10l2 5M3 14h18v4h-2v-1H5v1H3z"/><circle cx="7" cy="14" r="1"/><circle cx="17" cy="14" r="1"/></svg></div>
-          <div class="neon-title">Cabs</div>
-          <div class="neon-sub">Book rides</div>
-        </div>
-        <div class="neon-card" style="--c:#f59e0b" onclick="openCat(1)">
-          <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
-          <div class="neon-title">Services</div>
-          <div class="neon-sub">Build & repair</div>
-        </div>
-        <div class="neon-card" style="--c:#ec4899" onclick="go('wallet')">
-          <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M16 14h2"/></svg></div>
-          <div class="neon-title">Wallet</div>
-          <div class="neon-sub">₹<span id="cardBal">50,000</span></div>
-        </div>
-        <div class="neon-card" style="--c:#fb7185" onclick="openCat(3)">
-          <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/><path d="M4 12h4l2-3 3 6 2-3h5"/></svg></div>
-          <div class="neon-title">Health</div>
-          <div class="neon-sub">Hospital & Dr</div>
-        </div>
-        <div class="neon-card" style="--c:#facc15" onclick="go('market')">
-          <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
-          <div class="neon-title">Buy & Sell</div>
-          <div class="neon-sub">Marketplace</div>
+        <div class="neon-card" style="--c:#ef4444" onclick="go('videos')">
+          <div class="neon-ico">📺</div>
+          <div class="neon-title" data-i18n="longVid">Long Videos</div>
+          <div class="neon-sub" data-i18n="vidSub">Full tutorials</div>
         </div>
         <div class="neon-card" style="--c:#22d3ee" onclick="go('reels')">
-          <div class="neon-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 3l3 6M15 3l3 6"/><polygon points="10,12 16,15.5 10,19" fill="currentColor"/></svg></div>
-          <div class="neon-title">Reels</div>
-          <div class="neon-sub">Shorts & Video</div>
+          <div class="neon-ico">🎬</div>
+          <div class="neon-title" data-i18n="reels">Reels</div>
+          <div class="neon-sub" data-i18n="reelsSub">Short videos</div>
+        </div>
+        <div class="neon-card" style="--c:#f59e0b" onclick="go('project')">
+          <div class="neon-ico">🏗️</div>
+          <div class="neon-title" data-i18n="project">Project</div>
+          <div class="neon-sub" data-i18n="projSub">13-Step Build</div>
+        </div>
+        <div class="neon-card" style="--c:#ec4899" onclick="go('wallet')">
+          <div class="neon-ico">💳</div>
+          <div class="neon-title" data-i18n="wallet">Wallet</div>
+          <div class="neon-sub">₹<span id="cardBal">50,000</span></div>
+        </div>
+        <div class="neon-card" style="--c:#facc15" onclick="go('market')">
+          <div class="neon-ico">🛍️</div>
+          <div class="neon-title" data-i18n="buySell">Buy & Sell</div>
+          <div class="neon-sub" data-i18n="mktSub">Marketplace</div>
+        </div>
+        <div class="neon-card" style="--c:#22c55e" onclick="go('favorites')">
+          <div class="neon-ico">⭐</div>
+          <div class="neon-title" data-i18n="favorites">Favorites</div>
+          <div class="neon-sub" data-i18n="favSub">Saved & Follow</div>
         </div>
       </div>
 
-      <!-- Animated Live Tracking Card -->
-      <div class="track-card">
-        <div class="track-head">
-          <span><span class="live-dot"></span><strong>Live Tracking</strong></span>
-          <span style="color:#f59e0b; font-weight:700;">Active Order • 5 min</span>
+      <!-- Animated Live Tracking -->
+      <div class="track-card" onclick="go('map')" style="cursor:pointer;">
+        <div style="display:flex; justify-content:space-between; font-size:11.5px;">
+          <span><span class="live-dot"></span><strong data-i18n="liveTrack">Live Tracking</strong></span>
+          <span style="color:#f59e0b; font-weight:700;" data-i18n="openMap">Open Map →</span>
         </div>
-        <svg class="route-svg" viewBox="0 0 320 68">
-          <path d="M24 52 L90 52 L115 24 L195 24 L225 44 L296 18" fill="none" stroke="#ff7a18" stroke-width="4" stroke-linecap="round" class="route-dash"/>
-          <circle cx="24" cy="52" r="6" fill="#38bdf8"/>
-          <circle cx="296" cy="18" r="7" fill="#f59e0b"/>
+        <svg class="route-svg" viewBox="0 0 320 60">
+          <path d="M24 44 L90 44 L115 20 L195 20 L225 38 L296 14" fill="none" stroke="#ff7a18" stroke-width="4" stroke-linecap="round" class="route-dash"/>
+          <circle cx="24" cy="44" r="6" fill="#38bdf8"/>
+          <circle cx="296" cy="14" r="7" fill="#f59e0b"/>
         </svg>
-        <div class="muted" style="margin-top:6px;">Hafeezpet, Hyderabad → Worker/Delivery en route</div>
       </div>
 
-      <!-- Near Me 3D Circle Categories -->
+      <!-- 30 Global Categories -->
       <div class="panel">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <h3 style="margin:0;">🧭 Near me • All Categories (<span id="catCount">18</span>)</h3>
-          <span class="muted">Tap to open</span>
+          <h3 style="margin:0;">🧭 <span data-i18n="allCats">All Categories</span> (<span id="catCount">30</span>)</h3>
         </div>
         <input id="catSearch" placeholder="Search service, doctor, mason, mechanic..." oninput="renderCats()" />
         <div id="catGrid" class="cat-grid"></div>
       </div>
     </section>
 
-    <!-- 2. CATEGORY DETAIL & SUB-CATEGORIES -->
-    <section id="scr-detail" class="screen">
+    <!-- 2. LIVE MAP & NEARBY LABOR -->
+    <section id="scr-map" class="screen">
       <div class="panel">
-        <button class="chip" onclick="go('home')">← Back to Home</button>
-        <h3 id="detTitle" style="margin-top:10px; font-size:17px;">Category</h3>
-        <p class="muted" id="detDesc">Select any sub-category below to book or contact instantly.</p>
-        <div id="detSubs" class="chips"></div>
+        <button class="chip" onclick="go('home')">← <span data-i18n="back">Back</span></button>
+        <h3 style="margin-top:8px;">📍 <span data-i18n="mapTitle">Map & Labor</span></h3>
+        <iframe title="OpenStreetMap" style="width:100%; height:250px; border:0; border-radius:14px;" loading="lazy"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=78.30%2C17.28%2C78.48%2C17.52&layer=mapnik"></iframe>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn" onclick="findGPS()">📡 GPS Location</button>
+          <button class="btn btn-amber" onclick="go('profile')">+ Worker ID</button>
+        </div>
+        <div id="gpsMsg" class="muted" style="margin-top:6px;">Hafeezpet, Hyderabad</div>
       </div>
       <div class="panel">
-        <h3>📋 Book / Request Service</h3>
-        <input id="bkSub" readonly placeholder="Selected Sub-Category" style="color:var(--cyan); font-weight:700;" />
-        <input id="bkName" placeholder="Your Name" />
-        <input id="bkLoc" value="Hafeezpet, Hyderabad" placeholder="Location" />
-        <textarea id="bkNote" rows="2" placeholder="Describe work, workers needed, date & budget..."></textarea>
-        <div class="btn-row">
-          <button class="btn" onclick="saveBooking()">Send Request</button>
-          <a href="https://wa.me/918509501401" target="_blank" class="btn btn-green">💬 WhatsApp</a>
-        </div>
+        <h3>👷 Nearby Workers & Labor</h3>
+        <div id="workersList"></div>
       </div>
     </section>
 
-    <!-- 3. REELS & VIDEOS -->
+    <!-- 3. NEW POST PANEL (Short / Long Video / Status / Work) -->
+    <section id="scr-post" class="screen">
+      <div class="panel">
+        <button class="chip" onclick="go('home')">← <span data-i18n="back">Back</span></button>
+        <h3 style="margin-top:8px;">➕ <span data-i18n="newPost">New Post</span></h3>
+        <select id="pType">
+          <option value="status">Status / Story (24h)</option>
+          <option value="reel">Short Reel</option>
+          <option value="video">Long Video</option>
+          <option value="work">Work / Service Update</option>
+        </select>
+        <input id="pTitle" placeholder="Title / Headline" />
+        <textarea id="pText" rows="3" placeholder="Write caption or details..."></textarea>
+        <input id="pUrl" type="url" placeholder="Video/Image URL (optional)" />
+        <button class="btn btn-green" onclick="publishPost()" data-i18n="publish">Publish Post</button>
+      </div>
+      <div class="panel">
+        <h3>📰 Recent Posts</h3>
+        <div id="postsList" class="muted">No posts yet.</div>
+      </div>
+    </section>
+
+    <!-- 4. LONG VIDEOS -->
+    <section id="scr-videos" class="screen">
+      <div class="panel">
+        <button class="chip" onclick="go('home')">← <span data-i18n="back">Back</span></button>
+        <h3 style="margin-top:8px;">📺 <span data-i18n="longVid">Long Videos</span></h3>
+        <button class="btn btn-amber" onclick="go('post')">+ Upload Long Video</button>
+      </div>
+      <div id="videosList"></div>
+    </section>
+
+    <!-- 5. REELS -->
     <section id="scr-reels" class="screen">
       <div class="panel">
-        <h3>🎬 Short Reels & Work Showcase</h3>
+        <h3 style="margin-top:0;">🎬 <span data-i18n="reels">Reels</span></h3>
         <div style="height:260px; border-radius:16px; background:radial-gradient(circle at 30% 20%,#1e3a8a,#050814); border:1px solid var(--border); display:flex; flex-direction:column; justify-content:flex-end; padding:14px;">
           <strong id="reelAuth">@omnigrid_build</strong>
           <div class="muted" id="reelCap" style="color:#dbeafe;">Modern 3-Floor Construction • Hafeezpet</div>
           <div style="display:flex; gap:8px; margin-top:10px;">
             <button class="chip active" onclick="likeReel()">❤️ <span id="reelLike">184</span></button>
-            <button class="chip" onclick="nextReel()">⏭️ Next Reel</button>
+            <button class="chip" onclick="nextReel()">⏭️ Next</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. BUY & SELL MARKETPLACE -->
+    <!-- 6. 13-STEP BUILDING PROJECT -->
+    <section id="scr-project" class="screen">
+      <div class="panel">
+        <button class="chip" onclick="go('home')">← <span data-i18n="back">Back</span></button>
+        <h3 style="margin-top:8px;">🏗️ 13-Step Building Project</h3>
+        <div id="projList"></div>
+      </div>
+    </section>
+
+    <!-- 7. FAVORITES & FOLLOWING -->
+    <section id="scr-favorites" class="screen">
+      <div class="panel">
+        <button class="chip" onclick="go('home')">← <span data-i18n="back">Back</span></button>
+        <h3 style="margin-top:8px;">⭐ <span data-i18n="favorites">Favorites</span></h3>
+        <div id="favList" class="muted">No saved favorites yet. Tap ☆ on any category!</div>
+      </div>
+    </section>
+
+    <!-- 8. CATEGORY DETAIL & SUB-CATEGORIES -->
+    <section id="scr-detail" class="screen">
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <button class="chip" onclick="go('home')">← <span data-i18n="back">Back</span></button>
+          <button class="chip" id="favBtn" onclick="toggleFavCat()">☆ Save Favorite</button>
+        </div>
+        <h3 id="detTitle" style="margin-top:10px; font-size:16.5px;">Category</h3>
+        <div id="detSubs" class="chips"></div>
+      </div>
+      <div class="panel">
+        <h3>📋 <span data-i18n="bookTitle">Book / Request Service</span></h3>
+        <input id="bkSub" readonly style="color:var(--cyan); font-weight:700;" />
+        <input id="bkName" placeholder="Your Name" />
+        <input id="bkLoc" value="Hafeezpet, Hyderabad" placeholder="Location" />
+        <textarea id="bkNote" rows="2" placeholder="Describe work, workers needed, date..."></textarea>
+        <div class="btn-row">
+          <button class="btn" onclick="saveBooking()" data-i18n="sendReq">Send Request</button>
+          <a href="https://wa.me/918509501401" target="_blank" class="btn btn-green">💬 WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUY & SELL -->
     <section id="scr-market" class="screen">
       <div class="panel">
-        <h3>🛍️ Buy & Sell Marketplace</h3>
+        <h3>🛍️ <span data-i18n="buySell">Buy & Sell</span></h3>
         <input id="mktTitle" placeholder="Item / Property / Machinery name" />
         <input id="mktPrice" type="number" placeholder="Price (₹)" />
         <button class="btn btn-green" onclick="addMarket()">+ Post Listing</button>
@@ -409,27 +456,30 @@
       <div id="mktGrid" class="neon-grid"></div>
     </section>
 
-    <!-- 5. CHAT -->
+    <!-- 10. CHAT WITH AUTO-TRANSLATE DEMO -->
     <section id="scr-chat" class="screen">
       <div class="panel">
-        <h3>💬 Global Chat & Support</h3>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <h3 style="margin:0;">💬 <span data-i18n="chatTitle">Global Chat</span></h3>
+          <span class="chip active" id="chatLangPill">BN</span>
+        </div>
         <div id="chatBox" class="chat-box">
-          <div class="msg in">Hello! How can we help you today? You can write in Bangla, English or Hindi.</div>
+          <div class="msg in">مرحبا / Hello! Write any message — demo auto-translate converts common Arabic/English words into your selected language.</div>
         </div>
         <div style="display:flex; gap:6px;">
-          <input id="chatInp" placeholder="Type message..." style="margin:0;" />
-          <button class="btn btn-green" style="width:76px;" onclick="sendChat()">Send</button>
+          <input id="chatInp" placeholder="Type message (e.g. hello, price, مرحبا, عامل)..." style="margin:0;" />
+          <button class="btn btn-green" style="width:76px;" onclick="sendChat()" data-i18n="send">Send</button>
         </div>
       </div>
       <div class="panel">
         <div class="btn-row">
           <a href="tel:+918509501401" class="btn">📞 Audio Call</a>
-          <a href="https://wa.me/918509501401" target="_blank" class="btn btn-green">💬 WhatsApp</a>
+          <a href="mailto:support@omnigrid.local" class="btn btn-amber">📧 Email</a>
         </div>
       </div>
     </section>
 
-    <!-- 6. WALLET & PAYMENTS -->
+    <!-- 11. WALLET & ESCROW -->
     <section id="scr-wallet" class="screen">
       <div class="panel" style="background:linear-gradient(135deg,#064e3b,#0f172a); border-color:#22c55e;">
         <div class="muted" style="color:#a7f3d0;">OmniGrid Global Pay & Escrow (Demo)</div>
@@ -437,76 +487,85 @@
         <button class="btn btn-green" onclick="addMoney()">+ Add Demo Money</button>
       </div>
       <div class="panel">
-        <h3>💸 Send Payment</h3>
+        <h3 data-i18n="sendPay">Send Payment</h3>
         <input id="payTo" placeholder="Receiver / UPI / Builder" />
         <input id="payAmt" type="number" placeholder="Amount (₹)" />
         <select id="payMode">
           <option>UPI / QR (PhonePe, GPay)</option>
           <option>Escrow Lock (Big Property & Deals)</option>
           <option>Bank / Card Transfer</option>
+          <option>Global Wire (SWIFT)</option>
         </select>
         <button class="btn btn-amber" onclick="sendPay()">Pay Now</button>
       </div>
       <div class="panel"><h3>🧾 Receipts</h3><div id="txnList" class="muted">No transactions yet.</div></div>
     </section>
 
-    <!-- 7. PROFILE & ORDERS -->
+    <!-- 12. PROFILE -->
     <section id="scr-profile" class="screen">
       <div class="panel">
-        <h3>👤 Profile & Service Role</h3>
+        <h3 data-i18n="profile">Profile</h3>
         <input id="uName" value="Banarul Mia" placeholder="Display Name" />
         <select id="uRole">
           <option>Customer</option><option>Service Provider</option><option>Contractor</option>
           <option>Business Owner</option><option>Doctor</option><option>Teacher</option>
           <option>Driver</option><option>Property Agent</option><option>Seller</option>
         </select>
-        <button class="btn" onclick="saveProfile()">Save Profile</button>
+        <button class="btn" onclick="saveProfile()" data-i18n="save">Save</button>
       </div>
       <div class="panel">
-        <h3>📦 My Orders & Bookings</h3>
+        <h3 data-i18n="orders">Orders & Bookings</h3>
         <div id="ordersList" class="muted">No bookings yet.</div>
       </div>
     </section>
 
-    <!-- 8. SETTINGS & SUPER ADMIN (PIN: 5585) -->
+    <!-- 13. SETTINGS (FULL GLOBAL LANGUAGE + AUTO-TRANSLATE + ADMIN PIN 5585) -->
     <section id="scr-settings" class="screen">
       <div class="panel">
-        <h3>⚙️ Settings & Theme</h3>
-        <button class="btn btn-amber" onclick="document.body.classList.toggle('light')">🌗 Toggle Dark / Light Mode</button>
+        <h3>🌐 <span data-i18n="langTitle">Language / ভাষা / اللغة</span></h3>
+        <p class="muted" style="margin-top:0;">যেকোনো ভাষা সিলেক্ট করলে পুরো অ্যাপের লেখা ও চ্যাট অনুবাদ সাথে সাথে বদলে যাবে।</p>
+        <div class="cat-grid" style="grid-template-columns:repeat(3,1fr);">
+          <button class="chip" onclick="setLang('bn')">বাংলা (BN)</button>
+          <button class="chip" onclick="setLang('en')">English (EN)</button>
+          <button class="chip" onclick="setLang('ar')">العربية (AR)</button>
+          <button class="chip" onclick="setLang('hi')">हिन्दी (HI)</button>
+          <button class="chip" onclick="setLang('ur')">اردو (UR)</button>
+          <button class="chip" onclick="setLang('te')">తెలుగు (TE)</button>
+          <button class="chip" onclick="setLang('ta')">தமிழ் (TA)</button>
+          <button class="chip" onclick="setLang('es')">Español (ES)</button>
+          <button class="chip" onclick="setLang('fr')">Français (FR)</button>
+        </div>
+        <button class="btn btn-amber" style="margin-top:10px;" onclick="document.body.classList.toggle('light')">🌗 Dark / Light Mode</button>
       </div>
       <div class="panel">
-        <h3>🛡️ Super Admin Panel (PIN: 5585)</h3>
+        <h3>🛡️ Super Admin & Privacy (PIN: 5585)</h3>
         <div style="display:flex; gap:8px;">
           <input id="pinInp" type="password" placeholder="Enter PIN (5585)" style="margin:0;" />
           <button class="btn" style="width:100px;" onclick="unlockPin()">Unlock</button>
         </div>
         <div id="pinMsg" class="muted" style="margin-top:6px;">Status: Locked</div>
         <div id="adminBox" style="display:none; margin-top:10px;">
-          <button class="btn" onclick="if(confirm('Reset all local data?')){localStorage.clear();location.reload();}">Reset All Local Data</button>
+          <label style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;"><span>Hide Phone Number</span><input type="checkbox" checked style="width:auto;margin:0;"></label>
+          <label style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:8px;"><span>Auto-Translate Incoming Requests</span><input type="checkbox" id="optAutoT" checked style="width:auto;margin:0;"></label>
+          <input id="newCatName" placeholder="Add New Category Name" />
+          <input id="newCatSubs" placeholder="Subcategories (comma separated)" />
+          <button class="btn btn-green" style="margin-bottom:8px;" onclick="addDynamicCat()">+ Add Category</button>
+          <div class="btn-row">
+            <button class="btn" onclick="changePin()">Change PIN</button>
+            <button class="btn btn-red" onclick="if(confirm('Reset all local data?')){localStorage.clear();location.reload();}">Reset Data</button>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Floating Glass Bottom Dock with Glowing 3D AI Button -->
+  <!-- Floating Glass Bottom Dock -->
   <nav class="dock">
-    <button class="dock-btn active" onclick="go('home',this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>
-      Home
-    </button>
-    <button class="dock-btn" onclick="go('chat',this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      Chat
-    </button>
+    <button class="dock-btn active" onclick="go('home',this)">🏠<span data-i18n="home">Home</span></button>
+    <button class="dock-btn" onclick="go('chat',this)">💬<span data-i18n="chat">Chat</span></button>
     <button class="ai-orb" onclick="openM('aiModal')">Ai</button>
-    <button class="dock-btn" onclick="go('wallet',this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
-      Wallet
-    </button>
-    <button class="dock-btn" onclick="go('profile',this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
-      Profile
-    </button>
+    <button class="dock-btn" onclick="go('wallet',this)">💳<span data-i18n="wallet">Wallet</span></button>
+    <button class="dock-btn" onclick="go('profile',this)">👤<span data-i18n="profile">Profile</span></button>
   </nav>
 
   <!-- AI Modal -->
@@ -516,18 +575,17 @@
         <h3 style="margin:0;">✨ OmniGrid Smart AI</h3>
         <button class="chip" onclick="closeM('aiModal')">✕</button>
       </div>
-      <p class="muted">উদাহরণ: "বাড়ি বানাতে হবে", "ডাক্তার", "গাড়ি", "চাকরি", "হোটেল"</p>
-      <input id="aiInp" placeholder="Ask AI in any language..." />
+      <input id="aiInp" placeholder="Ask AI (e.g. বাড়ি, ডাক্তার, গাড়ি, ম্যাপ)..." style="margin-top:10px;" />
       <button class="btn btn-amber" onclick="runAI()">Ask AI</button>
       <div id="aiOut" style="margin-top:10px; font-size:13px; color:#38bdf8;"></div>
     </div>
   </div>
 
-  <!-- Add Story Modal -->
+  <!-- Story Modal -->
   <div id="storyModal" class="modal">
     <div class="modal-card">
-      <h3 style="margin-top:0;">✨ Post Status / Story</h3>
-      <textarea id="stInp" rows="3" placeholder="Write your status..."></textarea>
+      <h3 style="margin-top:0;">✨ Status / Story</h3>
+      <textarea id="stInp" rows="3" placeholder="Write status..."></textarea>
       <div class="btn-row">
         <button class="btn" style="background:#334155;" onclick="closeM('storyModal')">Cancel</button>
         <button class="btn btn-green" onclick="postStory()">Post</button>
@@ -536,34 +594,93 @@
   </div>
 
   <script>
-    const cats = [
-      { id:1, t:"Building & Construction", g:"linear-gradient(135deg,#f59e0b,#ea580c)", i:"🏗️", mode:"services", d:"Masons, slab-casting, engineers, contractors & materials.", s:["Mason / Raj Mistri","Construction Labor","Slab Casting","Bar Bender / Rod Mistri","Shuttering Carpenter","Civil Engineer","Architect & 3D Design","Contractor","Site Supervisor","Tile & Marble","Painter & Putty","POP & Ceiling","Electrician","Plumber","Welder","Waterproofing","JCB Rental","Crane Rental"] },
-      { id:2, t:"Real Estate & Property", g:"linear-gradient(135deg,#0ea5e9,#2563eb)", i:"🏢", mode:"products", d:"Buy, sell & rent flats, villas, land & shops.", s:["Flat Buy & Sell","House / Villa","Room Rent","Open Plot","Commercial Shop","Property Agent"] },
-      { id:3, t:"Hospital & Medical", g:"linear-gradient(135deg,#fb7185,#e11d48)", i:"🏥", mode:"services", d:"Hospitals, doctors, pharmacy, labs & ambulance.", s:["Multispeciality Hospital","General Physician","Cardiologist","Dentist","Pediatrician","Gynecologist","Diagnostic Lab","Pharmacy","Ambulance","Home Nursing"] },
-      { id:4, t:"Automobile & Repairs", g:"linear-gradient(135deg,#38bdf8,#0284c7)", i:"🚗", mode:"services", d:"Car/bike mechanics, EV repair, towing & washing.", s:["Car Mechanic","Bike Mechanic","EV Technician","Puncture Shop","Car Wash","Towing","Used Car/Bike"] },
-      { id:5, t:"Home Services", g:"linear-gradient(135deg,#10b981,#059669)", i:"🏠", mode:"nearby", d:"Electricians, plumbers, AC repair & cleaning.", s:["Electrician","Plumber","AC Repair","Fridge Repair","RO Purifier","Carpenter","Deep Cleaning","Pest Control"] },
-      { id:6, t:"Electronics & Mobile", g:"linear-gradient(135deg,#14b8a6,#0d9488)", i:"📱", mode:"products", d:"Mobile repair, laptops, CCTV & accessories.", s:["Mobile Repair","Laptop Repair","TV Repair","CCTV Setup","Wi-Fi & Fiber"] },
-      { id:7, t:"IT & Digital", g:"linear-gradient(135deg,#6366f1,#4338ca)", i:"💻", mode:"services", d:"Websites, apps, digital marketing & AI.", s:["Web Development","App Development","Digital Marketing","SEO","Graphic Design","Video Editing","AI Automation"] },
-      { id:8, t:"Jobs & Labour", g:"linear-gradient(135deg,#a855f7,#7c3aed)", i:"💼", mode:"nearby", d:"Daily labour, driver, office & remote jobs.", s:["Daily Labour","Mason Jobs","Driver Jobs","Delivery Jobs","Factory Jobs","Security Jobs","IT Jobs"] },
-      { id:9, t:"Food & Restaurant", g:"linear-gradient(135deg,#f97316,#dc2626)", i:"🍔", mode:"nearby", d:"Restaurants, catering, tiffin & groceries.", s:["Restaurant","Catering","Tiffin Service","Bakery","Grocery Delivery"] },
-      { id:10, t:"Beauty & Salon", g:"linear-gradient(135deg,#ec4899,#be185d)", i:"✂️", mode:"nearby", d:"Barbershops, parlours, bridal makeup & spa.", s:["Barbershop","Ladies Parlour","Bridal Makeup","Spa","Mehendi Artist"] },
-      { id:11, t:"Finance & Accountant", g:"linear-gradient(135deg,#eab308,#ca8a04)", i:"💰", mode:"services", d:"Loans, GST, tax filing, insurance & CA.", s:["Home Loan","Business Loan","GST & Tax","Insurance","Accountant"] },
-      { id:12, t:"Lawyers & Legal", g:"linear-gradient(135deg,#64748b,#334155)", i:"⚖️", mode:"services", d:"Property lawyers, notary & registration.", s:["Property Lawyer","Civil Lawyer","Notary","Agreement","Registration"] },
-      { id:13, t:"Security Services", g:"linear-gradient(135deg,#1d4ed8,#1e3a8a)", i:"🛡️", mode:"nearby", d:"Watchmen, guards, CCTV & fire safety.", s:["Security Guard","Watchman","CCTV","Fire Safety","Event Security"] },
-      { id:14, t:"Cabs, Hotels & Travel", g:"linear-gradient(135deg,#06b6d4,#0369a1)", i:"🚕", mode:"nearby", d:"Hotels, cabs, drivers & tour packages.", s:["Cab Booking","Bike Taxi","Driver on Demand","Hotel Booking","Tour Package"] },
-      { id:15, t:"Education & Tutors", g:"linear-gradient(135deg,#4f46e5,#3730a3)", i:"🎓", mode:"services", d:"Home tutors, schools, coding & coaching.", s:["Home Tutor","Online Tutor","School","Coaching","Coding Classes"] },
-      { id:16, t:"Wedding & Events", g:"linear-gradient(135deg,#d946ef,#a21caf)", i:"🎉", mode:"services", d:"Planners, photographers, DJs & decoration.", s:["Wedding Planner","Decoration","Photographer","Drone","DJ & Sound"] },
-      { id:17, t:"Agriculture & Farming", g:"linear-gradient(135deg,#22c55e,#15803d)", i:"🚜", mode:"products", d:"Tractors, seeds, fertilizers & farm labour.", s:["Tractor Rental","Farm Labour","Seeds & Fertilizer","Irrigation"] },
-      { id:18, t:"Buy & Sell / Rental", g:"linear-gradient(135deg,#0ea5e9,#0f766e)", i:"🛍️", mode:"products", d:"Used items, tools, machinery & equipment.", s:["Electronics","Vehicles","Construction Tools","Machinery Rental"] }
+    // FULL GLOBAL I18N DICTIONARY
+    const I18N = {
+      bn: { hello:"হ্যালো", home:"হোম", chat:"চ্যাট", wallet:"ওয়ালেট", profile:"প্রোফাইল", nearby:"কাছাকাছি", services:"সার্ভিস", products:"পণ্য", mapTitle:"ম্যাপ ও লেবার", mapSub:"আশেপাশের কর্মী", newPost:"নতুন পোস্ট", postSub:"ভিডিও, স্টোরি, কাজ", longVid:"বড় ভিডিও", vidSub:"টিউটোরিয়াল", reels:"রিলস", reelsSub:"শর্ট ভিডিও", project:"প্রজেক্ট", projSub:"১৩-ধাপ বিল্ডিং", buySell:"কেনাবেচা", mktSub:"মার্কেটপ্লেস", favorites:"ফেভারিটস", favSub:"সেভ করা", liveTrack:"লাইভ ট্র্যাকিং", openMap:"ম্যাপ খুলুন →", allCats:"সব ক্যাটাগরি", back:"পিছনে", bookTitle:"বুকিং / রিকোয়েস্ট", sendReq:"রিকোয়েস্ট পাঠান", chatTitle:"গ্লোবাল চ্যাট", send:"পাঠান", sendPay:"পেমেন্ট করুন", save:"সেভ করুন", orders:"অর্ডার ও বুকিং", langTitle:"ভাষা নির্বাচন", publish:"পোস্ট করুন", notifOk:"সব নোটিফিকেশন আপডেট আছে!" },
+      en: { hello:"Hello", home:"Home", chat:"Chat", wallet:"Wallet", profile:"Profile", nearby:"Nearby", services:"Services", products:"Products", mapTitle:"Map & Labor", mapSub:"Nearby workers", newPost:"New Post", postSub:"Video, Story, Work", longVid:"Long Videos", vidSub:"Full tutorials", reels:"Reels", reelsSub:"Short videos", project:"Project", projSub:"13-Step Build", buySell:"Buy & Sell", mktSub:"Marketplace", favorites:"Favorites", favSub:"Saved & Follow", liveTrack:"Live Tracking", openMap:"Open Map →", allCats:"All Categories", back:"Back", bookTitle:"Book / Request Service", sendReq:"Send Request", chatTitle:"Global Chat", send:"Send", sendPay:"Send Payment", save:"Save", orders:"Orders & Bookings", langTitle:"Select Language", publish:"Publish Post", notifOk:"All notifications are up to date!" },
+      ar: { hello:"مرحباً", home:"الرئيسية", chat:"الدردشة", wallet:"المحفظة", profile:"الملف", nearby:"قريب", services:"خدمات", products:"منتجات", mapTitle:"الخريطة والعمال", mapSub:"عمال قريبون", newPost:"منشور جديد", postSub:"فيديو وقصة", longVid:"فيديو طويل", vidSub:"دروس كاملة", reels:"ريلز", reelsSub:"فيديو قصير", project:"مشروع", projSub:"13 خطوة", buySell:"بيع وشراء", mktSub:"السوق", favorites:"المفضلة", favSub:"المحفوظات", liveTrack:"تتبع مباشر", openMap:"افتح الخريطة →", allCats:"كل الفئات", back:"رجوع", bookTitle:"حجز خدمة", sendReq:"إرسال الطلب", chatTitle:"الدردشة العالمية", send:"إرسال", sendPay:"إرسال دفعة", save:"حفظ", orders:"الطلبات والحجوزات", langTitle:"اختر اللغة", publish:"نشر", notifOk:"كل الإشعارات محدثة!" },
+      hi: { hello:"नमस्ते", home:"होम", chat:"चैट", wallet:"वॉलेट", profile:"प्रोफ़ाइल", nearby:"पास में", services:"सेवाएँ", products:"उत्पाद", mapTitle:"मैप और लेबर", mapSub:"आस-पास के वर्कर", newPost:"नई पोस्ट", postSub:"वीडियो, स्टोरी", longVid:"बड़े वीडियो", vidSub:"ट्यूटोरियल", reels:"रील्स", reelsSub:"शॉर्ट वीडियो", project:"प्रोजेक्ट", projSub:"13-स्टेप बिल्ड", buySell:"खरीद-बिक्री", mktSub:"मार्केटप्लेस", favorites:"पसंदीदा", favSub:"सेव किए गए", liveTrack:"लाइव ट्रैकिंग", openMap:"मैप खोलें →", allCats:"सभी श्रेणियाँ", back:"वापस", bookTitle:"सर्विस बुक करें", sendReq:"रिक्वेस्ट भेजें", chatTitle:"ग्लोबल चैट", send:"भेजें", sendPay:"पेमेंट भेजें", save:"सेव करें", orders:"ऑर्डर और बुकिंग", langTitle:"भाषा चुनें", publish:"पोस्ट करें", notifOk:"सभी सूचनाएँ अपडेट हैं!" },
+      ur: { hello:"سلام", home:"ہوم", chat:"چیٹ", wallet:"والٹ", profile:"پروفائل", nearby:"قریب", services:"خدمات", products:"مصنوعات", mapTitle:"نقشہ اور لیبر", mapSub:"قریبی ورکر", newPost:"نئی پوسٹ", postSub:"ویڈیو، سٹوری", longVid:"بڑی ویڈیو", vidSub:"ٹیوٹوریل", reels:"ریلز", reelsSub:"شارٹ ویڈیو", project:"پروجیکٹ", projSub:"13 مراحل", buySell:"خرید و فروخت", mktSub:"مارکیٹ", favorites:"پسندیدہ", favSub:"محفوظ", liveTrack:"لائیو ٹریکنگ", openMap:"نقشہ کھولیں →", allCats:"تمام زمرے", back:"واپس", bookTitle:"سروس بک کریں", sendReq:"درخواست بھیجیں", chatTitle:"گلوبل چیٹ", send:"بھیجیں", sendPay:"ادائیگی کریں", save:"محفوظ کریں", orders:"آرڈرز اور بکنگ", langTitle:"زبان منتخب کریں", publish:"شائع کریں", notifOk:"تمام اطلاعات اپڈیٹ ہیں!" },
+      te: { hello:"నమస్కారం", home:"హోమ్", chat:"చాట్", wallet:"వాలెట్", profile:"ప్రొఫైల్", nearby:"సమీపంలో", services:"సేవలు", products:"ఉత్పత్తులు", mapTitle:"మ్యాప్ & లేబర్", mapSub:"సమీప వర్కర్లు", newPost:"కొత్త పోస్ట్", postSub:"వీడియో, స్టోరీ", longVid:"పెద్ద వీడియోలు", vidSub:"ట్యుటోరియల్స్", reels:"రీల్స్", reelsSub:"షార్ట్ వీడియో", project:"ప్రాజెక్ట్", projSub:"13 దశలు", buySell:"కొనుగోలు", mktSub:"మార్కెట్", favorites:"ఇష్టమైనవి", favSub:"సేవ్ చేసినవి", liveTrack:"లైవ్ ట్రాకింగ్", openMap:"మ్యాప్ తెరవండి →", allCats:"అన్ని వర్గాలు", back:"వెనుకకు", bookTitle:"సేవ బుక్ చేయండి", sendReq:"రిక్వెస్ట్ పంపండి", chatTitle:"గ్లోబల్ చాట్", send:"పంపండి", sendPay:"పేమెంట్ పంపండి", save:"సేవ్", orders:"ఆర్డర్లు & బుకింగ్స్", langTitle:"భాష ఎంచుకోండి", publish:"పోస్ట్ చేయండి", notifOk:"అన్నీ అప్‌డేట్ అయ్యాయి!" },
+      ta: { hello:"வணக்கம்", home:"முகப்பு", chat:"அரட்டை", wallet:"வாலட்", profile:"சுயவிவரம்", nearby:"அருகில்", services:"சேவைகள்", products:"பொருட்கள்", mapTitle:"வரைபடம்", mapSub:"அருகிலுள்ள தொழிலாளர்", newPost:"புதிய பதிவு", postSub:"வீடியோ, ஸ்டோரி", longVid:"நீண்ட வீடியோ", vidSub:"பயிற்சிகள்", reels:"ரீல்ஸ்", reelsSub:"குறு வீடியோ", project:"திட்டம்", projSub:"13 படிகள்", buySell:"வாங்க விற்க", mktSub:"சந்தை", favorites:"பிடித்தவை", favSub:"சேமித்தவை", liveTrack:"நேரடி கண்காணிப்பு", openMap:"வரைபடம் →", allCats:"அனைத்து வகைகள்", back:"பின்", bookTitle:"சேவை பதிவு", sendReq:"கோரிக்கை அனுப்பு", chatTitle:"உலகளாவிய அரட்டை", send:"அனுப்பு", sendPay:"பணம் அனுப்பு", save:"சேமி", orders:"ஆர்டர்கள்", langTitle:"மொழி தேர்வு", publish:"வெளியிடு", notifOk:"அனைத்தும் புதுப்பிக்கப்பட்டன!" },
+      es: { hello:"Hola", home:"Inicio", chat:"Chat", wallet:"Billetera", profile:"Perfil", nearby:"Cerca", services:"Servicios", products:"Productos", mapTitle:"Mapa", mapSub:"Trabajadores", newPost:"Nueva publicación", postSub:"Video, Historia", longVid:"Videos largos", vidSub:"Tutoriales", reels:"Reels", reelsSub:"Cortos", project:"Proyecto", projSub:"13 pasos", buySell:"Compra y venta", mktSub:"Mercado", favorites:"Favoritos", favSub:"Guardados", liveTrack:"Seguimiento", openMap:"Abrir mapa →", allCats:"Categorías", back:"Atrás", bookTitle:"Reservar", sendReq:"Enviar", chatTitle:"Chat global", send:"Enviar", sendPay:"Pagar", save:"Guardar", orders:"Pedidos", langTitle:"Idioma", publish:"Publicar", notifOk:"Todo actualizado!" },
+      fr: { hello:"Bonjour", home:"Accueil", chat:"Chat", wallet:"Portefeuille", profile:"Profil", nearby:"Proche", services:"Services", products:"Produits", mapTitle:"Carte", mapSub:"Travailleurs", newPost:"Nouveau post", postSub:"Vidéo, Story", longVid:"Vidéos longues", vidSub:"Tutoriels", reels:"Reels", reelsSub:"Courts", project:"Projet", projSub:"13 étapes", buySell:"Achat/Vente", mktSub:"Marché", favorites:"Favoris", favSub:"Enregistrés", liveTrack:"Suivi en direct", openMap:"Ouvrir carte →", allCats:"Catégories", back:"Retour", bookTitle:"Réserver", sendReq:"Envoyer", chatTitle:"Chat global", send:"Envoyer", sendPay:"Payer", save:"Enregistrer", orders:"Commandes", langTitle:"Langue", publish:"Publier", notifOk:"Tout est à jour !" }
+    };
+    let curLang = localStorage.getItem('og12_lang') || 'bn';
+    function t(k){ return (I18N[curLang]||I18N.bn)[k] || I18N.en[k] || k; }
+    function applyLang(){
+      document.documentElement.lang = curLang;
+      document.body.dir = (curLang==='ar'||curLang==='ur') ? 'rtl' : 'ltr';
+      document.getElementById('hdrLangBtn').innerText = curLang.toUpperCase();
+      document.getElementById('chatLangPill').innerText = curLang.toUpperCase();
+      const un = localStorage.getItem('og12_name') || 'Banarul';
+      document.getElementById('helloTxt').innerText = `${t('hello')}, ${un.split(' ')[0]}! 📍`;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if(I18N[curLang]?.[key] || I18N.en[key]) el.innerText = t(key);
+      });
+    }
+    function setLang(l){ curLang = l; localStorage.setItem('og12_lang', l); applyLang(); }
+
+    // Demo auto-translator (Arabic/English -> selected language)
+    function autoTranslate(txt){
+      if(!document.getElementById('optAutoT')?.checked) return txt;
+      const maps = {
+        bn: { 'hello':'হ্যালো','hi':'হ্যালো','price':'দাম','work':'কাজ','worker':'শ্রমিক','urgent':'জরুরি','house':'বাড়ি','مرحبا':'হ্যালো','عامل':'শ্রমিক','سعر':'দাম','شغل':'কাজ','مطلوب':'দরকার' },
+        en: { 'مرحبا':'Hello','عامل':'Worker','سعر':'Price','شغل':'Work','হ্যালো':'Hello','কাজ':'Work','দাম':'Price' }
+      };
+      let out = txt;
+      const m = maps[curLang];
+      if(m) Object.keys(m).forEach(w => { out = out.replace(new RegExp(w,'gi'), m[w]); });
+      return out;
+    }
+
+    // 30 GLOBAL CATEGORIES WITH FULL SUBCATEGORIES
+    const defaultCats = [
+      {id:1,t:"Building & Construction",i:"🏗️",g:"linear-gradient(135deg,#f59e0b,#ea580c)",m:"services",s:["Mason / Raj Mistri","Construction Labor","Slab Casting","Bar Bender / Rod Mistri","Shuttering Carpenter","Civil Engineer","Architect & 3D Design","Contractor / Builder","Site Supervisor","Tile & Marble","Granite Fitter","Painter & Putty","POP & False Ceiling","Electrician","Plumber","Welder & Grill","Glass & Aluminium","Waterproofing","JCB Rental","Crane Rental","Soil Testing","Borewell","Materials Supplier"]},
+      {id:2,t:"Real Estate & Property",i:"🏢",g:"linear-gradient(135deg,#0ea5e9,#2563eb)",m:"products",s:["Flat Buy & Sell","House / Villa","Room Rent","Open Plot / Land","Commercial Shop","Office Space","Warehouse","Property Agent","Valuation","Home Loan"]},
+      {id:3,t:"Hospital & Medical",i:"🏥",g:"linear-gradient(135deg,#fb7185,#e11d48)",m:"services",s:["Multispeciality Hospital","Government Hospital","Private Clinic","General Physician","Cardiologist","Neurologist","Orthopedic","Pediatrician","Gynecologist","Dentist","Eye Specialist","ENT","Diagnostic Lab","MRI / CT Scan","Pharmacy","Ambulance","Home Nursing"]},
+      {id:4,t:"Automobile & Mechanic",i:"🚗",g:"linear-gradient(135deg,#38bdf8,#0284c7)",m:"services",s:["Car Mechanic","Bike Mechanic","Scooter Mechanic","Truck Mechanic","EV Technician","Battery Repair","Tyre & Puncture","Wheel Alignment","Car AC Repair","Denting & Painting","Car Wash","Towing","Used Car/Bike"]},
+      {id:5,t:"Home Services & Repair",i:"🏠",g:"linear-gradient(135deg,#10b981,#059669)",m:"services",s:["Plumber","Electrician","AC Repair","Fridge Repair","Washing Machine","RO Purifier","Geyser","Gas Stove","Carpenter","Locksmith","Pest Control","Sofa Repair","House Cleaning"]},
+      {id:6,t:"Electronics & Mobile",i:"📱",g:"linear-gradient(135deg,#14b8a6,#0d9488)",m:"products",s:["Mobile Repair","Laptop Repair","Computer Repair","TV Repair","Printer Repair","CCTV Setup","Wi-Fi / Fiber","Data Recovery","Accessories"]},
+      {id:7,t:"IT & Digital Business",i:"💻",g:"linear-gradient(135deg,#6366f1,#4338ca)",m:"services",s:["Web Development","App Development","E-commerce Setup","AI Automation","Digital Marketing","SEO","Graphic Design","Video Editing","Cloud & Hosting","Cybersecurity"]},
+      {id:8,t:"Jobs & Labour",i:"💼",g:"linear-gradient(135deg,#a855f7,#7c3aed)",m:"services",s:["Daily Labour","Mason Jobs","Driver Jobs","Delivery Jobs","Factory Jobs","Security Jobs","Office/IT Jobs","Remote Jobs","Part-Time"]},
+      {id:9,t:"Food & Restaurant",i:"🍔",g:"linear-gradient(135deg,#f97316,#dc2626)",m:"products",s:["Restaurant","Catering","Tiffin Service","Cloud Kitchen","Bakery","Sweet Shop","Grocery Delivery"]},
+      {id:10,t:"Beauty & Salon",i:"✂️",g:"linear-gradient(135deg,#ec4899,#be185d)",m:"services",s:["Men's Salon","Ladies Parlour","Bridal Makeup","Hair Stylist","Spa & Massage","Mehendi Artist","Home Salon"]},
+      {id:11,t:"Finance & Insurance",i:"💰",g:"linear-gradient(135deg,#eab308,#ca8a04)",m:"services",s:["Home Loan","Business Loan","Personal Loan","Health Insurance","Vehicle Insurance","GST & Tax","Chartered Accountant"]},
+      {id:12,t:"Legal & Documentation",i:"⚖️",g:"linear-gradient(135deg,#64748b,#334155)",m:"services",s:["Property Lawyer","Civil Lawyer","Criminal Lawyer","Notary","Rental Agreement","Company Registration","Passport / Visa"]},
+      {id:13,t:"Security Services",i:"🛡️",g:"linear-gradient(135deg,#1d4ed8,#1e3a8a)",m:"services",s:["Security Guard","Watchman","CCTV","Access Control","Fire Safety","Event Security"]},
+      {id:14,t:"Hotels, Cabs & Travel",i:"🚕",g:"linear-gradient(135deg,#06b6d4,#0369a1)",m:"services",s:["Cab Booking","Bike Taxi","Driver on Demand","Hotel Booking","Resort","Bus/Flight Booking","Tour Packages"]},
+      {id:15,t:"Education & Tutors",i:"🎓",g:"linear-gradient(135deg,#4f46e5,#3730a3)",m:"services",s:["Home Tutor","Online Tutor","School & College","Coaching Centre","Coding Classes","Quran Teacher","Driving School"]},
+      {id:16,t:"Wedding & Events",i:"🎉",g:"linear-gradient(135deg,#d946ef,#a21caf)",m:"services",s:["Wedding Planner","Decoration","Photographer","Drone","DJ & Sound","Tent House","Banquet Hall"]},
+      {id:17,t:"Agriculture & Farming",i:"🚜",g:"linear-gradient(135deg,#22c55e,#15803d)",m:"products",s:["Tractor Rental","Farm Labour","Seeds & Fertilizer","Irrigation","Dairy/Poultry Farm","Cold Storage"]},
+      {id:18,t:"Transport & Logistics",i:"🚚",g:"linear-gradient(135deg,#0284c7,#0369a1)",m:"services",s:["Truck Booking","Mini Truck","Packers & Movers","Courier","Cargo","Loading & Unloading"]},
+      {id:19,t:"Cleaning & Laundry",i:"🧹",g:"linear-gradient(135deg,#14b8a6,#0d9488)",m:"services",s:["Deep Cleaning","Water Tank Cleaning","Sofa/Carpet Cleaning","Laundry","Dry Cleaning"]},
+      {id:20,t:"Energy & Solar",i:"☀️",g:"linear-gradient(135deg,#16a34a,#15803d)",m:"products",s:["Solar Installation","EV Charging","Inverter & Battery","Generator","Water Purification"]},
+      {id:21,t:"Fitness & Sports",i:"🏋️",g:"linear-gradient(135deg,#f43f5e,#be123c)",m:"services",s:["Gym","Personal Trainer","Yoga","Swimming Pool","Sports Academy","Dance"]},
+      {id:22,t:"Fashion & Tailoring",i:"👗",g:"linear-gradient(135deg,#db2777,#9d174d)",m:"products",s:["Tailor","Boutique","Clothing Store","Uniform Supplier","Embroidery","Shoe Repair"]},
+      {id:23,t:"Printing & Advertising",i:"📢",g:"linear-gradient(135deg,#ea580c,#c2410c)",m:"services",s:["Flex/Banner Printing","Visiting Card","ID Card","Signboard","Digital Ads"]},
+      {id:24,t:"Manufacturing & Factory",i:"🏭",g:"linear-gradient(135deg,#52525b,#27272a)",m:"services",s:["CNC / Lathe","Welding & Fabrication","Plastic/Textile","Packaging","Industrial Labour"]},
+      {id:25,t:"Government & Public",i:"🏛️",g:"linear-gradient(135deg,#475569,#1e293b)",m:"services",s:["Passport Help","Birth/Death Certificate","Land Records","GST / Trade Licence","Electricity / Water"]},
+      {id:26,t:"Retail & Wholesale",i:"🏪",g:"linear-gradient(135deg,#10b981,#047857)",m:"products",s:["Grocery / Supermarket","Hardware Store","Building Materials","Distributor","Wholesaler"]},
+      {id:27,t:"Pet & Veterinary",i:"🐾",g:"linear-gradient(135deg,#f59e0b,#b45309)",m:"services",s:["Pet Shop","Animal Doctor","Veterinary Hospital","Pet Grooming"]},
+      {id:28,t:"Community & Religious",i:"🤝",g:"linear-gradient(135deg,#7c3aed,#5b21b6)",m:"services",s:["Mosque","Temple","Church","NGO / Charity","Community Hall","Funeral Services"]},
+      {id:29,t:"Digital Skills & Freelance",i:"🚀",g:"linear-gradient(135deg,#2563eb,#4f46e5)",m:"services",s:["Developer","UI/UX Designer","Translator","Copywriter","Virtual Assistant"]},
+      {id:30,t:"Rental & Equipment",i:"🔑",g:"linear-gradient(135deg,#0d9488,#115e59)",m:"products",s:["JCB Rental","Crane Rental","Generator Rental","Tool Rental","Event Equipment"]}
     ];
 
-    let mode = 'all';
-    let orders = JSON.parse(localStorage.getItem('og11_ord')||'[]');
-    let stories = JSON.parse(localStorage.getItem('og11_st')||'null') || [{n:'OmniGrid',t:'New 3D Neon UI live!'},{n:'Workers',t:'5 masons ready near Hafeezpet'}];
-    let market = JSON.parse(localStorage.getItem('og11_mkt')||'[{"t":"Used Laptop i5","p":"18500"},{"t":"JCB Daily Rental","p":"4500"}]');
-    let bal = parseFloat(localStorage.getItem('og11_bal')||'50000');
-    let txns = JSON.parse(localStorage.getItem('og11_tx')||'[]');
-    const reels = [{a:'@omnigrid_build',c:'Modern 3-Floor Construction • Hafeezpet',l:184},{a:'@omni_electric',c:'Smart Home Neon Lighting Setup',l:129}];
+    let cats = JSON.parse(localStorage.getItem('og12_cats')||'null') || defaultCats;
+    let mode = 'services', curCatId = null;
+    let favs = JSON.parse(localStorage.getItem('og12_favs')||'[]');
+    let orders = JSON.parse(localStorage.getItem('og12_ord')||'[]');
+    let stories = JSON.parse(localStorage.getItem('og12_st')||'null') || [{n:'OmniGrid',t:'v12 Neon 3D Live!'},{n:'Workers',t:'5 masons ready near Hafeezpet'}];
+    let posts = JSON.parse(localStorage.getItem('og12_posts')||'[{"type":"video","title":"Complete House Construction Guide","text":"Step-by-step masonry & slab casting tutorial."}]');
+    let market = JSON.parse(localStorage.getItem('og12_mkt')||'[{"t":"Used Laptop i5","p":"18500"},{"t":"JCB Daily Rental","p":"4500"}]');
+    let bal = parseFloat(localStorage.getItem('og12_bal')||'50000');
+    let txns = JSON.parse(localStorage.getItem('og12_tx')||'[]');
+    let doneSteps = JSON.parse(localStorage.getItem('og12_steps')||'[]');
+    let pin = localStorage.getItem('og12_pin') || '5585';
+    const reels = [{a:'@omnigrid_build',c:'Modern 3-Floor Construction • Hafeezpet',l:184},{a:'@omni_electric',c:'Smart Home Neon Lighting',l:129}];
     let rIdx = 0;
 
     function go(name, btn){
@@ -575,17 +692,12 @@
     const openM=id=>document.getElementById(id).classList.add('open');
     const closeM=id=>document.getElementById(id).classList.remove('open');
 
-    function setMode(m, btn){
-      mode = m;
-      document.querySelectorAll('.seg-btn').forEach(b=>b.classList.remove('active'));
-      btn.classList.add('active');
-      renderCats();
-    }
+    function setMode(m, btn){ mode=m; document.querySelectorAll('.seg-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderCats(); }
     function renderCats(){
-      const q = (document.getElementById('catSearch').value||'').toLowerCase();
-      const list = cats.filter(c => (mode==='all' || mode==='services' || c.mode===mode) && (!q || c.t.toLowerCase().includes(q) || c.s.join(' ').toLowerCase().includes(q)));
-      document.getElementById('catCount').innerText = list.length;
-      document.getElementById('catGrid').innerHTML = list.map(c=>`
+      const q=(document.getElementById('catSearch').value||'').toLowerCase();
+      const list=cats.filter(c=>(mode==='services'||c.m===mode)&&(!q||c.t.toLowerCase().includes(q)||c.s.join(' ').toLowerCase().includes(q)));
+      document.getElementById('catCount').innerText=list.length;
+      document.getElementById('catGrid').innerHTML=list.map(c=>`
         <div class="cat-item" onclick="openCat(${c.id})">
           <div class="circle-3d" style="--g:${c.g}">${c.i}</div>
           <div class="cat-name">${c.t}</div>
@@ -593,90 +705,85 @@
         </div>`).join('');
     }
     function openCat(id){
-      const c = cats.find(x=>x.id===id); if(!c) return;
-      document.getElementById('detTitle').innerText = c.i + ' ' + c.t;
-      document.getElementById('detDesc').innerText = c.d;
-      document.getElementById('bkSub').value = c.s[0];
-      document.getElementById('detSubs').innerHTML = c.s.map((s,idx)=>`<button type="button" class="chip ${idx===0?'active':''}" onclick="pickSub(this,'${s.replace(/'/g,"\\'")}')">${s}</button>`).join('');
+      curCatId=id; const c=cats.find(x=>x.id===id); if(!c) return;
+      document.getElementById('detTitle').innerText=c.i+' '+c.t;
+      document.getElementById('favBtn').innerText=favs.includes(c.t)?'★ Saved':'☆ Save Favorite';
+      document.getElementById('bkSub').value=c.s[0];
+      document.getElementById('detSubs').innerHTML=c.s.map((s,idx)=>`<button type="button" class="chip ${idx===0?'active':''}" onclick="pickSub(this,'${s.replace(/'/g,"\\'")}')">${s}</button>`).join('');
       go('detail');
     }
-    function pickSub(btn, s){
-      document.querySelectorAll('#detSubs .chip').forEach(x=>x.classList.remove('active'));
-      btn.classList.add('active'); document.getElementById('bkSub').value = s;
+    function pickSub(b,s){ document.querySelectorAll('#detSubs .chip').forEach(x=>x.classList.remove('active')); b.classList.add('active'); document.getElementById('bkSub').value=s; }
+    function toggleFavCat(){
+      const c=cats.find(x=>x.id===curCatId); if(!c) return;
+      favs.includes(c.t)?favs=favs.filter(x=>x!==c.t):favs.push(c.t);
+      localStorage.setItem('og12_favs',JSON.stringify(favs));
+      document.getElementById('favBtn').innerText=favs.includes(c.t)?'★ Saved':'☆ Save Favorite';
+      renderFavs();
     }
+    function renderFavs(){
+      document.getElementById('favList').innerHTML=favs.length?favs.map(f=>`<div class="panel" style="padding:9px;margin-bottom:6px;">★ ${f}</div>`).join(''):'No saved favorites yet.';
+    }
+
     function saveBooking(){
       const s=document.getElementById('bkSub').value, n=document.getElementById('bkName').value||'Banarul Mia', l=document.getElementById('bkLoc').value;
       orders.unshift({s,n,l,d:new Date().toLocaleDateString()});
-      localStorage.setItem('og11_ord',JSON.stringify(orders)); renderOrders(); alert('✅ Booking Saved: '+s); go('profile');
+      localStorage.setItem('og12_ord',JSON.stringify(orders)); renderOrders(); alert('✅ Saved: '+s); go('profile');
     }
     function renderOrders(){
-      document.getElementById('ordersList').innerHTML = orders.length ? orders.map((o,i)=>`<div class="panel" style="padding:10px;margin-bottom:6px;"><div style="display:flex;justify-content:space-between;"><strong>${o.s}</strong><button onclick="orders.splice(${i},1);localStorage.setItem('og11_ord',JSON.stringify(orders));renderOrders()" style="background:none;border:none;color:#f87171;cursor:pointer;">✕</button></div><div class="muted">${o.n} • ${o.l} • ${o.d}</div></div>`).join('') : 'No bookings yet.';
+      document.getElementById('ordersList').innerHTML=orders.length?orders.map((o,i)=>`<div class="panel" style="padding:9px;margin-bottom:6px;"><div style="display:flex;justify-content:space-between;"><strong>${o.s}</strong><button onclick="orders.splice(${i},1);localStorage.setItem('og12_ord',JSON.stringify(orders));renderOrders()" style="background:none;border:none;color:#f87171;cursor:pointer;">✕</button></div><div class="muted">${o.n} • ${o.l} • ${o.d}</div></div>`).join(''):'No bookings yet.';
+    }
+
+    // Map & Nearby Workers
+    const workers=[{n:'Md. Rahman & Team',r:'Mason / Raj Mistri',d:'0.8 km',c:'₹850/day'},{n:'Karim Labor Supply',r:'Construction Labor (6)',d:'1.4 km',c:'₹650/day'}];
+    function renderWorkers(){
+      document.getElementById('workersList').innerHTML=workers.map(w=>`<div class="panel" style="padding:10px;margin-bottom:7px;"><strong>${w.n}</strong> <span class="muted">• ${w.d} • ${w.c}</span><div class="muted">${w.r}</div><div class="btn-row" style="margin-top:6px;"><button class="btn btn-sm" style="width:100%;" onclick="orders.unshift({s:'${w.r}',n:'${w.n}',l:'Nearby',d:new Date().toLocaleDateString()});localStorage.setItem('og12_ord',JSON.stringify(orders));renderOrders();alert('✅ Booked!');">Book</button><a href="https://wa.me/918509501401" target="_blank" class="btn btn-green btn-sm" style="width:100%;">WhatsApp</a></div></div>`).join('');
+    }
+    function findGPS(){
+      const el=document.getElementById('gpsMsg');
+      if(!navigator.geolocation){el.innerText='GPS not supported';return;}
+      navigator.geolocation.getCurrentPosition(p=>el.innerText=`✅ ${p.coords.latitude.toFixed(4)}, ${p.coords.longitude.toFixed(4)}`,()=>el.innerText='Permission denied — Hafeezpet default');
+    }
+
+    // Posts & Long Videos
+    function publishPost(){
+      const type=document.getElementById('pType').value, title=document.getElementById('pTitle').value.trim(), text=document.getElementById('pText').value.trim(), url=document.getElementById('pUrl').value.trim();
+      if(!title&&!text) return alert('Write title or caption');
+      posts.unshift({type,title:title||'Post',text,url}); localStorage.setItem('og12_posts',JSON.stringify(posts));
+      if(type==='status'){ stories.unshift({n:'You',t:title||text}); localStorage.setItem('og12_st',JSON.stringify(stories)); renderStories(); }
+      document.getElementById('pTitle').value=''; document.getElementById('pText').value=''; document.getElementById('pUrl').value='';
+      renderPosts(); alert('✅ Published!');
+    }
+    function renderPosts(){
+      document.getElementById('postsList').innerHTML=posts.map(p=>`<div class="panel" style="padding:9px;margin-bottom:6px;"><span class="chip active" style="font-size:9px;padding:2px 7px;">${p.type.toUpperCase()}</span> <strong>${p.title}</strong><div class="muted">${p.text}</div></div>`).join('');
+      const vids=posts.filter(p=>p.type==='video'||p.type==='reel');
+      document.getElementById('videosList').innerHTML=vids.length?vids.map(v=>`<div class="panel"><strong>▶️ ${v.title}</strong><div class="muted">${v.text}</div>${v.url?`<a href="${v.url}" target="_blank" style="color:var(--cyan);font-size:12px;">Open Video ↗</a>`:''}</div>`).join(''):'<div class="panel muted">No videos yet.</div>';
+    }
+
+    // 13-Step Building Project
+    const steps=["1. Land & Property","2. Survey & Soil Test","3. Architect & 3D Design","4. Govt Permission","5. Budget Estimation","6. Contractor Selection","7. Materials & Machinery","8. Labour & Engineer","9. Foundation & Structure","10. Electrical & Plumbing","11. Interior & Exterior","12. Inspection & Handover","13. Maintenance"];
+    function renderProj(){
+      document.getElementById('projList').innerHTML=steps.map((s,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:12.5px;"><span style="${doneSteps.includes(i)?'color:#4ade80;text-decoration:line-through;':''}">${s}</span><button class="chip ${doneSteps.includes(i)?'active':''}" onclick="doneSteps.includes(${i})?doneSteps=doneSteps.filter(x=>x!==${i}):doneSteps.push(${i});localStorage.setItem('og12_steps',JSON.stringify(doneSteps));renderProj()">${doneSteps.includes(i)?'✓ Done':'Mark'}</button></div>`).join('');
     }
 
     function renderStories(){
-      document.getElementById('storiesBar').innerHTML = `<div class="story" onclick="openM('storyModal')"><div class="story-ring add"><div class="story-in" style="color:var(--cyan)">+</div></div><div class="muted">My Status</div></div>` +
-        stories.map(s=>`<div class="story" onclick="alert('${s.n}: ${s.t}')"><div class="story-ring"><div class="story-in">${s.n[0]}</div></div><div class="muted">${s.n}</div></div>`).join('');
+      document.getElementById('storiesBar').innerHTML=`<div class="story" onclick="openM('storyModal')"><div class="story-ring add"><div class="story-in" style="color:var(--cyan)">+</div></div><div class="muted">My Status</div></div>`+stories.map(s=>`<div class="story" onclick="alert('${s.n}: ${s.t}')"><div class="story-ring"><div class="story-in">${s.n[0]}</div></div><div class="muted">${s.n}</div></div>`).join('');
     }
-    function postStory(){
-      const t=document.getElementById('stInp').value.trim(); if(!t) return;
-      stories.unshift({n:'You',t}); localStorage.setItem('og11_st',JSON.stringify(stories));
-      document.getElementById('stInp').value=''; closeM('storyModal'); renderStories();
-    }
-
+    function postStory(){ const t=document.getElementById('stInp').value.trim(); if(!t)return; stories.unshift({n:'You',t}); localStorage.setItem('og12_st',JSON.stringify(stories)); document.getElementById('stInp').value=''; closeM('storyModal'); renderStories(); }
     function nextReel(){ rIdx=(rIdx+1)%reels.length; document.getElementById('reelAuth').innerText=reels[rIdx].a; document.getElementById('reelCap').innerText=reels[rIdx].c; document.getElementById('reelLike').innerText=reels[rIdx].l; }
     function likeReel(){ reels[rIdx].l++; document.getElementById('reelLike').innerText=reels[rIdx].l; }
+    function renderMarket(){ document.getElementById('mktGrid').innerHTML=market.map(m=>`<div class="neon-card" style="--c:#22c55e"><div class="neon-title">${m.t}</div><div style="color:#4ade80;font-weight:800;margin:4px 0;">₹${m.p}</div><button class="chip active" onclick="go('chat')">Chat Seller</button></div>`).join(''); }
+    function addMarket(){ const t=document.getElementById('mktTitle').value.trim(), p=document.getElementById('mktPrice').value.trim(); if(!t||!p)return; market.unshift({t,p}); localStorage.setItem('og12_mkt',JSON.stringify(market)); document.getElementById('mktTitle').value=''; document.getElementById('mktPrice').value=''; renderMarket(); }
+    function sendChat(){ const i=document.getElementById('chatInp'), tx=i.value.trim(); if(!tx)return; const b=document.getElementById('chatBox'); b.innerHTML+=`<div class="msg out">${tx}</div>`; i.value=''; setTimeout(()=>{ b.innerHTML+=`<div class="msg in">${autoTranslate(tx)} • Support: +91 8509501401</div>`; b.scrollTop=b.scrollHeight; },350); }
+    function renderWallet(){ document.getElementById('walBal').innerText=bal.toLocaleString('en-IN',{minimumFractionDigits:2}); document.getElementById('cardBal').innerText=Math.round(bal).toLocaleString('en-IN'); document.getElementById('txnList').innerHTML=txns.length?txns.map(x=>`<div class="panel" style="padding:8px;margin-bottom:6px;"><strong>${x.to}</strong> — ₹${x.amt}<div class="muted">${x.m}</div></div>`).join(''):'No transactions yet.'; }
+    function addMoney(){ const a=parseFloat(prompt('Demo amount (₹):','10000')); if(!a||a<=0)return; bal+=a; txns.unshift({to:'Top-up',amt:a,m:'Demo'}); localStorage.setItem('og12_bal',bal); localStorage.setItem('og12_tx',JSON.stringify(txns)); renderWallet(); }
+    function sendPay(){ const to=document.getElementById('payTo').value.trim(), amt=parseFloat(document.getElementById('payAmt').value), m=document.getElementById('payMode').value; if(!to||!amt||amt<=0)return alert('Enter details'); bal-=amt; txns.unshift({to,amt,m}); localStorage.setItem('og12_bal',bal); localStorage.setItem('og12_tx',JSON.stringify(txns)); renderWallet(); alert('✅ Payment Recorded (Demo)'); }
+    function saveProfile(){ const n=document.getElementById('uName').value.trim()||'Banarul'; localStorage.setItem('og12_name',n); applyLang(); alert('✅ Saved!'); }
+    function unlockPin(){ if(document.getElementById('pinInp').value.trim()===pin){ document.getElementById('pinMsg').innerText='✅ Unlocked'; document.getElementById('adminBox').style.display='block'; } else document.getElementById('pinMsg').innerText='❌ Wrong PIN'; }
+    function changePin(){ const p=prompt('New PIN (4+ digits):'); if(p&&p.length>=4){ pin=p.trim(); localStorage.setItem('og12_pin',pin); alert('✅ PIN Updated'); } }
+    function addDynamicCat(){ const t=document.getElementById('newCatName').value.trim(), s=document.getElementById('newCatSubs').value.split(',').map(x=>x.trim()).filter(Boolean); if(!t)return; cats.push({id:Date.now(),t,i:'✨',g:'linear-gradient(135deg,#2563eb,#7c3aed)',m:'services',s:s.length?s:['General']}); localStorage.setItem('og12_cats',JSON.stringify(cats)); renderCats(); alert('✅ Category Added!'); }
+    function runAI(){ const q=document.getElementById('aiInp').value.toLowerCase(); let r='Try: বাড়ি, ডাক্তার, ম্যাপ, ভিডিও'; if(q.includes('বাড়ি')||q.includes('house')) r='Open Project (13-Step Building) or Building & Construction.'; else if(q.includes('ম্যাপ')||q.includes('map')||q.includes('লেবার')) r='Open Map & Labor to book nearby workers.'; else if(q.includes('ডাক্তার')||q.includes('hospital')) r='Open Hospital & Medical.'; else if(q.includes('ভিডিও')||q.includes('video')) r='Open Long Videos or New Post.'; document.getElementById('aiOut').innerText=r; }
 
-    function renderMarket(){
-      document.getElementById('mktGrid').innerHTML = market.map(m=>`<div class="neon-card" style="--c:#22c55e"><div class="neon-title">${m.t}</div><div style="color:#4ade80;font-weight:800;margin:4px 0;">₹${m.p}</div><button class="chip active" onclick="go('chat')">Chat Seller</button></div>`).join('');
-    }
-    function addMarket(){
-      const t=document.getElementById('mktTitle').value.trim(), p=document.getElementById('mktPrice').value.trim(); if(!t||!p) return;
-      market.unshift({t,p}); localStorage.setItem('og11_mkt',JSON.stringify(market)); document.getElementById('mktTitle').value=''; document.getElementById('mktPrice').value=''; renderMarket();
-    }
-
-    function sendChat(){
-      const i=document.getElementById('chatInp'), t=i.value.trim(); if(!t) return;
-      const b=document.getElementById('chatBox'); b.innerHTML+=`<div class="msg out">${t}</div>`; i.value='';
-      setTimeout(()=>{ b.innerHTML+=`<div class="msg in">Message received! Support: +91 8509501401</div>`; b.scrollTop=b.scrollHeight; }, 400);
-    }
-
-    function renderWallet(){
-      document.getElementById('walBal').innerText = bal.toLocaleString('en-IN',{minimumFractionDigits:2});
-      document.getElementById('cardBal').innerText = Math.round(bal).toLocaleString('en-IN');
-      document.getElementById('txnList').innerHTML = txns.length ? txns.map(t=>`<div class="panel" style="padding:9px;margin-bottom:6px;"><strong>${t.to}</strong> — ₹${t.amt}<div class="muted">${t.m}</div></div>`).join('') : 'No transactions yet.';
-    }
-    function addMoney(){
-      const a=parseFloat(prompt('Add demo amount (₹):','10000')); if(!a||a<=0) return;
-      bal+=a; txns.unshift({to:'Wallet Top-up',amt:a,m:'Demo'}); localStorage.setItem('og11_bal',bal); localStorage.setItem('og11_tx',JSON.stringify(txns)); renderWallet();
-    }
-    function sendPay(){
-      const to=document.getElementById('payTo').value.trim(), amt=parseFloat(document.getElementById('payAmt').value), m=document.getElementById('payMode').value;
-      if(!to||!amt||amt<=0) return alert('Enter details');
-      bal-=amt; txns.unshift({to,amt,m}); localStorage.setItem('og11_bal',bal); localStorage.setItem('og11_tx',JSON.stringify(txns)); renderWallet(); alert('✅ Payment Recorded (Demo)');
-    }
-
-    function saveProfile(){
-      const n=document.getElementById('uName').value.trim()||'Banarul';
-      document.getElementById('helloTxt').innerText='Hello, '+n.split(' ')[0]+'! 📍';
-      localStorage.setItem('og11_name',n); alert('✅ Profile Saved!');
-    }
-    function unlockPin(){
-      if(document.getElementById('pinInp').value.trim()==='5585'){
-        document.getElementById('pinMsg').innerText='✅ Unlocked'; document.getElementById('adminBox').style.display='block';
-      } else document.getElementById('pinMsg').innerText='❌ Wrong PIN';
-    }
-    function runAI(){
-      const q=document.getElementById('aiInp').value.toLowerCase();
-      let r='Try typing: বাড়ি, ডাক্তার, গাড়ি, হোটেল, চাকরি';
-      if(q.includes('বাড়ি')||q.includes('house')||q.includes('build')) r='Opening Building & Construction suggestion: tap Home → Services.';
-      else if(q.includes('ডাক্তার')||q.includes('hospital')) r='Suggested: Hospital & Medical.';
-      else if(q.includes('গাড়ি')||q.includes('car')||q.includes('bike')) r='Suggested: Automobile & Repairs.';
-      else if(q.includes('হোটেল')||q.includes('hotel')) r='Suggested: Cabs, Hotels & Travel.';
-      document.getElementById('aiOut').innerText=r;
-    }
-
-    const sn=localStorage.getItem('og11_name'); if(sn){ document.getElementById('uName').value=sn; document.getElementById('helloTxt').innerText='Hello, '+sn.split(' ')[0]+'! 📍'; }
-    renderStories(); renderCats(); renderMarket(); renderWallet(); renderOrders();
+    applyLang(); renderStories(); renderCats(); renderWorkers(); renderPosts(); renderProj(); renderFavs(); renderMarket(); renderWallet(); renderOrders();
   </script>
 </body>
 </html>
