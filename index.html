@@ -299,7 +299,13 @@
         <p class="muted" id="srvDetailDesc">Verified professionals & businesses near Hafeezpet, Hyderabad.</p>
       </div>
       <div class="card">
+        <h3>📂 Select Sub-Category</h3>
+        <p class="muted" style="margin-top:0; margin-bottom:8px;">যে সাব-ক্যাটাগরি দরকার তাতে ট্যাপ করুন:</p>
+        <div id="subCategoryGrid" class="chips" style="flex-wrap:wrap;"></div>
+      </div>
+      <div class="card">
         <h3>Book / Request This Service</h3>
+        <input type="text" id="srvReqSub" placeholder="Selected Sub-Category" readonly style="color:#60a5fa; font-weight:600;" />
         <input type="text" id="srvReqName" placeholder="Your Name" />
         <input type="text" id="srvReqLocation" placeholder="Area / Location" value="Hafeezpet, Hyderabad" />
         <textarea id="srvReqNote" rows="2" placeholder="Describe the work or service you need..."></textarea>
@@ -561,15 +567,106 @@
       if (btn) btn.classList.add('active');
       renderAllServices();
     }
+    const subCategoriesMap = {
+      "Building & Construction": [
+        "Mason (রাজমিস্ত্রি)", "Slab Casting & Centering", "Civil Engineer", "Architect & 3D Design",
+        "Contractor / Builder", "Site Supervisor", "Construction Labor", "Tile & Marble Worker",
+        "Painter & Putty", "Electrician", "Plumber", "Watchman / Guard"
+      ],
+      "Real Estate & Property": [
+        "Flat Buy & Sell", "House / Villa for Sale", "Flat / Room for Rent",
+        "Open Plot / Land", "Commercial Shop / Office", "Property Dealer / Agent"
+      ],
+      "Hospital & Medical": [
+        "Multispeciality Hospital", "General Physician", "Dentist & Dental Clinic",
+        "Pharmacy / Medical Store", "Diagnostic Lab & Test", "Ambulance Service", "Home Nursing"
+      ],
+      "Automobile & Mechanic": [
+        "Car Mechanic", "Bike Mechanic", "Car / Bike Wash", "Towing & Breakdown",
+        "Spare Parts Shop", "Tyre & Puncture Service"
+      ],
+      "Home Services & Repair": [
+        "Plumber", "Electrician", "AC Repair & Gas", "House Cleaning",
+        "Painting & Waterproofing", "Carpenter / Furniture", "RO Water Purifier"
+      ],
+      "Electronics & Mobile": [
+        "Mobile Repair", "Laptop & PC Service", "TV & Appliance Repair",
+        "CCTV Installation", "Used Phone Buy/Sell", "Accessories Shop"
+      ],
+      "IT, Software & Digital": [
+        "Website Development", "Mobile App Development", "Digital Marketing & Ads",
+        "SEO & Social Media", "Graphic Design", "Tech Support"
+      ],
+      "Jobs & Recruitment": [
+        "Daily Wage Worker", "Skilled Mason / Helper", "Driver Jobs",
+        "Office & Admin", "Delivery & Logistics", "Remote / Freelance"
+      ],
+      "Food & Restaurant": [
+        "Local Restaurant", "Catering Service", "Tiffin & Home Food",
+        "Bakery & Sweets", "Tea & Snacks Stall", "Food Delivery"
+      ],
+      "Beauty, Salon & Wellness": [
+        "Men's Hair Salon", "Ladies Beauty Parlour", "Bridal Makeup",
+        "Spa & Massage", "Mehendi Artist", "Home Grooming"
+      ],
+      "Finance & Insurance": [
+        "Personal / Home Loan", "Business Loan", "GST & Tax Filing",
+        "Accounting", "Health & Life Insurance", "Vehicle Insurance"
+      ],
+      "Legal & Documentation": [
+        "Lawyer / Advocate", "Notary & Agreement", "Aadhaar / PAN Help",
+        "Property Registration", "Birth / Death Certificate", "Passport Assistance"
+      ],
+      "Security Services": [
+        "Watchman / Guard", "Apartment Security", "Event Bouncer",
+        "CCTV Camera Setup", "Smart Door Lock"
+      ],
+      "Hotels, Travel & Rides": [
+        "Budget & Luxury Hotels", "Lodge / Room Rent", "Cab / Taxi Booking",
+        "Wedding Car & Driver", "Outstation Driver", "Tour Packages"
+      ],
+      "Fitness, Sports & Gym": [
+        "Gym & Weight Training", "Personal Trainer", "Yoga Classes",
+        "Zumba & Dance", "Sports Coaching"
+      ],
+      "Education & Tutoring": [
+        "Home Tutor", "School & College", "Coaching Center",
+        "Spoken English", "Computer Classes", "Online Courses"
+      ],
+      "Wedding & Events": [
+        "Wedding Planner", "Stage Decoration", "Photographer & Video",
+        "DJ & Sound System", "Catering & Tent House", "Wedding Car"
+      ],
+      "Agriculture & Farming": [
+        "Tractor Rental", "Seeds & Fertilizers", "Farm Labor",
+        "Irrigation & Pump", "Crop Buyer / Seller"
+      ]
+    };
+
     function openServiceDetail(title, desc) {
       document.getElementById('srvDetailTitle').innerText = title;
       document.getElementById('srvDetailDesc').innerText = desc;
+      const subs = subCategoriesMap[title] || ["General Service", "Consultation", "Urgent Booking"];
+      const subGrid = document.getElementById('subCategoryGrid');
+      const subInput = document.getElementById('srvReqSub');
+      subInput.value = subs[0];
+      subGrid.innerHTML = subs.map((sub, i) => `
+        <button type="button" class="chip ${i === 0 ? 'active' : ''}" onclick="selectSubCategory(this, '${sub.replace(/'/g, "\'")}')">${sub}</button>
+      `).join('');
       openScreen('service-detail');
     }
+
+    function selectSubCategory(btn, subName) {
+      document.querySelectorAll('#subCategoryGrid .chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('srvReqSub').value = subName;
+    }
+
     function submitServiceReq() {
       const name = document.getElementById('srvReqName').value.trim() || 'Customer';
       const title = document.getElementById('srvDetailTitle').innerText;
-      alert(`✅ Request sent for "${title}"!
+      const sub = document.getElementById('srvReqSub').value.trim();
+      alert(`✅ Request sent for "${title}" → ${sub}!
 Thank you ${name}. We will contact you shortly.`);
       openScreen('home');
     }
