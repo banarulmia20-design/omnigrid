@@ -1,89 +1,1369 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OmniGrid Pro • Global Hub</title>
-<style>
-*{box-sizing:border-box} :root{--bg:#090f20;--panel:#131e35;--card:#1a2944;--line:#304363;--ink:#f1f5ff;--muted:#a9bbd5;--accent:#53d9e9;--blue:#527bff;--shadow:0 12px 28px #0005}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b3156,transparent 45%),var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;padding-bottom:84px}body.light{--bg:#edf3fa;--panel:#fff;--card:#e6eef9;--line:#b9c9de;--ink:#15233a;--muted:#4b5d75;--accent:#006e83;--blue:#3158d7;--shadow:0 8px 20px #18345419;background:var(--bg)}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 15px}button:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button.primary{background:linear-gradient(135deg,#305ee8,#157d9e);color:white;border:0;font-weight:700}header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:12px max(16px,calc((100vw - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#5df3e3,#3754df 65%,#7337b9);box-shadow:inset 0 2px 4px #fff8,0 5px 14px #3679ff55;color:white;font-weight:900;font-size:20px}.brand b{font-size:20px;letter-spacing:.3px}.muted,small{color:var(--muted)}small{display:block}.actions{display:flex;gap:6px;flex-wrap:wrap}main{max-width:1160px;margin:auto;padding:18px}section[hidden]{display:none!important}.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:26px;padding:28px;background:linear-gradient(120deg,#17315a,#22234b 65%,#153e51);color:white;box-shadow:var(--shadow);display:flex;align-items:center;min-height:210px}.hero h1{font-size:clamp(26px,5vw,48px);line-height:1.12;margin:8px 0 12px;max-width:650px}.hero p{color:#cbdaf1;max-width:570px;margin:0}.eyebrow{color:#77eced;font-size:12px;letter-spacing:2px;font-weight:700}.orb{position:absolute;right:5%;top:15%;width:145px;height:145px;border-radius:50%;background:repeating-radial-gradient(ellipse at 35% 25%,transparent 0 12px,#ffffff20 13px 14px),radial-gradient(circle at 30% 20%,#a1fff2,#4196d5 35%,#443b9b 65%,#101c3e 85%);box-shadow:inset -12px -12px 24px #0006,0 0 40px #39a8ff55;opacity:.85}.hero-copy{position:relative;z-index:1;width:75%}.search{display:flex;gap:8px;margin:16px 0}.search input{flex:1;min-width:0}input,select,textarea{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:11px;width:100%}label{display:block;margin:10px 0 4px;color:var(--muted)}h2{font-size:22px;margin:18px 0 10px}h3{margin:0 0 8px}.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 10px}.tabs button{white-space:nowrap}.active{background:#3159d3!important;color:white!important;border-color:#7695ff!important}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.tile{padding:16px 10px;text-align:center;min-height:126px;background:linear-gradient(155deg,var(--card),var(--panel));border:1px solid var(--line);box-shadow:var(--shadow);border-radius:19px;transition:transform .15s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}.tile:hover{transform:translateY(-3px)}.ico{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:26px;background:linear-gradient(145deg,#6ee7f5,#3c6be6 65%,#4c3aa1);box-shadow:inset 0 2px 4px #ffffff80,inset 0 -4px 8px #0003,0 6px 12px #0003;color:white}.tile strong{font-size:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}.subgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px}.subgrid button{text-align:left}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 9px;font-size:12px;color:var(--muted)}.notice{border-left:3px solid #e8ae48;padding:9px 12px;background:#c58b1817;border-radius:6px;color:var(--ink)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}.listing{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:16px;box-shadow:var(--shadow)}.listing h3{overflow-wrap:anywhere}.listing p{white-space:pre-wrap;overflow-wrap:anywhere}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row button{flex:0 1 auto}.empty{color:var(--muted);padding:18px 0}.nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--panel);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 4px max(6px,env(safe-area-inset-bottom));gap:3px}.nav button{flex:1;max-width:160px;border:0;background:transparent;display:flex;align-items:center;flex-direction:column;gap:1px;padding:6px 2px;font-size:12px}.nav span{font-size:21px}.nav button.active{border-radius:12px}.modal{position:fixed;inset:0;background:#000a;z-index:10;display:grid;place-items:center;padding:12px}.dialog{width:min(540px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}.danger{color:#ff9a9a}.right{margin-left:auto}.status{color:var(--accent)}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap} @media(max-width:600px){main{padding:12px}.hero{padding:18px;min-height:160px}.orb{width:80px;height:80px;right:3%;top:10%}.hero-copy{width:83%}.grid{grid-template-columns:repeat(2,1fr);gap:8px}.brand b{font-size:16px}.brand small{font-size:10px}.logo{width:36px;height:36px}header{padding:8px}.actions button{padding:7px}.tile{min-height:105px}}
-</style></head><body>
-<header><div class="brand"><div class="logo">OG</div><div><b>OmniGrid Pro</b><small>Global Service Network</small></div></div><div class="actions"><button data-go="settings" aria-label="Settings">⚙</button><button data-go="profile" aria-label="Profile">👤</button></div></header>
-<main>
-<section id="home"><div class="hero"><div class="orb" aria-hidden="true"></div><div class="hero-copy"><div class="eyebrow">OMNIGRID • GLOBAL HUB</div><h1>সব কাজ, এক প্ল্যাটফর্মে</h1><p>ব্যবসা, চাকরি, প্রপার্টি ও পেশাদার সার্ভিস খুঁজুন।</p></div></div>
-<div class="search"><input id="search" placeholder="কাজ, ডাক্তার, ব্যবসা বা সার্ভিস খুঁজুন…" aria-label="Search categories"><button class="primary" id="searchBtn">Search</button></div>
-<div class="tabs"><button data-go="community">◉ Stories</button><button data-go="media">▶ Videos</button><button data-go="chat">💬 Messages</button><button data-go="ads">📣 Ads</button></div><div class="tabs" id="filters"></div><div class="sectionhead"><h2>সকল ক্যাটাগরি</h2><span class="pill" id="count"></span></div><div class="grid" id="categories"></div></section>
-<section id="community" hidden><div class="sectionhead"><h2>Stories & Updates</h2><button class="primary" id="postStory">+ Post update</button></div><p class="muted">Local updates · expire after 24 hours</p><div id="storyList" class="cards"></div></section>
-<section id="media" hidden><div class="sectionhead"><h2>Videos & Reels</h2><button class="primary" id="postVideo">+ Add video link</button></div><p class="muted">Local video bookmarks. Links open externally.</p><div id="videoList" class="cards"></div></section>
-<section id="chat" hidden><h2>Local messages</h2><p class="notice">Draft conversation log only; no messages are delivered to other users.</p><div class="panel"><label>Conversation</label><input id="chatTo" placeholder="Contact name"><label>Message</label><textarea id="chatText"></textarea><button class="primary" id="chatSend">Save message</button></div><div id="chatLog"></div></section>
-<section id="ads" hidden><div class="sectionhead"><h2>Advertising workspace</h2><button class="primary" id="postAd">+ Create campaign</button></div><p class="notice">Local campaign drafts only. No payment or ad delivery.</p><div id="adList" class="cards"></div></section>
-<section id="detail" hidden><button data-go="home">← Home</button><h2 id="detailTitle"></h2><p class="muted">সাব-ক্যাটাগরি নির্বাচন করুন</p><div class="subgrid" id="subs"></div><div class="sectionhead"><h2 id="listingTitle">Business cards</h2><button class="primary" id="addListing">+ Add listing</button></div><div class="cards" id="listings"></div></section>
-<section id="market" hidden><div class="sectionhead"><h2>Buy & Sell</h2><button class="primary" id="addMarket">+ Post item</button></div><div class="cards" id="marketCards"></div></section>
-<section id="jobs" hidden><div class="sectionhead"><h2>Jobs & Recruitment</h2><button class="primary" id="addJob">+ Post job</button></div><div class="cards" id="jobCards"></div></section>
-<section id="requests" hidden><h2>My requests</h2><p class="muted">এই ডিভাইসে সংরক্ষিত অনুরোধ।</p><div id="requestList"></div></section>
-<section id="profile" hidden><h2>My digital ID</h2><div class="panel"><label>নাম</label><input id="pName"><label>ফোন</label><input id="pPhone" type="tel"><label>Role</label><select id="pRole"><option>Customer</option><option>Service Provider</option><option>Business Owner</option><option>Merchant</option><option>Creator</option></select><button class="primary" id="saveProfile">Save profile</button><p id="profileId" class="status"></p></div></section>
-<section id="settings" hidden><h2>Settings & Privacy</h2><div class="panel"><label>Appearance</label><select id="theme"><option value="dark">Dark</option><option value="light">Light</option></select><label>Interface language</label><select id="lang"><option value="bn">বাংলা</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option><option value="ta">தமிழ்</option><option value="ur">اردو</option></select><p class="muted">Language setting is saved; category names remain in English in this prototype.</p></div><div class="panel"><h3>Privacy controls</h3><p>Local data is stored in this browser, not encrypted. Do not enter sensitive information.</p><button id="exportData">Export local data</button> <button id="clearData" class="danger">Clear local data</button></div><button data-go="admin">Admin workspace (demo)</button></section>
-<section id="admin" hidden><h2>Admin workspace</h2><p class="notice">Local prototype only. This is not authenticated admin access. Production requires server-side authorization.</p><div class="panel"><h3>Listing moderation</h3><div id="adminList"></div></div><div class="panel"><h3>Category management</h3><label>New category</label><input id="newCat" placeholder="Category name"><label>Subcategories (comma separated)</label><textarea id="newSubs"></textarea><button class="primary" id="saveCat">Add category</button></div></section>
-</main>
-<nav class="nav"><button data-go="home"><span>⌂</span>Home</button><button data-go="jobs"><span>▣</span>Jobs</button><button data-go="market"><span>◇</span>Market</button><button data-go="requests"><span>▤</span>Requests</button><button data-go="settings"><span>⚙</span>Settings</button></nav>
-<div id="modal" class="modal" hidden style="display:none"><div class="dialog" role="dialog" aria-modal="true"><div class="sectionhead"><h3 id="modalTitle"></h3><button id="closeModal">✕</button></div><form id="modalForm"><div id="fields"></div><button class="primary" type="submit">Save / Submit</button></form></div></div>
-<script>
-const BASE={"Building & Construction": "Builder & Contractor|Civil Engineer|Architect|3D Design|Surveyor|Earthwork|Foundation|Mason|Labour Supply|Shuttering|Steel Fixing|Electrician|Plumber|Carpenter|Welder|Fabricator|Tile & Marble|Painter|Waterproofing|Roofing|Interior Design|Demolition|Crane & Machinery|Building Materials|Maintenance", "Real Estate & Property": "House Sale|Flat Sale|Villa|Plot & Land|Agricultural Land|Commercial Property|Office Space|Warehouse|Rent & Lease|Property Agent|Developer|Valuation|Property Management|Home Loan|Documentation", "Hospital & Medical": "Multispeciality Hospital|Government Hospital|Private Hospital|Clinic|General Physician|Cardiologist|Neurologist|Orthopedic|Dermatologist|Pediatrician|Gynecologist|Dentist|Eye Specialist|ENT Specialist|Psychiatrist|Psychologist|Urologist|Nephrologist|Oncologist|Surgeon|Physiotherapist|Diagnostic Lab|MRI & CT|X-Ray|Ultrasound|Pharmacy|Ambulance|Home Nursing|Blood Bank|Medical Equipment", "Automobile & Mechanic": "Car Mechanic|Bike Mechanic|Truck Mechanic|Diesel Mechanic|EV Repair|Auto Electrician|Tyre & Puncture|Battery|Car AC|Denting & Painting|Car Wash|Spare Parts|Towing|Vehicle Dealer|Driving School|Vehicle Rental", "Home Services & Repair": "Plumber|Electrician|AC Repair|Fridge Repair|Washing Machine Repair|RO Repair|Geyser Repair|Gas Stove Repair|Carpenter|Locksmith|Pest Control|Sofa Repair|Furniture Repair|Handyman|Home Maintenance", "Electronics & Mobile": "Mobile Repair|Mobile Store|Laptop Repair|Computer Repair|TV Repair|Printer Repair|Electronics Store|Accessories|CCTV Installation|Wi-Fi & Networking|Data Recovery|Smart Home", "IT & Digital": "Web Development|App Development|Software Development|AI & Automation|Cloud Services|Cybersecurity|SEO|Digital Marketing|Graphic Design|UI UX|Video Editing|Animation|Data Analytics|IT Support|ERP & CRM|Hosting", "Jobs & Recruitment": "Full Time|Part Time|Daily Wage|Government Jobs|Private Jobs|Remote Jobs|Freelance|Construction Jobs|Factory Jobs|Hospital Jobs|IT Jobs|Driver Jobs|Delivery Jobs|Teaching Jobs|Internships|Recruitment Agency|Labour Supply|Apprenticeship", "Food & Restaurant": "Restaurant|Cafe|Tea Shop|Street Food|Fast Food|Bakery|Sweet Shop|Catering|Tiffin Service|Cloud Kitchen|Food Delivery|Grocery|Supermarket|Meat Shop|Fish Market|Fruit & Vegetable|Food Wholesale", "Beauty & Wellness": "Men's Salon|Women's Salon|Beauty Parlour|Makeup Artist|Bridal Makeup|Hair Stylist|Nail Artist|Spa|Mehendi Artist|Cosmetics|Home Beauty", "Finance & Insurance": "Bank|Loan Agent|Home Loan|Business Loan|Personal Loan|Insurance Agent|Health Insurance|Vehicle Insurance|Chartered Accountant|GST Filing|Tax Consultant|Audit|Bookkeeping", "Legal & Documentation": "Lawyer|Notary|Property Lawyer|Family Lawyer|Corporate Lawyer|Agreement|Business Registration|Licence Services|Passport Assistance|Visa Consultancy|Document Services", "Security Services": "Security Agency|Security Guard|CCTV|Fire Safety|Access Control|Alarm Installation|Event Security|Facility Security", "Hotels & Tourism": "Hotel|Resort|Lodge|Homestay|Hostel|Travel Agency|Tour Guide|Tour Package|Taxi|Cab Rental|Bus Booking|Flight Booking", "Fitness & Sports": "Gym|Personal Trainer|Yoga|Sports Academy|Swimming Pool|Dance Academy|Nutrition Consultant|Sports Equipment|Fitness Coaching", "Education & Training": "School|College|University|Preschool|Daycare|Home Tutor|Coaching Centre|Computer Institute|Language Training|Skill Training|Online Courses|Career Counselling", "Wedding & Events": "Wedding Planner|Event Manager|Photographer|Videographer|DJ|Sound System|Lighting|Tent House|Decoration|Marriage Hall|Catering|Birthday Party|Stage Decoration", "Agriculture & Farming": "Farmer|Tractor Rental|Seed Supplier|Fertilizer Store|Dairy Farm|Poultry Farm|Fish Farm|Goat Farm|Irrigation|Borewell|Nursery|Farm Labour|Harvesting|Crop Trading", "Cleaning & Housekeeping": "House Cleaning|Office Cleaning|Deep Cleaning|Sofa Cleaning|Carpet Cleaning|Water Tank Cleaning|Industrial Cleaning|Housekeeping Staff|Waste Collection", "Laundry & Dry Cleaning": "Laundry Shop|Dry Cleaning|Ironing|Doorstep Laundry|Blanket Cleaning|Curtain Cleaning|Shoe Cleaning", "Fashion & Tailoring": "Tailor|Boutique|Fashion Designer|Clothing Store|Footwear|Jewellery|Textile Wholesale|Embroidery|Alterations|Uniform Supplier", "Printing & Advertising": "Digital Printing|Flex Printing|Banner|Sign Board|Business Cards|T-Shirt Printing|Branding Agency|Outdoor Advertising|Packaging Design", "Transport & Logistics": "Truck Transport|Mini Truck|Packers & Movers|Courier|Parcel Delivery|Cargo|Warehouse|Freight|Loading & Unloading|Fleet Management", "Retail & Wholesale": "Grocery|Furniture Store|Hardware Store|Paint Store|Electronics Store|Stationery|Book Store|Gift Shop|Toy Store|General Store|Wholesale Market", "Manufacturing & Industry": "Factory|Industrial Machinery|CNC|Lathe|Welding|Fabrication|Plastic Manufacturing|Packaging|Textile|Industrial Maintenance|Hydraulics|Quality Inspection", "Government & Public Services": "Municipal Office|Public Hospital|Electricity Office|Water Department|Passport Office|Post Office|Land Records|Registration Office|Public Service Centre", "Community & Religious": "Temple|Mosque|Church|NGO|Charitable Trust|Community Hall|Funeral Services|Social Services", "Pet & Animal Care": "Pet Shop|Veterinary Hospital|Pet Grooming|Pet Food|Pet Boarding|Pet Training|Animal Rescue|Livestock Care", "Energy & Utilities": "Solar Installation|Solar Maintenance|Inverter & Battery|Generator|EV Charging|Water Supply|Water Treatment|Gas Pipeline|Biogas", "Business & Professional": "Business Consultant|Franchise|Business Broker|HR Services|Payroll|Virtual Assistant|Data Entry|BPO|Call Centre|Import & Export|Trading Company", "Domestic & Personal Care": "Housekeeper|Cook|Nanny|Elder Care|Caregiver|Driver|Domestic Helper|Personal Assistant", "Furniture & Home Decor": "Furniture Maker|Sofa|Mattress|Curtains|Lighting|Home Decor|Kitchen Design|Interior Designer", "Office & Facility Services": "Facility Management|Office Supplies|Office Equipment|Commercial Maintenance|Office Setup|Reception Services", "Water & Environmental": "Water Purification|Waste Management|Recycling|Sewage Services|Environmental Consultancy|Landscaping", "Arts & Media": "Content Creator|Music Producer|Singer|Artist|Film Production|Podcast|Voice Artist|Media Agency", "Wholesale & Supply": "Food Wholesale|Building Materials|Industrial Supply|Medical Supply|Packaging Supply|Agricultural Supply", "Rental & Equipment": "Tool Rental|Construction Equipment|Generator Rental|Furniture Rental|Event Equipment|Camera Rental", "Emergency & Assistance": "Ambulance|Roadside Assistance|Fire Services|Disaster Relief|Emergency Repair", "Accessibility & Support": "Wheelchair Rental|Accessibility Equipment|Sign Language|Assistive Technology|Support Services", "Digital & Online Services": "Online Form Assistance|E-commerce Setup|Digital Payments Support|Online Tutoring|Remote IT Support"};
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmniGrid Pro - Complete Global Super App</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #151c33;
+      --card-2: #1c2542;
+      --border: #2a365c;
+      --text: #f1f5ff;
+      --muted: #9aa7cc;
+      --primary: #2563eb;
+      --primary-2: #1d4ed8;
+      --green: #16a34a;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 78px; }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: linear-gradient(135deg, #1d4ed8, #0f172a);
+      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand h1 { margin: 0; font-size: 18px; letter-spacing: 0.3px; display: flex; align-items: center; gap: 6px; }
+    .brand p { margin: 2px 0 0; font-size: 11px; color: #dbeafe; }
+    .header-actions { display: flex; gap: 6px; }
+    .pill-btn {
+      background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px; padding: 6px 10px; font-size: 12px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    main { max-width: 720px; margin: 0 auto; padding: 12px; }
+    .screen { display: none; animation: fadeIn 0.2s ease; }
+    .screen.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-const $=id=>document.getElementById(id);
-const icons=['🏗️','🏘️','🏥','🔧','🏠','📱','💻','💼','🍽️','💇','🏦','⚖️','🛡️','🏨','🏋️','🎓','🎉','🌾','🧹','🧺','👗','🖨️','🚚','🛒','🏭','🏛️','🤝','🐾','☀️','📊','🧑‍🍳','🛋️','🏢','💧','🎬','📦','🛠️','🚑','♿','🌐'];
-const groups=['Services','Business','Jobs & More'];
-const groupOf=i=>i===7?2:[1,8,10,11,13,15,17,20,23,24,25,29,35].includes(i)?1:0;
-const defaults=Object.entries(BASE).map(([name,subs],i)=>({name,subs:subs.split('|'),icon:icons[i]||'◈',group:groupOf(i)}));
-function read(k,f){try{return JSON.parse(localStorage.getItem('og2_'+k))??f}catch{return f}}
-function save(k,v){try{localStorage.setItem('og2_'+k,JSON.stringify(v));return true}catch{alert('Storage unavailable. Changes may not persist.');return false}}
-let categories=read('categories',defaults), items=read('items',[]), requests=read('requests',[]), profile=read('profile',{}), settings=read('settings',{theme:'dark',lang:'bn'}), group=-1, current='', sub='', page='home', submitAction=null;
-const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e};
-function btn(txt,fn,cls){const b=el('button',txt,cls);b.type='button';b.onclick=fn;return b}
-function go(id){document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==id);page=id;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.go===id));window.scrollTo(0,0);if(id==='home')renderCats();if(id==='jobs'||id==='market')renderListings();if(id==='requests')renderRequests();if(id==='admin')renderAdmin();if(id==='profile')loadProfile();if(id==='settings')applySettings();if(['community','media','chat','ads'].includes(id))renderExtras()}
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-function renderCats(){const q=$('search').value.trim().toLowerCase();const root=$('categories');root.replaceChildren();let n=0;
-categories.forEach(c=>{if(group!==-1&&c.group!==group)return;if(q&&!([c.name,...c.subs].join(' ').toLowerCase().includes(q)))return;n++;
-const b=btn('',()=>openCategory(c.name,q&&c.subs.find(s=>s.toLowerCase().includes(q))||''),'tile');b.append(el('span',c.icon,'ico'),el('strong',c.name),el('small',c.subs.length+' subcategories'));root.append(b)});
-$('count').textContent=n+' categories';if(!n)root.append(el('p','কোনো ক্যাটাগরি পাওয়া যায়নি।','empty'));
-}
-function renderFilters(){const f=$('filters');f.replaceChildren();['All',...groups].forEach((g,i)=>f.append(btn(g,()=>{group=i-1;renderFilters();renderCats()},group===i-1?'active':'')))}
-$('search').oninput=renderCats;$('searchBtn').onclick=renderCats;
-function openCategory(name,selected=''){current=name;sub=selected;$('detailTitle').textContent=name;renderSubs();go('detail');renderListings()}
-function renderSubs(){const root=$('subs');root.replaceChildren();const c=categories.find(x=>x.name===current);if(!c)return;
-['',...c.subs].forEach(s=>root.append(btn(s||'All subcategories',()=>{sub=s;renderSubs();renderListings()},s===sub?'active':'')))}
-function renderListings(){let kind=page==='jobs'?'job':page==='market'?'market':'business';let root=$(page==='jobs'?'jobCards':page==='market'?'marketCards':'listings');root.replaceChildren();let rows=items.filter(x=>x.kind===kind&&x.status==='approved'&&(kind!=='business'||(x.category===current&&(!sub||x.sub===sub))));
-if(page==='detail')$('listingTitle').textContent=sub||'Business cards';
-if(!rows.length){root.append(el('p','এখনও কোনো প্রকাশিত কার্ড নেই। নতুন লিস্টিং যোগ করুন।','empty'));return}
-rows.forEach(x=>{const card=el('article',undefined,'listing');card.append(el('span',x.sub||x.kind,'pill'),el('h3',x.title),el('small',x.city||'Location not specified'),el('p',x.desc||''));if(x.price)card.append(el('p',x.price,'status'));card.append(btn('Request / Enquiry',()=>requestFor(x),'primary'));if(x.phone){const a=el('a','Call '+x.phone);a.href='tel:'+x.phone.replace(/[^+\d]/g,'');card.append(a)}root.append(card)})}
-function modal(title,fields,action){$('modalTitle').textContent=title;const root=$('fields');root.replaceChildren();fields.forEach(f=>{const label=el('label',f.label);const inp=el(f.type==='textarea'?'textarea':f.options?'select':'input');inp.name=f.key;inp.id='field_'+f.key;label.htmlFor=inp.id;if(f.options)f.options.forEach(o=>{const op=el('option',o);op.value=o;inp.append(op)});else if(f.type!=='textarea')inp.type=f.type||'text';if(f.required)inp.required=true;if(f.value)inp.value=f.value;root.append(label,inp)});submitAction=action;$('modal').style.display='grid';$('modal').hidden=false;root.querySelector('input,select,textarea')?.focus()}
-function closeModal(){$('modal').style.display='none';$('modal').hidden=true;submitAction=null}
-$('closeModal').onclick=closeModal;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-$('modalForm').onsubmit=e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.target));const fn=submitAction;if(fn){closeModal();fn(data)}};
-const field=(key,label,required=false,type='text')=>({key,label,required,type});
-function id(){return globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2)}
-function addListing(kind){const c=categories.find(x=>x.name===current);let fields=[field('title','Business / listing name',true),field('city','City / area',true),field('desc','Description',true,'textarea'),field('price','Price / salary (optional)'),field('phone','Contact phone (optional)','', 'tel')];
-if(kind==='business')fields.unshift({key:'sub',label:'Subcategory',options:c.subs,value:sub||c.subs[0]});
-modal('Add '+kind+' listing',fields,d=>{items.unshift({...d,id:id(),kind,category:kind==='business'?current:'',status:'pending'});save('items',items);renderListings();alert('Saved locally, pending demo admin approval.');})}
-$('addListing').onclick=()=>addListing('business');$('addJob').onclick=()=>addListing('job');$('addMarket').onclick=()=>addListing('market');
-function requestFor(x){modal('Request: '+x.title,[field('name','Your name',true),field('contact','Contact number',true,'tel'),field('message','Request details',true,'textarea')],d=>{requests.unshift({...d,id:id(),listing:x.title,date:new Date().toLocaleString(),status:'Local draft'});save('requests',requests);alert('Request saved on this device. It has not been sent.');})}
-function renderRequests(){const r=$('requestList');r.replaceChildren();if(!requests.length)r.append(el('p','No requests yet.','empty'));requests.forEach(x=>{const p=el('div',undefined,'panel');p.append(el('h3',x.listing),el('p',x.message),el('small',x.status+' • '+x.date),btn('Delete',()=>{if(confirm('Delete this request?')){requests=requests.filter(y=>y.id!==x.id);save('requests',requests);renderRequests()}}));r.append(p)})}
-function renderAdmin(){const r=$('adminList');r.replaceChildren();if(!items.length)r.append(el('p','No listings to moderate.','empty'));items.forEach(x=>{const p=el('div',undefined,'panel');p.append(el('b',x.title),el('small',x.kind+' • '+x.status));const row=el('div',undefined,'row');['approved','rejected'].forEach(st=>row.append(btn(st,()=>{x.status=st;save('items',items);renderAdmin()})));row.append(btn('Delete',()=>{if(confirm('Delete listing?')){items=items.filter(y=>y.id!==x.id);save('items',items);renderAdmin()}}));p.append(row);r.append(p)})}
-$('saveCat').onclick=()=>{const name=$('newCat').value.trim(),subs=$('newSubs').value.split(',').map(s=>s.trim()).filter(Boolean);if(!name||!subs.length)return alert('Enter category and subcategories');if(categories.some(c=>c.name.toLowerCase()===name.toLowerCase()))return alert('Category already exists');categories.push({name,subs:[...new Set(subs)],icon:'◈',group:0});save('categories',categories);$('newCat').value='';$('newSubs').value='';alert('Category added locally')};
-function loadProfile(){$('pName').value=profile.name||'';$('pPhone').value=profile.phone||'';$('pRole').value=profile.role||'Customer';$('profileId').textContent=profile.uid?'Local ID: '+profile.uid:''}
-$('saveProfile').onclick=()=>{if(!$('pName').value.trim())return alert('Enter name');profile={name:$('pName').value.trim(),phone:$('pPhone').value,role:$('pRole').value,uid:profile.uid||'OG-'+id().slice(0,8)};save('profile',profile);loadProfile()};
-function applySettings(){document.body.classList.toggle('light',settings.theme==='light');$('theme').value=settings.theme;$('lang').value=settings.lang}
-$('theme').onchange=()=>{settings.theme=$('theme').value;save('settings',settings);applySettings()};
-$('lang').onchange=()=>{settings.lang=$('lang').value;save('settings',settings);alert('Language preference saved. Interface translation is not yet complete.')};
-$('exportData').onclick=()=>{const blob=new Blob([JSON.stringify({categories,items,requests,profile,settings,extras},null,2)],{type:'application/json'});const a=el('a');a.href=URL.createObjectURL(blob);a.download='omnigrid-local.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-$('clearData').onclick=()=>{if(confirm('Delete all OmniGrid local data on this browser?')){['categories','items','requests','profile','settings','extras'].forEach(k=>localStorage.removeItem('og2_'+k));location.reload()}};
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; margin-bottom: 12px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+    .muted { color: var(--muted); font-size: 12px; }
 
-let extras=read('extras',{stories:[],videos:[],messages:[],ads:[]});
-function renderExtras(){
- extras.stories=extras.stories.filter(x=>Date.now()-x.created<86400000);
- for(const [root,arr] of [['storyList',extras.stories],['videoList',extras.videos],['chatLog',extras.messages],['adList',extras.ads]]){
- const r=$(root);r.replaceChildren();if(!arr.length)r.append(el('p','No entries yet.','empty'));
- arr.forEach(x=>{const c=el('article',undefined,'listing');c.append(el('h3',x.title||x.to||'Update'),el('p',x.text||''));if(x.url&&/^https?:\/\//i.test(x.url)){const a=el('a','Open video ↗');a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';c.append(a)}c.append(btn('Delete',()=>{if(confirm('Delete this entry?')){arr.splice(arr.indexOf(x),1);save('extras',extras);renderExtras()}}));r.append(c)})
- }
-}
-$('postStory').onclick=()=>modal('Post 24h update',[field('text','Update',true,'textarea')],d=>{extras.stories.unshift({...d,title:profile.name||'Local user',created:Date.now()});save('extras',extras);renderExtras()});
-$('postVideo').onclick=()=>modal('Add video link',[field('title','Title',true),field('url','Video URL',true,'url')],d=>{if(!/^https?:\/\//i.test(d.url))return alert('Use an HTTP or HTTPS URL');extras.videos.unshift(d);save('extras',extras);renderExtras()});
-$('postAd').onclick=()=>modal('Campaign draft',[field('title','Business name',true),field('text','Campaign headline',true,'textarea')],d=>{extras.ads.unshift(d);save('extras',extras);renderExtras()});
-$('chatSend').onclick=()=>{const to=$('chatTo').value.trim(),text=$('chatText').value.trim();if(!to||!text)return;extras.messages.unshift({to,text});save('extras',extras);$('chatText').value='';renderExtras()};
+    /* Story / Status Bar */
+    .stories-bar {
+      display: flex; gap: 12px; overflow-x: auto; padding: 6px 2px 10px;
+      scrollbar-width: none;
+    }
+    .stories-bar::-webkit-scrollbar { display: none; }
+    .story-item {
+      display: flex; flex-direction: column; align-items: center; min-width: 68px; cursor: pointer;
+    }
+    .story-ring {
+      width: 62px; height: 62px; border-radius: 50%; padding: 3px;
+      background: linear-gradient(45deg, #f59e0b, #ef4444, #8b5cf6, #2563eb);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .story-ring.add-ring { background: var(--card-2); border: 2px dashed #60a5fa; }
+    .story-ring.viewed { background: #334155; }
+    .story-avatar {
+      width: 100%; height: 100%; border-radius: 50%; background: #0f172a;
+      border: 2px solid var(--card); display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 700; color: #fff;
+    }
+    .story-name {
+      font-size: 11px; color: #e2e8f0; margin-top: 5px; max-width: 68px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center;
+    }
 
-renderFilters();applySettings();renderCats();go('home');
-</script></body></html>
+    /* Fullscreen Story Viewer Modal */
+    .story-modal {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(5, 8, 20, 0.96); flex-direction: column; justify-content: space-between;
+      padding: 16px;
+    }
+    .story-modal.open { display: flex; }
+    .story-progress-wrap {
+      height: 3px; background: rgba(255,255,255,0.25); border-radius: 99px; overflow: hidden; margin-bottom: 12px;
+    }
+    .story-progress-bar { height: 100%; width: 0%; background: #fff; transition: width 4s linear; }
+    .story-header { display: flex; align-items: center; justify-content: space-between; }
+    .story-body {
+      flex: 1; display: flex; align-items: center; justify-content: center; text-align: center;
+      padding: 24px; border-radius: 20px; margin: 16px 0;
+      font-size: 22px; font-weight: 700; line-height: 1.4; color: #fff;
+    }
+
+    /* Grid Categories */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .cat-card {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 6px; text-align: center; cursor: pointer;
+    }
+    .cat-card:active { transform: scale(0.98); }
+    .cat-icon {
+      width: 44px; height: 44px; border-radius: 12px; margin: 0 auto 6px;
+      background: #ffffff; display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+    }
+    .cat-icon.pro {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff; border: 1px solid rgba(255,255,255,0.18);
+    }
+    .cat-icon.pro svg { width: 22px; height: 22px; }
+    .cat-title { font-size: 11px; font-weight: 600; color: #e2e8f0; line-height: 1.25; }
+
+    /* Filter Chips */
+    .chips { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card-2); color: #dbeafe; font-size: 12px; white-space: nowrap; cursor: pointer;
+    }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+
+    /* Reels & Video */
+    .reel-box {
+      background: #050814; border: 1px solid var(--border); border-radius: 16px;
+      height: 360px; position: relative; overflow: hidden; margin-bottom: 12px;
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 14px;
+      background-image: radial-gradient(circle at 30% 20%, #1e3a8a, #050814 70%);
+    }
+    .reel-overlay { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
+    .reel-actions { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+    .icon-circle {
+      width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.22); color: #fff; font-size: 15px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .video-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 10px; }
+    .video-thumb { height: 150px; background: linear-gradient(135deg, #1e293b, #0f172a); display: flex; align-items: center; justify-content: center; }
+    .video-info { padding: 10px; }
+
+    /* Forms & Inputs */
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: #0f1529; color: var(--text);
+      margin-bottom: 8px; font-size: 13px;
+    }
+    .btn {
+      width: 100%; padding: 11px; border: none; border-radius: 10px;
+      font-weight: 600; font-size: 13px; cursor: pointer; color: #fff; background: var(--primary);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-green { background: var(--green); }
+    .btn-amber { background: var(--amber); color: #111827; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    /* Marketplace Buy & Sell */
+    .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .product-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .product-img { height: 110px; background: #0f172a; display: flex; align-items: center; justify-content: center; color: #60a5fa; }
+    .product-body { padding: 10px; }
+    .price { color: #4ade80; font-weight: 700; font-size: 14px; }
+
+    /* WhatsApp Chat */
+    .chat-list-item { display: flex; align-items: center; gap: 10px; padding: 10px; border-bottom: 1px solid var(--border); cursor: pointer; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; }
+    .chat-messages {
+      background: #0b141a; border: 1px solid var(--border); border-radius: 12px;
+      height: 220px; overflow-y: auto; padding: 10px; margin-bottom: 8px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .msg { max-width: 80%; padding: 8px 11px; border-radius: 10px; font-size: 12.5px; }
+    .msg.in { background: #202c33; align-self: flex-start; }
+    .msg.out { background: #005c4b; align-self: flex-end; }
+
+    /* Ad Banner */
+    .ad-banner {
+      background: linear-gradient(90deg, #3b2f0b, #1f1a0a);
+      border: 1px solid #f59e0b; border-radius: 14px; padding: 12px; margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-block; background: #f59e0b; color: #111827; font-size: 10px;
+      font-weight: 700; padding: 2px 6px; border-radius: 6px; margin-bottom: 4px;
+    }
+
+    /* Bottom Nav */
+    nav.bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+      background: #0f162b; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(6, 1fr); padding: 6px 2px;
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--muted); font-size: 10px;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+    }
+    .nav-btn svg { width: 20px; height: 20px; }
+    .nav-btn.active { color: #60a5fa; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <h1 id="appTitle">OmniGrid Pro</h1>
+      <p id="appSubtitle">Global All-in-One Super App</p>
+    </div>
+    <div class="header-actions">
+      <button class="pill-btn" onclick="openScreen('wallet')" style="background:rgba(22,163,74,0.35); border-color:#22c55e;">💳 ₹<span id="headerBal">50000</span></button>
+      <button class="pill-btn" onclick="openScreen('settings')">⚙️ <span id="langBadge">EN</span></button>
+      <button class="pill-btn" onclick="openScreen('profile')">👤 <span id="headerUserName">My ID</span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HOME SCREEN -->
+    <section id="screen-home" class="screen active">
+      <!-- Status / Story Section -->
+      <div class="card" style="padding: 12px 12px 6px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <h3 style="margin:0;">✨ Status & Stories</h3>
+          <span class="muted">24h Updates</span>
+        </div>
+        <div id="homeStoriesBar" class="stories-bar"></div>
+      </div>
+
+      <div class="ad-banner">
+        <span class="badge">SPONSORED AD</span>
+        <div style="font-weight:700; font-size:14px;">Promote Your Business on OmniGrid</div>
+        <div class="muted">Reach local customers in Hyderabad & worldwide.</div>
+        <button class="btn btn-amber" style="margin-top:8px; padding:8px;" onclick="openScreen('ads')">Create Sponsored Ad</button>
+      </div>
+
+      <!-- Quick Features with Professional SVG Symbols -->
+      <div class="card">
+        <h3>⚡ Quick Hub</h3>
+        <div class="grid-3">
+          <div class="cat-card" onclick="openScreen('reels')">
+            <div class="cat-icon pro" style="background:linear-gradient(135deg,#e11d48,#9333ea);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 3l3 6M15 3l3 6"/><polygon points="10,12 16,15.5 10,19" fill="currentColor"/></svg>
+            </div>
+            <div class="cat-title">Reels</div>
+          </div>
+          <div class="cat-card" onclick="openScreen('videos')">
+            <div class="cat-icon pro" style="background:linear-gradient(135deg,#dc2626,#ea580c);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><polygon points="10,9 16,12 10,15" fill="currentColor"/></svg>
+            </div>
+            <div class="cat-title">Videos</div>
+          </div>
+          <div class="cat-card" onclick="openScreen('market')">
+            <div class="cat-icon pro" style="background:linear-gradient(135deg,#059669,#0284c7);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
+            <div class="cat-title">Buy & Sell</div>
+          </div>
+          <div class="cat-card" onclick="openScreen('chat')">
+            <div class="cat-icon pro" style="background:linear-gradient(135deg,#16a34a,#0d9488);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <div class="cat-title">Chat</div>
+          </div>
+          <div class="cat-card" onclick="openScreen('ads')">
+            <div class="cat-icon pro" style="background:linear-gradient(135deg,#d97706,#b45309);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+            </div>
+            <div class="cat-title">Advertising</div>
+          </div>
+          <div class="cat-card" onclick="openScreen('profile')">
+            <div class="cat-icon pro" style="background:linear-gradient(135deg,#2563eb,#4f46e5);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8.5" cy="11" r="2.5"/><path d="M5 17c.5-2 2-3 3.5-3s3 1 3.5 3"/><line x1="14" y1="9" x2="19" y2="9"/><line x1="14" y1="13" x2="19" y2="13"/></svg>
+            </div>
+            <div class="cat-title">My ID</div>
+          </div>
+          <div class="cat-card" onclick="openScreen('wallet')">
+            <div class="cat-icon pro" style="background:linear-gradient(135deg,#16a34a,#15803d);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </div>
+            <div class="cat-title">Pay & Wallet</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALL 18 GLOBAL SERVICE CATEGORIES -->
+      <div class="card">
+        <h3>🌍 All Global Services (18 Categories)</h3>
+        <input type="text" id="homeSearch" placeholder="Search any service (e.g. hospital, hotel, mechanic)..." oninput="filterServices()" />
+        <div class="chips">
+          <button class="chip active" onclick="filterByGroup('all', this)">All (18)</button>
+          <button class="chip" onclick="filterByGroup('services', this)">Services</button>
+          <button class="chip" onclick="filterByGroup('business', this)">Business</button>
+          <button class="chip" onclick="filterByGroup('lifestyle', this)">Jobs & More</button>
+        </div>
+        <div id="allServicesGrid" class="grid-3"></div>
+      </div>
+
+      <div class="card">
+        <h3>📞 Instant Official Support</h3>
+        <div class="btn-row">
+          <a href="tel:+918509501401" class="btn" style="text-decoration:none;">📞 Audio Call</a>
+          <a href="https://wa.me/918509501401?text=Hello%20OmniGrid%20Support" target="_blank" class="btn btn-green" style="text-decoration:none;">💬 WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICE DETAIL SCREEN -->
+    <section id="screen-service-detail" class="screen">
+      <div class="card">
+        <button class="pill-btn" onclick="openScreen('home')" style="margin-bottom:10px;">← Back to Home</button>
+        <h3 id="srvDetailTitle">Service Category</h3>
+        <p class="muted" id="srvDetailDesc">Verified professionals & businesses near Hafeezpet, Hyderabad.</p>
+      </div>
+      <div class="card">
+        <h3>📂 Select Sub-Category</h3>
+        <p class="muted" style="margin-top:0; margin-bottom:8px;">যে সাব-ক্যাটাগরি দরকার তাতে ট্যাপ করুন:</p>
+        <div id="subCategoryGrid" class="chips" style="flex-wrap:wrap;"></div>
+      </div>
+      <div class="card">
+        <h3>Book / Request This Service</h3>
+        <input type="text" id="srvReqSub" placeholder="Selected Sub-Category" readonly style="color:#60a5fa; font-weight:600;" />
+        <input type="text" id="srvReqName" placeholder="Your Name" />
+        <input type="text" id="srvReqLocation" placeholder="Area / Location" value="Hafeezpet, Hyderabad" />
+        <textarea id="srvReqNote" rows="2" placeholder="Describe the work or service you need..."></textarea>
+        <div class="btn-row">
+          <button class="btn" onclick="submitServiceReq()">Send Request</button>
+          <a href="https://wa.me/918509501401" target="_blank" class="btn btn-green" style="text-decoration:none;">💬 WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SHORT REELS SYSTEM -->
+    <section id="screen-reels" class="screen">
+      <div class="card">
+        <h3>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 3l3 6M15 3l3 6"/><polygon points="10,12 16,15.5 10,19" fill="#f43f5e"/></svg>
+          Reels
+        </h3>
+        <p class="muted">Swipe / click next to browse short vertical videos.</p>
+      </div>
+      <div id="reelContainer" class="reel-box">
+        <div class="reel-overlay">
+          <div>
+            <div style="font-weight:700; font-size:15px;" id="reelTitle">@omnigrid_construction</div>
+            <div style="font-size:12px; color:#e2e8f0;" id="reelDesc">Modern 3BHK House Construction Timelapse in Hyderabad 🏗️</div>
+          </div>
+          <div class="reel-actions">
+            <button class="icon-circle" onclick="likeReel()">❤️ <span style="font-size:9px;" id="reelLikes">124</span></button>
+            <button class="icon-circle" onclick="openScreen('chat')">💬</button>
+            <button class="icon-circle" onclick="nextReel()">⏭️</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn" onclick="nextReel()">Next Reel ▶️</button>
+    </section>
+
+    <!-- 3. LONG VIDEO SYSTEM -->
+    <section id="screen-videos" class="screen">
+      <div class="card">
+        <h3>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><polygon points="10,9 16,12 10,15" fill="#ef4444"/></svg>
+          Videos & Tutorials
+        </h3>
+        <input type="text" id="newVidTitle" placeholder="Video title..." />
+        <button class="btn btn-green" onclick="addVideoItem()">+ Upload Video Entry</button>
+      </div>
+      <div id="videoList"></div>
+    </section>
+
+    <!-- 4. BUY & SELL MARKETPLACE -->
+    <section id="screen-market" class="screen">
+      <div class="card">
+        <h3>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Buy & Sell Marketplace
+        </h3>
+        <input type="text" id="itemTitle" placeholder="Item name (e.g., Used Laptop, Cement Bags, Bike)" />
+        <input type="number" id="itemPrice" placeholder="Price (₹)" />
+        <select id="itemCondition">
+          <option value="Used - Good">Used - Good</option>
+          <option value="Like New">Like New</option>
+          <option value="Brand New">Brand New</option>
+        </select>
+        <button class="btn btn-green" onclick="postMarketItem()">+ Post Item for Sale</button>
+      </div>
+      <div id="marketGrid" class="product-grid"></div>
+    </section>
+
+    <!-- 5. WHATSAPP-LIKE CHAT & STATUS SYSTEM -->
+    <section id="screen-chat" class="screen">
+      <div class="card" style="padding: 12px 12px 6px;">
+        <h3 style="margin:0 0 6px;">🟢 Recent Status</h3>
+        <div id="chatStoriesBar" class="stories-bar"></div>
+      </div>
+
+      <div class="card">
+        <h3>💬 Messages</h3>
+        <div class="chat-list-item" onclick="selectChat('OmniGrid Support')">
+          <div class="avatar">OG</div>
+          <div><div style="font-weight:700; font-size:13px;">OmniGrid Official Support</div><div class="muted">+91 8509501401 • Online</div></div>
+        </div>
+        <div class="chat-list-item" onclick="selectChat('Marketplace Seller')">
+          <div class="avatar" style="background:#16a34a;">MS</div>
+          <div><div style="font-weight:700; font-size:13px;">Marketplace Seller</div><div class="muted">Tap to negotiate price</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong id="activeChatName">OmniGrid Support</strong>
+          <div style="display:flex; gap:6px;">
+            <a href="tel:+918509501401" class="pill-btn" style="text-decoration:none;">📞</a>
+            <a href="https://wa.me/918509501401" target="_blank" class="pill-btn" style="background:#16a34a; text-decoration:none;">WhatsApp</a>
+          </div>
+        </div>
+        <div id="chatMessages" class="chat-messages">
+          <div class="msg in">Welcome to OmniGrid Chat! How can we help you today?</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="chatInput" placeholder="Type a message..." style="margin:0;" />
+          <button class="btn btn-green" style="width:80px;" onclick="sendChatMsg()">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ADVERTISING SYSTEM -->
+    <section id="screen-ads" class="screen">
+      <div class="card">
+        <h3>📢 Advertising & Sponsored Campaign</h3>
+        <input type="text" id="adBusiness" placeholder="Business / Service Name" />
+        <input type="text" id="adHeadline" placeholder="Ad Headline (e.g., 20% Off House Painting)" />
+        <select id="adPlan">
+          <option value="Basic (₹199 / week)">Basic (₹199 / week)</option>
+          <option value="Featured (₹499 / week)">Featured (₹499 / week)</option>
+          <option value="Global Banner (₹1499 / month)">Global Banner (₹1499 / month)</option>
+        </select>
+        <button class="btn btn-amber" onclick="createAd()">Publish Ad Campaign</button>
+      </div>
+      <div id="adList"></div>
+    </section>
+
+    <!-- 7. USER & SERVICE ID SYSTEM -->
+    <section id="screen-profile" class="screen">
+      <div class="card">
+        <h3>🪪 User & Service Provider ID</h3>
+        <p class="muted" style="margin-top:0;">আপনার নিজের নাম, মোবাইল নম্বর ও রোল দিয়ে ডিজিটাল আইডি তৈরি করুন।</p>
+        <input type="text" id="userName" placeholder="Your Full Name (আপনার নাম)" />
+        <input type="text" id="userPhone" placeholder="Mobile Number" value="+91 8509501401" />
+        <select id="userRole">
+          <option value="Customer">Customer</option>
+          <option value="Service Provider">Service Provider</option>
+          <option value="Seller / Merchant">Seller / Merchant</option>
+          <option value="Content Creator">Content Creator</option>
+        </select>
+        <button class="btn" onclick="saveUserID()">Save & Generate My Digital ID</button>
+      </div>
+      <div id="idCardPreview" class="card" style="display:none; background:linear-gradient(135deg,#1e3a8a,#0f172a);"></div>
+      <div class="card">
+        <h3>📋 My Bookings & Requests (Auto-Saved)</h3>
+        <div id="myBookingsList"><p class="muted">No service requests yet. Book any service from Home!</p></div>
+      </div>
+    </section>
+
+    <!-- 9. GLOBAL PAYMENT & ESCROW WALLET SYSTEM -->
+    <section id="screen-wallet" class="screen">
+      <div class="card" style="background:linear-gradient(135deg,#064e3b,#0f172a); border-color:#16a34a;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div class="muted" style="color:#a7f3d0;">OmniGrid Global Pay Wallet</div>
+            <div style="font-size:28px; font-weight:800; margin:4px 0;"><span id="walletCurrencySym">₹</span><span id="walletBalance">50,000.00</span></div>
+            <div class="muted" style="color:#6ee7b7;">Escrow Protected • Big Property & Business Ready</div>
+          </div>
+          <span class="badge" style="background:#22c55e;">DEMO MODE</span>
+        </div>
+        <div class="btn-row" style="margin-top:12px;">
+          <button class="btn btn-green" onclick="addWalletFunds()">+ Add Money</button>
+          <button class="btn" style="background:rgba(255,255,255,0.16);" onclick="toggleEscrowInfo()">🛡️ Escrow Info</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>💸 Send Payment / Pay for Service & Property</h3>
+        <input type="text" id="payTo" placeholder="Receiver Name / UPI ID / Bank / Seller" />
+        <input type="number" id="payAmount" placeholder="Amount (e.g. 500 or 2500000 for property)" />
+        <select id="payMethod">
+          <option value="UPI / QR (PhonePe, GPay, Paytm)">UPI / QR (PhonePe, GPay, Paytm)</option>
+          <option value="Credit / Debit Card (Visa/Mastercard)">Credit / Debit Card (Visa/Mastercard)</option>
+          <option value="Bank Transfer (IMPS / NEFT / RTGS)">Bank Transfer (IMPS / NEFT / RTGS)</option>
+          <option value="Escrow Lock (Big Property & Deals)">Escrow Lock (Big Property & Deals)</option>
+          <option value="Global Wire (SWIFT / PayPal)">Global Wire (SWIFT / PayPal)</option>
+          <option value="OmniGrid Wallet Balance">OmniGrid Wallet Balance</option>
+        </select>
+        <input type="text" id="payNote" placeholder="Purpose (e.g. Flat Booking, Construction, Shopping)" />
+        <button class="btn btn-green" onclick="processDemoPayment()">Pay Securely Now</button>
+      </div>
+
+      <div class="card">
+        <h3>🧾 Payment History & Digital Receipts</h3>
+        <div id="txnHistoryList"><p class="muted">No transactions yet.</p></div>
+      </div>
+    </section>
+
+    <!-- 8. SETTINGS & PRIVACY SYSTEM (PIN: 5585) -->
+    <section id="screen-settings" class="screen">
+      <div class="card">
+        <h3>🌐 Global Multi-Language & Auto-Translate</h3>
+        <p class="muted" style="margin-top:0;">আপনার নিজস্ব ভাষা সিলেক্ট করুন। অন্য ভাষায় মেসেজ/রিকোয়েস্ট এলে তা আপনার ভাষায় অটো-ট্রান্সলেট হয়ে দেখাবে (ডিমো ডিকশনারি)।</p>
+        <div class="btn-row" style="grid-template-columns: 1fr 1fr 1fr; margin-bottom:10px;">
+          <button class="btn" onclick="setLang('en')">English (EN)</button>
+          <button class="btn" onclick="setLang('bn')">বাংলা (BN)</button>
+          <button class="btn" onclick="setLang('hi')">हिन्दी (HI)</button>
+          <button class="btn" onclick="setLang('ur')">اردو (UR)</button>
+          <button class="btn" onclick="setLang('te')">తెలుగు (TE)</button>
+          <button class="btn" onclick="setLang('ta')">தமிழ் (TA)</button>
+          <button class="btn" onclick="setLang('ar')">العربية (AR)</button>
+          <button class="btn" onclick="setLang('es')">Español (ES)</button>
+          <button class="btn" onclick="setLang('fr')">Français (FR)</button>
+        </div>
+        <label style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-top:1px solid var(--border); font-size:13px;">
+          <span>Auto-Translate Incoming Messages to My Language</span>
+          <input type="checkbox" id="optAutoTranslate" checked style="width:auto; margin:0;" onchange="saveAutomationPrefs()" />
+        </label>
+      </div>
+
+      <div class="card">
+        <h3>⚙️ Smart Automation & App Preferences</h3>
+        <label style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border); font-size:13px;">
+          <span>Auto-Fill Name & Location in Forms</span>
+          <input type="checkbox" id="optAutoFill" checked style="width:auto; margin:0;" onchange="saveAutomationPrefs()" />
+        </label>
+        <label style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border); font-size:13px;">
+          <span>Auto-Reply in Chat (Support Bot)</span>
+          <input type="checkbox" id="optAutoReply" checked style="width:auto; margin:0;" onchange="saveAutomationPrefs()" />
+        </label>
+        <label style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; font-size:13px;">
+          <span>Auto-Open WhatsApp on Booking</span>
+          <input type="checkbox" id="optAutoWA" style="width:auto; margin:0;" onchange="saveAutomationPrefs()" />
+        </label>
+      </div>
+
+      <div class="card">
+        <h3>🔒 Privacy & Security Panel (Default PIN: 5585)</h3>
+        <div style="display:flex; gap:8px;">
+          <input type="password" id="pinInput" placeholder="Enter PIN (5585)" style="margin:0;" />
+          <button class="btn" style="width:100px;" onclick="unlockPin()">Unlock</button>
+        </div>
+        <p id="pinStatus" class="muted" style="margin-top:8px;">Status: Locked</p>
+        <div id="privateControls" style="display:none; margin-top:10px;">
+          <div style="border-top:1px solid var(--border); padding-top:8px; margin-bottom:10px;">
+            <label style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:6px;">
+              <span>Hide Phone Number from Public</span>
+              <input type="checkbox" checked style="width:auto; margin:0;" />
+            </label>
+            <label style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:6px;">
+              <span>Two-Step PIN Lock for Payments</span>
+              <input type="checkbox" checked style="width:auto; margin:0;" />
+            </label>
+            <label style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:6px;">
+              <span>Show Online Status in Chat</span>
+              <input type="checkbox" checked style="width:auto; margin:0;" />
+            </label>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-green" onclick="updatePin()">Change PIN</button>
+            <button class="btn" style="background:var(--red);" onclick="resetAppData()">Reset All Data</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ADD STATUS MODAL (No browser prompt!) -->
+  <div id="addStoryModal" class="story-modal" style="justify-content:center;">
+    <div class="card" style="max-width:420px; width:100%; margin:0 auto;">
+      <h3>✨ Post New Status / Story</h3>
+      <p class="muted" style="margin-top:0;">আপনার নতুন স্ট্যাটাস বা কাজের আপডেট লিখুন:</p>
+      <textarea id="newStoryText" rows="3" placeholder="Write your status here..."></textarea>
+      <div class="btn-row">
+        <button class="btn" style="background:#334155;" onclick="closeAddStoryModal()">Cancel</button>
+        <button class="btn btn-green" onclick="submitNewStory()">Post Status</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORY VIEWER MODAL -->
+  <div id="storyModal" class="story-modal">
+    <div>
+      <div class="story-progress-wrap"><div id="storyProgressBar" class="story-progress-bar"></div></div>
+      <div class="story-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div id="modalStoryAvatar" class="avatar" style="width:36px; height:36px; font-size:16px;">OG</div>
+          <div>
+            <div id="modalStoryName" style="font-weight:700; font-size:14px;">OmniGrid</div>
+            <div id="modalStoryTime" class="muted">Just now</div>
+          </div>
+        </div>
+        <button class="pill-btn" onclick="closeStory()">✕ Close</button>
+      </div>
+    </div>
+    <div id="modalStoryBody" class="story-body"></div>
+    <div class="btn-row">
+      <button class="btn" style="background:rgba(255,255,255,0.14);" onclick="prevStory()">◀ Previous</button>
+      <button class="btn" onclick="nextStory()">Next ▶</button>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION WITH PROFESSIONAL SVG ICONS -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="openScreen('home', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Home
+    </button>
+    <button class="nav-btn" onclick="openScreen('reels', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 3l3 6M15 3l3 6"/><polygon points="10,12 16,15.5 10,19" fill="currentColor"/></svg>
+      Reels
+    </button>
+    <button class="nav-btn" onclick="openScreen('videos', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><polygon points="10,9 16,12 10,15" fill="currentColor"/></svg>
+      Videos
+    </button>
+    <button class="nav-btn" onclick="openScreen('market', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      Buy & Sell
+    </button>
+    <button class="nav-btn" onclick="openScreen('chat', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      Chat
+    </button>
+    <button class="nav-btn" onclick="openScreen('settings', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Settings
+    </button>
+  </nav>
+
+  <script>
+    // ALL 18 GLOBAL SERVICE CATEGORIES
+    const allServices = [
+      { title: "Building & Construction", bg: "linear-gradient(135deg,#f59e0b,#d97706)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18h20v2H2z"/><path d="M4 18V9l8-6 8 6v9"/><path d="M9 18v-5h6v5"/></svg>`, group: "services", desc: "Masons, slab-casting, civil engineers, architects & contractors." },
+      { title: "Real Estate & Property", bg: "linear-gradient(135deg,#0ea5e9,#2563eb)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M8 10h.01M16 10h.01M8 14h.01M16 14h.01"/></svg>`, group: "business", desc: "Buy, sell & rent flats, houses, land and commercial spaces." },
+      { title: "Hospital & Medical", bg: "linear-gradient(135deg,#ef4444,#dc2626)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>`, group: "services", desc: "Doctors, multispeciality hospitals, clinics & pharmacies." },
+      { title: "Automobile & Mechanic", bg: "linear-gradient(135deg,#6366f1,#4338ca)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`, group: "services", desc: "Car/bike repair, towing, spare parts & washing services." },
+      { title: "Home Services & Repair", bg: "linear-gradient(135deg,#10b981,#059669)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5z"/><path d="M9 21V12h6v9"/></svg>`, group: "services", desc: "Plumbers, electricians, AC repair, cleaning & painting." },
+      { title: "Electronics & Mobile", bg: "linear-gradient(135deg,#14b8a6,#0284c7)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`, group: "business", desc: "Phone repair, laptops, TV & appliance sales/service." },
+      { title: "IT, Software & Digital", bg: "linear-gradient(135deg,#3b82f6,#1d4ed8)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`, group: "business", desc: "Web development, digital marketing, SEO & tech support." },
+      { title: "Jobs & Recruitment", bg: "linear-gradient(135deg,#8b5cf6,#6d28d9)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>`, group: "lifestyle", desc: "Daily wage, skilled worker, office & remote job listings." },
+      { title: "Food & Restaurant", bg: "linear-gradient(135deg,#f97316,#ea580c)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>`, group: "business", desc: "Local restaurants, catering, tiffin & food delivery." },
+      { title: "Beauty, Salon & Wellness", bg: "linear-gradient(135deg,#ec4899,#db2777)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>`, group: "lifestyle", desc: "Hair salons, spa, makeup artists & grooming at home." },
+      { title: "Finance & Insurance", bg: "linear-gradient(135deg,#eab308,#ca8a04)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`, group: "business", desc: "Loans, accounting, GST, tax filing & insurance agents." },
+      { title: "Legal & Documentation", bg: "linear-gradient(135deg,#64748b,#334155)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-2 6h4l-2-6z"/><path d="M19 7l-2 6h4l-2-6z"/><path d="M8 21h8"/></svg>`, group: "business", desc: "Lawyers, notary, agreements, Aadhar/PAN & registration." },
+      { title: "Security Services", bg: "linear-gradient(135deg,#0284c7,#1e3a8a)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`, group: "services", desc: "Watchmen, security guards, CCTV & smart lock installation." },
+      { title: "Hotels, Travel & Rides", bg: "linear-gradient(135deg,#06b6d4,#0891b2)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M5 12v-4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/><path d="M4 12v6M20 12v6M4 16h16"/></svg>`, group: "lifestyle", desc: "Hotels, rooms, drivers, cabs, wedding cars & tour packages." },
+      { title: "Fitness, Sports & Gym", bg: "linear-gradient(135deg,#f43f5e,#be123c)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 6.5v11M17.5 6.5v11M2 9v6M22 9v6M6.5 12h11"/></svg>`, group: "lifestyle", desc: "Gyms, personal trainers, yoga & sports coaching." },
+      { title: "Education & Tutoring", bg: "linear-gradient(135deg,#4f46e5,#3730a3)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`, group: "lifestyle", desc: "Schools, coaching centers, home tutors & online courses." },
+      { title: "Wedding & Events", bg: "linear-gradient(135deg,#d946ef,#a21caf)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`, group: "lifestyle", desc: "Event planners, decoration, photographers & DJs." },
+      { title: "Agriculture & Farming", bg: "linear-gradient(135deg,#22c55e,#15803d)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`, group: "services", desc: "Farm equipment, seeds, fertilizers & tractor rentals." }
+    ];
+
+    let activeGroup = 'all';
+    function renderAllServices() {
+      const q = (document.getElementById('homeSearch').value || '').toLowerCase().trim();
+      const filtered = allServices.filter(s => {
+        const matchGroup = activeGroup === 'all' || s.group === activeGroup;
+        const matchText = !q || s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q);
+        return matchGroup && matchText;
+      });
+      document.getElementById('allServicesGrid').innerHTML = filtered.map(s => `
+        <div class="cat-card" onclick="openServiceDetail('${s.title.replace(/'/g, "\'")}', '${s.desc.replace(/'/g, "\'")}')">
+          <div class="cat-icon pro" style="background:${s.bg};">${s.svg}</div>
+          <div class="cat-title">${s.title}</div>
+        </div>
+      `).join('');
+    }
+    function filterServices() { renderAllServices(); }
+    function filterByGroup(grp, btn) {
+      activeGroup = grp;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderAllServices();
+    }
+    const subCategoriesMap = {
+      "Building & Construction": [
+        "Mason (রাজমিস্ত্রি)", "Slab Casting & Centering", "Bar Bender / Rod Mistri (রড মিস্ত্রি)",
+        "Shuttering / Centering Carpenter (শাটারিং)", "Civil Engineer", "Architect & 3D Design",
+        "Contractor / Builder", "Site Supervisor", "Construction Labor", "Tile & Marble Worker",
+        "Granite & Stone Polisher", "Painter & Putty", "POP & False Ceiling", "Electrician",
+        "Plumber", "Welder & Grill Worker", "Glass & Aluminium Worker", "Waterproofing Specialist",
+        "JCB / Excavator Operator", "Borewell & Tank Cleaning", "Interior Designer", "Watchman / Guard"
+      ],
+      "Real Estate & Property": [
+        "Flat Buy & Sell", "House / Villa for Sale", "Flat / Room for Rent",
+        "Open Plot / Land", "Commercial Shop / Office", "Property Dealer / Agent"
+      ],
+      "Hospital & Medical": [
+        "Multispeciality Hospital", "General Physician", "Dentist & Dental Clinic",
+        "Pharmacy / Medical Store", "Diagnostic Lab & Test", "Ambulance Service", "Home Nursing"
+      ],
+      "Automobile & Mechanic": [
+        "Car Mechanic", "Bike Mechanic", "Car / Bike Wash", "Towing & Breakdown",
+        "Spare Parts Shop", "Tyre & Puncture Service"
+      ],
+      "Home Services & Repair": [
+        "Plumber", "Electrician", "AC Repair & Gas", "House Cleaning",
+        "Painting & Waterproofing", "Carpenter / Furniture", "RO Water Purifier"
+      ],
+      "Electronics & Mobile": [
+        "Mobile Repair", "Laptop & PC Service", "TV & Appliance Repair",
+        "CCTV Installation", "Used Phone Buy/Sell", "Accessories Shop"
+      ],
+      "IT, Software & Digital": [
+        "Website Development", "Mobile App Development", "Digital Marketing & Ads",
+        "SEO & Social Media", "Graphic Design", "Tech Support"
+      ],
+      "Jobs & Recruitment": [
+        "Daily Wage Worker", "Skilled Mason / Helper", "Driver Jobs",
+        "Office & Admin", "Delivery & Logistics", "Remote / Freelance"
+      ],
+      "Food & Restaurant": [
+        "Local Restaurant", "Catering Service", "Tiffin & Home Food",
+        "Bakery & Sweets", "Tea & Snacks Stall", "Food Delivery"
+      ],
+      "Beauty, Salon & Wellness": [
+        "Men's Hair Salon", "Ladies Beauty Parlour", "Bridal Makeup",
+        "Spa & Massage", "Mehendi Artist", "Home Grooming"
+      ],
+      "Finance & Insurance": [
+        "Personal / Home Loan", "Business Loan", "GST & Tax Filing",
+        "Accounting", "Health & Life Insurance", "Vehicle Insurance"
+      ],
+      "Legal & Documentation": [
+        "Lawyer / Advocate", "Notary & Agreement", "Aadhaar / PAN Help",
+        "Property Registration", "Birth / Death Certificate", "Passport Assistance"
+      ],
+      "Security Services": [
+        "Watchman / Guard", "Apartment Security", "Event Bouncer",
+        "CCTV Camera Setup", "Smart Door Lock"
+      ],
+      "Hotels, Travel & Rides": [
+        "Budget & Luxury Hotels", "Lodge / Room Rent", "Cab / Taxi Booking",
+        "Wedding Car & Driver", "Outstation Driver", "Tour Packages"
+      ],
+      "Fitness, Sports & Gym": [
+        "Gym & Weight Training", "Personal Trainer", "Yoga Classes",
+        "Zumba & Dance", "Sports Coaching"
+      ],
+      "Education & Tutoring": [
+        "Home Tutor", "School & College", "Coaching Center",
+        "Spoken English", "Computer Classes", "Online Courses"
+      ],
+      "Wedding & Events": [
+        "Wedding Planner", "Stage Decoration", "Photographer & Video",
+        "DJ & Sound System", "Catering & Tent House", "Wedding Car"
+      ],
+      "Agriculture & Farming": [
+        "Tractor Rental", "Seeds & Fertilizers", "Farm Labor",
+        "Irrigation & Pump", "Crop Buyer / Seller"
+      ]
+    };
+
+    function openServiceDetail(title, desc) {
+      document.getElementById('srvDetailTitle').innerText = title;
+      document.getElementById('srvDetailDesc').innerText = desc;
+      const subs = subCategoriesMap[title] || ["General Service", "Consultation", "Urgent Booking"];
+      const subGrid = document.getElementById('subCategoryGrid');
+      const subInput = document.getElementById('srvReqSub');
+      subInput.value = subs[0];
+      const prefs = JSON.parse(localStorage.getItem('og_prefs') || '{"autoFill":true}');
+      const savedUser = JSON.parse(localStorage.getItem('og_user_id') || 'null');
+      if (prefs.autoFill && savedUser && savedUser.name) {
+        document.getElementById('srvReqName').value = savedUser.name;
+      }
+      subGrid.innerHTML = subs.map((sub, i) => `
+        <button type="button" class="chip ${i === 0 ? 'active' : ''}" onclick="selectSubCategory(this, '${sub.replace(/'/g, "\'")}')">${sub}</button>
+      `).join('');
+      openScreen('service-detail');
+    }
+
+    function selectSubCategory(btn, subName) {
+      document.querySelectorAll('#subCategoryGrid .chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('srvReqSub').value = subName;
+    }
+
+    let bookings = JSON.parse(localStorage.getItem('og_bookings') || '[]');
+
+    function renderBookings() {
+      const el = document.getElementById('myBookingsList');
+      if (!el) return;
+      if (bookings.length === 0) {
+        el.innerHTML = '<p class="muted">No service requests yet. Book any service from Home!</p>';
+        return;
+      }
+      el.innerHTML = bookings.map((b, i) => `
+        <div style="padding:10px; border-radius:10px; background:var(--card-2); border:1px solid var(--border); margin-bottom:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:13px; color:#60a5fa;">${b.category} → ${b.sub}</strong>
+            <button onclick="deleteBooking(${i})" style="background:none; border:none; color:#f87171; font-size:12px; cursor:pointer;">✕ Cancel</button>
+          </div>
+          <div class="muted">${b.name} • ${b.location} • ${b.date}</div>
+          ${b.note ? `<div style="font-size:12px; margin-top:4px;">${b.note}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function deleteBooking(idx) {
+      bookings.splice(idx, 1);
+      localStorage.setItem('og_bookings', JSON.stringify(bookings));
+      renderBookings();
+    }
+
+    function submitServiceReq() {
+      const name = document.getElementById('srvReqName').value.trim() || 'Customer';
+      const loc = document.getElementById('srvReqLocation').value.trim() || 'Hafeezpet, Hyderabad';
+      const note = document.getElementById('srvReqNote').value.trim();
+      const title = document.getElementById('srvDetailTitle').innerText;
+      const sub = document.getElementById('srvReqSub').value.trim();
+      const entry = { category: title, sub, name, location: loc, note, date: new Date().toLocaleDateString() };
+      bookings.unshift(entry);
+      localStorage.setItem('og_bookings', JSON.stringify(bookings));
+      renderBookings();
+
+      const prefs = JSON.parse(localStorage.getItem('og_prefs') || '{"autoWA":false}');
+      if (prefs.autoWA) {
+        const msg = encodeURIComponent(`New OmniGrid Booking:
+Service: ${title} (${sub})
+Name: ${name}
+Location: ${loc}
+Details: ${note}`);
+        window.open(`https://wa.me/918509501401?text=${msg}`, '_blank');
+      }
+      alert(`✅ Request saved for "${title}" → ${sub}!\nThank you ${name}.`);
+      document.getElementById('srvReqNote').value = '';
+      openScreen('profile');
+    }
+
+    function saveAutomationPrefs() {
+      const prefs = {
+        autoFill: document.getElementById('optAutoFill').checked,
+        autoReply: document.getElementById('optAutoReply').checked,
+        autoWA: document.getElementById('optAutoWA').checked
+      };
+      localStorage.setItem('og_prefs', JSON.stringify(prefs));
+    }
+
+    function loadAutomationPrefs() {
+      const prefs = JSON.parse(localStorage.getItem('og_prefs') || '{"autoFill":true,"autoReply":true,"autoWA":false}');
+      const f = document.getElementById('optAutoFill');
+      const r = document.getElementById('optAutoReply');
+      const w = document.getElementById('optAutoWA');
+      if (f) f.checked = prefs.autoFill;
+      if (r) r.checked = prefs.autoReply;
+      if (w) w.checked = prefs.autoWA;
+    }
+
+    function resetAppData() {
+      if (confirm('Clear all saved bookings, stories, videos, ads and marketplace items?')) {
+        localStorage.clear();
+        location.reload();
+      }
+    }
+
+    // Navigation
+    function openScreen(name, btn) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('screen-' + name);
+      if (target) target.classList.add('active');
+      if (btn) {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Status / Story System
+    let stories = JSON.parse(localStorage.getItem('og_stories')) || [
+      { name: 'OmniGrid', icon: 'OG', text: '🚀 Welcome to OmniGrid Pro! All 18 Global Services are now live.', time: '10m ago', bg: 'linear-gradient(135deg, #1d4ed8, #7c3aed)', viewed: false },
+      { name: 'Construction', icon: '🏗️', text: 'New masonry & slab-casting team available in Hafeezpet, Hyderabad!', time: '1h ago', bg: 'linear-gradient(135deg, #ea580c, #b91c1c)', viewed: false },
+      { name: 'Buy & Sell', icon: '🛍️', text: 'Laptop, Bike & Tools available at best used prices today.', time: '3h ago', bg: 'linear-gradient(135deg, #059669, #0f766e)', viewed: false }
+    ];
+    let currentStoryIdx = 0;
+    let storyTimer = null;
+
+    function buildStoriesHTML() {
+      let html = `
+        <div class="story-item" onclick="addNewStory()">
+          <div class="story-ring add-ring"><div class="story-avatar" style="background:transparent; color:#60a5fa;">+</div></div>
+          <div class="story-name">My Status</div>
+        </div>
+      `;
+      html += stories.map((s, idx) => `
+        <div class="story-item" onclick="openStory(${idx})">
+          <div class="story-ring ${s.viewed ? 'viewed' : ''}"><div class="story-avatar">${s.icon}</div></div>
+          <div class="story-name">${s.name}</div>
+        </div>
+      `).join('');
+      return html;
+    }
+    function renderStories() {
+      const html = buildStoriesHTML();
+      const homeBar = document.getElementById('homeStoriesBar');
+      const chatBar = document.getElementById('chatStoriesBar');
+      if (homeBar) homeBar.innerHTML = html;
+      if (chatBar) chatBar.innerHTML = html;
+    }
+    function addNewStory() {
+      document.getElementById('newStoryText').value = '';
+      document.getElementById('addStoryModal').classList.add('open');
+      setTimeout(() => document.getElementById('newStoryText').focus(), 100);
+    }
+    function closeAddStoryModal() {
+      document.getElementById('addStoryModal').classList.remove('open');
+    }
+    function submitNewStory() {
+      const text = document.getElementById('newStoryText').value.trim();
+      if (!text) return;
+      const colors = [
+        'linear-gradient(135deg, #2563eb, #06b6d4)',
+        'linear-gradient(135deg, #db2777, #7c3aed)',
+        'linear-gradient(135deg, #16a34a, #0d9488)',
+        'linear-gradient(135deg, #d97706, #dc2626)'
+      ];
+      const u = JSON.parse(localStorage.getItem('og_user_id') || 'null');
+      const author = u ? u.name : 'You';
+      stories.unshift({ name: author, icon: author.charAt(0).toUpperCase(), text, time: 'Just now', bg: colors[Math.floor(Math.random() * colors.length)], viewed: false });
+      localStorage.setItem('og_stories', JSON.stringify(stories));
+      closeAddStoryModal();
+  
+    // GLOBAL PAYMENT & ESCROW WALLET SYSTEM (Client-Side Prototype)
+    let walletBal = parseFloat(localStorage.getItem('og_wallet_bal') || '50000');
+    let txns = JSON.parse(localStorage.getItem('og_txns') || '[]');
+
+    function renderWallet() {
+      const balStr = walletBal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const wb = document.getElementById('walletBalance');
+      const hb = document.getElementById('headerBal');
+      if (wb) wb.innerText = balStr;
+      if (hb) hb.innerText = Math.round(walletBal).toLocaleString('en-IN');
+
+      const list = document.getElementById('txnHistoryList');
+      if (!list) return;
+      if (txns.length === 0) {
+        list.innerHTML = '<p class="muted">No transactions yet.</p>';
+        return;
+      }
+      list.innerHTML = txns.map(t => `
+        <div style="padding:10px; border-radius:10px; background:var(--card-2); border:1px solid var(--border); margin-bottom:8px;">
+          <div style="display:flex; justify-content:space-between;">
+            <strong style="font-size:13px;">${t.to}</strong>
+            <strong style="color:${t.type === 'credit' ? '#4ade80' : '#f87171'};">${t.type === 'credit' ? '+' : '-'}₹${Number(t.amount).toLocaleString('en-IN')}</strong>
+          </div>
+          <div class="muted">${t.method} • ${t.status} • ${t.date}</div>
+          ${t.note ? `<div style="font-size:12px; margin-top:3px;">${t.note}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function addWalletFunds() {
+      const amt = parseFloat(prompt('Enter demo amount to add (₹):', '10000'));
+      if (!amt || amt <= 0) return;
+      walletBal += amt;
+      txns.unshift({ to: 'Wallet Top-up', amount: amt, method: 'Demo UPI / Bank', status: 'Completed', note: 'Added to OmniGrid Wallet', type: 'credit', date: new Date().toLocaleString() });
+      localStorage.setItem('og_wallet_bal', String(walletBal));
+      localStorage.setItem('og_txns', JSON.stringify(txns));
+      renderWallet();
+      alert('✅ ₹' + amt.toLocaleString('en-IN') + ' added to demo wallet!');
+    }
+
+    function toggleEscrowInfo() {
+      alert('🛡️ Escrow Protection (Demo):\nFor big property or construction deals, payment stays locked securely until both buyer & seller confirm work completion.');
+    }
+
+    function processDemoPayment() {
+      const to = document.getElementById('payTo').value.trim();
+      const amount = parseFloat(document.getElementById('payAmount').value);
+      const method = document.getElementById('payMethod').value;
+      const note = document.getElementById('payNote').value.trim();
+      if (!to || !amount || amount <= 0) return alert('Enter receiver and valid amount.');
+      if (method.includes('Wallet') && amount > walletBal) return alert('Insufficient wallet balance.');
+
+      if (method.includes('Wallet')) walletBal -= amount;
+      const status = method.includes('Escrow') ? 'Locked in Escrow' : 'Paid (Demo Receipt)';
+      txns.unshift({ to, amount, method, status, note, type: 'debit', date: new Date().toLocaleString() });
+      localStorage.setItem('og_wallet_bal', String(walletBal));
+      localStorage.setItem('og_txns', JSON.stringify(txns));
+      renderWallet();
+      document.getElementById('payTo').value = '';
+      document.getElementById('payAmount').value = '';
+      document.getElementById('payNote').value = '';
+      alert(`✅ Payment Processed (Demo)!\nTo: ${to}\nAmount: ₹${amount.toLocaleString('en-IN')}\nStatus: ${status}`);
+    }
+
+    // Simple auto-translate helper for English -> Bengali / Hindi in Chat
+    function autoTranslateText(txt) {
+      const lang = localStorage.getItem('og_lang') || 'en';
+      const enabled = document.getElementById('optAutoTranslate')?.checked ?? true;
+      if (!enabled || lang === 'en') return txt;
+      const dict = {
+        bn: { 'thank you': 'ধন্যবাদ', 'work': 'কাজ', 'price': 'দাম', 'hello': 'হ্যালো' },
+        hi: { 'thank you': 'धन्यवाद', 'work': 'काम', 'price': 'कीमत', 'hello': 'नमस्ते' }
+      };
+      let out = txt;
+      if (dict[lang]) {
+        Object.keys(dict[lang]).forEach(k => {
+          out = out.replace(new RegExp(k, 'gi'), dict[lang][k]);
+        });
+      }
+      return out + ` [Auto-${lang.toUpperCase()}]`;
+    }
+
+    renderStories();
+    renderWallet();
+      openStory(0);
+    }
+    function openStory(idx) {
+      if (idx < 0 || idx >= stories.length) return;
+      currentStoryIdx = idx;
+      const s = stories[idx];
+      s.viewed = true;
+      localStorage.setItem('og_stories', JSON.stringify(stories));
+  
+    // GLOBAL PAYMENT & ESCROW WALLET SYSTEM (Client-Side Prototype)
+    let walletBal = parseFloat(localStorage.getItem('og_wallet_bal') || '50000');
+    let txns = JSON.parse(localStorage.getItem('og_txns') || '[]');
+
+    function renderWallet() {
+      const balStr = walletBal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const wb = document.getElementById('walletBalance');
+      const hb = document.getElementById('headerBal');
+      if (wb) wb.innerText = balStr;
+      if (hb) hb.innerText = Math.round(walletBal).toLocaleString('en-IN');
+
+      const list = document.getElementById('txnHistoryList');
+      if (!list) return;
+      if (txns.length === 0) {
+        list.innerHTML = '<p class="muted">No transactions yet.</p>';
+        return;
+      }
+      list.innerHTML = txns.map(t => `
+        <div style="padding:10px; border-radius:10px; background:var(--card-2); border:1px solid var(--border); margin-bottom:8px;">
+          <div style="display:flex; justify-content:space-between;">
+            <strong style="font-size:13px;">${t.to}</strong>
+            <strong style="color:${t.type === 'credit' ? '#4ade80' : '#f87171'};">${t.type === 'credit' ? '+' : '-'}₹${Number(t.amount).toLocaleString('en-IN')}</strong>
+          </div>
+          <div class="muted">${t.method} • ${t.status} • ${t.date}</div>
+          ${t.note ? `<div style="font-size:12px; margin-top:3px;">${t.note}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function addWalletFunds() {
+      const amt = parseFloat(prompt('Enter demo amount to add (₹):', '10000'));
+      if (!amt || amt <= 0) return;
+      walletBal += amt;
+      txns.unshift({ to: 'Wallet Top-up', amount: amt, method: 'Demo UPI / Bank', status: 'Completed', note: 'Added to OmniGrid Wallet', type: 'credit', date: new Date().toLocaleString() });
+      localStorage.setItem('og_wallet_bal', String(walletBal));
+      localStorage.setItem('og_txns', JSON.stringify(txns));
+      renderWallet();
+      alert('✅ ₹' + amt.toLocaleString('en-IN') + ' added to demo wallet!');
+    }
+
+    function toggleEscrowInfo() {
+      alert('🛡️ Escrow Protection (Demo):\nFor big property or construction deals, payment stays locked securely until both buyer & seller confirm work completion.');
+    }
+
+    function processDemoPayment() {
+      const to = document.getElementById('payTo').value.trim();
+      const amount = parseFloat(document.getElementById('payAmount').value);
+      const method = document.getElementById('payMethod').value;
+      const note = document.getElementById('payNote').value.trim();
+      if (!to || !amount || amount <= 0) return alert('Enter receiver and valid amount.');
+      if (method.includes('Wallet') && amount > walletBal) return alert('Insufficient wallet balance.');
+
+      if (method.includes('Wallet')) walletBal -= amount;
+      const status = method.includes('Escrow') ? 'Locked in Escrow' : 'Paid (Demo Receipt)';
+      txns.unshift({ to, amount, method, status, note, type: 'debit', date: new Date().toLocaleString() });
+      localStorage.setItem('og_wallet_bal', String(walletBal));
+      localStorage.setItem('og_txns', JSON.stringify(txns));
+      renderWallet();
+      document.getElementById('payTo').value = '';
+      document.getElementById('payAmount').value = '';
+      document.getElementById('payNote').value = '';
+      alert(`✅ Payment Processed (Demo)!\nTo: ${to}\nAmount: ₹${amount.toLocaleString('en-IN')}\nStatus: ${status}`);
+    }
+
+    // Simple auto-translate helper for English -> Bengali / Hindi in Chat
+    function autoTranslateText(txt) {
+      const lang = localStorage.getItem('og_lang') || 'en';
+      const enabled = document.getElementById('optAutoTranslate')?.checked ?? true;
+      if (!enabled || lang === 'en') return txt;
+      const dict = {
+        bn: { 'thank you': 'ধন্যবাদ', 'work': 'কাজ', 'price': 'দাম', 'hello': 'হ্যালো' },
+        hi: { 'thank you': 'धन्यवाद', 'work': 'काम', 'price': 'कीमत', 'hello': 'नमस्ते' }
+      };
+      let out = txt;
+      if (dict[lang]) {
+        Object.keys(dict[lang]).forEach(k => {
+          out = out.replace(new RegExp(k, 'gi'), dict[lang][k]);
+        });
+      }
+      return out + ` [Auto-${lang.toUpperCase()}]`;
+    }
+
+    renderStories();
+    renderWallet();
+      document.getElementById('modalStoryAvatar').innerText = s.icon;
+      document.getElementById('modalStoryName').innerText = s.name;
+      document.getElementById('modalStoryTime').innerText = s.time;
+      const body = document.getElementById('modalStoryBody');
+      body.innerText = s.text;
+      body.style.background = s.bg;
+      document.getElementById('storyModal').classList.add('open');
+      const bar = document.getElementById('storyProgressBar');
+      bar.style.transition = 'none'; bar.style.width = '0%';
+      setTimeout(() => { bar.style.transition = 'width 4s linear'; bar.style.width = '100%'; }, 30);
+      clearTimeout(storyTimer);
+      storyTimer = setTimeout(() => { if (currentStoryIdx < stories.length - 1) nextStory(); else closeStory(); }, 4100);
+    }
+    function closeStory() { clearTimeout(storyTimer); document.getElementById('storyModal').classList.remove('open'); }
+    function nextStory() { if (currentStoryIdx < stories.length - 1) openStory(currentStoryIdx + 1); else closeStory(); }
+    function prevStory() { if (currentStoryIdx > 0) openStory(currentStoryIdx - 1); }
+
+    // Reels Data
+    const reels = [
+      { title: '@omnigrid_construction', desc: 'Modern 3BHK House Construction Timelapse 🏗️', likes: 124 },
+      { title: '@hyderabad_property', desc: 'Luxury Flat Tour in Hafeezpet 🏠', likes: 318 },
+      { title: '@omni_buysell', desc: 'Best Used Electronics Deals Today 📱', likes: 89 }
+    ];
+    let reelIdx = 0;
+    function renderReel() {
+      document.getElementById('reelTitle').innerText = reels[reelIdx].title;
+      document.getElementById('reelDesc').innerText = reels[reelIdx].desc;
+      document.getElementById('reelLikes').innerText = reels[reelIdx].likes;
+    }
+    function nextReel() { reelIdx = (reelIdx + 1) % reels.length; renderReel(); }
+    function likeReel() { reels[reelIdx].likes++; renderReel(); }
+
+    // Long Videos
+    let videos = JSON.parse(localStorage.getItem('og_videos')) || [
+      { title: 'Complete House Construction Guide (2026)', author: 'OmniGrid Civil' },
+      { title: 'How to Buy & Sell Safely on OmniGrid', author: 'OmniGrid Official' }
+    ];
+    function renderVideos() {
+      document.getElementById('videoList').innerHTML = videos.map(v => `
+        <div class="video-card">
+          <div class="video-thumb">
+            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#ef4444"/></svg>
+          </div>
+          <div class="video-info"><div style="font-weight:700; font-size:14px;">${v.title}</div><div class="muted">${v.author}</div></div>
+        </div>
+      `).join('');
+    }
+    function addVideoItem() {
+      const t = document.getElementById('newVidTitle').value.trim();
+      if (!t) return;
+      const u = JSON.parse(localStorage.getItem('og_user_id') || 'null');
+      videos.unshift({ title: t, author: u ? u.name : 'You' });
+      localStorage.setItem('og_videos', JSON.stringify(videos));
+      document.getElementById('newVidTitle').value = '';
+      renderVideos();
+    }
+
+    // Buy & Sell Marketplace
+    let marketItems = JSON.parse(localStorage.getItem('og_market')) || [
+      { title: 'Used Laptop (Core i5)', price: '18500', cond: 'Used - Good' },
+      { title: 'Construction Ladder', price: '2200', cond: 'Like New' }
+    ];
+    function renderMarket() {
+      document.getElementById('marketGrid').innerHTML = marketItems.map(i => `
+        <div class="product-card">
+          <div class="product-img">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </div>
+          <div class="product-body">
+            <div class="price">₹${i.price}</div>
+            <div style="font-weight:600; font-size:12px; margin:2px 0;">${i.title}</div>
+            <div class="muted">${i.cond}</div>
+            <button class="btn btn-green" style="padding:6px; font-size:11px; margin-top:6px;" onclick="openScreen('chat')">Chat Seller</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function postMarketItem() {
+      const title = document.getElementById('itemTitle').value.trim();
+      const price = document.getElementById('itemPrice').value.trim();
+      const cond = document.getElementById('itemCondition').value;
+      if (!title || !price) return alert('Enter item name and price');
+      marketItems.unshift({ title, price, cond });
+      localStorage.setItem('og_market', JSON.stringify(marketItems));
+      document.getElementById('itemTitle').value = '';
+      document.getElementById('itemPrice').value = '';
+      renderMarket();
+    }
+
+    // Chat System
+    function selectChat(name) { document.getElementById('activeChatName').innerText = name; }
+    function sendChatMsg() {
+      const input = document.getElementById('chatInput');
+      const txt = input.value.trim();
+      if (!txt) return;
+      const box = document.getElementById('chatMessages');
+      box.innerHTML += `<div class="msg out">${txt}</div>`;
+      input.value = '';
+      box.scrollTop = box.scrollHeight;
+      const prefs = JSON.parse(localStorage.getItem('og_prefs') || '{"autoReply":true}');
+      if (prefs.autoReply) {
+        setTimeout(() => {
+          box.innerHTML += `<div class="msg in">Thank you! Our team or seller will reply shortly. You can also call +91 8509501401.</div>`;
+          box.scrollTop = box.scrollHeight;
+        }, 500);
+      }
+    }
+
+    // Ads System
+    let ads = JSON.parse(localStorage.getItem('og_ads')) || [];
+    function renderAds() {
+      document.getElementById('adList').innerHTML = ads.map(a => `
+        <div class="ad-banner"><span class="badge">${a.plan}</span><div style="font-weight:700;">${a.business}</div><div class="muted">${a.headline}</div></div>
+      `).join('');
+    }
+    function createAd() {
+      const business = document.getElementById('adBusiness').value.trim();
+      const headline = document.getElementById('adHeadline').value.trim();
+      const plan = document.getElementById('adPlan').value;
+      if (!business || !headline) return alert('Fill business & headline');
+      ads.unshift({ business, headline, plan });
+      localStorage.setItem('og_ads', JSON.stringify(ads));
+      document.getElementById('adBusiness').value = '';
+      document.getElementById('adHeadline').value = '';
+      renderAds();
+    }
+
+    // User & Service ID (Saves & Persists Name)
+    function loadUserID() {
+      const u = JSON.parse(localStorage.getItem('og_user_id') || 'null');
+      if (!u) return;
+      document.getElementById('headerUserName').innerText = u.name.split(' ')[0];
+      document.getElementById('userName').value = u.name;
+      document.getElementById('userPhone').value = u.phone;
+      document.getElementById('userRole').value = u.role;
+      const card = document.getElementById('idCardPreview');
+      card.style.display = 'block';
+      card.innerHTML = `<span class="badge" style="background:#22c55e;">VERIFIED ID</span><h3 style="margin:6px 0;">${u.name}</h3><div style="font-size:13px;">ID Number: <strong>${u.uid}</strong></div><div style="font-size:13px;">Role: ${u.role}</div><div style="font-size:13px;">Phone: ${u.phone}</div>`;
+    }
+    function saveUserID() {
+      const name = document.getElementById('userName').value.trim() || 'OmniGrid User';
+      const phone = document.getElementById('userPhone').value.trim();
+      const role = document.getElementById('userRole').value;
+      const prev = JSON.parse(localStorage.getItem('og_user_id') || 'null');
+      const uid = prev ? prev.uid : ('OG-' + Math.floor(100000 + Math.random() * 900000));
+      const userObj = { name, phone, role, uid };
+      localStorage.setItem('og_user_id', JSON.stringify(userObj));
+      loadUserID();
+    loadAutomationPrefs();
+    renderBookings();
+      alert('✅ Your Digital ID is saved!');
+    }
+
+    // Language & Security PIN
+    function setLang(code) {
+      localStorage.setItem('og_lang', code);
+      document.getElementById('langBadge').innerText = code.toUpperCase();
+      document.body.dir = (code === 'ur' || code === 'ar') ? 'rtl' : 'ltr';
+      alert('Language changed to: ' + code.toUpperCase());
+    }
+    let securityPin = localStorage.getItem('og_pin') || '5585';
+    function unlockPin() {
+      const val = document.getElementById('pinInput').value.trim();
+      const status = document.getElementById('pinStatus');
+      const ctrl = document.getElementById('privateControls');
+      if (val === securityPin) {
+        status.innerText = '✅ Unlocked'; status.style.color = '#4ade80'; ctrl.style.display = 'block';
+      } else {
+        status.innerText = '❌ Wrong PIN'; status.style.color = '#f87171';
+      }
+    }
+    function updatePin() {
+      const p = prompt('Enter new PIN (min 4 digits):');
+      if (p && p.length >= 4) { securityPin = p.trim(); localStorage.setItem('og_pin', securityPin); alert('✅ PIN updated!'); }
+    }
+
+
+    // GLOBAL PAYMENT & ESCROW WALLET SYSTEM (Client-Side Prototype)
+    let walletBal = parseFloat(localStorage.getItem('og_wallet_bal') || '50000');
+    let txns = JSON.parse(localStorage.getItem('og_txns') || '[]');
+
+    function renderWallet() {
+      const balStr = walletBal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const wb = document.getElementById('walletBalance');
+      const hb = document.getElementById('headerBal');
+      if (wb) wb.innerText = balStr;
+      if (hb) hb.innerText = Math.round(walletBal).toLocaleString('en-IN');
+
+      const list = document.getElementById('txnHistoryList');
+      if (!list) return;
+      if (txns.length === 0) {
+        list.innerHTML = '<p class="muted">No transactions yet.</p>';
+        return;
+      }
+      list.innerHTML = txns.map(t => `
+        <div style="padding:10px; border-radius:10px; background:var(--card-2); border:1px solid var(--border); margin-bottom:8px;">
+          <div style="display:flex; justify-content:space-between;">
+            <strong style="font-size:13px;">${t.to}</strong>
+            <strong style="color:${t.type === 'credit' ? '#4ade80' : '#f87171'};">${t.type === 'credit' ? '+' : '-'}₹${Number(t.amount).toLocaleString('en-IN')}</strong>
+          </div>
+          <div class="muted">${t.method} • ${t.status} • ${t.date}</div>
+          ${t.note ? `<div style="font-size:12px; margin-top:3px;">${t.note}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function addWalletFunds() {
+      const amt = parseFloat(prompt('Enter demo amount to add (₹):', '10000'));
+      if (!amt || amt <= 0) return;
+      walletBal += amt;
+      txns.unshift({ to: 'Wallet Top-up', amount: amt, method: 'Demo UPI / Bank', status: 'Completed', note: 'Added to OmniGrid Wallet', type: 'credit', date: new Date().toLocaleString() });
+      localStorage.setItem('og_wallet_bal', String(walletBal));
+      localStorage.setItem('og_txns', JSON.stringify(txns));
+      renderWallet();
+      alert('✅ ₹' + amt.toLocaleString('en-IN') + ' added to demo wallet!');
+    }
+
+    function toggleEscrowInfo() {
+      alert('🛡️ Escrow Protection (Demo):\nFor big property or construction deals, payment stays locked securely until both buyer & seller confirm work completion.');
+    }
+
+    function processDemoPayment() {
+      const to = document.getElementById('payTo').value.trim();
+      const amount = parseFloat(document.getElementById('payAmount').value);
+      const method = document.getElementById('payMethod').value;
+      const note = document.getElementById('payNote').value.trim();
+      if (!to || !amount || amount <= 0) return alert('Enter receiver and valid amount.');
+      if (method.includes('Wallet') && amount > walletBal) return alert('Insufficient wallet balance.');
+
+      if (method.includes('Wallet')) walletBal -= amount;
+      const status = method.includes('Escrow') ? 'Locked in Escrow' : 'Paid (Demo Receipt)';
+      txns.unshift({ to, amount, method, status, note, type: 'debit', date: new Date().toLocaleString() });
+      localStorage.setItem('og_wallet_bal', String(walletBal));
+      localStorage.setItem('og_txns', JSON.stringify(txns));
+      renderWallet();
+      document.getElementById('payTo').value = '';
+      document.getElementById('payAmount').value = '';
+      document.getElementById('payNote').value = '';
+      alert(`✅ Payment Processed (Demo)!\nTo: ${to}\nAmount: ₹${amount.toLocaleString('en-IN')}\nStatus: ${status}`);
+    }
+
+    // Simple auto-translate helper for English -> Bengali / Hindi in Chat
+    function autoTranslateText(txt) {
+      const lang = localStorage.getItem('og_lang') || 'en';
+      const enabled = document.getElementById('optAutoTranslate')?.checked ?? true;
+      if (!enabled || lang === 'en') return txt;
+      const dict = {
+        bn: { 'thank you': 'ধন্যবাদ', 'work': 'কাজ', 'price': 'দাম', 'hello': 'হ্যালো' },
+        hi: { 'thank you': 'धन्यवाद', 'work': 'काम', 'price': 'कीमत', 'hello': 'नमस्ते' }
+      };
+      let out = txt;
+      if (dict[lang]) {
+        Object.keys(dict[lang]).forEach(k => {
+          out = out.replace(new RegExp(k, 'gi'), dict[lang][k]);
+        });
+      }
+      return out + ` [Auto-${lang.toUpperCase()}]`;
+    }
+
+    renderStories();
+    renderWallet();
+    renderAllServices();
+    renderReel();
+    renderVideos();
+    renderMarket();
+    renderAds();
+    loadUserID();
+    loadAutomationPrefs();
+    renderBookings();
+  </script>
+</body>
+</html>
