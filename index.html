@@ -2924,17 +2924,18 @@ const OMNI_EMOJI_MAP = {
 };
 
 function applyAllOmniIconsOnce() {
-  // ১. সবার আগে সাব-ক্যাটাগরি ও ক্যাটাগরির আসল নাম ধরে আলাদা 3D আইকন বসানো
-  document.querySelectorAll('div, span, h3, h4, strong, p').forEach(el => {
+  // ১. শুধুমাত্র কার্ডের ঠিক পাশের আসল ছোট আইকন বক্সটিতেই 3D আইকন বসানো (কোনো পেজ বা বড় বক্স আর কাটবে না)
+  document.querySelectorAll('div, span, h3, h4, strong').forEach(el => {
     if (el.children.length > 0) return;
     const t = el.textContent.trim();
 
     if (typeof OMNI_MASTER_ICONS !== 'undefined' && OMNI_MASTER_ICONS[t]) {
       const card = el.parentElement;
-      const iconBox = card && (card.previousElementSibling || card.parentElement?.firstElementChild);
+      const iconBox = card && card.previousElementSibling;
 
-      if (iconBox && iconBox !== card && !iconBox.dataset.omniMasterDone) {
-        if (iconBox.textContent.trim().length <= 4 || iconBox.querySelector('i')) {
+      // শুধু তখনই বদলাবে যখন iconBox সত্যিই একটি ছোট আইকন বক্স (লেখা ৩ অক্ষরের কম বা ভেতরে শুধু <i> ট্যাগ আছে)
+      if (iconBox && iconBox.offsetWidth > 0 && iconBox.offsetWidth < 90 && !iconBox.dataset.omniMasterDone) {
+        if (iconBox.textContent.trim().length <= 3 || (iconBox.children.length === 1 && iconBox.querySelector('i'))) {
           iconBox.innerHTML = OMNI_MASTER_ICONS[t];
           iconBox.classList.add('omni-3d-icon-box');
           iconBox.dataset.omniMasterDone = '1';
@@ -2956,7 +2957,7 @@ function applyAllOmniIconsOnce() {
       el.style.justifyContent = 'center';
       el.dataset.omniFixed = '1';
 
-      // হোম পেজের ৯টি মেইন কার্ডকে এক সমান ও প্রফেশনাল রাখা
+      // হোম পেজের ৯টি মেইন কার্ডকে এক সমান রাখা
       const card = el.parentElement;
       if (card && !card.closest('nav') && !card.closest('.bottom-nav') && card.innerText.trim().length > 2) {
         const text = card.innerText;
@@ -2985,7 +2986,7 @@ function applyAllOmniIconsOnce() {
   });
 }
 
-setInterval(applyAllOmniIconsOnce, 300);
+setInterval(applyAllOmniIconsOnce, 400);
 
 
 
