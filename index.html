@@ -3,20 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>OmniGrid Global Construction Pro v2 — Real Estate, Status, WhatsApp, Email & Charts</title>
+  <title>OmniGrid Pro Max — Home, Real Estate, Hardware, Charts & WhatsApp-Style Chat</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     :root {
       --bg: #040812;
       --panel: rgba(12, 20, 42, 0.94);
       --card: rgba(18, 30, 58, 0.92);
-      --border: rgba(56, 189, 248, 0.25);
+      --glass: rgba(255, 255, 255, 0.06);
+      --border: rgba(56, 189, 248, 0.24);
       --text: #f0f7ff;
       --muted: #93a7c8;
       --cyan: #38bdf8;
       --blue: #2563eb;
       --green: #22c55e;
       --wa: #25d366;
+      --wa-bg: #0b141a;
+      --wa-out: #005c4b;
+      --wa-in: #202c33;
       --amber: #f59e0b;
       --orange: #ff7a18;
       --purple: #a855f7;
@@ -24,29 +28,34 @@
     }
     body.light {
       --bg: #eef2ff; --panel: rgba(255,255,255,0.97); --card: rgba(241,245,249,0.98);
-      --border: rgba(37,99,235,0.22); --text: #0f172a; --muted: #475569;
+      --glass: rgba(15,23,42,0.04); --border: rgba(37,99,235,0.22); --text: #0f172a; --muted: #475569;
+      --wa-bg: #efeae2; --wa-out: #d9fdd3; --wa-in: #ffffff;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       background:
-        radial-gradient(circle at 12% 8%, rgba(56,189,248,0.16), transparent 35%),
-        radial-gradient(circle at 88% 15%, rgba(245,158,11,0.15), transparent 35%),
+        radial-gradient(circle at 12% 8%, rgba(56,189,248,0.16), transparent 36%),
+        radial-gradient(circle at 88% 15%, rgba(245,158,11,0.14), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(37,211,102,0.10), transparent 38%),
         var(--bg);
       color: var(--text); padding-bottom: 92px; min-height: 100vh; overflow-x: hidden;
     }
+
+    /* Clean Header */
     header {
       position: sticky; top: 0; z-index: 60;
-      background: rgba(7, 12, 26, 0.95); backdrop-filter: blur(16px);
+      background: rgba(7, 12, 26, 0.94); backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border); padding: 10px 14px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .brand { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .logo-3d {
       width: 38px; height: 38px; border-radius: 12px;
-      background: linear-gradient(145deg, #f59e0b, #ea580c 55%, #2563eb);
-      display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 13px;
-      box-shadow: 0 0 16px rgba(245,158,11,0.45);
+      background: linear-gradient(145deg, #fff2b0, #f59e0b 32%, #c65d12 72%, #2563eb);
+      display: grid; place-items: center; color: #2b1806; font-weight: 900; font-size: 13px;
+      border: 1px solid rgba(255,231,166,0.75);
+      box-shadow: inset 0 2px 2px rgba(255,255,255,0.7), 0 4px 14px rgba(245,158,11,0.35);
     }
     .brand h1 { margin: 0; font-size: 14.5px; color: #fff; }
     .brand p { margin: 0; font-size: 10px; color: #93a7c8; }
@@ -54,67 +63,38 @@
     .pill-btn {
       padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border);
       background: var(--card); color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer; position: relative;
+      display: inline-flex; align-items: center; gap: 4px;
     }
     .notif-dot {
-      position: absolute; top: -3px; right: -3px; background: var(--red); color: #fff;
+      position: absolute; top: -4px; right: -4px; background: var(--red); color: #fff;
       font-size: 9px; font-weight: 900; border-radius: 999px; padding: 1px 5px;
     }
 
-    main { max-width: 840px; margin: 0 auto; padding: 12px; }
+    main { max-width: 860px; margin: 0 auto; padding: 12px; }
     .panel {
       background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
       padding: 13px; margin-bottom: 12px; backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 8px 24px rgba(0,0,0,0.28);
     }
     .panel h3 { margin: 0 0 8px; font-size: 14.5px; display: flex; align-items: center; gap: 7px; }
     .muted { color: var(--muted); font-size: 11.5px; line-height: 1.4; }
 
-    /* Voice Search Bar */
+    /* Voice Search */
     .voice-bar {
       display: flex; align-items: center; gap: 6px; background: rgba(11,17,34,0.92);
       border: 1px solid rgba(245,158,11,0.45); border-radius: 999px; padding: 5px 6px 5px 14px; margin-bottom: 10px;
     }
-    .voice-bar input { margin: 0; border: none; background: transparent; padding: 6px 4px; flex: 1; color: #fff; }
+    .voice-bar input { margin: 0; border: none; background: transparent; padding: 6px 4px; flex: 1; color: #fff; font-size: 13px; }
     .voice-bar input:focus { outline: none; }
     .mic-btn {
       width: 36px; height: 36px; border-radius: 50%; border: none; cursor: pointer; flex-shrink: 0;
-      background: linear-gradient(135deg,#f59e0b,#ea580c); color: #fff; font-size: 16px; display: grid; place-items: center;
+      background: linear-gradient(135deg,#f59e0b,#ea580c); color: #fff; font-size: 15px; display: grid; place-items: center;
     }
     .mic-btn.listening { background: var(--red); animation: pulse 1s infinite; }
     @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0.7);} 50%{box-shadow:0 0 0 8px rgba(239,68,68,0);} }
 
-    /* Status / 24h Story Bar */
-    .status-bar { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
-    .status-bar::-webkit-scrollbar { display: none; }
-    .st-item { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; cursor: pointer; }
-    .st-ring {
-      width: 56px; height: 56px; border-radius: 50%; padding: 2.5px;
-      background: linear-gradient(135deg, var(--wa), var(--amber), var(--cyan));
-      display: grid; place-items: center;
-    }
-    .st-ring.me { background: rgba(255,255,255,0.22); }
-    .st-av {
-      width: 100%; height: 100%; border-radius: 50%; background: #0b1120;
-      display: grid; place-items: center; font-weight: 800; font-size: 18px; border: 2px solid var(--bg); overflow: hidden;
-    }
-    .st-av img { width: 100%; height: 100%; object-fit: cover; }
-    .st-item span { font-size: 10.5px; max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-    #toast {
-      position: fixed; top: 70px; left: 50%; transform: translateX(-50%) translateY(-20px);
-      z-index: 300; background: #0f172a; border: 1px solid var(--amber); color: #fff;
-      padding: 10px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.6); opacity: 0; pointer-events: none; transition: all 0.25s ease;
-    }
-    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    .hero-banner {
-      background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(37,99,235,0.22), rgba(15,23,42,0.95));
-      border: 1px solid rgba(245,158,11,0.55); border-radius: 20px; padding: 15px; margin-bottom: 12px;
-    }
-    .hero-banner h2 { margin: 0 0 5px; font-size: 18px; color: #fff; }
-    .hero-banner p { margin: 0 0 10px; font-size: 12px; color: #dbeafe; line-height: 1.45; }
-
-    .chips { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; margin: 5px 0; scrollbar-width: none; }
+    /* Chips */
+    .chips { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; margin: 4px 0; scrollbar-width: none; }
     .chips::-webkit-scrollbar { display: none; }
     .chips.wrap { flex-wrap: wrap; overflow-x: visible; }
     .chip {
@@ -124,12 +104,20 @@
     }
     .chip.active { background: linear-gradient(120deg, #f59e0b, #ea580c); border-color: transparent; color: #fff; }
 
-    .bp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 9px; }
+    /* Hero & Grids */
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(37,99,235,0.24), rgba(15,23,42,0.96));
+      border: 1px solid rgba(245,158,11,0.5); border-radius: 20px; padding: 15px; margin-bottom: 12px;
+    }
+    .hero-banner h2 { margin: 0 0 5px; font-size: 18px; color: #fff; }
+    .hero-banner p { margin: 0 0 10px; font-size: 12px; color: #dbeafe; line-height: 1.45; }
+
+    .bp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 9px; }
     .bp-card, .pro-card {
       background: var(--card); border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; padding: 12px; margin-bottom: 9px;
     }
     .avatar {
-      width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+      width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0;
       background: linear-gradient(135deg, #2563eb, #0ea5e9); display: grid; place-items: center;
       font-weight: 900; font-size: 16px; color: #fff;
     }
@@ -137,6 +125,17 @@
     .badge-role { display: inline-block; background: rgba(56,189,248,0.16); color: var(--cyan); font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-top: 2px; }
     .stars { color: #facc15; font-size: 12px; font-weight: 700; }
 
+    /* Status Bar */
+    .status-bar { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .status-bar::-webkit-scrollbar { display: none; }
+    .st-item { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; cursor: pointer; }
+    .st-ring { width: 56px; height: 56px; border-radius: 50%; padding: 2.5px; background: linear-gradient(135deg, var(--wa), var(--amber), var(--cyan)); display: grid; place-items: center; }
+    .st-ring.me { background: rgba(255,255,255,0.22); }
+    .st-av { width: 100%; height: 100%; border-radius: 50%; background: #0b1120; display: grid; place-items: center; font-weight: 800; font-size: 18px; border: 2px solid var(--bg); overflow: hidden; }
+    .st-av img { width: 100%; height: 100%; object-fit: cover; }
+    .st-item span { font-size: 10.5px; max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Inputs & Buttons */
     input, select, textarea {
       width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border);
       background: rgba(11,17,34,0.92); color: #fff; margin-bottom: 8px; font-size: 12.5px;
@@ -146,7 +145,7 @@
     .btn {
       width: 100%; padding: 10px; border: none; border-radius: 11px; cursor: pointer;
       font-weight: 700; font-size: 12px; color: #fff; background: linear-gradient(120deg, #2563eb, #0ea5e9);
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
     .btn-wa { background: linear-gradient(120deg, #25d366, #128c7e); color: #052e16; }
     .btn-amber { background: linear-gradient(120deg, #f59e0b, #ea580c); }
@@ -158,39 +157,118 @@
     .btn-row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
     .btn-sm { padding: 7px 9px; font-size: 11px; }
 
-    #liveMap { width: 100%; height: 220px; border-radius: 14px; border: 1px solid var(--border); z-index: 1; }
-
     /* Charts */
     .chart-bar-row { margin-bottom: 10px; }
     .chart-label { display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 4px; }
     .chart-track { width: 100%; height: 10px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
     .chart-fill { height: 100%; border-radius: 999px; }
 
-    /* Chat */
-    .chat-box {
-      background: #0b141a; border: 1px solid var(--border); border-radius: 14px;
-      height: 240px; overflow-y: auto; padding: 10px; margin-bottom: 8px;
-      display: flex; flex-direction: column; gap: 6px;
+    /* WhatsApp-Style Chat System */
+    .chat-list-row {
+      display: flex; align-items: center; gap: 11px; padding: 11px;
+      border-bottom: 1px solid rgba(255,255,255,0.07); cursor: pointer;
     }
-    .msg { max-width: 84%; padding: 8px 12px; border-radius: 12px; font-size: 12.5px; color: #fff; line-height: 1.4; }
-    .msg.in { background: #202c33; align-self: flex-start; }
-    .msg.out { background: #005c4b; align-self: flex-end; }
-    .msg img { width: 100%; max-width: 200px; border-radius: 8px; margin-top: 4px; display: block; }
-    .tr-tag { display: block; font-size: 10px; color: #38bdf8; margin-top: 3px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2px; }
+    .chat-list-row:hover { background: rgba(56,189,248,0.07); border-radius: 12px; }
+    .chat-unread {
+      background: var(--wa); color: #042110; font-size: 10px; font-weight: 900;
+      min-width: 19px; height: 19px; border-radius: 999px; display: grid; place-items: center; padding: 0 5px;
+    }
+    .chat-hdr {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px; background: rgba(18, 28, 48, 0.96); border-radius: 14px 14px 0 0;
+      border: 1px solid var(--border); border-bottom: none;
+    }
+    .chat-box {
+      background: var(--wa-bg); border: 1px solid var(--border);
+      height: 300px; overflow-y: auto; padding: 10px;
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .msg { max-width: 84%; padding: 8px 11px; border-radius: 12px; font-size: 12.5px; line-height: 1.4; position: relative; }
+    .msg.in { background: var(--wa-in); color: var(--text); align-self: flex-start; border-top-left-radius: 3px; }
+    .msg.out { background: var(--wa-out); color: #fff; align-self: flex-end; border-top-right-radius: 3px; }
+    body.light .msg.out { color: #0f172a; }
+    .msg img { width: 100%; max-width: 210px; border-radius: 8px; margin-top: 4px; display: block; }
+    .msg-meta { font-size: 9.5px; color: rgba(255,255,255,0.62); text-align: right; margin-top: 3px; }
+    body.light .msg-meta { color: #475569; }
+    .msg-file {
+      display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 9px;
+      background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.12); margin-top: 4px;
+    }
+    .msg-file a { color: var(--cyan); font-size: 11px; font-weight: 700; text-decoration: none; }
+    .tr-tag { display: block; font-size: 10px; color: var(--cyan); margin-top: 3px; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 2px; }
+    .attach-drawer {
+      display: none; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      padding: 12px; background: #0f192d; border: 1px solid var(--border); border-top: none;
+    }
+    .attach-drawer.open { display: grid; }
+    .att-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      background: none; border: none; color: var(--text); font-size: 10.5px; cursor: pointer;
+    }
+    .att-ico {
+      width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center;
+      font-size: 19px; color: #fff; box-shadow: inset 0 1px 2px rgba(255,255,255,0.35);
+    }
+    .chat-composer {
+      display: flex; align-items: center; gap: 6px; padding: 8px;
+      background: rgba(15, 24, 44, 0.96); border: 1px solid var(--border); border-top: none; border-radius: 0 0 14px 14px;
+    }
+    .chat-composer input { margin: 0; border-radius: 999px; flex: 1; }
+    .round-btn {
+      width: 38px; height: 38px; border-radius: 50%; border: none; cursor: pointer;
+      display: grid; place-items: center; font-size: 16px; color: #fff; flex-shrink: 0;
+    }
 
-    /* Bottom Dock */
+    /* Settings toggles */
+    .set-group { font-size: 10.5px; font-weight: 800; color: var(--amber); text-transform: uppercase; letter-spacing: 0.6px; margin: 12px 0 6px; }
+    .set-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.07); gap: 10px;
+    }
+    .set-row b { font-size: 13px; display: block; }
+    .set-row span { font-size: 11px; color: var(--muted); }
+    .tog {
+      width: 44px; height: 24px; border-radius: 999px; background: rgba(255,255,255,0.18);
+      position: relative; cursor: pointer; flex-shrink: 0; transition: 0.2s;
+    }
+    .tog::after {
+      content: ""; width: 18px; height: 18px; border-radius: 50%; background: #fff;
+      position: absolute; top: 3px; left: 3px; transition: 0.2s;
+    }
+    .tog.on { background: var(--green); }
+    .tog.on::after { left: 23px; }
+
+    /* Bottom 3D Glass Dock */
     nav.dock {
       position: fixed; bottom: 8px; left: 10px; right: 10px; z-index: 90; max-width: 680px; margin: 0 auto;
-      background: rgba(11, 18, 38, 0.96); border: 1px solid rgba(245,158,11,0.4); border-radius: 22px;
+      background: linear-gradient(165deg, rgba(32,48,76,0.95), rgba(8,14,28,0.97));
+      border: 1px solid rgba(117,149,186,0.45); border-radius: 22px;
       padding: 8px 6px; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center;
-      backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px); box-shadow: 0 12px 30px rgba(0,0,0,0.55), inset 0 1px 1px rgba(255,255,255,0.28);
     }
     .dock-btn {
-      background: none; border: none; color: #94a3b8; font-size: 10px; font-weight: 600;
-      display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
+      background: none; border: none; color: #b6c8e2; font-size: 10px; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+    }
+    .dock-ico {
+      width: 40px; height: 38px; border-radius: 13px; display: grid; place-items: center; font-size: 18px;
+      background: linear-gradient(145deg, rgba(124,215,255,0.22), rgba(35,75,128,0.24));
+      border: 1px solid rgba(155,220,255,0.32);
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 3px 6px rgba(0,0,0,0.35);
     }
     .dock-btn.active { color: var(--amber); font-weight: 800; }
-    .dock-ico { font-size: 17px; }
+    .dock-btn.active .dock-ico {
+      border-color: #7dd3fc; box-shadow: inset 0 1px 2px #fff, 0 0 14px rgba(56,189,248,0.45);
+    }
+
+    #liveMap { width: 100%; height: 220px; border-radius: 14px; border: 1px solid var(--border); z-index: 1; }
+    #toast {
+      position: fixed; top: 70px; left: 50%; transform: translateX(-50%) translateY(-20px);
+      z-index: 300; background: #0f172a; border: 1px solid var(--amber); color: #fff;
+      padding: 10px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.6); opacity: 0; pointer-events: none; transition: all 0.25s ease;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .modal { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(3, 6, 15, 0.92); align-items: center; justify-content: center; padding: 14px; }
     .modal.open { display: flex; }
@@ -205,7 +283,7 @@
     <div class="brand" onclick="bpOpen('Home')">
       <div class="logo-3d">OG</div>
       <div>
-        <h1 id="hdrTitle">OmniGrid Global Pro</h1>
+        <h1 id="hdrTitle">OmniGrid Pro Max</h1>
         <p id="hdrSub">Hafeezpet, Hyderabad • WhatsApp + Real Estate + Charts</p>
       </div>
     </div>
@@ -218,7 +296,7 @@
 
   <main>
     <div class="voice-bar">
-      <input id="globalSearchInp" placeholder="Speak or search: mistri, flat, cement, hardware, charts..." onkeydown="if(event.key==='Enter') smartSearch(this.value)" />
+      <input id="globalSearchInp" placeholder="Speak or search: mistri, flat, cement, hardware, chat..." onkeydown="if(event.key==='Enter') smartSearch(this.value)" />
       <button class="mic-btn" id="micBtn" onclick="startVoiceSearch()" title="Voice Search">🎙️</button>
     </div>
 
@@ -234,8 +312,24 @@
     <button class="dock-btn" id="d-RealEstate" onclick="bpOpen('RealEstate')"><span class="dock-ico">🏢</span><span>RealEstate</span></button>
     <button class="dock-btn" id="d-Hardware" onclick="bpOpen('Hardware')"><span class="dock-ico">🏪</span><span>Hardware</span></button>
     <button class="dock-btn" id="d-Charts" onclick="bpOpen('Charts')"><span class="dock-ico">📊</span><span>Charts</span></button>
-    <button class="dock-btn" id="d-Chat" onclick="bpOpen('Chat')"><span class="dock-ico">💬</span><span>Chat/WA</span></button>
+    <button class="dock-btn" id="d-Chat" onclick="bpOpen('Chat')"><span class="dock-ico">💬</span><span>Chat</span></button>
   </nav>
+
+  <!-- Call Modal (Audio / Video / Group) -->
+  <div id="callModal" class="modal">
+    <div class="modal-card">
+      <div style="font-size:48px;margin-bottom:8px;" id="callIco">📹</div>
+      <h3 id="callTitle" style="margin:0 0 4px;">Video Call</h3>
+      <p id="callTarget" class="muted" style="margin:0 0 6px;">Connecting...</p>
+      <p id="callTimer" style="font-size:18px;font-weight:900;color:var(--green);margin:0 0 16px;">00:00</p>
+      <div class="btn-row-3" style="margin-bottom:14px;">
+        <button class="chip" id="muteBtn" onclick="this.classList.toggle('active');showToast('Mic toggled')">🔇 Mute</button>
+        <button class="chip" onclick="this.classList.toggle('active');showToast('Speaker toggled')">🔊 Speaker</button>
+        <button class="chip" onclick="showToast('Camera switched')">🔄 Flip</button>
+      </div>
+      <button class="btn btn-red" onclick="endCall()">End Call</button>
+    </div>
+  </div>
 
   <!-- Status Viewer Modal -->
   <div id="statusModal" class="modal">
@@ -263,21 +357,6 @@
     </div>
   </div>
 
-  <!-- Call Modal -->
-  <div id="callModal" class="modal">
-    <div class="modal-card">
-      <div style="font-size:44px;margin-bottom:8px;" id="callIco">📞</div>
-      <h3 id="callTitle" style="margin:0 0 4px;">Call</h3>
-      <p id="callTarget" class="muted" style="margin:0 0 16px;">Connecting...</p>
-      <div class="btn-row-3" style="margin-bottom:14px;">
-        <button class="chip" onclick="showToast('Mic muted')">🔇 Mute</button>
-        <button class="chip" onclick="showToast('Speaker ON')">🔊 Speaker</button>
-        <button class="chip" onclick="showToast('Added Site Engineer')">👥 + Group</button>
-      </div>
-      <button class="btn btn-red" onclick="document.getElementById('callModal').classList.remove('open')">End Call</button>
-    </div>
-  </div>
-
   <!-- Review Modal -->
   <div id="reviewModal" class="modal">
     <div class="modal-card" style="text-align:left;">
@@ -292,13 +371,18 @@
     </div>
   </div>
 
+  <!-- Hidden file pickers for Chat -->
+  <input type="file" id="chatImgPicker" accept="image/*" style="display:none;" onchange="handleChatFile(this,'image')" />
+  <input type="file" id="chatPdfPicker" accept=".pdf,.doc,.docx,.txt,application/pdf" style="display:none;" onchange="handleChatFile(this,'pdf')" />
+  <input type="file" id="chatVidPicker" accept="video/*" style="display:none;" onchange="handleChatFile(this,'video')" />
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     const i18n = {
-      en: { title: "OmniGrid Global Pro", sub: "Hafeezpet, Hyderabad • Auto WhatsApp, Email & Charts", hero: "A-to-Z Building, Real Estate, Status & Auto-Share" },
-      bn: { title: "OmniGrid গ্লোবাল প্রো", sub: "হাফেজপেট, হায়দ্রাবাদ • হোয়াটসঅ্যাপ, ইমেইল ও চার্ট", hero: "এ-টু-জেড বিল্ডিং, রিয়েল এস্টেট ও স্ট্যাটাস" },
-      hi: { title: "OmniGrid ग्लोबल प्रो", sub: "हफ़ीज़पेट, हैदराबाद • व्हाट्सऐप, ईमेल और चार्ट", hero: "A-to-Z बिल्डिंग, रियल एस्टेट और स्टेटस" },
-      te: { title: "OmniGrid గ్లోబల్ ప్రో", sub: "హఫీజ్‌పేట్, హైదరాబాద్ • వాట్సాప్, ఈమెయిల్ & చార్ట్‌లు", hero: "A-to-Z బిల్డింగ్, రియల్ ఎస్టేట్ & స్టేటస్" }
+      en: { title: "OmniGrid Pro Max", sub: "Hafeezpet, Hyderabad • Home, RealEstate, Hardware, Charts & Chat", hero: "A-to-Z Building, Real Estate & WhatsApp-Style Chat" },
+      bn: { title: "OmniGrid প্রো ম্যাক্স", sub: "হাফেজপেট, হায়দ্রাবাদ • হোম, রিয়েল এস্টেট, হার্ডওয়্যার ও চ্যাট", hero: "এ-টু-জেড বিল্ডিং, রিয়েল এস্টেট ও হোয়াটসঅ্যাপ চ্যাট" },
+      hi: { title: "OmniGrid प्रो मैक्स", sub: "हफ़ीज़पेट, हैदराबाद • होम, रियल एस्टेट, हार्डवेयर और चैट", hero: "A-to-Z बिल्डिंग, रियल एस्टेट और व्हाट्सऐप चैट" },
+      te: { title: "OmniGrid ప్రో మ్యాక్స్", sub: "హఫీజ్‌పేట్, హైదరాబాద్ • హోమ్, రియల్ ఎస్టేట్, హార్డ్‌వేర్ & చాట్", hero: "A-to-Z బిల్డింగ్, రియల్ ఎస్టేట్ & వాట్సాప్ చాట్" }
     };
 
     const bpRoles = [
@@ -308,10 +392,10 @@
     ];
 
     const defaultUsers = [
-      { id: "u_cust", name: "Banarul Mia", role: "Customer / Land Owner", city: "Hafeezpet, Hyderabad", phone: "919876543210", email: "banarulmia20@gmail.com", verified: true, exp: "Owner", rating: 4.9, lat: 17.4849, lng: 78.3562 },
-      { id: "u_mst", name: "Md. Rahman & Team", role: "Raj Mistri / Mason", city: "Hafeezpet, Hyderabad", phone: "919701122334", email: "rahman.mason@example.com", verified: true, exp: "10 Yrs • Out-of-state", rating: 4.9, lat: 17.4870, lng: 78.3590 },
-      { id: "u_hw", name: "Sri Lakshmi Hardware", role: "Hardware Shop Owner", city: "Hafeezpet Main Rd", phone: "919440112233", email: "lakshmi.hw@example.com", verified: true, exp: "Cement, Steel, Pipes", rating: 4.8, lat: 17.4820, lng: 78.3540 },
-      { id: "u_el", name: "Raju Plumbing & Electrical", role: "Plumber / Electrician", city: "Miyapur, Hyderabad", phone: "919866123450", email: "raju.elec@example.com", verified: true, exp: "8 Yrs • 24/7 Service", rating: 4.7, lat: 17.4920, lng: 78.3610 }
+      { id: "u_cust", name: "Banarul Mia", role: "Customer / Land Owner", city: "Hafeezpet, Hyderabad", phone: "919876543210", email: "banarulmia20@gmail.com", verified: true, rating: 4.9, lat: 17.4849, lng: 78.3562 },
+      { id: "u_mst", name: "Md. Rahman & Team", role: "Raj Mistri / Mason", city: "Hafeezpet, Hyderabad", phone: "919701122334", email: "rahman.mason@example.com", verified: true, rating: 4.9, lat: 17.4870, lng: 78.3590 },
+      { id: "u_hw", name: "Sri Lakshmi Hardware", role: "Hardware Shop Owner", city: "Hafeezpet Main Rd", phone: "919440112233", email: "lakshmi.hw@example.com", verified: true, rating: 4.8, lat: 17.4820, lng: 78.3540 },
+      { id: "u_el", name: "Raju Plumbing & Electrical", role: "Plumber / Electrician", city: "Miyapur, Hyderabad", phone: "919866123450", email: "raju.elec@example.com", verified: true, rating: 4.7, lat: 17.4920, lng: 78.3610 }
     ];
 
     const defaultStatuses = [
@@ -331,10 +415,39 @@
       { id: "i3", name: "Red Bricks (First Class)", price: 9, stock: 12000, unit: "Piece" }
     ];
 
-    const read = (k, d) => { try { const v = localStorage.getItem('ogg2_' + k); return v ? JSON.parse(v) : d; } catch(e) { return d; } };
-    const save = (k, v) => localStorage.setItem('ogg2_' + k, JSON.stringify(v));
+    const defaultThreads = [
+      { id: "u_mst", name: "Md. Rahman & Team", phone: "919701122334", email: "rahman.mason@example.com", role: "Raj Mistri", unread: 1, msgs: [
+        { from: "in", text: "మాకు రేపు హఫీజ్‌పేట్ సైట్‌లో 5 మంది మేస్త్రీలు కావాలి.", tr: "Auto-Translated: We need 5 masons tomorrow at Hafeezpet site.", time: "10:12 AM" }
+      ]},
+      { id: "u_hw", name: "Sri Lakshmi Hardware", phone: "919440112233", email: "lakshmi.hw@example.com", role: "Hardware Shop", unread: 0, msgs: [
+        { from: "in", text: "UltraTech Cement rate updated to ₹395/bag. Send PDF BOQ for bulk discount!", time: "Yesterday" }
+      ]},
+      { id: "u_el", name: "Raju Plumbing & Electrical", phone: "919866123450", email: "raju.elec@example.com", role: "Plumber / Elec", unread: 2, msgs: [
+        { from: "in", text: "Site wiring quote ready. Share your location on WhatsApp.", time: "9:40 AM" }
+      ]}
+    ];
+
+    const defaultSettings = {
+      autoTranslate: true,
+      readReceipts: true,
+      lastSeen: true,
+      typingInd: true,
+      autoDownloadPdf: true,
+      hdCalls: true,
+      disappearTimer: "Off",
+      notifSound: true,
+      notifVibrate: true,
+      dataSaver: false,
+      appLock: false,
+      twoFA: true,
+      backupDaily: true
+    };
+
+    const read = (k, d) => { try { const v = localStorage.getItem('ogpm_' + k); return v ? JSON.parse(v) : d; } catch(e) { return d; } };
+    const save = (k, v) => localStorage.setItem('ogpm_' + k, JSON.stringify(v));
     const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+    const nowTime = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
     let users = read('users', defaultUsers);
     let loggedInId = read('loggedIn', 'u_cust');
@@ -342,13 +455,17 @@
     let props = read('props', defaultProps);
     let bookings = read('bookings', []);
     let inventory = read('inventory', defaultInventory);
-    let notifs = read('notifs', [{ id: 'n1', text: 'Welcome to OmniGrid v2! WhatsApp, Email & Charts ready.', time: 'Now' }]);
+    let threads = read('threads', defaultThreads);
+    let notifs = read('notifs', [{ id: 'n1', text: 'OmniGrid Pro Max ready! Try PDF, Image, Audio & Video Call in Chat.', time: 'Now' }]);
     let reviews = read('reviews', [{ target: 'Md. Rahman & Team', stars: 5, text: 'Excellent work and fast team!' }]);
-    let chatMsgs = read('chatMsgs', [{ from: 'in', text: 'మాకు రేపు హఫీజ్‌పేట్ సైట్‌లో 5 మంది మేస్త్రీలు కావాలి.', tr: 'Auto-Translated: We need 5 masons tomorrow at Hafeezpet site.' }]);
     let lang = read('lang', 'en');
-    let tab = 'Home', genOTP = null, bookingOTP = null, pendingBookTarget = null, revTarget = '', liveMap = null;
+    let prefs = read('prefs', defaultSettings);
 
-    const tabs = ['Home', 'Services', 'Map', 'RealEstate', 'Hardware', 'Charts', 'Chat', 'Bookings', 'Reviews', 'Notifications', 'Accounts', 'Settings'];
+    let tab = 'Home', activeChatId = null, chatFilter = 'all', attachOpen = false;
+    let genOTP = null, bookingOTP = null, pendingBookTarget = null, revTarget = '', liveMap = null;
+    let callInterval = null, callSeconds = 0;
+
+    const tabs = ['Home', 'RealEstate', 'Hardware', 'Charts', 'Chat', 'Map', 'Bookings', 'Reviews', 'Notifications', 'Accounts', 'Settings'];
     const me = () => loggedInId ? users.find(u => u.id === loggedInId) : null;
 
     function showToast(msg) {
@@ -357,7 +474,6 @@
       setTimeout(() => t.classList.remove('show'), 2600);
     }
 
-    /* Auto WhatsApp, Email & Social Share Helpers */
     function openWhatsApp(phone, text) {
       const clean = (phone || '919876543210').replace(/\D/g, '');
       window.open(`https://wa.me/${clean}?text=${encodeURIComponent(text)}`, '_blank');
@@ -366,18 +482,30 @@
       window.open(`mailto:${email || ''}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, '_blank');
     }
     function smartShare(title, text) {
-      if (navigator.share) {
-        navigator.share({ title, text }).catch(() => {});
-      } else {
-        openWhatsApp('', text);
-      }
+      if (navigator.share) navigator.share({ title, text }).catch(() => {});
+      else openWhatsApp('', text);
     }
 
+    /* Call Timer */
     function openCall(type, target) {
-      document.getElementById('callIco').innerText = type === 'Video' ? '📹' : '📞';
-      document.getElementById('callTitle').innerText = type + ' Call';
+      document.getElementById('callIco').innerText = type === 'Video' ? '📹' : (type === 'Group' ? '👥' : '📞');
+      document.getElementById('callTitle').innerText = type + ' Call' + (prefs.hdCalls ? ' (HD)' : '');
       document.getElementById('callTarget').innerText = 'Connected with ' + target;
+      callSeconds = 0;
+      document.getElementById('callTimer').innerText = '00:00';
       document.getElementById('callModal').classList.add('open');
+      clearInterval(callInterval);
+      callInterval = setInterval(() => {
+        callSeconds++;
+        const m = String(Math.floor(callSeconds / 60)).padStart(2, '0');
+        const s = String(callSeconds % 60).padStart(2, '0');
+        document.getElementById('callTimer').innerText = `${m}:${s}`;
+      }, 1000);
+    }
+    function endCall() {
+      clearInterval(callInterval);
+      document.getElementById('callModal').classList.remove('open');
+      showToast('Call ended');
     }
 
     function startVoiceSearch() {
@@ -397,11 +525,11 @@
 
     function smartSearch(raw) {
       const q = (raw || '').toLowerCase();
-      if (q.includes('service') || q.includes('construction') || q.includes('mason') || q.includes('মিস্ত্রি')) return bpOpen('Services');
       if (q.includes('flat') || q.includes('land') || q.includes('plot') || q.includes('rent')) return bpOpen('RealEstate');
       if (q.includes('hardware') || q.includes('cement') || q.includes('steel')) return bpOpen('Hardware');
       if (q.includes('chart') || q.includes('report')) return bpOpen('Charts');
-      if (q.includes('chat') || q.includes('whatsapp')) return bpOpen('Chat');
+      if (q.includes('chat') || q.includes('whatsapp') || q.includes('pdf') || q.includes('email')) return bpOpen('Chat');
+      if (q.includes('setting')) return bpOpen('Settings');
       bpOpen('Map');
     }
 
@@ -427,12 +555,11 @@
 
       const el = document.getElementById('bpContent');
       if (tab === 'Home') return rHome(el, tr);
-      if (tab === 'Services') return rServices(el);
-      if (tab === 'Map') return rMap(el);
       if (tab === 'RealEstate') return rRealEstate(el);
       if (tab === 'Hardware') return rHardware(el);
       if (tab === 'Charts') return rCharts(el);
       if (tab === 'Chat') return rChat(el);
+      if (tab === 'Map') return rMap(el);
       if (tab === 'Bookings') return rBookings(el);
       if (tab === 'Reviews') return rReviews(el);
       if (tab === 'Notifications') return rNotifications(el);
@@ -446,8 +573,7 @@
           <h3>🟢 24h Status & Live Work Stories</h3>
           <div class="status-bar">
             <div class="st-item" onclick="document.getElementById('addStatusModal').classList.add('open')">
-              <div class="st-ring me"><div class="st-av">+</div></div>
-              <span>Add Status</span>
+              <div class="st-ring me"><div class="st-av">+</div></div><span>Add Status</span>
             </div>
             ${statuses.map((s, i) => `
               <div class="st-item" onclick="viewStatus(${i})">
@@ -459,15 +585,14 @@
         </div>
         <div class="hero-banner">
           <h2>${tr.hero}</h2>
-          <p>Auto WhatsApp & Email Dispatch • Real Estate Buy/Sell/Rent • 24h Status • Analytics Charts • OTP Booking.</p>
+          <p>WhatsApp-style Chat with PDF, Files, Images, Video, Audio/Video Calls, Email Dispatch, Real Estate, Hardware & Live Analytics Charts.</p>
           <div class="btn-row">
-            <button class="btn btn-wa" onclick="openWhatsApp('919876543210','Hello from OmniGrid Global Pro!')">💬 WhatsApp Hub</button>
-            <button class="btn btn-purple" onclick="bpOpen('Charts')">📊 View Charts</button>
+            <button class="btn btn-wa" onclick="bpOpen('Chat')">💬 Open Pro Chat</button>
+            <button class="btn btn-purple" onclick="bpOpen('Charts')">📊 Analytics Charts</button>
           </div>
         </div>
-        <div class="panel"><h3>🏗️ A to Z Construction Services</h3><p class="muted">Building, hardware, real estate and project support.</p><button class="btn btn-amber" onclick="bpOpen('Services')">Explore all services</button></div>
         <div class="panel">
-          <h3>⭐ Verified Pros & Quick Auto-Send</h3>
+          <h3>⭐ Verified Building Pros</h3>
           ${users.slice(1).map(u => `
             <div class="pro-card">
               <div style="display:flex;gap:10px;">
@@ -481,8 +606,8 @@
               <div class="btn-row-4" style="margin-top:8px;">
                 <button class="btn btn-wa btn-sm" onclick="openWhatsApp('${u.phone}','Hi ${esc(u.name)}, found you on OmniGrid!')">WA</button>
                 <button class="btn btn-sm" onclick="openEmail('${u.email}','OmniGrid Inquiry','Hi ${esc(u.name)}, need your service.')">Mail</button>
+                <button class="btn btn-purple btn-sm" onclick="openCall('Video','${esc(u.name)}')">Vid</button>
                 <button class="btn btn-amber btn-sm" onclick="startBookingWithOTP('${esc(u.name)}','${u.phone}','${u.email}')">Book</button>
-                <button class="btn btn-green btn-sm" onclick="smartShare('OmniGrid','Check out ${esc(u.name)} (${esc(u.role)}) on OmniGrid!')">Share</button>
               </div>
             </div>
           `).join('')}
@@ -490,30 +615,214 @@
       `;
     }
 
-    function viewStatus(i) {
-      const s = statuses[i];
-      document.getElementById('svUser').innerText = s.user;
-      document.getElementById('svText').innerText = s.text;
-      document.getElementById('svMedia').innerHTML = s.img ? `<img src="${s.img}" style="max-width:100%;max-height:260px;border-radius:12px;">` : '';
-      document.getElementById('svWaBtn').onclick = () => openWhatsApp('', `${s.user} on OmniGrid Status: ${s.text}`);
-      document.getElementById('statusModal').classList.add('open');
+    /* Full WhatsApp-Style Chat Hub & Room */
+    function rChat(el) {
+      if (activeChatId) return rChatRoom(el);
+      const list = threads.filter(t => chatFilter === 'all' || (chatFilter === 'unread' && t.unread > 0));
+      el.innerHTML = `
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <h3 style="margin:0;">💬 WhatsApp-Style Chats</h3>
+            <button class="chip" onclick="openCall('Group','Full Site Team')">👥 Group Call</button>
+          </div>
+          <div class="chips">
+            <button class="chip ${chatFilter==='all'?'active':''}" onclick="chatFilter='all';render()">All</button>
+            <button class="chip ${chatFilter==='unread'?'active':''}" onclick="chatFilter='unread';render()">Unread</button>
+            <button class="chip" onclick="openWhatsApp('','Hello from OmniGrid!')">Open WhatsApp ↗</button>
+            <button class="chip" onclick="openEmail('','OmniGrid Inquiry','Hello!')">Compose Email ✉️</button>
+          </div>
+          <div style="margin-top:6px;">
+            ${list.map(t => {
+              const last = t.msgs[t.msgs.length - 1] || { text: 'No messages yet', time: '' };
+              return `
+                <div class="chat-list-row" onclick="activeChatId='${t.id}';threads.find(x=>x.id==='${t.id}').unread=0;save('threads',threads);render()">
+                  <div class="avatar">${esc(t.name[0])}</div>
+                  <div style="flex:1;min-width:0;">
+                    <div style="display:flex;justify-content:space-between;">
+                      <strong style="font-size:13.5px;">${esc(t.name)}</strong>
+                      <span class="muted" style="font-size:10px;">${esc(last.time || '')}</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px;">
+                      <span class="muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(last.text)}</span>
+                      ${t.unread ? `<span class="chat-unread">${t.unread}</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
     }
 
+    function rChatRoom(el) {
+      const th = threads.find(t => t.id === activeChatId);
+      if (!th) { activeChatId = null; return rChat(el); }
+      const ticks = prefs.readReceipts ? ' ✓✓' : ' ✓';
+      el.innerHTML = `
+        <div class="chat-hdr">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button class="chip" style="padding:5px 9px;" onclick="activeChatId=null;attachOpen=false;render()">←</button>
+            <div class="avatar" style="width:36px;height:36px;font-size:14px;">${esc(th.name[0])}</div>
+            <div>
+              <strong style="font-size:13.5px;display:block;">${esc(th.name)}</strong>
+              <span class="muted" style="color:var(--wa);font-size:10px;">${prefs.lastSeen ? 'Online' : 'OmniGrid Encrypted'}</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:5px;">
+            <button class="pill-btn" onclick="openCall('Video','${esc(th.name)}')" title="Video Call">📹</button>
+            <button class="pill-btn" onclick="openCall('Audio','${esc(th.name)}')" title="Audio Call">📞</button>
+            <button class="pill-btn" onclick="openWhatsApp('${th.phone}','Hello ${esc(th.name)}, from OmniGrid!')" title="WhatsApp">WA</button>
+            <button class="pill-btn" onclick="openEmail('${th.email}','OmniGrid Message','Hello ${esc(th.name)}')" title="Email">✉️</button>
+          </div>
+        </div>
+
+        <div id="chatBox" class="chat-box">
+          ${th.msgs.map(m => `
+            <div class="msg ${m.from}">
+              ${esc(m.text)}
+              ${m.img ? `<img src="${m.img}">` : ''}
+              ${m.fileName ? `<div class="msg-file"><span style="font-size:20px;">📄</span><div style="flex:1;min-width:0;"><strong style="font-size:11.5px;display:block;overflow:hidden;text-overflow:ellipsis;">${esc(m.fileName)}</strong><span class="muted">${esc(m.fileSize || 'PDF/File')}</span></div>${m.fileUrl ? `<a href="${m.fileUrl}" download="${esc(m.fileName)}">Download</a>` : ''}</div>` : ''}
+              ${(prefs.autoTranslate && m.tr) ? `<span class="tr-tag">${esc(m.tr)}</span>` : ''}
+              <div class="msg-meta">${esc(m.time || '')}${m.from === 'out' ? ticks : ''}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="attach-drawer ${attachOpen ? 'open' : ''}">
+          <button class="att-btn" onclick="document.getElementById('chatPdfPicker').click()"><span class="att-ico" style="background:#6366f1;">📄</span><span>PDF / Doc</span></button>
+          <button class="att-btn" onclick="document.getElementById('chatImgPicker').click()"><span class="att-ico" style="background:#ec4899;">🖼️</span><span>Gallery</span></button>
+          <button class="att-btn" onclick="document.getElementById('chatVidPicker').click()"><span class="att-ico" style="background:#f59e0b;">🎬</span><span>Video</span></button>
+          <button class="att-btn" onclick="sendQuickChat('📍 Live Location shared: Hafeezpet, Hyderabad')"><span class="att-ico" style="background:#10b981;">📍</span><span>Location</span></button>
+          <button class="att-btn" onclick="sendQuickChat('₹ Payment Request: ₹2,500 via UPI')"><span class="att-ico" style="background:#22c55e;">₹</span><span>Payment</span></button>
+          <button class="att-btn" onclick="sendQuickChat('📊 Quick Poll: Start work tomorrow 8 AM? (Yes / No)')"><span class="att-ico" style="background:#3b82f6;">📊</span><span>Poll</span></button>
+          <button class="att-btn" onclick="openWhatsApp('${th.phone}', thLastText())"><span class="att-ico" style="background:#25d366;">💬</span><span>WhatsApp</span></button>
+          <button class="att-btn" onclick="openEmail('${th.email}','OmniGrid Chat Forward', thLastText())"><span class="att-ico" style="background:#0ea5e9;">✉️</span><span>Email</span></button>
+        </div>
+
+        <div class="chat-composer">
+          <button class="round-btn" style="background:rgba(255,255,255,0.12);" onclick="attachOpen=!attachOpen;render()">📎</button>
+          <input id="cInp" placeholder="Type message..." onkeydown="if(event.key==='Enter')sendMsg()" />
+          <button class="round-btn" style="background:var(--wa);color:#052e16;" onclick="sendMsg()">➤</button>
+        </div>
+      `;
+      const cb = document.getElementById('chatBox');
+      if (cb) cb.scrollTop = cb.scrollHeight;
+    }
+
+    function thLastText() {
+      const th = threads.find(t => t.id === activeChatId);
+      if (!th || !th.msgs.length) return 'Hello from OmniGrid!';
+      return th.msgs[th.msgs.length - 1].text;
+    }
+
+    function sendMsg() {
+      const inp = document.getElementById('cInp'), tx = inp.value.trim();
+      if (!tx || !activeChatId) return;
+      const th = threads.find(t => t.id === activeChatId);
+      th.msgs.push({ from: 'out', text: tx, time: nowTime() });
+      save('threads', threads); render();
+    }
+
+    function sendQuickChat(tx) {
+      const th = threads.find(t => t.id === activeChatId);
+      if (!th) return;
+      th.msgs.push({ from: 'out', text: tx, time: nowTime() });
+      attachOpen = false; save('threads', threads); render();
+    }
+
+    function handleChatFile(inp, kind) {
+      const f = inp.files[0]; if (!f || !activeChatId) return;
+      const th = threads.find(t => t.id === activeChatId);
+      const sizeKB = Math.max(1, Math.round(f.size / 1024)) + ' KB';
+      if (kind === 'image') {
+        const r = new FileReader();
+        r.onload = e => {
+          th.msgs.push({ from: 'out', text: '📷 Photo sent', img: e.target.result, time: nowTime() });
+          attachOpen = false; save('threads', threads); render();
+        };
+        r.readAsDataURL(f);
+      } else {
+        const url = URL.createObjectURL(f);
+        th.msgs.push({
+          from: 'out',
+          text: kind === 'pdf' ? '📎 Document / PDF attached' : '🎬 Video file attached',
+          fileName: f.name, fileSize: sizeKB, fileUrl: url, time: nowTime()
+        });
+        attachOpen = false; save('threads', threads); render();
+        showToast('File attached: ' + f.name);
+      }
+      inp.value = '';
+    }
+
+    /* Settings (WhatsApp-style Rich Controls) */
+    function togPref(k, lbl) {
+      prefs[k] = !prefs[k]; save('prefs', prefs); render();
+      showToast(lbl + (prefs[k] ? ' ON' : ' OFF'));
+    }
+
+    function rSettings(el) {
+      const row = (k, title, sub) => `
+        <div class="set-row" onclick="togPref('${k}','${title}')">
+          <div><b>${title}</b><span>${sub}</span></div>
+          <div class="tog ${prefs[k] ? 'on' : ''}"></div>
+        </div>
+      `;
+      el.innerHTML = `
+        <div class="panel">
+          <h3>⚙️ Pro Settings & Controls</h3>
+          <div class="set-group">🌍 Global Language & Theme</div>
+          <div class="chips wrap">${[['en','English'],['bn','বাংলা'],['hi','हिन्दी'],['te','తెలుగు']].map(([k,n]) => `<button class="chip ${lang===k?'active':''}" onclick="lang='${k}';save('lang',lang);render()">${n}</button>`).join('')}</div>
+          <button class="btn" style="margin-top:8px;" onclick="document.body.classList.toggle('light')">Toggle Dark / Light Mode</button>
+
+          <div class="set-group">💬 Chats & Translation</div>
+          ${row('autoTranslate', 'Auto-Translate Messages', 'Convert Telugu/Hindi/English automatically')}
+          ${row('readReceipts', 'Read Receipts (Blue/Double Tick)', 'Show when messages are read')}
+          ${row('typingInd', 'Typing Indicator', 'Show when someone is typing')}
+          <div class="set-row">
+            <div><b>Disappearing Messages</b><span>Auto-delete timer in chats</span></div>
+            <select style="width:auto;margin:0;padding:6px 8px;" onchange="prefs.disappearTimer=this.value;save('prefs',prefs);showToast('Timer: '+this.value)">
+              <option ${prefs.disappearTimer==='Off'?'selected':''}>Off</option>
+              <option ${prefs.disappearTimer==='24h'?'selected':''}>24h</option>
+              <option ${prefs.disappearTimer==='7d'?'selected':''}>7d</option>
+              <option ${prefs.disappearTimer==='90d'?'selected':''}>90d</option>
+            </select>
+          </div>
+
+          <div class="set-group">📞 Calls, Media & PDF</div>
+          ${row('hdCalls', 'HD Audio & Video Calls', 'Higher clarity for site video calls')}
+          ${row('autoDownloadPdf', 'Auto-Download PDFs & Docs', 'Save blueprints & BOQ automatically')}
+          ${row('dataSaver', 'Data Saver Mode', 'Use less mobile data for media')}
+
+          <div class="set-group">🔐 Privacy, Security & Backup</div>
+          ${row('lastSeen', 'Show Online / Last Seen', 'Visible to verified contacts')}
+          ${row('twoFA', 'Two-Step Verification (2FA)', 'Extra security for your ID')}
+          ${row('appLock', 'Fingerprint / App Lock', 'Require unlock on reopen')}
+          ${row('backupDaily', 'Daily Local Backup', 'Auto-save chats & bookings')}
+          ${row('notifSound', 'Notification Sounds', 'Play alert tone for messages')}
+          ${row('notifVibrate', 'Vibrate on Message', 'Haptic alert for new bookings')}
+
+          <div class="set-group">🔒 Admin Reset (PIN: 5585)</div>
+          <div style="display:flex;gap:8px;margin-top:6px;">
+            <input id="pinI" type="password" placeholder="Enter PIN (5585)" style="margin:0;" />
+            <button class="btn btn-red" style="width:96px;" onclick="if(pinI.value==='5585'){if(confirm('Reset all app data?')){localStorage.clear();location.reload();}}else showToast('Wrong PIN')">Reset</button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* Real Estate, Hardware, Charts, Map, Bookings, Reviews, Notifications, Accounts */
+    function viewStatus(i) {
+      const s = statuses[i];
+      svUser.innerText = s.user; svText.innerText = s.text;
+      svMedia.innerHTML = s.img ? `<img src="${s.img}" style="max-width:100%;max-height:260px;border-radius:12px;">` : '';
+      svWaBtn.onclick = () => openWhatsApp('', `${s.user} on OmniGrid Status: ${s.text}`);
+      statusModal.classList.add('open');
+    }
     function saveNewStatus() {
-      const f = document.getElementById('stFile').files[0];
-      const text = document.getElementById('stTxt').value.trim() || 'Live work update on OmniGrid!';
-      const finish = (imgData) => {
-        statuses.unshift({ id: uid(), user: me() ? me().name : 'Guest', text, img: imgData });
-        save('statuses', statuses);
-        document.getElementById('addStatusModal').classList.remove('open');
-        document.getElementById('stTxt').value = '';
-        showToast('Status published!'); render();
-      };
-      if (f) {
-        const reader = new FileReader();
-        reader.onload = e => finish(e.target.result);
-        reader.readAsDataURL(f);
-      } else finish(null);
+      const f = stFile.files[0], text = stTxt.value.trim() || 'Live work update on OmniGrid!';
+      const fin = (img) => { statuses.unshift({ id: uid(), user: me()?me().name:'Guest', text, img }); save('statuses', statuses); addStatusModal.classList.remove('open'); stTxt.value=''; showToast('Status published!'); render(); };
+      if (f) { const r = new FileReader(); r.onload = e => fin(e.target.result); r.readAsDataURL(f); } else fin(null);
     }
 
     function rRealEstate(el) {
@@ -522,10 +831,7 @@
           <h3>🏢 Real Estate Buy, Sell & Rent</h3>
           <form onsubmit="event.preventDefault();addProp()">
             <input id="prTitle" placeholder="Plot / Flat / House Title" required />
-            <div class="btn-row">
-              <input id="prPrice" placeholder="Price / Rent (₹)" required />
-              <select id="prType"><option>Buy / Sale</option><option>Rent</option><option>Lease</option></select>
-            </div>
+            <div class="btn-row"><input id="prPrice" placeholder="Price / Rent (₹)" required /><select id="prType"><option>Buy / Sale</option><option>Rent</option><option>Lease</option></select></div>
             <input id="prLoc" value="Hafeezpet, Hyderabad" required />
             <button class="btn btn-green">+ Post Property & Notify</button>
           </form>
@@ -536,7 +842,7 @@
             <div style="color:#4ade80;font-weight:800;font-size:15px;margin:4px 0;">₹${esc(p.price)}</div>
             <div class="muted">📍 ${esc(p.loc)} • Owner: ${esc(p.owner)}</div>
             <div class="btn-row-3" style="margin-top:8px;">
-              <button class="btn btn-wa btn-sm" onclick="openWhatsApp('${p.phone || ''}','Interested in ${esc(p.title)} (₹${esc(p.price)})')">WhatsApp</button>
+              <button class="btn btn-wa btn-sm" onclick="openWhatsApp('${p.phone||''}','Interested in ${esc(p.title)} (₹${esc(p.price)})')">WhatsApp</button>
               <button class="btn btn-sm" onclick="openCall('Audio','${esc(p.owner)}')">Call</button>
               <button class="btn btn-amber btn-sm" onclick="smartShare('${esc(p.title)}','${esc(p.title)} - ₹${esc(p.price)} at ${esc(p.loc)}')">Share</button>
             </div>
@@ -545,106 +851,8 @@
       `;
     }
     function addProp() {
-      const p = { id: uid(), title: prTitle.value, price: prPrice.value, type: prType.value, loc: prLoc.value, owner: me() ? me().name : 'Owner', phone: me() ? me().phone : '' };
-      props.unshift(p); save('props', props);
-      notifs.unshift({ id: uid(), text: `🏢 New property: ${p.title} (${p.type}) at ${p.loc}`, time: 'Just now' });
-      save('notifs', notifs); showToast('Property listed!'); render();
-    }
-
-    function rCharts(el) {
-      const totalB = bookings.length || 3;
-      const totalP = props.length;
-      const totalH = inventory.length;
-      const totalS = statuses.length;
-      el.innerHTML = `
-        <div class="panel">
-          <h3>📊 Live OmniGrid Analytics & Growth Charts</h3>
-          <div class="bp-grid" style="margin-bottom:12px;">
-            <div class="bp-card" style="text-align:center;"><b style="font-size:20px;color:var(--green);">${users.length}</b><div class="muted">Verified Users</div></div>
-            <div class="bp-card" style="text-align:center;"><b style="font-size:20px;color:var(--amber);">${bookings.length}</b><div class="muted">OTP Bookings</div></div>
-            <div class="bp-card" style="text-align:center;"><b style="font-size:20px;color:var(--cyan);">${totalP}</b><div class="muted">Properties</div></div>
-            <div class="bp-card" style="text-align:center;"><b style="font-size:20px;color:var(--purple);">${totalH}</b><div class="muted">Hardware Items</div></div>
-          </div>
-          <div class="chart-bar-row">
-            <div class="chart-label"><span>Masonry & Construction Bookings</span><span>${Math.min(100, totalB * 20)}%</span></div>
-            <div class="chart-track"><div class="chart-fill" style="width:${Math.min(100, totalB * 20)}%;background:linear-gradient(90deg,#f59e0b,#ea580c);"></div></div>
-          </div>
-          <div class="chart-bar-row">
-            <div class="chart-label"><span>Real Estate Listings Activity</span><span>${Math.min(100, totalP * 25)}%</span></div>
-            <div class="chart-track"><div class="chart-fill" style="width:${Math.min(100, totalP * 25)}%;background:linear-gradient(90deg,#22c55e,#10b981);"></div></div>
-          </div>
-          <div class="chart-bar-row">
-            <div class="chart-label"><span>Hardware Inventory & Quotes</span><span>${Math.min(100, totalH * 28)}%</span></div>
-            <div class="chart-track"><div class="chart-fill" style="width:${Math.min(100, totalH * 28)}%;background:linear-gradient(90deg,#38bdf8,#2563eb);"></div></div>
-          </div>
-          <div class="chart-bar-row">
-            <div class="chart-label"><span>24h Status & Social Engagement</span><span>${Math.min(100, totalS * 30)}%</span></div>
-            <div class="chart-track"><div class="chart-fill" style="width:${Math.min(100, totalS * 30)}%;background:linear-gradient(90deg,#a855f7,#ec4899);"></div></div>
-          </div>
-          <button class="btn btn-wa" style="margin-top:8px;" onclick="openWhatsApp('','OmniGrid Report: Users='+users.length+', Bookings='+bookings.length+', Properties='+props.length)">Send Chart Report to WhatsApp</button>
-        </div>
-      `;
-    }
-
-    function rMap(el) {
-      el.innerHTML = `
-        <div class="panel"><h3>🗺️ Live Nearby Map</h3><div id="liveMap"></div></div>
-        <div class="panel">
-          ${users.slice(1).map(u => `
-            <div class="pro-card" style="display:flex;justify-content:space-between;align-items:center;">
-              <div><strong>${esc(u.name)}</strong><div class="muted">${esc(u.role)}</div></div>
-              <button class="btn btn-amber btn-sm" style="width:auto;" onclick="startBookingWithOTP('${esc(u.name)}','${u.phone}','${u.email}')">Book + OTP</button>
-            </div>
-          `).join('')}
-        </div>
-      `;
-      setTimeout(() => {
-        if (typeof L === 'undefined') return;
-        liveMap = L.map('liveMap').setView([17.4849, 78.3562], 13);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(liveMap);
-        users.forEach(u => L.marker([u.lat || 17.4849, u.lng || 78.3562]).addTo(liveMap).bindPopup(`<b>${esc(u.name)}</b><br>${esc(u.role)}`));
-      }, 100);
-    }
-
-    function startBookingWithOTP(name, phone, email) {
-      pendingBookTarget = { name, phone: phone || '', email: email || '' };
-      bookingOTP = String(Math.floor(1000 + Math.random() * 9000));
-      document.getElementById('bpContent').innerHTML = `
-        <div class="panel">
-          <h3>🔐 Confirm Booking with OTP (Auto-Send)</h3>
-          <p class="muted">Provider: <b>${esc(name)}</b></p>
-          <form onsubmit="event.preventDefault();confirmOTPBooking()">
-            <select id="bkScope"><option>Local Site</option><option>Out-of-State Contract</option><option>Global Project</option></select>
-            <input id="bkDur" placeholder="Duration (e.g. 10 Days)" required />
-            <input id="bkLoc" value="Hafeezpet, Hyderabad" required />
-            <div class="pro-card" style="border-color:var(--green);">
-              <strong>Demo OTP: <span style="color:var(--amber);">${bookingOTP}</span></strong>
-              <input id="bkOtpInp" placeholder="Enter 4-digit OTP" required style="margin-top:6px;margin-bottom:0;" />
-            </div>
-            <label>Auto-notify provider via:</label>
-            <div class="btn-row" style="margin-bottom:8px;">
-              <label style="display:flex;gap:6px;align-items:center;"><input type="checkbox" id="chkWa" checked style="width:auto;margin:0;"> WhatsApp</label>
-              <label style="display:flex;gap:6px;align-items:center;"><input type="checkbox" id="chkMail" checked style="width:auto;margin:0;"> Email</label>
-            </div>
-            <button type="submit" class="btn btn-green">Verify OTP & Auto-Send Booking</button>
-          </form>
-        </div>
-      `;
-    }
-
-    function confirmOTPBooking() {
-      if (bkOtpInp.value.trim() !== bookingOTP) return showToast('Wrong OTP!');
-      const msg = `OmniGrid Booking Confirmed!
-Provider: ${pendingBookTarget.name}
-Scope: ${bkScope.value}
-Duration: ${bkDur.value}
-Location: ${bkLoc.value}
-OTP Verified.`;
-      bookings.unshift({ id: uid(), pro: pendingBookTarget.name, scope: bkScope.value, dur: bkDur.value, loc: bkLoc.value, phone: pendingBookTarget.phone, email: pendingBookTarget.email, msg });
-      notifs.unshift({ id: uid(), text: `✅ Booked ${pendingBookTarget.name} (${bkLoc.value})`, time: 'Just now' });
-      save('bookings', bookings); save('notifs', notifs);
-      if (chkWa.checked) openWhatsApp(pendingBookTarget.phone, msg);
-      showToast('Booking saved & ready to send!'); bpOpen('Bookings');
+      const p = { id: uid(), title: prTitle.value, price: prPrice.value, type: prType.value, loc: prLoc.value, owner: me()?me().name:'Owner', phone: me()?me().phone:'' };
+      props.unshift(p); save('props', props); notifs.unshift({ id: uid(), text: `🏢 New property: ${p.title} (${p.type})`, time: 'Just now' }); save('notifs', notifs); render(); showToast('Property listed!');
     }
 
     function rHardware(el) {
@@ -667,154 +875,81 @@ OTP Verified.`;
     }
     function addInv() { inventory.unshift({ id: uid(), name: hwName.value, price: hwPrice.value, stock: hwStock.value, unit: hwUnit.value }); save('inventory', inventory); render(); }
 
-    function rChat(el) {
+    function rCharts(el) {
+      const totalB = bookings.length || 2, totalP = props.length, totalH = inventory.length, totalMsg = threads.reduce((a,t)=>a+t.msgs.length,0);
       el.innerHTML = `
         <div class="panel">
-          <h3>💬 Chat, Image Send & Auto WhatsApp/Email</h3>
-          <div id="chatBox" class="chat-box">
-            ${chatMsgs.map(m => `<div class="msg ${m.from}">${esc(m.text)}${m.img ? `<img src="${m.img}">` : ''}${m.tr ? `<span class="tr-tag">${esc(m.tr)}</span>` : ''}</div>`).join('')}
+          <h3>📊 Live Analytics & Growth Charts</h3>
+          <div class="bp-grid" style="margin-bottom:12px;">
+            <div class="bp-card" style="text-align:center;"><b style="font-size:20px;color:var(--green);">${users.length}</b><div class="muted">Verified Users</div></div>
+            <div class="bp-card" style="text-align:center;"><b style="font-size:20px;color:var(--amber);">${bookings.length}</b><div class="muted">OTP Bookings</div></div>
+            <div class="bp-card" style="text-align:center;"><b style="font-size:20px;color:var(--cyan);">${totalP}</b><div class="muted">Properties</div></div>
+            <div class="bp-card" style="text-align:center;"><b style="font-size:20px;color:var(--purple);">${totalMsg}</b><div class="muted">Chat Messages</div></div>
           </div>
-          <input type="file" id="chatImgInp" accept="image/*" style="margin-bottom:6px;" onchange="sendChatImage(this)" />
-          <div style="display:flex;gap:6px;margin-bottom:6px;">
-            <input id="cInp" placeholder="Type message..." style="margin:0;flex:1;" onkeydown="if(event.key==='Enter')sendMsg()" />
-            <button class="btn btn-green btn-sm" style="width:auto;" onclick="sendMsg()">Send</button>
-          </div>
-          <div class="btn-row">
-            <button class="btn btn-wa btn-sm" onclick="openWhatsApp('', document.getElementById('cInp').value || 'Hello from OmniGrid!')">Send to WhatsApp</button>
-            <button class="btn btn-sm" onclick="openEmail('', 'OmniGrid Message', document.getElementById('cInp').value || 'Hello from OmniGrid!')">Send to Email</button>
-          </div>
-        </div>
-      `;
-    }
-    function sendMsg() {
-      const tx = cInp.value.trim(); if (!tx) return;
-      chatMsgs.push({ from: 'out', text: tx }); save('chatMsgs', chatMsgs); cInp.value = ''; render();
-    }
-    function sendChatImage(inp) {
-      const f = inp.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = e => { chatMsgs.push({ from: 'out', text: '📷 Image sent', img: e.target.result }); save('chatMsgs', chatMsgs); render(); };
-      r.readAsDataURL(f);
-    }
-
-    function rBookings(el) {
-      el.innerHTML = `
-        <div class="panel">
-          <h3>📋 Bookings (${bookings.length})</h3>
-          ${bookings.map((b, i) => `
-            <div class="pro-card">
-              <strong>${esc(b.pro)}</strong> <span class="badge-ver">OTP OK</span>
-              <div class="muted">${esc(b.scope)} • ${esc(b.dur)} • ${esc(b.loc)}</div>
-              <div class="btn-row-3" style="margin-top:6px;">
-                <button class="btn btn-wa btn-sm" onclick="openWhatsApp('${b.phone}', ${JSON.stringify(b.msg)})">WhatsApp</button>
-                <button class="btn btn-sm" onclick="openEmail('${b.email}','Booking Confirmation',${JSON.stringify(b.msg)})">Email</button>
-                <button class="btn btn-red btn-sm" onclick="bookings.splice(${i},1);save('bookings',bookings);render()">Cancel</button>
-              </div>
-            </div>
-          `).join('') || '<p class="muted">No bookings yet.</p>'}
+          <div class="chart-bar-row"><div class="chart-label"><span>Bookings & Orders</span><span>${Math.min(100,totalB*25)}%</span></div><div class="chart-track"><div class="chart-fill" style="width:${Math.min(100,totalB*25)}%;background:linear-gradient(90deg,#f59e0b,#ea580c);"></div></div></div>
+          <div class="chart-bar-row"><div class="chart-label"><span>Real Estate Activity</span><span>${Math.min(100,totalP*25)}%</span></div><div class="chart-track"><div class="chart-fill" style="width:${Math.min(100,totalP*25)}%;background:linear-gradient(90deg,#22c55e,#10b981);"></div></div></div>
+          <div class="chart-bar-row"><div class="chart-label"><span>Hardware Inventory</span><span>${Math.min(100,totalH*28)}%</span></div><div class="chart-track"><div class="chart-fill" style="width:${Math.min(100,totalH*28)}%;background:linear-gradient(90deg,#38bdf8,#2563eb);"></div></div></div>
+          <button class="btn btn-wa" style="margin-top:8px;" onclick="openWhatsApp('','OmniGrid Report: Users='+users.length+', Bookings='+bookings.length+', Properties='+props.length+', Messages='+${totalMsg})">Send Chart Report to WhatsApp</button>
         </div>
       `;
     }
 
-    function openReview(name) { revTarget = name; revTargetName.innerText = name; reviewModal.classList.add('open'); }
-    function submitReview() { reviews.unshift({ target: revTarget, stars: +revStars.value, text: revTxt.value || 'Good work!' }); save('reviews', reviews); reviewModal.classList.remove('open'); bpOpen('Reviews'); }
-    function rReviews(el) { el.innerHTML = `<div class="panel"><h3>⭐ Reviews</h3>${reviews.map(r => `<div class="pro-card"><strong>${esc(r.target)}</strong> <span class="stars">${'★'.repeat(r.stars)}</span><p class="muted">${esc(r.text)}</p></div>`).join('')}</div>`; }
-    function rNotifications(el) { el.innerHTML = `<div class="panel"><h3>🔔 Notifications</h3>${notifs.map(n => `<div class="pro-card"><div>${esc(n.text)}</div><div class="muted">${esc(n.time)}</div></div>`).join('')}</div>`; }
+    function rMap(el) {
+      el.innerHTML = `<div class="panel"><h3>🗺️ Live Nearby Map</h3><div id="liveMap"></div></div>`;
+      setTimeout(() => {
+        if (typeof L === 'undefined') return;
+        liveMap = L.map('liveMap').setView([17.4849, 78.3562], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(liveMap);
+        users.forEach(u => L.marker([u.lat||17.4849, u.lng||78.3562]).addTo(liveMap).bindPopup(`<b>${esc(u.name)}</b><br>${esc(u.role)}`));
+      }, 100);
+    }
 
-    function rAccounts(el) {
-      const u = me();
-      el.innerHTML = `
+    function startBookingWithOTP(name, phone, email) {
+      pendingBookTarget = { name, phone: phone||'', email: email||'' };
+      bookingOTP = String(Math.floor(1000 + Math.random() * 9000));
+      bpContent.innerHTML = `
         <div class="panel">
-          <h3>${u ? '👤 ' + esc(u.name) : '🔑 Login'}</h3>
-          ${u ? `<div class="muted" style="margin-bottom:8px;">${esc(u.role)} • ${esc(u.city)} • ${esc(u.email || '')}</div><button class="btn btn-red" onclick="loggedInId=null;save('loggedIn',null);render()">Logout</button>` : users.map(x => `<button class="chip" style="margin:3px;" onclick="loggedInId='${x.id}';save('loggedIn',loggedInId);render()">${esc(x.name)}</button>`).join('')}
-        </div>
-        <div class="panel">
-          <h3>➕ Create ID (OTP Verified)</h3>
-          <form onsubmit="event.preventDefault();regUser()">
-            <input id="rn" placeholder="Name" required />
-            <input id="re" type="email" placeholder="Email Address" required />
-            <select id="rr">${bpRoles.map(r => `<option>${esc(r)}</option>`).join('')}</select>
-            <div style="display:flex;gap:6px;margin-bottom:8px;"><input id="rp" placeholder="Phone" style="margin:0;" required /><button type="button" class="btn btn-amber btn-sm" style="width:auto;" onclick="genOTP=String(Math.floor(1000+Math.random()*9000));showToast('Demo OTP: '+genOTP)">OTP</button></div>
-            <input id="rOtp" placeholder="Enter OTP" required />
-            <button class="btn btn-green">Verify & Create ID</button>
+          <h3>🔐 Confirm Booking with OTP</h3>
+          <p class="muted">Provider: <b>${esc(name)}</b></p>
+          <form onsubmit="event.preventDefault();confirmOTPBooking()">
+            <select id="bkScope"><option>Local Site</option><option>Out-of-State Contract</option></select>
+            <input id="bkDur" placeholder="Duration (e.g. 10 Days)" required />
+            <input id="bkLoc" value="Hafeezpet, Hyderabad" required />
+            <div class="pro-card" style="border-color:var(--green);"><strong>Demo OTP: <span style="color:var(--amber);">${bookingOTP}</span></strong><input id="bkOtpInp" placeholder="Enter 4-digit OTP" required style="margin-top:6px;margin-bottom:0;" /></div>
+            <button type="submit" class="btn btn-green">Verify OTP & Confirm</button>
           </form>
         </div>
       `;
     }
-    function regUser() {
-      if (rOtp.value.trim() !== genOTP) return showToast('Wrong OTP!');
-      const u = { id: uid(), name: rn.value, email: re.value, role: rr.value, phone: rp.value, city: 'Hafeezpet, Hyderabad', verified: true, rating: 5.0, lat: 17.4849, lng: 78.3562 };
-      users.push(u); loggedInId = u.id; save('users', users); save('loggedIn', loggedInId); render(); showToast('Account created!');
+    function confirmOTPBooking() {
+      if (bkOtpInp.value.trim() !== bookingOTP) return showToast('Wrong OTP!');
+      const msg = `OmniGrid Booking Confirmed!
+Provider: ${pendingBookTarget.name}
+Scope: ${bkScope.value}
+Duration: ${bkDur.value}
+Location: ${bkLoc.value}`;
+      bookings.unshift({ id: uid(), pro: pendingBookTarget.name, scope: bkScope.value, dur: bkDur.value, loc: bkLoc.value, phone: pendingBookTarget.phone, email: pendingBookTarget.email, msg });
+      notifs.unshift({ id: uid(), text: `✅ Booked ${pendingBookTarget.name}`, time: 'Just now' });
+      save('bookings', bookings); save('notifs', notifs); bpOpen('Bookings'); showToast('Booking confirmed!');
+    }
+    function rBookings(el) {
+      el.innerHTML = `<div class="panel"><h3>📋 Bookings (${bookings.length})</h3>${bookings.map((b,i)=>`<div class="pro-card"><strong>${esc(b.pro)}</strong> <span class="badge-ver">OTP OK</span><div class="muted">${esc(b.scope)} • ${esc(b.dur)} • ${esc(b.loc)}</div><div class="btn-row-3" style="margin-top:6px;"><button class="btn btn-wa btn-sm" onclick="openWhatsApp('${b.phone}', ${JSON.stringify(b.msg)})">WA</button><button class="btn btn-sm" onclick="openEmail('${b.email}','Booking',${JSON.stringify(b.msg)})">Email</button><button class="btn btn-red btn-sm" onclick="bookings.splice(${i},1);save('bookings',bookings);render()">Cancel</button></div></div>`).join('')||'<p class="muted">No bookings yet.</p>'}</div>`;
     }
 
-    function rSettings(el) {
+    function openReview(n){ revTarget=n; revTargetName.innerText=n; reviewModal.classList.add('open'); }
+    function submitReview(){ reviews.unshift({target:revTarget,stars:+revStars.value,text:revTxt.value||'Good work!'}); save('reviews',reviews); reviewModal.classList.remove('open'); bpOpen('Reviews'); }
+    function rReviews(el){ el.innerHTML=`<div class="panel"><h3>⭐ Reviews</h3>${reviews.map(r=>`<div class="pro-card"><strong>${esc(r.target)}</strong> <span class="stars">${'★'.repeat(r.stars)}</span><p class="muted">${esc(r.text)}</p></div>`).join('')}</div>`; }
+    function rNotifications(el){ el.innerHTML=`<div class="panel"><h3>🔔 Notifications</h3>${notifs.map(n=>`<div class="pro-card"><div>${esc(n.text)}</div><div class="muted">${esc(n.time)}</div></div>`).join('')}</div>`; }
+
+    function rAccounts(el) {
+      const u = me();
       el.innerHTML = `
-        <div class="panel">
-          <h3>🌍 Language & Theme</h3>
-          <div class="chips wrap">${[['en','English'],['bn','বাংলা'],['hi','हिन्दी'],['te','తెలుగు']].map(([k,n]) => `<button class="chip ${lang===k?'active':''}" onclick="lang='${k}';save('lang',lang);render()">${n}</button>`).join('')}</div>
-          <button class="btn" style="margin-top:8px;" onclick="document.body.classList.toggle('light')">Dark / Light Mode</button>
-        </div>
-        <div class="panel">
-          <h3>🔒 Admin Reset (PIN: 5585)</h3>
-          <div style="display:flex;gap:8px;"><input id="pinI" type="password" placeholder="PIN (5585)" style="margin:0;" /><button class="btn" style="width:90px;" onclick="if(pinI.value==='5585'){if(confirm('Reset?')){localStorage.clear();location.reload();}}else showToast('Wrong PIN')">Reset</button></div>
-        </div>
+        <div class="panel"><h3>${u ? '👤 '+esc(u.name) : '🔑 Login'}</h3>${u ? `<div class="muted" style="margin-bottom:8px;">${esc(u.role)} • ${esc(u.city)}</div><button class="btn btn-red" onclick="loggedInId=null;save('loggedIn',null);render()">Logout</button>` : users.map(x=>`<button class="chip" style="margin:3px;" onclick="loggedInId='${x.id}';save('loggedIn',loggedInId);render()">${esc(x.name)}</button>`).join('')}</div>
+        <div class="panel"><h3>➕ Create ID (OTP Verified)</h3><form onsubmit="event.preventDefault();regUser()"><input id="rn" placeholder="Name" required /><input id="re" type="email" placeholder="Email" required /><select id="rr">${bpRoles.map(r=>`<option>${esc(r)}</option>`).join('')}</select><div style="display:flex;gap:6px;margin-bottom:8px;"><input id="rp" placeholder="Phone" style="margin:0;" required /><button type="button" class="btn btn-amber btn-sm" style="width:auto;" onclick="genOTP=String(Math.floor(1000+Math.random()*9000));showToast('Demo OTP: '+genOTP)">OTP</button></div><input id="rOtp" placeholder="Enter OTP" required /><button class="btn btn-green">Create ID</button></form></div>
       `;
     }
+    function regUser(){ if(rOtp.value.trim()!==genOTP)return showToast('Wrong OTP!'); const u={id:uid(),name:rn.value,email:re.value,role:rr.value,phone:rp.value,city:'Hafeezpet, Hyderabad',verified:true,rating:5.0,lat:17.4849,lng:78.3562}; users.push(u); loggedInId=u.id; save('users',users); save('loggedIn',loggedInId); render(); showToast('Account created!'); }
 
-
-    // Service catalogue: requests are stored on this device only.
-    const serviceGroups = [
-      ['Planning & Design', ['Site survey', 'Architectural design', 'Structural design', 'Building approval assistance', 'Estimation & BOQ', '3D elevation']],
-      ['Civil Construction', ['Excavation & earthwork', 'Foundation work', 'RCC structure', 'Column & beam work', 'Slab casting', 'Brick & block masonry', 'Plastering', 'Compound wall', 'Turnkey building']],
-      ['Finishing & Interiors', ['Flooring & tiles', 'Painting & polishing', 'False ceiling', 'Modular kitchen', 'Carpentry & furniture', 'Doors & windows', 'Waterproofing']],
-      ['Electrical & Plumbing', ['House wiring', 'Electrical fittings', 'Plumbing & drainage', 'Water tank installation', 'Solar installation', 'CCTV installation']],
-      ['Hardware & Materials', ['Cement supply', 'TMT steel supply', 'Bricks & blocks', 'Sand & aggregate', 'Pipes & fittings', 'Paint & chemicals', 'Tools & safety equipment']],
-      ['Real Estate', ['Plot buying & selling', 'House & villa sale', 'Flat sale', 'Rental property', 'Commercial property', 'Property documentation assistance']],
-      ['Labour & Machinery', ['Mason & helper booking', 'Labour supply', 'Bar bending & shuttering', 'JCB & excavator rental', 'Concrete mixer rental', 'Scaffolding rental']],
-      ['Renovation & Maintenance', ['Home renovation', 'Leak repair', 'Building maintenance', 'Demolition & debris removal', 'Repair & painting']],
-      ['Project Management', ['Site supervision', 'Contractor coordination', 'Quality inspection', 'Project costing', 'Work progress reporting']]
-    ];
-    let serviceFilter = '';
-    let serviceCategory = '';
-    let serviceRequests = read('serviceRequests', []);
-    function rServices(el) {
-      const q = serviceFilter.toLowerCase();
-      el.innerHTML = `<div class="hero-banner"><h2>🏗️ Building & Construction — A to Z</h2><p>Building, hardware, real estate, labour and maintenance services. Choose a service to prepare an enquiry.</p><div class="btn-row"><button class="btn btn-amber" onclick="bpOpen('Hardware')">🏪 Hardware</button><button class="btn btn-purple" onclick="bpOpen('RealEstate')">🏢 Real Estate</button></div></div>
-      <div class="panel"><h3>🔎 Service Directory</h3>
-      <input id="svcSearch" placeholder="Search services..." value="${esc(serviceFilter)}" oninput="filterServices(this.value)" />
-      <select onchange="serviceCategory=this.value;render()"><option value="">All categories</option>${serviceGroups.map(([g])=>`<option ${g===serviceCategory?'selected':''} value="${esc(g)}">${esc(g)}</option>`).join('')}</select>
-      <div id="svcList">${serviceListHTML(q)}</div></div>
-      <div class="panel"><h3>📋 My Service Enquiries</h3><p class="muted">Saved on this device. Share an enquiry with a provider to send it.</p>${serviceRequests.length?serviceRequests.map((r,i)=>`<div class="pro-card"><strong>${esc(r.service)}</strong><p class="muted">${esc(r.location)} • ${esc(r.date)}</p><p>${esc(r.details)}</p><button class="btn btn-wa" onclick="shareServiceRequest(${i})">Share enquiry</button></div>`).join(''):'<p class="muted">No enquiries yet.</p>'}</div>`;
-    }
-    function serviceListHTML(q) {
-      let count=0;
-      const html=serviceGroups.filter(([g])=>!serviceCategory||g===serviceCategory).map(([g,items])=>{
-        const matches=items.filter(x=>(g+' '+x).toLowerCase().includes(q)); count+=matches.length;
-        if(!matches.length)return '';
-        return `<div class="pro-card"><strong>${esc(g)}</strong><div class="chips wrap">${matches.map(x=>`<button class="chip" data-service="${esc(x)}" onclick="prepareService(this.dataset.service)">${esc(x)}</button>`).join('')}</div></div>`;
-      }).join('');
-      return count?html:'<p class="muted">No matching services.</p>';
-    }
-    function filterServices(v){serviceFilter=v;document.getElementById('svcList').innerHTML=serviceListHTML(v.toLowerCase());}
-    function prepareService(name){
-      const el=document.getElementById('bpContent');
-      el.innerHTML=`<div class="panel"><h3>📋 Service Enquiry</h3><p><strong>${esc(name)}</strong></p>
-      <form id="svcForm"><label>Site location</label><input name="location" required placeholder="Area / city" value="Hafeezpet, Hyderabad">
-      <label>Work details</label><textarea name="details" required rows="4" placeholder="Work scope, area, quantity, requirements"></textarea>
-      <label>Preferred date</label><input name="date" type="date">
-      <label>Estimated budget (optional)</label><input name="budget" placeholder="₹">
-      <button class="btn btn-green" type="submit">Save enquiry</button>
-      <button class="btn" type="button" style="margin-top:8px" onclick="bpOpen('Services')">Back</button></form></div>`;
-      document.getElementById('svcForm').onsubmit=e=>{
-        e.preventDefault();const f=new FormData(e.target);
-        serviceRequests.unshift({service:name,location:f.get('location'),details:f.get('details'),date:f.get('date')||'Flexible',budget:f.get('budget')});
-        try{save('serviceRequests',serviceRequests);showToast('Enquiry saved locally');bpOpen('Services');}catch(err){showToast('Storage full; enquiry not saved');}
-      };
-    }
-    function shareServiceRequest(i){
-      const r=serviceRequests[i];if(!r)return;
-      smartShare('Construction service enquiry',`Service: ${r.service}\nLocation: ${r.location}\nDate: ${r.date}\nBudget: ${r.budget||'Not specified'}\nDetails: ${r.details}`);
-    }
     bpOpen('Home');
   </script>
 </body>
