@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>OmniGrid Social — All-in-One Platform</title>
+  <title>OmniGrid Pro — All-in-One Super App & Social Ecosystem</title>
   <style>
     :root {
-      --bg: #07090f;
-      --surface: #111622;
-      --surface-2: #192030;
-      --text: #f3f6fc;
-      --muted: #8b97ad;
-      --primary: #00d084;
+      --bg: #05070b;
+      --surface: #0e131e;
+      --surface-2: #161d2d;
+      --surface-3: #1f293d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #00e699;
       --accent: #6366f1;
       --pink: #f43f5e;
+      --amber: #f59e0b;
+      --blue: #38bdf8;
       --border: rgba(255,255,255,0.08);
       --top-h: 56px;
       --nav-h: 64px;
@@ -31,29 +34,34 @@
     /* Header */
     .topbar {
       position: fixed; top: 0; left: 0; right: 0; height: var(--top-h);
-      background: rgba(7,9,15,0.94); backdrop-filter: blur(12px);
+      background: rgba(5,7,11,0.92); backdrop-filter: blur(14px);
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 14px; border-bottom: 1px solid var(--border); z-index: 100;
     }
-    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 19px; letter-spacing: -0.3px; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 19px; letter-spacing: -0.4px; }
     .brand-logo {
-      width: 30px; height: 30px; border-radius: 10px;
+      width: 32px; height: 32px; border-radius: 10px;
       background: linear-gradient(135deg, var(--primary), var(--accent));
-      display: grid; place-items: center; font-size: 15px; color: #05080f; font-weight: 900;
+      display: grid; place-items: center; font-size: 16px; color: #05070b; font-weight: 900;
+      box-shadow: 0 0 14px rgba(0,230,153,0.35);
     }
     .top-actions { display: flex; gap: 8px; }
     .icon-btn {
-      width: 36px; height: 36px; border-radius: 50%; border: none;
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border);
       background: var(--surface); color: var(--text); font-size: 16px;
       display: grid; place-items: center; cursor: pointer;
     }
+    .icon-btn:active { transform: scale(0.94); }
 
     /* Screens */
     .screen { display: none; min-height: 100vh; padding-top: var(--top-h); padding-bottom: 24px; }
     .screen.active { display: block; }
-    #screen-shorts { padding-top: 0; padding-bottom: 0; height: calc(100vh - var(--nav-h)); overflow-y: scroll; scroll-snap-type: y mandatory; background: #000; }
+    #screen-shorts {
+      padding: 0; height: calc(100vh - var(--nav-h));
+      overflow-y: scroll; scroll-snap-type: y mandatory; background: #000;
+    }
 
-    /* Stories Row */
+    /* Stories */
     .stories-row {
       display: flex; gap: 12px; overflow-x: auto; padding: 12px 14px;
       border-bottom: 1px solid var(--border); scrollbar-width: none;
@@ -62,150 +70,194 @@
     .story-item { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 66px; cursor: pointer; }
     .story-ring {
       width: 62px; height: 62px; border-radius: 50%; padding: 2.5px;
-      background: linear-gradient(135deg, var(--primary), var(--accent), var(--pink));
+      background: linear-gradient(135deg, var(--primary), var(--blue), var(--pink));
       display: grid; place-items: center;
     }
-    .story-ring.me { background: var(--surface-2); position: relative; }
+    .story-ring.me { background: var(--surface-3); }
     .story-avatar {
       width: 100%; height: 100%; border-radius: 50%; background: var(--surface);
       display: grid; place-items: center; font-weight: 800; font-size: 20px; border: 2px solid var(--bg);
     }
     .story-item span { font-size: 11px; color: var(--text); max-width: 66px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    /* Post Cards */
+    /* Category Pills */
+    .pills { display: flex; gap: 8px; overflow-x: auto; padding: 10px 14px; scrollbar-width: none; }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+    }
+    .pill.active { background: var(--primary); color: #05070b; border-color: var(--primary); }
+
+    /* Feed Posts */
     .post-card {
-      background: var(--surface); margin: 12px 10px; border-radius: 16px;
+      background: var(--surface); margin: 10px 10px 14px; border-radius: 16px;
       border: 1px solid var(--border); overflow: hidden;
     }
     .post-head { display: flex; align-items: center; justify-content: space-between; padding: 12px; }
     .post-user { display: flex; align-items: center; gap: 10px; }
-    .avatar-sm {
-      width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
-      font-weight: 700; font-size: 15px; background: linear-gradient(135deg, var(--accent), var(--primary)); color: #fff;
+    .avatar {
+      width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+      display: grid; place-items: center; font-weight: 800; font-size: 15px;
+      background: linear-gradient(135deg, var(--accent), var(--primary)); color: #fff;
     }
-    .follow-pill {
+    .follow-btn {
       padding: 6px 14px; border-radius: 999px; border: none;
       background: var(--surface-2); color: var(--primary); font-weight: 700; font-size: 12px; cursor: pointer;
     }
-    .follow-pill.following { background: var(--primary); color: #05080f; }
+    .follow-btn.on { background: var(--primary); color: #05070b; }
     .post-media {
-      width: 100%; aspect-ratio: 4/3; display: grid; place-items: center;
-      font-size: 56px; position: relative;
+      width: 100%; aspect-ratio: 16/10; display: grid; place-items: center;
+      font-size: 58px; position: relative;
+    }
+    .media-badge {
+      position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(6px); color: #fff; font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px;
     }
     .post-actions { display: flex; justify-content: space-between; padding: 10px 12px 6px; }
-    .act-left { display: flex; gap: 14px; }
-    .act-btn { background: none; border: none; color: var(--text); font-size: 20px; cursor: pointer; display: flex; align-items: center; gap: 5px; }
-    .act-btn span { font-size: 13px; font-weight: 600; color: var(--muted); }
-    .post-caption { padding: 0 12px 12px; font-size: 14px; line-height: 1.4; }
-    .post-caption small { display: block; color: var(--muted); font-size: 11px; margin-top: 4px; }
+    .act-group { display: flex; gap: 14px; }
+    .act-btn {
+      background: none; border: none; color: var(--text); font-size: 18px;
+      cursor: pointer; display: flex; align-items: center; gap: 5px;
+    }
+    .act-btn span { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .post-body { padding: 0 12px 12px; font-size: 13.5px; line-height: 1.45; }
+    .post-cta {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 0 12px 12px; padding: 9px 12px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
 
-    /* Shorts Feed */
+    /* Fullscreen Shorts (Reels + TikTok + YT Shorts) */
     .short-slide {
       height: calc(100vh - var(--nav-h)); width: 100%; scroll-snap-align: start;
-      position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px 14px;
+      position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px 14px 22px;
     }
-    .short-center { position: absolute; inset: 0; display: grid; place-items: center; font-size: 68px; pointer-events: none; }
+    .short-center { position: absolute; inset: 0; display: grid; place-items: center; font-size: 74px; pointer-events: none; }
+    .short-top-bar {
+      position: absolute; top: 14px; left: 14px; right: 14px;
+      display: flex; justify-content: space-between; align-items: center; z-index: 6;
+    }
     .short-right {
-      position: absolute; right: 12px; bottom: 26px; display: flex; flex-direction: column; gap: 16px; align-items: center; z-index: 5;
+      position: absolute; right: 12px; bottom: 26px;
+      display: flex; flex-direction: column; gap: 14px; align-items: center; z-index: 6;
     }
-    .s-action { display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: none; color: #fff; font-size: 12px; cursor: pointer; }
+    .s-act { display: flex; flex-direction: column; align-items: center; gap: 3px; background: none; border: none; color: #fff; font-size: 11px; font-weight: 600; cursor: pointer; }
     .s-circle {
       width: 44px; height: 44px; border-radius: 50%; background: rgba(0,0,0,0.48);
-      backdrop-filter: blur(6px); display: grid; place-items: center; font-size: 20px;
+      backdrop-filter: blur(8px); display: grid; place-items: center; font-size: 20px; border: 1px solid rgba(255,255,255,0.12);
     }
-    .short-info { position: relative; z-index: 5; max-width: 78%; }
-    .short-info p { font-size: 14px; margin-top: 8px; line-height: 1.35; }
+    .short-info { position: relative; z-index: 6; max-width: 78%; }
+    .short-info p { font-size: 14px; margin-top: 7px; line-height: 1.38; text-shadow: 0 2px 6px rgba(0,0,0,0.7); }
+    .short-tag {
+      display: inline-block; margin-top: 8px; padding: 5px 10px; border-radius: 8px;
+      background: rgba(0,230,153,0.18); border: 1px solid rgba(0,230,153,0.4);
+      color: var(--primary); font-size: 11px; font-weight: 700; cursor: pointer;
+    }
 
-    /* Chats (WhatsApp + Messenger Unique Style) */
-    .filter-pills { display: flex; gap: 8px; padding: 12px 14px; overflow-x: auto; scrollbar-width: none; }
-    .f-pill {
-      padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    /* Super Hub (Booking & Orders) */
+    .hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 12px 14px; }
+    .hub-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px; display: flex; flex-direction: column; gap: 6px; cursor: pointer;
     }
-    .f-pill.active { background: var(--primary); color: #05080f; border-color: var(--primary); }
+    .hub-card .ic { font-size: 26px; }
+    .hub-card b { font-size: 14px; }
+    .hub-card span { font-size: 11px; color: var(--muted); }
+    .order-item {
+      margin: 0 12px 10px; padding: 12px; background: var(--surface);
+      border-radius: 12px; border: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* Chats */
     .chat-row {
       display: flex; align-items: center; gap: 12px; padding: 12px 14px;
       border-bottom: 1px solid var(--border); cursor: pointer;
     }
     .chat-body { flex: 1; min-width: 0; }
     .chat-top { display: flex; justify-content: space-between; margin-bottom: 3px; }
-    .chat-top b { font-size: 15px; }
+    .chat-top b { font-size: 14.5px; }
     .chat-top span { font-size: 11px; color: var(--muted); }
     .chat-bottom { display: flex; justify-content: space-between; align-items: center; }
-    .chat-bottom p { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .chat-bottom p { font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .badge {
-      background: var(--primary); color: #05080f; font-size: 11px; font-weight: 800;
-      min-width: 20px; height: 20px; border-radius: 999px; display: grid; place-items: center; padding: 0 5px;
+      background: var(--primary); color: #05070b; font-size: 11px; font-weight: 800;
+      min-width: 20px; height: 20px; border-radius: 999px; display: grid; place-items: center; padding: 0 6px;
     }
 
-    /* Updates / Channels */
-    .section-hdr { padding: 14px 14px 8px; font-size: 16px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+    /* Channels & Status */
+    .section-hdr { padding: 14px 14px 8px; font-size: 15px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
     .channel-card {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px 14px; background: var(--surface); margin: 0 12px 10px; border-radius: 14px; border: 1px solid var(--border);
+      padding: 12px 14px; background: var(--surface); margin: 0 12px 10px;
+      border-radius: 14px; border: 1px solid var(--border);
     }
 
-    /* Profile */
-    .prof-top { padding: 16px 14px; display: flex; align-items: center; gap: 18px; }
+    /* Profile & Creator Studio */
+    .prof-top { padding: 16px 14px; display: flex; align-items: center; gap: 16px; }
     .prof-avatar {
-      width: 78px; height: 78px; border-radius: 50%; flex-shrink: 0;
+      width: 76px; height: 76px; border-radius: 50%; flex-shrink: 0;
       background: linear-gradient(135deg, var(--primary), var(--accent));
-      display: grid; place-items: center; font-size: 32px; font-weight: 800; color: #05080f;
+      display: grid; place-items: center; font-size: 30px; font-weight: 900; color: #05070b;
     }
     .prof-stats { display: grid; grid-template-columns: repeat(3, 1fr); flex: 1; text-align: center; }
-    .prof-stats b { display: block; font-size: 18px; }
-    .prof-stats span { font-size: 12px; color: var(--muted); }
+    .prof-stats b { display: block; font-size: 17px; }
+    .prof-stats span { font-size: 11px; color: var(--muted); }
     .prof-bio { padding: 0 14px 12px; font-size: 13px; line-height: 1.45; }
-    .prof-dash {
-      margin: 0 14px 12px; padding: 12px; border-radius: 12px;
-      background: var(--surface); border: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center;
+    .studio-card {
+      margin: 0 12px 12px; padding: 14px; border-radius: 14px;
+      background: linear-gradient(135deg, #111c33, #0e2420); border: 1px solid rgba(0,230,153,0.28);
     }
-    .prof-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 14px 14px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    .kpi { background: rgba(0,0,0,0.3); padding: 10px; border-radius: 10px; border: 1px solid var(--border); }
+    .kpi b { font-size: 16px; display: block; color: var(--primary); }
+    .kpi span { font-size: 11px; color: var(--muted); }
+    .prof-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 12px 14px; }
     .btn-sec {
-      padding: 9px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--text); font-weight: 600; font-size: 13px; cursor: pointer;
+      padding: 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-weight: 700; font-size: 12.5px; cursor: pointer;
+    }
+    .btn-pri {
+      padding: 10px 14px; border-radius: 10px; border: none;
+      background: var(--primary); color: #05070b; font-weight: 800; font-size: 13px; cursor: pointer;
     }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
-    .grid-tile {
-      aspect-ratio: 1/1; display: grid; place-items: center; font-size: 28px;
-      background: var(--surface); position: relative;
-    }
+    .grid-tile { aspect-ratio: 1/1; display: grid; place-items: center; font-size: 28px; background: var(--surface); }
 
-    /* Bottom Navigation */
+    /* Bottom Nav */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; height: var(--nav-h);
-      background: rgba(7,9,15,0.96); backdrop-filter: blur(12px);
+      background: rgba(5,7,11,0.97); backdrop-filter: blur(12px);
       border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); z-index: 120;
     }
     .nav-btn {
       border: none; background: none; color: var(--muted);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 3px; font-size: 11px; font-weight: 600; cursor: pointer;
+      gap: 3px; font-size: 10.5px; font-weight: 700; cursor: pointer;
     }
     .nav-btn .ic { font-size: 20px; }
     .nav-btn.active { color: var(--primary); }
 
-    /* Fullscreen Overlays & Modals */
-    .overlay {
-      position: fixed; inset: 0; background: var(--bg); z-index: 250;
-      display: none; flex-direction: column;
-    }
+    /* Overlays & Sheets */
+    .overlay { position: fixed; inset: 0; background: var(--bg); z-index: 250; display: none; flex-direction: column; }
     .overlay.open { display: flex; }
     .sheet-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 260;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 260;
       display: none; align-items: flex-end; justify-content: center;
     }
     .sheet-bg.open { display: flex; }
     .sheet {
       width: 100%; max-width: 520px; background: var(--surface);
       border-radius: 20px 20px 0 0; padding: 16px 16px 26px; border-top: 1px solid var(--border);
-      max-height: 85vh; overflow-y: auto;
+      max-height: 86vh; overflow-y: auto;
     }
 
     /* Chat Room */
     .chat-messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .bubble { max-width: 80%; padding: 10px 13px; border-radius: 14px; font-size: 14px; line-height: 1.35; }
+    .bubble { max-width: 82%; padding: 10px 13px; border-radius: 14px; font-size: 14px; line-height: 1.38; }
     .bubble.them { align-self: flex-start; background: var(--surface); border-bottom-left-radius: 4px; }
     .bubble.me { align-self: flex-end; background: #0d4a3a; border-bottom-right-radius: 4px; }
     .bubble small { display: block; font-size: 10px; color: rgba(255,255,255,0.65); text-align: right; margin-top: 4px; }
@@ -214,78 +266,94 @@
       padding: 14px; background: var(--surface); border-top: 1px solid var(--border);
     }
     .att-item { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); cursor: pointer; }
-    .att-ic { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; background: var(--surface-2); color: #fff; }
+    .att-ic { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 19px; color: #fff; }
     .chat-input-bar {
       display: flex; align-items: center; gap: 8px; padding: 10px 12px;
       background: var(--surface); border-top: 1px solid var(--border);
     }
-    .chat-input-bar input {
-      flex: 1; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--text); font-size: 14px;
+    .chat-input-bar input, .sheet input, .sheet select, .sheet textarea {
+      width: 100%; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 14px; font-family: inherit;
     }
-
-    /* Camera / Create Screen */
-    .cam-stage {
-      flex: 1; background: linear-gradient(160deg, #1e293b, #090d16);
-      display: flex; flex-direction: column; justify-content: space-between; padding: 16px; position: relative;
-    }
-    .cam-tools { display: flex; flex-direction: column; gap: 18px; position: absolute; left: 16px; top: 45%; transform: translateY(-50%); }
-    .cam-tool { display: flex; align-items: center; gap: 10px; color: #fff; font-size: 13px; font-weight: 600; background: none; border: none; cursor: pointer; }
-    .shutter-bar { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-bottom: 12px; }
-    .shutter { width: 70px; height: 70px; border-radius: 50%; border: 4px solid #fff; background: rgba(255,255,255,0.2); cursor: pointer; }
-    .mode-tabs { display: flex; gap: 18px; font-size: 13px; font-weight: 700; color: var(--muted); }
-    .mode-tabs span.active { color: var(--primary); }
+    .chat-input-bar input { flex: 1; border-radius: 999px; }
 
     /* Settings List */
+    .set-group { font-size: 11px; font-weight: 800; color: var(--primary); padding: 14px 16px 6px; text-transform: uppercase; letter-spacing: 0.6px; }
     .set-item {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 16px; border-bottom: 1px solid var(--border); font-size: 14px; cursor: pointer;
+      padding: 13px 16px; border-bottom: 1px solid var(--border); font-size: 14px; cursor: pointer;
     }
+    .toggle {
+      width: 42px; height: 24px; border-radius: 999px; background: var(--surface-3);
+      position: relative; transition: 0.2s;
+    }
+    .toggle::after {
+      content: ""; width: 18px; height: 18px; border-radius: 50%; background: #fff;
+      position: absolute; top: 3px; left: 3px; transition: 0.2s;
+    }
+    .toggle.on { background: var(--primary); }
+    .toggle.on::after { left: 21px; }
+
+    /* Progress Bar */
+    .bar { height: 8px; background: var(--surface-3); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .bar > div { height: 100%; background: linear-gradient(90deg, var(--primary), var(--blue)); border-radius: 999px; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%);
+      background: var(--surface-3); color: #fff; padding: 9px 16px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700; border: 1px solid var(--primary);
+      z-index: 400; display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+    .toast.show { display: block; }
   </style>
 </head>
 <body>
 
-  <!-- Top Header -->
+  <!-- Top Bar -->
   <header class="topbar" id="topbar">
     <div class="brand">
       <div class="brand-logo">O</div>
-      <span>OmniGrid</span>
+      <span>OmniGrid <span style="font-size:10px;color:var(--primary);font-weight:800;">PRO</span></span>
     </div>
     <div class="top-actions">
-      <button class="icon-btn" onclick="openCreate()" title="Create Story/Post">➕</button>
+      <button class="icon-btn" onclick="openSheet('createSheet')" title="Create">➕</button>
+      <button class="icon-btn" onclick="openOverlay('studioOverlay')" title="Creator Studio">📊</button>
       <button class="icon-btn" onclick="openOverlay('settingsOverlay')" title="Settings">⚙️</button>
     </div>
   </header>
 
-  <!-- 1. Home Feed -->
+  <!-- 1. HOME (Feed + Stories + Quick Hub) -->
   <main class="screen active" id="screen-home">
     <div class="stories-row" id="storiesRow"></div>
+    <div class="pills" id="homeCats"></div>
     <div id="feedContainer"></div>
   </main>
 
-  <!-- 2. Shorts / Reels -->
+  <!-- 2. SHORTS (Addictive Fullscreen Vertical Video) -->
   <section class="screen" id="screen-shorts"></section>
 
-  <!-- 3. Chats (WhatsApp + Messenger Style) -->
+  <!-- 3. SUPER HUB (Services, Booking & Orders) -->
+  <section class="screen" id="screen-hub">
+    <div class="section-hdr"><span>⚡ OmniGrid Super Hub</span><span style="font-size:11px;color:var(--primary);">Book & Order</span></div>
+    <div class="hub-grid" id="hubServices"></div>
+    <div class="section-hdr"><span>📦 Your Active Bookings & Orders</span></div>
+    <div id="ordersList"></div>
+  </section>
+
+  <!-- 4. CHATS (Messaging, Calls, Channels) -->
   <section class="screen" id="screen-chats">
-    <div class="filter-pills">
-      <button class="f-pill active" onclick="filterChats('all', this)">All</button>
-      <button class="f-pill" onclick="filterChats('unread', this)">Unread</button>
-      <button class="f-pill" onclick="filterChats('groups', this)">Groups</button>
-      <button class="f-pill" onclick="filterChats('fav', this)">Favorites</button>
+    <div class="pills">
+      <button class="pill active" onclick="filterChats('all', this)">All</button>
+      <button class="pill" onclick="filterChats('unread', this)">Unread</button>
+      <button class="pill" onclick="filterChats('groups', this)">Groups</button>
+      <button class="pill" onclick="filterChats('channels', this)">Channels</button>
     </div>
     <div id="chatList"></div>
+    <div id="channelsInline" style="display:none;padding-top:6px;"></div>
   </section>
 
-  <!-- 4. Updates & Channels -->
-  <section class="screen" id="screen-updates">
-    <div class="section-hdr"><span>Status Updates</span></div>
-    <div class="stories-row" id="statusRow"></div>
-    <div class="section-hdr"><span>Channels</span><span style="font-size:12px;color:var(--primary);">Explore</span></div>
-    <div id="channelsList"></div>
-  </section>
-
-  <!-- 5. Profile -->
+  <!-- 5. PROFILE (Creator Identity + Studio Dashboard) -->
   <section class="screen" id="screen-profile">
     <div class="prof-top">
       <div class="prof-avatar" id="profAvatar">M</div>
@@ -296,33 +364,38 @@
       </div>
     </div>
     <div class="prof-bio">
-      <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
         <b style="font-size:16px;" id="profName">Majedul Mia</b>
         <span style="color:var(--primary);font-size:14px;">✔</span>
       </div>
-      <p style="color:var(--muted);">Digital Creator • OmniGrid Founder</p>
-      <p>Building next-gen social & construction tech from mobile 🚀</p>
+      <p style="color:var(--muted);">Founder @OmniGrid • Digital Creator</p>
+      <p>All-in-One Social, Shorts, Chat & Service Booking Ecosystem 🚀</p>
     </div>
-    <div class="prof-dash">
-      <div>
-        <b style="font-size:14px;">Creator Dashboard</b>
-        <p style="font-size:12px;color:var(--primary);">↗ 1.8K views in last 30 days</p>
+
+    <div class="studio-card" onclick="openOverlay('studioOverlay')" style="cursor:pointer;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <b style="font-size:14px;">📊 Creator Studio & Monetization</b>
+        <span style="font-size:11px;color:var(--primary);">Open ›</span>
       </div>
-      <span style="color:var(--muted);">›</span>
+      <div class="kpi-grid">
+        <div class="kpi"><b>18.4K</b><span>30d Views</span></div>
+        <div class="kpi"><b>₹4,250</b><span>Est. Earnings</span></div>
+      </div>
     </div>
+
     <div class="prof-btns">
       <button class="btn-sec" onclick="openSheet('accountSheet')">Switch Account ▾</button>
-      <button class="btn-sec" onclick="alert('Profile link copied!')">Share Profile</button>
+      <button class="btn-sec" onclick="showToast('Profile link copied!')">Share Profile</button>
     </div>
     <div class="grid-3" id="profileGrid"></div>
   </section>
 
-  <!-- Bottom Nav -->
+  <!-- Bottom Navigation -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-s="home" onclick="go('home')"><span class="ic">🏠</span><span>Home</span></button>
     <button class="nav-btn" data-s="shorts" onclick="go('shorts')"><span class="ic">⚡</span><span>Shorts</span></button>
+    <button class="nav-btn" data-s="hub" onclick="go('hub')"><span class="ic">🛍️</span><span>Services</span></button>
     <button class="nav-btn" data-s="chats" onclick="go('chats')"><span class="ic">💬</span><span>Chats</span></button>
-    <button class="nav-btn" data-s="updates" onclick="go('updates')"><span class="ic">📢</span><span>Channels</span></button>
     <button class="nav-btn" data-s="profile" onclick="go('profile')"><span class="ic">👤</span><span>Profile</span></button>
   </nav>
 
@@ -331,204 +404,331 @@
     <div class="topbar" style="position:relative;">
       <div style="display:flex;align-items:center;gap:10px;">
         <button class="icon-btn" onclick="closeOverlay('chatOverlay')">←</button>
-        <div class="avatar-sm" id="crAvatar" style="width:34px;height:34px;font-size:14px;">R</div>
+        <div class="avatar" id="crAvatar" style="width:34px;height:34px;font-size:14px;">R</div>
         <div>
           <b id="crName" style="font-size:15px;display:block;">User</b>
-          <span style="font-size:11px;color:var(--primary);">Online</span>
+          <span style="font-size:11px;color:var(--primary);">Online • Encrypted</span>
         </div>
       </div>
       <div class="top-actions">
-        <button class="icon-btn" onclick="alert('Starting HD Video Call...')">📹</button>
-        <button class="icon-btn" onclick="alert('Starting Voice Call...')">📞</button>
+        <button class="icon-btn" onclick="showToast('Starting HD Video Call...')">📹</button>
+        <button class="icon-btn" onclick="showToast('Starting Voice Call...')">📞</button>
       </div>
     </div>
     <div class="chat-messages" id="chatMessages"></div>
     <div class="attach-grid" id="attachMenu" style="display:none;">
-      <div class="att-item" onclick="sendAttachment('Gallery Photo 📷')"><div class="att-ic" style="background:#3b82f6;">🖼️</div><span>Gallery</span></div>
+      <div class="att-item" onclick="sendAttachment('Gallery Photo 🖼️')"><div class="att-ic" style="background:#3b82f6;">🖼️</div><span>Gallery</span></div>
       <div class="att-item" onclick="sendAttachment('Camera Snap 📸')"><div class="att-ic" style="background:#ec4899;">📷</div><span>Camera</span></div>
       <div class="att-item" onclick="sendAttachment('Live Location 📍')"><div class="att-ic" style="background:#10b981;">📍</div><span>Location</span></div>
       <div class="att-item" onclick="sendAttachment('Contact Card 👤')"><div class="att-ic" style="background:#0ea5e9;">👤</div><span>Contact</span></div>
       <div class="att-item" onclick="sendAttachment('Document File 📄')"><div class="att-ic" style="background:#6366f1;">📄</div><span>Document</span></div>
       <div class="att-item" onclick="sendAttachment('Quick Poll 📊')"><div class="att-ic" style="background:#f59e0b;">📊</div><span>Poll</span></div>
-      <div class="att-item" onclick="sendAttachment('Payment Sent ₹500 💸')"><div class="att-ic" style="background:#22c55e;">₹</div><span>Payment</span></div>
-      <div class="att-item" onclick="sendAttachment('Event Invite 📅')"><div class="att-ic" style="background:#f43f5e;">📅</div><span>Event</span></div>
+      <div class="att-item" onclick="sendAttachment('UPI Payment Sent ₹500 💸')"><div class="att-ic" style="background:#22c55e;">₹</div><span>Payment</span></div>
+      <div class="att-item" onclick="sendAttachment('Booking Ticket 📅')"><div class="att-ic" style="background:#f43f5e;">📅</div><span>Booking</span></div>
     </div>
     <div class="chat-input-bar">
       <button class="icon-btn" onclick="toggleAttach()">📎</button>
-      <input id="msgInput" type="text" placeholder="Type a message..." />
-      <button class="icon-btn" style="background:var(--primary);color:#05080f;" onclick="sendMsg()">➤</button>
+      <input id="msgInput" type="text" placeholder="Message..." onkeypress="if(event.key==='Enter')sendMsg()" />
+      <button class="icon-btn" style="background:var(--primary);color:#05070b;" onclick="sendMsg()">➤</button>
     </div>
   </div>
 
-  <!-- Create / Camera Overlay -->
-  <div class="overlay" id="createOverlay">
-    <div class="cam-stage">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <button class="icon-btn" onclick="closeOverlay('createOverlay')">✕</button>
-        <span style="font-size:13px;font-weight:700;background:rgba(0,0,0,0.4);padding:5px 12px;border-radius:999px;">OmniGrid Studio</span>
-        <button class="icon-btn" onclick="alert('Flash toggled')">⚡</button>
+  <!-- Creator Studio & Monetization Overlay -->
+  <div class="overlay" id="studioOverlay">
+    <div class="topbar" style="position:relative;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="icon-btn" onclick="closeOverlay('studioOverlay')">←</button>
+        <b style="font-size:17px;">OmniGrid Creator Studio</b>
       </div>
-      <div class="cam-tools">
-        <button class="cam-tool" onclick="alert('Text mode selected')"><span>Aa</span><span>Create</span></button>
-        <button class="cam-tool" onclick="alert('Boomerang mode')"><span>∞</span><span>Loop</span></button>
-        <button class="cam-tool" onclick="alert('Layout grid mode')"><span>⊞</span><span>Layout</span></button>
-      </div>
-      <div class="shutter-bar">
-        <button class="shutter" onclick="publishQuickPost()"></button>
-        <div class="mode-tabs">
-          <span onclick="setMode(this)">POST</span>
-          <span class="active" onclick="setMode(this)">STORY</span>
-          <span onclick="setMode(this)">SHORT</span>
-          <span onclick="setMode(this)">LIVE</span>
+    </div>
+    <div style="overflow-y:auto;flex:1;padding:12px;">
+      <div class="studio-card" style="margin:0 0 12px;">
+        <span style="font-size:11px;color:var(--primary);font-weight:800;">MONETIZATION ELIGIBILITY</span>
+        <h3 style="margin:6px 0;">Partner Program Progress</h3>
+        <div style="font-size:12px;color:var(--muted);display:flex;justify-content:space-between;">
+          <span>Followers</span><span>226 / 1,000</span>
         </div>
+        <div class="bar"><div style="width:23%;"></div></div>
+        <div style="font-size:12px;color:var(--muted);display:flex;justify-content:space-between;margin-top:10px;">
+          <span>Shorts & Video Views</span><span>18.4K / 50K</span>
+        </div>
+        <div class="bar"><div style="width:37%;"></div></div>
+      </div>
+
+      <div class="kpi-grid" style="margin-bottom:12px;">
+        <div class="kpi"><b>₹4,250</b><span>Estimated Revenue</span></div>
+        <div class="kpi"><b>1,420 hrs</b><span>Total Watch Time</span></div>
+        <div class="kpi"><b>6.8%</b><span>Click-Through Rate</span></div>
+        <div class="kpi"><b>94%</b><span>Positive Engagement</span></div>
+      </div>
+
+      <div class="channel-card" style="margin:0 0 10px;">
+        <div><b>💰 Ad Revenue Sharing</b><p style="font-size:12px;color:var(--muted);">Earn from Shorts & Long Video ads</p></div>
+        <span style="color:var(--primary);font-size:12px;font-weight:700;">Active</span>
+      </div>
+      <div class="channel-card" style="margin:0 0 10px;">
+        <div><b>⭐ Channel Memberships</b><p style="font-size:12px;color:var(--muted);">Monthly paid subscriber perks</p></div>
+        <button class="btn-sec" onclick="showToast('Membership tier setup opened')">Setup</button>
+      </div>
+      <div class="channel-card" style="margin:0 0 10px;">
+        <div><b>🎁 Live Gifts & Super Tips</b><p style="font-size:12px;color:var(--muted);">Direct viewer support during live</p></div>
+        <button class="btn-sec" onclick="showToast('Tips enabled!')">Enable</button>
       </div>
     </div>
   </div>
 
-  <!-- Settings Overlay -->
+  <!-- Settings & Activity Overlay -->
   <div class="overlay" id="settingsOverlay">
     <div class="topbar" style="position:relative;">
       <div style="display:flex;align-items:center;gap:10px;">
         <button class="icon-btn" onclick="closeOverlay('settingsOverlay')">←</button>
-        <b style="font-size:17px;">Settings & Activity</b>
+        <b style="font-size:17px;">Settings & Control Panel</b>
       </div>
     </div>
     <div style="overflow-y:auto;flex:1;">
-      <div class="set-item" onclick="alert('Account Center: Security & Login')"><span>🔐 Account Center</span><span>›</span></div>
-      <div class="set-item" onclick="alert('Saved posts opened')"><span>🔖 Saved</span><span>›</span></div>
-      <div class="set-item" onclick="alert('Archive opened')"><span>🗂️ Archive</span><span>›</span></div>
-      <div class="set-item" onclick="alert('Activity log opened')"><span>📊 Your Activity</span><span>›</span></div>
-      <div class="set-item" onclick="alert('Notification preferences')"><span>🔔 Notifications</span><span>›</span></div>
-      <div class="set-item" onclick="alert('OmniGrid Plus & Subscriptions')"><span>⭐ Subscriptions & Plus</span><span>›</span></div>
-      <div class="set-item" onclick="alert('Privacy & Block List')"><span>🛡️ Privacy Centre</span><span>›</span></div>
+      <div class="set-group">Account & Security</div>
+      <div class="set-item" onclick="showToast('Account Center opened')"><span>🔐 Accounts Center & 2FA</span><span>›</span></div>
+      <div class="set-item" onclick="showToast('Privacy Centre opened')"><span>🛡️ Privacy & Block List</span><span>›</span></div>
+      <div class="set-group">Playback & Experience</div>
+      <div class="set-item" onclick="toggleSwitch(this, 'Autoplay Shorts')"><span>▶️ Autoplay Videos & Shorts</span><div class="toggle on"></div></div>
+      <div class="set-item" onclick="toggleSwitch(this, 'Data Saver')"><span>📶 Data Saver Mode</span><div class="toggle"></div></div>
+      <div class="set-item" onclick="toggleSwitch(this, 'HD Uploads')"><span>🎞️ Upload in HD Quality</span><div class="toggle on"></div></div>
+      <div class="set-group">Activity & Subscriptions</div>
+      <div class="set-item" onclick="showToast('Saved items opened')"><span>🔖 Saved Posts & Shorts</span><span>›</span></div>
+      <div class="set-item" onclick="showToast('Archive opened')"><span>🗂️ Archive & Story Vault</span><span>›</span></div>
+      <div class="set-item" onclick="showToast('Time limit: 2h/day')"><span>⏱️ Time Management</span><span>›</span></div>
+      <div class="set-item" onclick="showToast('OmniGrid Plus subscriptions')"><span>💎 Subscriptions & Wallet</span><span>›</span></div>
+    </div>
+  </div>
+
+  <!-- Create Post / Short Sheet -->
+  <div class="sheet-bg" id="createSheet" onclick="if(event.target===this)closeSheet('createSheet')">
+    <div class="sheet">
+      <h3 style="margin-bottom:12px;">Create on OmniGrid</h3>
+      <label style="font-size:12px;color:var(--muted);">Content Type</label>
+      <select id="cType" style="margin:6px 0 10px;">
+        <option value="short">⚡ Short Video (Fullscreen)</option>
+        <option value="post">📰 Feed Post / Long Video</option>
+      </select>
+      <label style="font-size:12px;color:var(--muted);">Category</label>
+      <select id="cCat" style="margin:6px 0 10px;">
+        <option>Construction</option>
+        <option>Tech & AI</option>
+        <option>Entertainment</option>
+        <option>Education</option>
+        <option>Music</option>
+      </select>
+      <label style="font-size:12px;color:var(--muted);">Title / Caption</label>
+      <textarea id="cText" rows="3" placeholder="Share something awesome..." style="margin:6px 0 12px;"></textarea>
+      <button class="btn-pri" style="width:100%;" onclick="publishContent()">Publish Now</button>
     </div>
   </div>
 
   <!-- Account Switcher Sheet -->
   <div class="sheet-bg" id="accountSheet" onclick="if(event.target===this)closeSheet('accountSheet')">
     <div class="sheet">
-      <h3 style="margin-bottom:14px;">Switch OmniGrid Account</h3>
+      <h3 style="margin-bottom:12px;">Switch OmniGrid Account</h3>
       <div class="chat-row" style="padding:10px 0;" onclick="switchAcc('Majedul Mia','M')">
-        <div class="avatar-sm">M</div>
-        <div class="chat-body"><b>Majedul Mia</b><p style="font-size:12px;color:var(--muted);">@majedul_omnigrid</p></div>
+        <div class="avatar">M</div>
+        <div class="chat-body"><b>Majedul Mia</b><p style="font-size:12px;color:var(--muted);">Personal Creator Account</p></div>
         <span style="color:var(--primary);">✔</span>
       </div>
       <div class="chat-row" style="padding:10px 0;" onclick="switchAcc('OmniGrid Builders','O')">
-        <div class="avatar-sm" style="background:var(--accent);">O</div>
-        <div class="chat-body"><b>OmniGrid Builders</b><p style="font-size:12px;color:var(--muted);">Business Page • 14K followers</p></div>
+        <div class="avatar" style="background:var(--accent);">O</div>
+        <div class="chat-body"><b>OmniGrid Builders</b><p style="font-size:12px;color:var(--muted);">Business & Services Page</p></div>
       </div>
-      <button class="btn-sec" style="width:100%;margin-top:12px;" onclick="closeSheet('accountSheet')">+ Add New Account</button>
     </div>
   </div>
 
+  <div class="toast" id="toast"></div>
+
   <script>
+    const CATS = ['All', 'Construction', 'Tech & AI', 'Entertainment', 'Education', 'Music'];
     const STORIES = [
       { name: 'Your story', init: '+', me: true },
       { name: 'Raju Bhai', init: 'R' },
       { name: 'Sathi', init: 'S' },
       { name: 'Tufan', init: 'T' },
-      { name: 'Jahangir', init: 'J' },
       { name: 'OmniPro', init: 'O' }
     ];
 
-    const POSTS = [
-      { id: 'p1', user: 'OmniGrid Builders', init: 'O', time: '2h ago', cat: 'Construction', emoji: '🏗️', bg: 'linear-gradient(135deg,#0f766e,#111827)', likes: 428, caption: 'Completed modern residential framing in record time! Follow for more site updates.' },
-      { id: 'p2', user: 'Skill Bangla', init: 'S', time: '5h ago', cat: 'Tech & AI', emoji: '🚀', bg: 'linear-gradient(135deg,#4f46e5,#0f172a)', likes: 1120, caption: 'Building next-generation social & service apps directly from mobile with AI.' }
-    ];
-
-    const SHORTS = [
-      { id: 's1', user: 'MasonPro', title: 'Fastest smooth plastering trick on site! 🔥', views: '45K views', emoji: '🧱', bg: 'linear-gradient(160deg,#b45309,#0b0f19)', likes: 2310 },
-      { id: 's2', user: 'CreatorHub', title: 'How to launch your digital brand with ₹0 🚀', views: '89K views', emoji: '📱', bg: 'linear-gradient(160deg,#2563eb,#090d16)', likes: 5400 }
-    ];
-
-    const CHATS = [
-      { id: 'c1', name: 'Daily Habit Group', init: 'D', time: '12:24 am', msg: 'First day of 2027 plan shared!', unread: 2, type: 'groups' },
-      { id: 'c2', name: 'Raju Bhai', init: 'R', time: '10:59 am', msg: '📍 Location shared', unread: 0, type: 'fav' },
-      { id: 'c3', name: 'Sk Tufan', init: 'T', time: '9:23 am', msg: '2 new messages', unread: 2, type: 'unread' },
-      { id: 'c4', name: 'Jahangir Miah', init: 'J', time: 'Yesterday', msg: 'Video link sent', unread: 3, type: 'unread' }
+    const SERVICES = [
+      { name: 'House Construction', desc: 'Mason, Engineer & Full Package', ic: '🏗️', price: 'From ₹1,450/sqft' },
+      { name: 'Home Repairs', desc: 'Plumber, Electrician, Painter', ic: '🛠️', price: 'From ₹299' },
+      { name: 'Transport & Shifting', desc: 'Auto, Mini Truck & Logistics', ic: '🚚', price: 'From ₹499' },
+      { name: 'Digital Services', desc: 'Video Editing, Ads & Websites', ic: '💻', price: 'From ₹999' }
     ];
 
     const CHANNELS = [
-      { name: 'AI Prompt Hub', desc: 'Daily prompts & AI workflows', followers: '128K', followed: true },
-      { name: 'Construction Jobs India', desc: 'Verified mason & engineer leads', followers: '54K', followed: false },
-      { name: 'Digital Marketing Pro', desc: 'Free SEO & Ads tutorials', followers: '82K', followed: false }
+      { name: 'AI Builders Hub', desc: 'Build apps & earn with AI', followers: '142K', joined: true },
+      { name: 'Construction Jobs Live', desc: 'Daily site & mason updates', followers: '68K', joined: false },
+      { name: 'Creator Monetization', desc: 'Grow Reels & Shorts fast', followers: '95K', joined: false }
     ];
 
-    let chatHistory = {
-      c1: [{ from: 'them', text: 'Happy New Year 2027! 🎉', time: '12:20 am' }, { from: 'me', text: 'Happy New Year to everyone!', time: '12:24 am' }],
-      c2: [{ from: 'them', text: 'Vai, kajer location ta pathiye dilam 📍', time: '10:59 am' }],
-      c3: [{ from: 'them', text: 'Kemon acho vai?', time: '9:20 am' }],
-      c4: [{ from: 'them', text: 'Notun reel ta dekhecho?', time: 'Yesterday' }]
+    let state = JSON.parse(localStorage.getItem('omnigridProState') || 'null') || {
+      posts: [
+        { id: 'p1', user: 'OmniGrid Builders', init: 'O', cat: 'Construction', time: '2h ago', emoji: '🏗️', bg: 'linear-gradient(135deg,#0f766e,#0f172a)', likes: 540, caption: 'Modern residential building package completed in Hafeezpet. Tap below to book a free site visit!' },
+        { id: 'p2', user: 'Skill Bangla', init: 'S', cat: 'Tech & AI', time: '5h ago', emoji: '🤖', bg: 'linear-gradient(135deg,#4f46e5,#0b0f19)', likes: 1290, caption: 'How solo creators build full super apps using AI directly from their smartphones.' }
+      ],
+      shorts: [
+        { id: 's1', user: 'MasonPro', cat: 'Construction', title: 'Ultra-smooth wall plastering technique 🔥', views: '64K views', emoji: '🧱', bg: 'linear-gradient(160deg,#b45309,#07090f)', likes: 3420, cta: 'Book Mason' },
+        { id: 's2', user: 'CreatorHub', cat: 'Tech & AI', title: 'Zero to ₹1 Lakh/month with AI & Content 🚀', views: '112K views', emoji: '📱', bg: 'linear-gradient(160deg,#2563eb,#07090f)', likes: 6810, cta: 'Join Channel' },
+        { id: 's3', user: 'Surodhara', cat: 'Music', title: 'Late night Bengali acoustic vibes 🎵', views: '49K views', emoji: '🎸', bg: 'linear-gradient(160deg,#7c3aed,#07090f)', likes: 2890, cta: 'Follow Creator' }
+      ],
+      orders: [
+        { id: 'o1', title: 'House Construction Consultation', price: 'Free Visit', status: 'Confirmed' }
+      ],
+      chats: [
+        { id: 'c1', name: 'Daily Habit Group', init: 'D', time: '12:24 am', msg: 'Happy New Year 2027! 🎉', unread: 2, type: 'groups' },
+        { id: 'c2', name: 'Raju Bhai', init: 'R', time: '10:59 am', msg: '📍 Location shared', unread: 0, type: 'all' },
+        { id: 'c3', name: 'Sk Tufan', init: 'T', time: '9:23 am', msg: 'Check this new short!', unread: 1, type: 'unread' }
+      ],
+      history: {
+        c1: [{ from: 'them', text: 'Happy New Year 2027! 🎉', time: '12:20 am' }, { from: 'me', text: 'Same to everyone!', time: '12:24 am' }],
+        c2: [{ from: 'them', text: 'Vai, site location pathiye dilam 📍', time: '10:59 am' }],
+        c3: [{ from: 'them', text: 'Notun video ta dekhecho?', time: '9:23 am' }]
+      },
+      liked: [],
+      following: []
     };
 
+    let activeCat = 'All';
     let activeChatId = null;
-    let liked = new Set();
-    let following = new Set();
 
-    function renderStories(elId) {
-      document.getElementById(elId).innerHTML = STORIES.map(s => `
-        <div class="story-item" onclick="${s.me ? 'openCreate()' : "alert('Viewing ' + '" + s.name + "' + ' story')"}">
-          <div class="story-ring ${s.me ? 'me' : ''}">
-            <div class="story-avatar">${s.init}</div>
-          </div>
+    function save() { localStorage.setItem('omnigridProState', JSON.stringify(state)); }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function renderStories() {
+      document.getElementById('storiesRow').innerHTML = STORIES.map(s => `
+        <div class="story-item" onclick="${s.me ? "openSheet('createSheet')" : `showToast('Viewing ${s.name} story')`}">
+          <div class="story-ring ${s.me ? 'me' : ''}"><div class="story-avatar">${s.init}</div></div>
           <span>${s.name}</span>
         </div>
       `).join('');
     }
 
+    function renderHomeCats() {
+      document.getElementById('homeCats').innerHTML = CATS.map(c =>
+        `<button class="pill ${c === activeCat ? 'active' : ''}" onclick="activeCat='${c}';renderHomeCats();renderFeed();">${c}</button>`
+      ).join('');
+    }
+
     function renderFeed() {
-      document.getElementById('feedContainer').innerHTML = POSTS.map(p => `
-        <article class="post-card">
-          <div class="post-head">
-            <div class="post-user">
-              <div class="avatar-sm">${p.init}</div>
-              <div><b style="font-size:14px;">${p.user}</b><div style="font-size:11px;color:var(--muted);">${p.cat} • ${p.time}</div></div>
+      const list = state.posts.filter(p => activeCat === 'All' || p.cat === activeCat);
+      document.getElementById('feedContainer').innerHTML = list.map(p => {
+        const isL = state.liked.includes(p.id);
+        const isF = state.following.includes(p.user);
+        return `
+          <article class="post-card">
+            <div class="post-head">
+              <div class="post-user">
+                <div class="avatar">${p.init}</div>
+                <div><b style="font-size:14px;">${p.user}</b><div style="font-size:11px;color:var(--muted);">${p.cat} • ${p.time}</div></div>
+              </div>
+              <button class="follow-btn ${isF ? 'on' : ''}" onclick="toggleFollow('${p.user}')">${isF ? 'Following' : 'Follow'}</button>
             </div>
-            <button class="follow-pill ${following.has(p.user) ? 'following' : ''}" onclick="toggleFollow('${p.user}')">
-              ${following.has(p.user) ? 'Following' : 'Follow'}
-            </button>
-          </div>
-          <div class="post-media" style="background:${p.bg}">${p.emoji}</div>
-          <div class="post-actions">
-            <div class="act-left">
-              <button class="act-btn" onclick="toggleLike('${p.id}')">${liked.has(p.id) ? '❤️' : '🤍'}<span>${p.likes + (liked.has(p.id) ? 1 : 0)}</span></button>
-              <button class="act-btn" onclick="alert('Comments opened')">💬<span>24</span></button>
-              <button class="act-btn" onclick="alert('Reposted!')">🔁</button>
-              <button class="act-btn" onclick="alert('Shared link copied!')">↗</button>
+            <div class="post-media" style="background:${p.bg}">
+              <span class="media-badge">${p.cat}</span>${p.emoji}
             </div>
-            <button class="act-btn" onclick="alert('Saved to collection!')">🔖</button>
-          </div>
-          <div class="post-caption"><b>${p.user}</b> ${p.caption}<small>Verified OmniGrid Creator</small></div>
-        </article>
-      `).join('');
+            <div class="post-actions">
+              <div class="act-group">
+                <button class="act-btn" onclick="toggleLike('${p.id}')">${isL ? '❤️' : '🤍'}<span>${p.likes + (isL ? 1 : 0)}</span></button>
+                <button class="act-btn" onclick="showToast('Comments opened')">💬<span>32</span></button>
+                <button class="act-btn" onclick="showToast('Reposted to your feed!')">🔁</button>
+                <button class="act-btn" onclick="showToast('Link copied!')">↗</button>
+              </div>
+              <button class="act-btn" onclick="showToast('Saved!')">🔖</button>
+            </div>
+            <div class="post-body"><b>${p.user}</b> ${p.caption}</div>
+            <div class="post-cta">
+              <span style="font-size:12px;color:var(--muted);">Instant Booking Available</span>
+              <button class="btn-pri" style="padding:6px 12px;font-size:11.5px;" onclick="go('hub')">Book / Order</button>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
     function renderShorts() {
-      document.getElementById('screen-shorts').innerHTML = SHORTS.map(s => `
-        <div class="short-slide" style="background:${s.bg}">
-          <div class="short-center">${s.emoji}</div>
-          <div class="short-right">
-            <button class="s-action" onclick="toggleLike('${s.id}')"><div class="s-circle">${liked.has(s.id) ? '❤️' : '🤍'}</div><span>${s.likes + (liked.has(s.id) ? 1 : 0)}</span></button>
-            <button class="s-action" onclick="alert('Comments')"><div class="s-circle">💬</div><span>118</span></button>
-            <button class="s-action" onclick="alert('Share')"><div class="s-circle">↗</div><span>Share</span></button>
-          </div>
-          <div class="short-info">
-            <div style="display:flex;align-items:center;gap:8px;">
-              <b>@${s.user}</b>
-              <button class="follow-pill ${following.has(s.user) ? 'following' : ''}" onclick="toggleFollow('${s.user}')">${following.has(s.user) ? 'Following' : 'Follow'}</button>
+      document.getElementById('screen-shorts').innerHTML = state.shorts.map(s => {
+        const isL = state.liked.includes(s.id);
+        const isF = state.following.includes(s.user);
+        return `
+          <div class="short-slide" style="background:${s.bg}">
+            <div class="short-top-bar">
+              <b style="font-size:16px;">⚡ Shorts</b>
+              <button class="icon-btn" onclick="openSheet('createSheet')">➕</button>
             </div>
-            <p>${s.title}</p>
-            <small style="color:#cbd5e1;">${s.views}</small>
+            <div class="short-center">${s.emoji}</div>
+            <div class="short-right">
+              <button class="s-act" onclick="toggleLike('${s.id}')"><div class="s-circle">${isL ? '❤️' : '🤍'}</div><span>${s.likes + (isL ? 1 : 0)}</span></button>
+              <button class="s-act" onclick="showToast('Comments opened')"><div class="s-circle">💬</div><span>142</span></button>
+              <button class="s-act" onclick="showToast('Link copied!')"><div class="s-circle">↗</div><span>Share</span></button>
+              <button class="s-act" onclick="showToast('Saved!')"><div class="s-circle">🔖</div><span>Save</span></button>
+            </div>
+            <div class="short-info">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <b>@${s.user}</b>
+                <button class="follow-btn ${isF ? 'on' : ''}" onclick="toggleFollow('${s.user}')">${isF ? 'Following' : 'Follow'}</button>
+              </div>
+              <p>${s.title}</p>
+              <div style="font-size:11px;color:#cbd5e1;margin-top:4px;">#${s.cat} • ${s.views}</div>
+              <div class="short-tag" onclick="go('hub')">⚡ ${s.cta}</div>
+            </div>
           </div>
+        `;
+      }).join('');
+    }
+
+    function renderHub() {
+      document.getElementById('hubServices').innerHTML = SERVICES.map((sv, i) => `
+        <div class="hub-card" onclick="bookService(${i})">
+          <div class="ic">${sv.ic}</div>
+          <b>${sv.name}</b>
+          <span>${sv.desc}</span>
+          <span style="color:var(--primary);font-weight:800;margin-top:4px;">${sv.price}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('ordersList').innerHTML = state.orders.map(o => `
+        <div class="order-item">
+          <div><b style="font-size:13.5px;">${o.title}</b><div style="font-size:11.5px;color:var(--muted);">${o.price}</div></div>
+          <span style="font-size:11px;font-weight:800;color:var(--primary);background:rgba(0,230,153,0.14);padding:4px 10px;border-radius:999px;">${o.status}</span>
         </div>
       `).join('');
     }
 
+    function bookService(idx) {
+      const sv = SERVICES[idx];
+      state.orders.unshift({ id: 'o' + Date.now(), title: sv.name, price: sv.price, status: 'Booked' });
+      save(); renderHub(); showToast(sv.name + ' booked successfully!');
+    }
+
     function renderChats(filter = 'all') {
-      const list = CHATS.filter(c => filter === 'all' || (filter === 'unread' && c.unread > 0) || c.type === filter);
-      document.getElementById('chatList').innerHTML = list.map(c => `
+      const chInline = document.getElementById('channelsInline');
+      const cl = document.getElementById('chatList');
+      if (filter === 'channels') {
+        cl.style.display = 'none'; chInline.style.display = 'block';
+        chInline.innerHTML = CHANNELS.map((ch, i) => `
+          <div class="channel-card">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="avatar">${ch.name[0]}</div>
+              <div><b style="font-size:14px;">${ch.name}</b><p style="font-size:12px;color:var(--muted);">${ch.desc} • ${ch.followers}</p></div>
+            </div>
+            <button class="follow-btn ${ch.joined ? 'on' : ''}" onclick="CHANNELS[${i}].joined=!CHANNELS[${i}].joined;renderChats('channels');">${ch.joined ? 'Joined' : 'Follow'}</button>
+          </div>
+        `).join('');
+        return;
+      }
+      cl.style.display = 'block'; chInline.style.display = 'none';
+      const list = state.chats.filter(c => filter === 'all' || (filter === 'unread' && c.unread > 0) || c.type === filter);
+      cl.innerHTML = list.map(c => `
         <div class="chat-row" onclick="openChat('${c.id}')">
-          <div class="avatar-sm">${c.init}</div>
+          <div class="avatar">${c.init}</div>
           <div class="chat-body">
             <div class="chat-top"><b>${c.name}</b><span>${c.time}</span></div>
             <div class="chat-bottom"><p>${c.msg}</p>${c.unread ? `<span class="badge">${c.unread}</span>` : ''}</div>
@@ -538,51 +738,23 @@
     }
 
     function filterChats(type, btn) {
-      document.querySelectorAll('.f-pill').forEach(p => p.classList.remove('active'));
+      btn.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       renderChats(type);
     }
 
-    function renderChannels() {
-      document.getElementById('channelsList').innerHTML = CHANNELS.map((ch, idx) => `
-        <div class="channel-card">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <div class="avatar-sm">${ch.name[0]}</div>
-            <div><b style="font-size:14px;">${ch.name}</b><p style="font-size:12px;color:var(--muted);">${ch.desc} • ${ch.followers}</p></div>
-          </div>
-          <button class="follow-pill ${ch.followed ? 'following' : ''}" onclick="CHANNELS[${idx}].followed=!CHANNELS[${idx}].followed;renderChannels();">${ch.followed ? 'Joined' : 'Follow'}</button>
-        </div>
-      `).join('');
-    }
-
-    function renderProfileGrid() {
-      const emojis = ['🏗️','🚀','🧱','📱','🎬','⚡','📸','🛠️','🎵'];
-      document.getElementById('profileGrid').innerHTML = emojis.map(e => `<div class="grid-tile">${e}</div>`).join('');
-    }
-
-    function toggleLike(id) { liked.has(id) ? liked.delete(id) : liked.add(id); renderFeed(); renderShorts(); }
-    function toggleFollow(u) { following.has(u) ? following.delete(u) : following.add(u); renderFeed(); renderShorts(); }
-
-    function go(screen) {
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById('screen-' + screen).classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.s === screen));
-      document.getElementById('topbar').style.display = (screen === 'shorts') ? 'none' : 'flex';
-      if (screen === 'shorts') renderShorts();
-    }
-
     function openChat(id) {
       activeChatId = id;
-      const c = CHATS.find(x => x.id === id);
+      const c = state.chats.find(x => x.id === id);
       document.getElementById('crName').textContent = c.name;
       document.getElementById('crAvatar').textContent = c.init;
-      renderMessages();
       document.getElementById('attachMenu').style.display = 'none';
+      renderMessages();
       openOverlay('chatOverlay');
     }
 
     function renderMessages() {
-      const msgs = chatHistory[activeChatId] || [];
+      const msgs = state.history[activeChatId] || [];
       document.getElementById('chatMessages').innerHTML = msgs.map(m =>
         `<div class="bubble ${m.from}">${m.text}<small>${m.time}</small></div>`
       ).join('');
@@ -592,9 +764,8 @@
       const inp = document.getElementById('msgInput');
       const txt = inp.value.trim();
       if (!txt || !activeChatId) return;
-      chatHistory[activeChatId].push({ from: 'me', text: txt, time: 'Just now' });
-      inp.value = '';
-      renderMessages();
+      state.history[activeChatId].push({ from: 'me', text: txt, time: 'Just now' });
+      inp.value = ''; save(); renderMessages();
     }
 
     function toggleAttach() {
@@ -602,30 +773,85 @@
       m.style.display = m.style.display === 'none' ? 'grid' : 'none';
     }
 
-    function sendAttachment(label) {
-      chatHistory[activeChatId].push({ from: 'me', text: label, time: 'Just now' });
+    function sendAttachment(txt) {
+      state.history[activeChatId].push({ from: 'me', text: txt, time: 'Just now' });
       document.getElementById('attachMenu').style.display = 'none';
-      renderMessages();
+      save(); renderMessages();
     }
 
-    function openCreate() { openOverlay('createOverlay'); }
-    function setMode(el) { el.parentElement.querySelectorAll('span').forEach(s => s.classList.remove('active')); el.classList.add('active'); }
-    function publishQuickPost() { alert('New Story/Post published to OmniGrid!'); closeOverlay('createOverlay'); }
-    function openOverlay(id) { document.getElementById(id).classList.add('open'); }
-    function closeOverlay(id) { document.getElementById(id).classList.remove('open'); }
-    function openSheet(id) { document.getElementById(id).classList.add('open'); }
-    function closeSheet(id) { document.getElementById(id).classList.remove('open'); }
+    function toggleLike(id) {
+      if (state.liked.includes(id)) state.liked = state.liked.filter(x => x !== id);
+      else state.liked.push(id);
+      save(); renderFeed(); renderShorts();
+    }
+
+    function toggleFollow(u) {
+      if (state.following.includes(u)) state.following = state.following.filter(x => x !== u);
+      else state.following.push(u);
+      save(); renderFeed(); renderShorts();
+    }
+
+    function publishContent() {
+      const type = document.getElementById('cType').value;
+      const cat = document.getElementById('cCat').value;
+      const text = document.getElementById('cText').value.trim();
+      if (!text) { showToast('Please write a title or caption!'); return; }
+
+      if (type === 'short') {
+        state.shorts.unshift({
+          id: 's' + Date.now(), user: 'Majedul Mia', cat, title: text,
+          views: 'Just now', emoji: '🔥', bg: 'linear-gradient(160deg,#059669,#07090f)', likes: 0, cta: 'View Profile'
+        });
+        save(); closeSheet('createSheet'); document.getElementById('cText').value = '';
+        go('shorts'); showToast('New Short published!');
+      } else {
+        state.posts.unshift({
+          id: 'p' + Date.now(), user: 'Majedul Mia', init: 'M', cat, time: 'Just now',
+          emoji: '🚀', bg: 'linear-gradient(135deg,#00e699,#1e293b)', likes: 0, caption: text
+        });
+        save(); closeSheet('createSheet'); document.getElementById('cText').value = '';
+        go('home'); showToast('New Post published!');
+      }
+    }
+
+    function go(screen) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + screen).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.s === screen));
+      document.getElementById('topbar').style.display = (screen === 'shorts') ? 'none' : 'flex';
+      if (screen === 'shorts') renderShorts();
+      if (screen === 'hub') renderHub();
+      if (screen === 'chats') renderChats('all');
+    }
+
+    function toggleSwitch(el, label) {
+      const t = el.querySelector('.toggle');
+      t.classList.toggle('on');
+      showToast(label + (t.classList.contains('on') ? ' enabled' : ' disabled'));
+    }
+
     function switchAcc(name, init) {
       document.getElementById('profName').textContent = name;
       document.getElementById('profAvatar').textContent = init;
       closeSheet('accountSheet');
+      showToast('Switched to ' + name);
     }
 
-    renderStories('storiesRow');
-    renderStories('statusRow');
+    function openOverlay(id) { document.getElementById(id).classList.add('open'); }
+    function closeOverlay(id) { document.getElementById(id).classList.remove('open'); }
+    function openSheet(id) { document.getElementById(id).classList.add('open'); }
+    function closeSheet(id) { document.getElementById(id).classList.remove('open'); }
+
+    function renderProfileGrid() {
+      const tiles = ['🏗️','🚀','🧱','📱','🎬','⚡','📸','🛠️','🎵'];
+      document.getElementById('profileGrid').innerHTML = tiles.map(e => `<div class="grid-tile">${e}</div>`).join('');
+    }
+
+    renderStories();
+    renderHomeCats();
     renderFeed();
-    renderChats();
-    renderChannels();
+    renderHub();
+    renderChats('all');
     renderProfileGrid();
   </script>
 </body>
