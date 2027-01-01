@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>OmniGrid Global Construction Pro — A-to-Z Super App</title>
+  <title>OmniGrid Global Construction Pro v2 — Real Estate, Status, WhatsApp, Email & Charts</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     :root {
@@ -16,6 +16,7 @@
       --cyan: #38bdf8;
       --blue: #2563eb;
       --green: #22c55e;
+      --wa: #25d366;
       --amber: #f59e0b;
       --orange: #ff7a18;
       --purple: #a855f7;
@@ -81,6 +82,23 @@
     .mic-btn.listening { background: var(--red); animation: pulse 1s infinite; }
     @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0.7);} 50%{box-shadow:0 0 0 8px rgba(239,68,68,0);} }
 
+    /* Status / 24h Story Bar */
+    .status-bar { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+    .status-bar::-webkit-scrollbar { display: none; }
+    .st-item { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; cursor: pointer; }
+    .st-ring {
+      width: 56px; height: 56px; border-radius: 50%; padding: 2.5px;
+      background: linear-gradient(135deg, var(--wa), var(--amber), var(--cyan));
+      display: grid; place-items: center;
+    }
+    .st-ring.me { background: rgba(255,255,255,0.22); }
+    .st-av {
+      width: 100%; height: 100%; border-radius: 50%; background: #0b1120;
+      display: grid; place-items: center; font-weight: 800; font-size: 18px; border: 2px solid var(--bg); overflow: hidden;
+    }
+    .st-av img { width: 100%; height: 100%; object-fit: cover; }
+    .st-item span { font-size: 10.5px; max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
     #toast {
       position: fixed; top: 70px; left: 50%; transform: translateX(-50%) translateY(-20px);
       z-index: 300; background: #0f172a; border: 1px solid var(--amber); color: #fff;
@@ -128,8 +146,9 @@
     .btn {
       width: 100%; padding: 10px; border: none; border-radius: 11px; cursor: pointer;
       font-weight: 700; font-size: 12px; color: #fff; background: linear-gradient(120deg, #2563eb, #0ea5e9);
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px; text-decoration: none;
     }
+    .btn-wa { background: linear-gradient(120deg, #25d366, #128c7e); color: #052e16; }
     .btn-amber { background: linear-gradient(120deg, #f59e0b, #ea580c); }
     .btn-green { background: linear-gradient(120deg, #16a34a, #059669); }
     .btn-red { background: linear-gradient(120deg, #ef4444, #dc2626); }
@@ -141,6 +160,12 @@
 
     #liveMap { width: 100%; height: 220px; border-radius: 14px; border: 1px solid var(--border); z-index: 1; }
 
+    /* Charts */
+    .chart-bar-row { margin-bottom: 10px; }
+    .chart-label { display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 4px; }
+    .chart-track { width: 100%; height: 10px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
+    .chart-fill { height: 100%; border-radius: 999px; }
+
     /* Chat */
     .chat-box {
       background: #0b141a; border: 1px solid var(--border); border-radius: 14px;
@@ -150,6 +175,7 @@
     .msg { max-width: 84%; padding: 8px 12px; border-radius: 12px; font-size: 12.5px; color: #fff; line-height: 1.4; }
     .msg.in { background: #202c33; align-self: flex-start; }
     .msg.out { background: #005c4b; align-self: flex-end; }
+    .msg img { width: 100%; max-width: 200px; border-radius: 8px; margin-top: 4px; display: block; }
     .tr-tag { display: block; font-size: 10px; color: #38bdf8; margin-top: 3px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2px; }
 
     /* Bottom Dock */
@@ -180,7 +206,7 @@
       <div class="logo-3d">OG</div>
       <div>
         <h1 id="hdrTitle">OmniGrid Global Pro</h1>
-        <p id="hdrSub">Hafeezpet, Hyderabad • Worldwide Building Network</p>
+        <p id="hdrSub">Hafeezpet, Hyderabad • WhatsApp + Real Estate + Charts</p>
       </div>
     </div>
     <div class="hdr-right">
@@ -192,7 +218,7 @@
 
   <main>
     <div class="voice-bar">
-      <input id="globalSearchInp" placeholder="Speak or search: mistri, plumber, cement, hardware, outside state..." onkeydown="if(event.key==='Enter') smartSearch(this.value)" />
+      <input id="globalSearchInp" placeholder="Speak or search: mistri, flat, cement, hardware, charts..." onkeydown="if(event.key==='Enter') smartSearch(this.value)" />
       <button class="mic-btn" id="micBtn" onclick="startVoiceSearch()" title="Voice Search">🎙️</button>
     </div>
 
@@ -205,11 +231,37 @@
 
   <nav class="dock">
     <button class="dock-btn active" id="d-Home" onclick="bpOpen('Home')"><span class="dock-ico">🏗️</span><span>Home</span></button>
-    <button class="dock-btn" id="d-Map" onclick="bpOpen('Map')"><span class="dock-ico">🗺️</span><span>Map</span></button>
+    <button class="dock-btn" id="d-RealEstate" onclick="bpOpen('RealEstate')"><span class="dock-ico">🏢</span><span>RealEstate</span></button>
     <button class="dock-btn" id="d-Hardware" onclick="bpOpen('Hardware')"><span class="dock-ico">🏪</span><span>Hardware</span></button>
-    <button class="dock-btn" id="d-Chat" onclick="bpOpen('Chat')"><span class="dock-ico">💬</span><span>Chat</span></button>
-    <button class="dock-btn" id="d-Accounts" onclick="bpOpen('Accounts')"><span class="dock-ico">👤</span><span>Profile</span></button>
+    <button class="dock-btn" id="d-Charts" onclick="bpOpen('Charts')"><span class="dock-ico">📊</span><span>Charts</span></button>
+    <button class="dock-btn" id="d-Chat" onclick="bpOpen('Chat')"><span class="dock-ico">💬</span><span>Chat/WA</span></button>
   </nav>
+
+  <!-- Status Viewer Modal -->
+  <div id="statusModal" class="modal">
+    <div class="modal-card" style="text-align:left;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong id="svUser">Status</strong>
+        <button class="chip" onclick="document.getElementById('statusModal').classList.remove('open')">✕</button>
+      </div>
+      <div id="svMedia" style="text-align:center;margin-bottom:8px;"></div>
+      <p id="svText" style="font-size:13px;margin:0 0 10px;"></p>
+      <button class="btn btn-wa" id="svWaBtn">Share Status on WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- Add Status Modal -->
+  <div id="addStatusModal" class="modal">
+    <div class="modal-card" style="text-align:left;">
+      <h3 style="margin:0 0 8px;">📸 Post 24h Status / Work Story</h3>
+      <input type="file" id="stFile" accept="image/*" />
+      <textarea id="stTxt" rows="3" placeholder="Today's work, slab casting, labour available, or hardware offer..."></textarea>
+      <div class="btn-row">
+        <button class="btn" style="background:#334155;" onclick="document.getElementById('addStatusModal').classList.remove('open')">Cancel</button>
+        <button class="btn btn-wa" onclick="saveNewStatus()">Publish Status</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Call Modal -->
   <div id="callModal" class="modal">
@@ -231,11 +283,11 @@
     <div class="modal-card" style="text-align:left;">
       <h3 style="margin:0 0 8px;">⭐ Rate & Review</h3>
       <p class="muted" id="revTargetName" style="margin-bottom:8px;"></p>
-      <select id="revStars"><option value="5">⭐⭐⭐⭐⭐ (5 - Excellent)</option><option value="4">⭐⭐⭐⭐ (4 - Good)</option><option value="3">⭐⭐⭐ (3 - Average)</option><option value="2">⭐⭐ (2 - Below Average)</option></select>
-      <textarea id="revTxt" rows="3" placeholder="Write your review about work quality & timing..."></textarea>
+      <select id="revStars"><option value="5">⭐⭐⭐⭐⭐ (5 - Excellent)</option><option value="4">⭐⭐⭐⭐ (4 - Good)</option><option value="3">⭐⭐⭐ (3 - Average)</option></select>
+      <textarea id="revTxt" rows="3" placeholder="Write your review..."></textarea>
       <div class="btn-row">
         <button class="btn" style="background:#334155;" onclick="document.getElementById('reviewModal').classList.remove('open')">Cancel</button>
-        <button class="btn btn-green" onclick="submitReview()">Submit Review</button>
+        <button class="btn btn-green" onclick="submitReview()">Submit</button>
       </div>
     </div>
   </div>
@@ -243,71 +295,60 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     const i18n = {
-      en: { title: "OmniGrid Global Pro", sub: "Hafeezpet, Hyderabad • Worldwide Building Network", hero: "A-to-Z Building, Hardware & Global Workforce" },
-      bn: { title: "OmniGrid গ্লোবাল প্রো", sub: "হাফেজপেট, হায়দ্রাবাদ • বিশ্বব্যাপী বিল্ডিং নেটওয়ার্ক", hero: "এ-টু-জেড বিল্ডিং, হার্ডওয়্যার ও গ্লোবাল ওয়ার্কার" },
-      hi: { title: "OmniGrid ग्लोबल प्रो", sub: "हफ़ीज़पेट, हैदराबाद • वैश्विक निर्माण नेटवर्क", hero: "A-to-Z बिल्डिंग, हार्डवेयर और ग्लोबल वर्कफोर्स" },
-      te: { title: "OmniGrid గ్లోబల్ ప్రో", sub: "హఫీజ్‌పేట్, హైదరాబాద్ • ప్రపంచ నిర్మాణ నెట్‌వర్క్", hero: "A-to-Z బిల్డింగ్, హార్డ్‌వేర్ & గ్లోబల్ వర్క్‌ఫోర్స్" },
-      ta: { title: "OmniGrid குளோபல் புரோ", sub: "ஹபீஸ்பேட், ஹைதராபாத் • உலகளாவிய கட்டுமானம்", hero: "A-to-Z பில்டிங் மற்றும் ஹார்டுவேர்" },
-      ar: { title: "أومني جريد العالمي", sub: "شبكة البناء العالمية", hero: "كل خدمات البناء والعمال والمعدات" }
-    };
-
-    const sampleTranslations = {
-      "telugu": {
-        en: "Telugu Msg: We need 5 masons tomorrow at Hafeezpet site.",
-        bn: "বাংলা অনুবাদ: আমাদের আগামীকাল হাফেজপেট সাইটে ৫ জন রাজমিস্ত্রি লাগবে।",
-        hi: "हिन्दी अनुवाद: हमें कल हफ़ीज़पेट साइट पर 5 राजमिस्त्री चाहिए।",
-        te: "మాకు రేపు హఫీజ్‌పేట్ సైట్‌లో 5 మంది మేస్త్రీలు కావాలి."
-      }
+      en: { title: "OmniGrid Global Pro", sub: "Hafeezpet, Hyderabad • Auto WhatsApp, Email & Charts", hero: "A-to-Z Building, Real Estate, Status & Auto-Share" },
+      bn: { title: "OmniGrid গ্লোবাল প্রো", sub: "হাফেজপেট, হায়দ্রাবাদ • হোয়াটসঅ্যাপ, ইমেইল ও চার্ট", hero: "এ-টু-জেড বিল্ডিং, রিয়েল এস্টেট ও স্ট্যাটাস" },
+      hi: { title: "OmniGrid ग्लोबल प्रो", sub: "हफ़ीज़पेट, हैदराबाद • व्हाट्सऐप, ईमेल और चार्ट", hero: "A-to-Z बिल्डिंग, रियल एस्टेट और स्टेटस" },
+      te: { title: "OmniGrid గ్లోబల్ ప్రో", sub: "హఫీజ్‌పేట్, హైదరాబాద్ • వాట్సాప్, ఈమెయిల్ & చార్ట్‌లు", hero: "A-to-Z బిల్డింగ్, రియల్ ఎస్టేట్ & స్టేటస్" }
     };
 
     const bpRoles = [
       "Customer / Land Owner", "Builder / Developer", "Civil Contractor", "Architect / Civil Engineer",
       "Raj Mistri / Mason", "Daily Wage Labour / Helper", "Plumber / Electrician",
-      "Painter / Tiles / Marble", "Hardware Shop Owner", "Material Supplier", "Real Estate Agent", "Machinery / JCB Rental"
+      "Hardware Shop Owner", "Material Supplier", "Real Estate Agent", "Machinery / JCB Rental"
     ];
 
     const defaultUsers = [
-      { id: "u_cust", name: "Banarul Mia", role: "Customer / Land Owner", city: "Hafeezpet, Hyderabad", phone: "9876543210", verified: true, exp: "Owner", rating: 4.9, lat: 17.4849, lng: 78.3562 },
-      { id: "u_mst", name: "Md. Rahman & Team", role: "Raj Mistri / Mason", city: "Hafeezpet, Hyderabad", phone: "9701122334", verified: true, exp: "10 Yrs • Out-of-state available", rating: 4.9, lat: 17.4870, lng: 78.3590 },
-      { id: "u_hw", name: "Sri Lakshmi Hardware", role: "Hardware Shop Owner", city: "Hafeezpet Main Rd", phone: "9440112233", verified: true, exp: "Cement, TMT Steel, Pipes", rating: 4.8, lat: 17.4820, lng: 78.3540 },
-      { id: "u_el", name: "Raju Plumbing & Electrical", role: "Plumber / Electrician", city: "Miyapur, Hyderabad", phone: "9866123450", verified: true, exp: "8 Yrs • 24/7 Service", rating: 4.7, lat: 17.4920, lng: 78.3610 }
+      { id: "u_cust", name: "Banarul Mia", role: "Customer / Land Owner", city: "Hafeezpet, Hyderabad", phone: "919876543210", email: "banarulmia20@gmail.com", verified: true, exp: "Owner", rating: 4.9, lat: 17.4849, lng: 78.3562 },
+      { id: "u_mst", name: "Md. Rahman & Team", role: "Raj Mistri / Mason", city: "Hafeezpet, Hyderabad", phone: "919701122334", email: "rahman.mason@example.com", verified: true, exp: "10 Yrs • Out-of-state", rating: 4.9, lat: 17.4870, lng: 78.3590 },
+      { id: "u_hw", name: "Sri Lakshmi Hardware", role: "Hardware Shop Owner", city: "Hafeezpet Main Rd", phone: "919440112233", email: "lakshmi.hw@example.com", verified: true, exp: "Cement, Steel, Pipes", rating: 4.8, lat: 17.4820, lng: 78.3540 },
+      { id: "u_el", name: "Raju Plumbing & Electrical", role: "Plumber / Electrician", city: "Miyapur, Hyderabad", phone: "919866123450", email: "raju.elec@example.com", verified: true, exp: "8 Yrs • 24/7 Service", rating: 4.7, lat: 17.4920, lng: 78.3610 }
+    ];
+
+    const defaultStatuses = [
+      { id: "st1", user: "Md. Rahman", text: "Today 2,400 sq.ft slab casting completed in Hafeezpet! 4 masons free tomorrow.", img: null },
+      { id: "st2", user: "Lakshmi HW", text: "UltraTech Cement ₹395/bag special offer today only!", img: null }
+    ];
+
+    const defaultProps = [
+      { id: "pr1", title: "200 Sq.Yd Residential Plot", price: "85,00,000", type: "Buy / Sale", loc: "Hafeezpet, Hyderabad", owner: "Deccan BuildTech", phone: "919908123456" },
+      { id: "pr2", title: "3BHK Independent House", price: "1,45,00,000", type: "Buy / Sale", loc: "Miyapur, Hyderabad", owner: "Ar. Rajesh Reddy", phone: "919848011223" },
+      { id: "pr3", title: "2BHK Flat (Near Metro)", price: "18,000 / Mo", type: "Rent", loc: "Hafeezpet, Hyderabad", owner: "Banarul Mia", phone: "919876543210" }
     ];
 
     const defaultInventory = [
       { id: "i1", name: "UltraTech Cement (50kg)", price: 395, stock: 420, unit: "Bag" },
       { id: "i2", name: "TMT Steel Bars Fe550D", price: 56500, stock: 18, unit: "Ton" },
-      { id: "i3", name: "Red Bricks (First Class)", price: 9, stock: 12000, unit: "Piece" },
-      { id: "i4", name: "CPVC Pipe 1 Inch (10ft)", price: 245, stock: 150, unit: "Length" }
+      { id: "i3", name: "Red Bricks (First Class)", price: 9, stock: 12000, unit: "Piece" }
     ];
 
-    const defaultNotifs = [
-      { id: "n1", text: "📍 New slab casting work started in Hafeezpet, Hyderabad.", time: "10m ago" },
-      { id: "n2", text: "🚚 Out-of-state Mason Team from West Bengal is now available for booking.", time: "1h ago" }
-    ];
-
-    const defaultPosts = [
-      { id: "ps1", name: "Md. Rahman & Team", loc: "Hafeezpet, Hyderabad", text: "Completed 2,400 sq.ft slab casting today! Available for out-of-state contracts.", likes: 42 },
-      { id: "ps2", name: "Sri Lakshmi Hardware", loc: "Hafeezpet Main Rd", text: "Wholesale Cement & TMT Steel ready for immediate site delivery.", likes: 29 }
-    ];
-
-    const read = (k, d) => { try { const v = localStorage.getItem('ogg_' + k); return v ? JSON.parse(v) : d; } catch(e) { return d; } };
-    const save = (k, v) => localStorage.setItem('ogg_' + k, JSON.stringify(v));
+    const read = (k, d) => { try { const v = localStorage.getItem('ogg2_' + k); return v ? JSON.parse(v) : d; } catch(e) { return d; } };
+    const save = (k, v) => localStorage.setItem('ogg2_' + k, JSON.stringify(v));
     const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
 
     let users = read('users', defaultUsers);
     let loggedInId = read('loggedIn', 'u_cust');
+    let statuses = read('statuses', defaultStatuses);
+    let props = read('props', defaultProps);
     let bookings = read('bookings', []);
     let inventory = read('inventory', defaultInventory);
-    let notifs = read('notifs', defaultNotifs);
-    let posts = read('posts', defaultPosts);
-    let reviews = read('reviews', [{ target: 'Md. Rahman & Team', stars: 5, text: 'Very neat brick work and on-time completion!' }]);
+    let notifs = read('notifs', [{ id: 'n1', text: 'Welcome to OmniGrid v2! WhatsApp, Email & Charts ready.', time: 'Now' }]);
+    let reviews = read('reviews', [{ target: 'Md. Rahman & Team', stars: 5, text: 'Excellent work and fast team!' }]);
+    let chatMsgs = read('chatMsgs', [{ from: 'in', text: 'మాకు రేపు హఫీజ్‌పేట్ సైట్‌లో 5 మంది మేస్త్రీలు కావాలి.', tr: 'Auto-Translated: We need 5 masons tomorrow at Hafeezpet site.' }]);
     let lang = read('lang', 'en');
-    let autoTr = read('autoTr', true);
-    let tab = 'Home', genOTP = null, bookingOTP = null, pendingBookPro = null, revTarget = '';
-    let liveMap = null;
+    let tab = 'Home', genOTP = null, bookingOTP = null, pendingBookTarget = null, revTarget = '', liveMap = null;
 
-    const tabs = ['Home', 'Map', 'Hardware', 'SiteUpdates', 'Chat', 'Bookings', 'Reviews', 'Notifications', 'Accounts', 'Settings'];
+    const tabs = ['Home', 'Map', 'RealEstate', 'Hardware', 'Charts', 'Chat', 'Bookings', 'Reviews', 'Notifications', 'Accounts', 'Settings'];
     const me = () => loggedInId ? users.find(u => u.id === loggedInId) : null;
 
     function showToast(msg) {
@@ -316,8 +357,24 @@
       setTimeout(() => t.classList.remove('show'), 2600);
     }
 
+    /* Auto WhatsApp, Email & Social Share Helpers */
+    function openWhatsApp(phone, text) {
+      const clean = (phone || '919876543210').replace(/\D/g, '');
+      window.open(`https://wa.me/${clean}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+    function openEmail(email, subject, body) {
+      window.open(`mailto:${email || ''}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, '_blank');
+    }
+    function smartShare(title, text) {
+      if (navigator.share) {
+        navigator.share({ title, text }).catch(() => {});
+      } else {
+        openWhatsApp('', text);
+      }
+    }
+
     function openCall(type, target) {
-      document.getElementById('callIco').innerText = type === 'Video' ? '📹' : (type === 'Group' ? '👥' : '📞');
+      document.getElementById('callIco').innerText = type === 'Video' ? '📹' : '📞';
       document.getElementById('callTitle').innerText = type + ' Call';
       document.getElementById('callTarget').innerText = 'Connected with ' + target;
       document.getElementById('callModal').classList.add('open');
@@ -325,7 +382,7 @@
 
     function startVoiceSearch() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return showToast('Voice search not supported here.');
+      if (!SR) return showToast('Voice search not supported.');
       const rec = new SR();
       rec.lang = lang === 'bn' ? 'bn-IN' : (lang === 'hi' ? 'hi-IN' : (lang === 'te' ? 'te-IN' : 'en-IN'));
       document.getElementById('micBtn').classList.add('listening');
@@ -340,10 +397,10 @@
 
     function smartSearch(raw) {
       const q = (raw || '').toLowerCase();
+      if (q.includes('flat') || q.includes('land') || q.includes('plot') || q.includes('rent')) return bpOpen('RealEstate');
       if (q.includes('hardware') || q.includes('cement') || q.includes('steel')) return bpOpen('Hardware');
-      if (q.includes('map') || q.includes('near') || q.includes('mistri')) return bpOpen('Map');
-      if (q.includes('chat') || q.includes('msg') || q.includes('telugu')) return bpOpen('Chat');
-      if (q.includes('video') || q.includes('site') || q.includes('post')) return bpOpen('SiteUpdates');
+      if (q.includes('chart') || q.includes('report')) return bpOpen('Charts');
+      if (q.includes('chat') || q.includes('whatsapp')) return bpOpen('Chat');
       bpOpen('Map');
     }
 
@@ -362,7 +419,6 @@
       document.getElementById('hdrLangBtn').innerText = lang.toUpperCase();
       document.getElementById('notifCount').innerText = notifs.length;
       document.getElementById('activeAcctPill').innerText = me() ? ('👤 ' + me().name.split(' ')[0]) : '🔑 Login';
-      document.body.dir = (lang === 'ar') ? 'rtl' : 'ltr';
 
       document.getElementById('bpNav').innerHTML = tabs.map(t =>
         `<button class="chip ${t === tab ? 'active' : ''}" onclick="bpOpen('${t}')">${t}</button>`
@@ -371,8 +427,9 @@
       const el = document.getElementById('bpContent');
       if (tab === 'Home') return rHome(el, tr);
       if (tab === 'Map') return rMap(el);
+      if (tab === 'RealEstate') return rRealEstate(el);
       if (tab === 'Hardware') return rHardware(el);
-      if (tab === 'SiteUpdates') return rSiteUpdates(el);
+      if (tab === 'Charts') return rCharts(el);
       if (tab === 'Chat') return rChat(el);
       if (tab === 'Bookings') return rBookings(el);
       if (tab === 'Reviews') return rReviews(el);
@@ -383,40 +440,46 @@
 
     function rHome(el, tr) {
       el.innerHTML = `
+        <div class="panel">
+          <h3>🟢 24h Status & Live Work Stories</h3>
+          <div class="status-bar">
+            <div class="st-item" onclick="document.getElementById('addStatusModal').classList.add('open')">
+              <div class="st-ring me"><div class="st-av">+</div></div>
+              <span>Add Status</span>
+            </div>
+            ${statuses.map((s, i) => `
+              <div class="st-item" onclick="viewStatus(${i})">
+                <div class="st-ring"><div class="st-av">${s.img ? `<img src="${s.img}">` : esc(s.user[0])}</div></div>
+                <span>${esc(s.user.split(' ')[0])}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
         <div class="hero-banner">
           <h2>${tr.hero}</h2>
-          <p>Separate Dashboards for Customers, Workers, Builders & Hardware Shops • Out-of-State Booking with OTP • Auto-Translating Chat • Live Site Notifications.</p>
+          <p>Auto WhatsApp & Email Dispatch • Real Estate Buy/Sell/Rent • 24h Status • Analytics Charts • OTP Booking.</p>
           <div class="btn-row">
-            <button class="btn btn-amber" onclick="bpOpen('Map')">🗺️ Nearby Mistri Map</button>
-            <button class="btn btn-green" onclick="bpOpen('Hardware')">🏪 Hardware Dashboard</button>
+            <button class="btn btn-wa" onclick="openWhatsApp('919876543210','Hello from OmniGrid Global Pro!')">💬 WhatsApp Hub</button>
+            <button class="btn btn-purple" onclick="bpOpen('Charts')">📊 View Charts</button>
           </div>
         </div>
         <div class="panel">
-          <h3>🚀 Quick Access Modules</h3>
-          <div class="bp-grid">
-            <div class="bp-card" onclick="bpOpen('SiteUpdates')" style="cursor:pointer;"><strong>📹 Live Site Videos</strong><div class="muted">Where work is going on</div></div>
-            <div class="bp-card" onclick="bpOpen('Chat')" style="cursor:pointer;"><strong>🌐 Auto-Translate Chat</strong><div class="muted">Telugu → Bangla/Hindi/EN</div></div>
-            <div class="bp-card" onclick="bpOpen('Bookings')" style="cursor:pointer;"><strong>🔐 OTP Job Booking</strong><div class="muted">Day / Month / Out-of-state</div></div>
-            <div class="bp-card" onclick="bpOpen('Reviews')" style="cursor:pointer;"><strong>⭐ Ratings & Reviews</strong><div class="muted">Trusted worker profiles</div></div>
-          </div>
-        </div>
-        <div class="panel">
-          <h3>⭐ Verified Building Pros & Teams</h3>
-          ${users.map(u => `
+          <h3>⭐ Verified Pros & Quick Auto-Send</h3>
+          ${users.slice(1).map(u => `
             <div class="pro-card">
               <div style="display:flex;gap:10px;">
                 <div class="avatar">${u.name[0]}</div>
                 <div>
-                  <strong>${esc(u.name)} ${u.verified ? '<span class="badge-ver">✓ OTP</span>' : ''}</strong>
+                  <strong>${esc(u.name)} <span class="badge-ver">✓ OTP</span></strong>
                   <div><span class="badge-role">${esc(u.role)}</span></div>
-                  <div class="muted">📍 ${esc(u.city)} • ${esc(u.exp)} • <span class="stars">★ ${u.rating}</span></div>
+                  <div class="muted">📍 ${esc(u.city)} • <span class="stars">★ ${u.rating}</span></div>
                 </div>
               </div>
               <div class="btn-row-4" style="margin-top:8px;">
-                <button class="btn btn-sm" onclick="openCall('Audio','${esc(u.name)}')">📞</button>
-                <button class="btn btn-purple btn-sm" onclick="openCall('Video','${esc(u.name)}')">📹</button>
-                <button class="btn btn-amber btn-sm" onclick="startBookingWithOTP('${esc(u.name)}')">Book</button>
-                <button class="btn btn-green btn-sm" onclick="openReview('${esc(u.name)}')">★ Rate</button>
+                <button class="btn btn-wa btn-sm" onclick="openWhatsApp('${u.phone}','Hi ${esc(u.name)}, found you on OmniGrid!')">WA</button>
+                <button class="btn btn-sm" onclick="openEmail('${u.email}','OmniGrid Inquiry','Hi ${esc(u.name)}, need your service.')">Mail</button>
+                <button class="btn btn-amber btn-sm" onclick="startBookingWithOTP('${esc(u.name)}','${u.phone}','${u.email}')">Book</button>
+                <button class="btn btn-green btn-sm" onclick="smartShare('OmniGrid','Check out ${esc(u.name)} (${esc(u.role)}) on OmniGrid!')">Share</button>
               </div>
             </div>
           `).join('')}
@@ -424,19 +487,110 @@
       `;
     }
 
-    function rMap(el) {
+    function viewStatus(i) {
+      const s = statuses[i];
+      document.getElementById('svUser').innerText = s.user;
+      document.getElementById('svText').innerText = s.text;
+      document.getElementById('svMedia').innerHTML = s.img ? `<img src="${s.img}" style="max-width:100%;max-height:260px;border-radius:12px;">` : '';
+      document.getElementById('svWaBtn').onclick = () => openWhatsApp('', `${s.user} on OmniGrid Status: ${s.text}`);
+      document.getElementById('statusModal').classList.add('open');
+    }
+
+    function saveNewStatus() {
+      const f = document.getElementById('stFile').files[0];
+      const text = document.getElementById('stTxt').value.trim() || 'Live work update on OmniGrid!';
+      const finish = (imgData) => {
+        statuses.unshift({ id: uid(), user: me() ? me().name : 'Guest', text, img: imgData });
+        save('statuses', statuses);
+        document.getElementById('addStatusModal').classList.remove('open');
+        document.getElementById('stTxt').value = '';
+        showToast('Status published!'); render();
+      };
+      if (f) {
+        const reader = new FileReader();
+        reader.onload = e => finish(e.target.result);
+        reader.readAsDataURL(f);
+      } else finish(null);
+    }
+
+    function rRealEstate(el) {
       el.innerHTML = `
         <div class="panel">
-          <h3>🗺️ Live Nearby Mistri & Hardware Map</h3>
-          <div id="liveMap"></div>
-          <p class="muted" style="margin-top:6px;">Tap any pin to book nearby Raj Mistri, Electrician, Plumber, or Hardware Shop.</p>
+          <h3>🏢 Real Estate Buy, Sell & Rent</h3>
+          <form onsubmit="event.preventDefault();addProp()">
+            <input id="prTitle" placeholder="Plot / Flat / House Title" required />
+            <div class="btn-row">
+              <input id="prPrice" placeholder="Price / Rent (₹)" required />
+              <select id="prType"><option>Buy / Sale</option><option>Rent</option><option>Lease</option></select>
+            </div>
+            <input id="prLoc" value="Hafeezpet, Hyderabad" required />
+            <button class="btn btn-green">+ Post Property & Notify</button>
+          </form>
         </div>
+        ${props.map(p => `
+          <div class="pro-card">
+            <div style="display:flex;justify-content:space-between;"><strong>${esc(p.title)}</strong><span class="badge-role">${esc(p.type)}</span></div>
+            <div style="color:#4ade80;font-weight:800;font-size:15px;margin:4px 0;">₹${esc(p.price)}</div>
+            <div class="muted">📍 ${esc(p.loc)} • Owner: ${esc(p.owner)}</div>
+            <div class="btn-row-3" style="margin-top:8px;">
+              <button class="btn btn-wa btn-sm" onclick="openWhatsApp('${p.phone || ''}','Interested in ${esc(p.title)} (₹${esc(p.price)})')">WhatsApp</button>
+              <button class="btn btn-sm" onclick="openCall('Audio','${esc(p.owner)}')">Call</button>
+              <button class="btn btn-amber btn-sm" onclick="smartShare('${esc(p.title)}','${esc(p.title)} - ₹${esc(p.price)} at ${esc(p.loc)}')">Share</button>
+            </div>
+          </div>
+        `).join('')}
+      `;
+    }
+    function addProp() {
+      const p = { id: uid(), title: prTitle.value, price: prPrice.value, type: prType.value, loc: prLoc.value, owner: me() ? me().name : 'Owner', phone: me() ? me().phone : '' };
+      props.unshift(p); save('props', props);
+      notifs.unshift({ id: uid(), text: `🏢 New property: ${p.title} (${p.type}) at ${p.loc}`, time: 'Just now' });
+      save('notifs', notifs); showToast('Property listed!'); render();
+    }
+
+    function rCharts(el) {
+      const totalB = bookings.length || 3;
+      const totalP = props.length;
+      const totalH = inventory.length;
+      const totalS = statuses.length;
+      el.innerHTML = `
         <div class="panel">
-          <h3>📍 Fast Nearby & Out-of-State Booking</h3>
+          <h3>📊 Live OmniGrid Analytics & Growth Charts</h3>
+          <div class="bp-grid" style="margin-bottom:12px;">
+            <div class="bp-card" style="text-align:center;"><b style="font-size:20px;color:var(--green);">${users.length}</b><div class="muted">Verified Users</div></div>
+            <div class="bp-card" style="text-align:center;"><b style="font-size:20px;color:var(--amber);">${bookings.length}</b><div class="muted">OTP Bookings</div></div>
+            <div class="bp-card" style="text-align:center;"><b style="font-size:20px;color:var(--cyan);">${totalP}</b><div class="muted">Properties</div></div>
+            <div class="bp-card" style="text-align:center;"><b style="font-size:20px;color:var(--purple);">${totalH}</b><div class="muted">Hardware Items</div></div>
+          </div>
+          <div class="chart-bar-row">
+            <div class="chart-label"><span>Masonry & Construction Bookings</span><span>${Math.min(100, totalB * 20)}%</span></div>
+            <div class="chart-track"><div class="chart-fill" style="width:${Math.min(100, totalB * 20)}%;background:linear-gradient(90deg,#f59e0b,#ea580c);"></div></div>
+          </div>
+          <div class="chart-bar-row">
+            <div class="chart-label"><span>Real Estate Listings Activity</span><span>${Math.min(100, totalP * 25)}%</span></div>
+            <div class="chart-track"><div class="chart-fill" style="width:${Math.min(100, totalP * 25)}%;background:linear-gradient(90deg,#22c55e,#10b981);"></div></div>
+          </div>
+          <div class="chart-bar-row">
+            <div class="chart-label"><span>Hardware Inventory & Quotes</span><span>${Math.min(100, totalH * 28)}%</span></div>
+            <div class="chart-track"><div class="chart-fill" style="width:${Math.min(100, totalH * 28)}%;background:linear-gradient(90deg,#38bdf8,#2563eb);"></div></div>
+          </div>
+          <div class="chart-bar-row">
+            <div class="chart-label"><span>24h Status & Social Engagement</span><span>${Math.min(100, totalS * 30)}%</span></div>
+            <div class="chart-track"><div class="chart-fill" style="width:${Math.min(100, totalS * 30)}%;background:linear-gradient(90deg,#a855f7,#ec4899);"></div></div>
+          </div>
+          <button class="btn btn-wa" style="margin-top:8px;" onclick="openWhatsApp('','OmniGrid Report: Users='+users.length+', Bookings='+bookings.length+', Properties='+props.length)">Send Chart Report to WhatsApp</button>
+        </div>
+      `;
+    }
+
+    function rMap(el) {
+      el.innerHTML = `
+        <div class="panel"><h3>🗺️ Live Nearby Map</h3><div id="liveMap"></div></div>
+        <div class="panel">
           ${users.slice(1).map(u => `
             <div class="pro-card" style="display:flex;justify-content:space-between;align-items:center;">
-              <div><strong>${esc(u.name)}</strong><div class="muted">${esc(u.role)} • ${esc(u.city)}</div></div>
-              <button class="btn btn-amber btn-sm" style="width:auto;" onclick="startBookingWithOTP('${esc(u.name)}')">Book + OTP</button>
+              <div><strong>${esc(u.name)}</strong><div class="muted">${esc(u.role)}</div></div>
+              <button class="btn btn-amber btn-sm" style="width:auto;" onclick="startBookingWithOTP('${esc(u.name)}','${u.phone}','${u.email}')">Book + OTP</button>
             </div>
           `).join('')}
         </div>
@@ -444,247 +598,162 @@
       setTimeout(() => {
         if (typeof L === 'undefined') return;
         liveMap = L.map('liveMap').setView([17.4849, 78.3562], 13);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(liveMap);
-        users.forEach(u => {
-          L.marker([u.lat || 17.4849, u.lng || 78.3562]).addTo(liveMap)
-            .bindPopup(`<b>${esc(u.name)}</b><br>${esc(u.role)}<br><button onclick="startBookingWithOTP('${esc(u.name)}')" style="margin-top:4px;padding:3px 8px;background:#f59e0b;border:none;border-radius:4px;font-weight:700;">Book Now</button>`);
-        });
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(liveMap);
+        users.forEach(u => L.marker([u.lat || 17.4849, u.lng || 78.3562]).addTo(liveMap).bindPopup(`<b>${esc(u.name)}</b><br>${esc(u.role)}`));
       }, 100);
     }
 
-    function startBookingWithOTP(proName) {
-      pendingBookPro = proName;
+    function startBookingWithOTP(name, phone, email) {
+      pendingBookTarget = { name, phone: phone || '', email: email || '' };
       bookingOTP = String(Math.floor(1000 + Math.random() * 9000));
       document.getElementById('bpContent').innerHTML = `
         <div class="panel">
-          <h3>🔐 Confirm Booking with OTP</h3>
-          <p class="muted">Booking: <b>${esc(proName)}</b></p>
+          <h3>🔐 Confirm Booking with OTP (Auto-Send)</h3>
+          <p class="muted">Provider: <b>${esc(name)}</b></p>
           <form onsubmit="event.preventDefault();confirmOTPBooking()">
-            <label>Work Scope (Local or Out-of-State)</label>
-            <select id="bkScope"><option>Local Site (Same City)</option><option>Out-of-State Contract (Multi-Day)</option><option>International / Global Project</option></select>
-            <label>Duration (Days / Months)</label>
-            <input id="bkDur" placeholder="e.g. 15 Days / 2 Months" required />
-            <label>Site Location</label>
+            <select id="bkScope"><option>Local Site</option><option>Out-of-State Contract</option><option>Global Project</option></select>
+            <input id="bkDur" placeholder="Duration (e.g. 10 Days)" required />
             <input id="bkLoc" value="Hafeezpet, Hyderabad" required />
-            <div class="pro-card" style="border-color:var(--green);margin-top:8px;">
-              <strong>Demo Booking OTP: <span style="color:var(--amber);">${bookingOTP}</span></strong>
-              <input id="bkOtpInp" placeholder="Enter 4-digit OTP to confirm" required style="margin-top:6px;margin-bottom:0;" />
+            <div class="pro-card" style="border-color:var(--green);">
+              <strong>Demo OTP: <span style="color:var(--amber);">${bookingOTP}</span></strong>
+              <input id="bkOtpInp" placeholder="Enter 4-digit OTP" required style="margin-top:6px;margin-bottom:0;" />
             </div>
-            <div class="btn-row" style="margin-top:8px;">
-              <button type="button" class="btn" style="background:#334155;" onclick="bpOpen('Home')">Cancel</button>
-              <button type="submit" class="btn btn-green">Verify OTP & Book</button>
+            <label>Auto-notify provider via:</label>
+            <div class="btn-row" style="margin-bottom:8px;">
+              <label style="display:flex;gap:6px;align-items:center;"><input type="checkbox" id="chkWa" checked style="width:auto;margin:0;"> WhatsApp</label>
+              <label style="display:flex;gap:6px;align-items:center;"><input type="checkbox" id="chkMail" checked style="width:auto;margin:0;"> Email</label>
             </div>
+            <button type="submit" class="btn btn-green">Verify OTP & Auto-Send Booking</button>
           </form>
         </div>
       `;
     }
 
     function confirmOTPBooking() {
-      if (document.getElementById('bkOtpInp').value.trim() !== bookingOTP) return showToast('Wrong Booking OTP!');
-      const scope = document.getElementById('bkScope').value;
-      const dur = document.getElementById('bkDur').value;
-      const loc = document.getElementById('bkLoc').value;
-      bookings.unshift({ id: uid(), pro: pendingBookPro, scope, dur, loc, status: 'OTP Verified & Booked' });
-      notifs.unshift({ id: uid(), text: `✅ Booking confirmed with ${pendingBookPro} (${scope}) at ${loc}.`, time: 'Just now' });
+      if (bkOtpInp.value.trim() !== bookingOTP) return showToast('Wrong OTP!');
+      const msg = `OmniGrid Booking Confirmed!
+Provider: ${pendingBookTarget.name}
+Scope: ${bkScope.value}
+Duration: ${bkDur.value}
+Location: ${bkLoc.value}
+OTP Verified.`;
+      bookings.unshift({ id: uid(), pro: pendingBookTarget.name, scope: bkScope.value, dur: bkDur.value, loc: bkLoc.value, phone: pendingBookTarget.phone, email: pendingBookTarget.email, msg });
+      notifs.unshift({ id: uid(), text: `✅ Booked ${pendingBookTarget.name} (${bkLoc.value})`, time: 'Just now' });
       save('bookings', bookings); save('notifs', notifs);
-      showToast('Booking Confirmed via OTP!'); bpOpen('Bookings');
+      if (chkWa.checked) openWhatsApp(pendingBookTarget.phone, msg);
+      showToast('Booking saved & ready to send!'); bpOpen('Bookings');
     }
 
     function rHardware(el) {
       el.innerHTML = `
         <div class="panel">
-          <h3>🏪 Hardware Shop Separate Dashboard</h3>
-          <p class="muted">Manage Cement, TMT Steel, Bricks, Pipes & Site Deliveries.</p>
-          <form onsubmit="event.preventDefault();addInventory()">
-            <div class="btn-row">
-              <input id="hwName" placeholder="Product Name" required />
-              <input id="hwPrice" type="number" placeholder="Price (₹)" required />
-            </div>
-            <div class="btn-row">
-              <input id="hwStock" type="number" placeholder="Stock Qty" required />
-              <input id="hwUnit" placeholder="Unit (Bag/Ton/Pc)" required />
-            </div>
+          <h3>🏪 Hardware Shop Dashboard</h3>
+          <form onsubmit="event.preventDefault();addInv()">
+            <div class="btn-row"><input id="hwName" placeholder="Product Name" required /><input id="hwPrice" type="number" placeholder="Price (₹)" required /></div>
+            <div class="btn-row"><input id="hwStock" type="number" placeholder="Stock" required /><input id="hwUnit" placeholder="Unit" required /></div>
             <button class="btn btn-green">+ Add Hardware Item</button>
           </form>
         </div>
-        <div class="panel">
-          <h3>📦 Live Stock & Orders (${inventory.length} Items)</h3>
-          ${inventory.map((it, i) => `
-            <div class="pro-card" style="display:flex;justify-content:space-between;align-items:center;">
-              <div><strong>${esc(it.name)}</strong><div class="muted">₹${it.price} / ${esc(it.unit)} • Stock: <b>${it.stock}</b></div></div>
-              <button class="btn btn-amber btn-sm" style="width:auto;" onclick="startBookingWithOTP('Hardware: ${esc(it.name)}')">Order</button>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-    function addInventory() {
-      inventory.unshift({ id: uid(), name: hwName.value.trim(), price: hwPrice.value, stock: hwStock.value, unit: hwUnit.value.trim() });
-      save('inventory', inventory); showToast('Hardware item added!'); render();
-    }
-
-    function rSiteUpdates(el) {
-      el.innerHTML = `
-        <div class="panel">
-          <h3>📹 Post Ongoing Site Work & Videos</h3>
-          <form onsubmit="event.preventDefault();addSitePost()">
-            <input id="spLoc" placeholder="Where is work running? (e.g. Hafeezpet, Hyderabad)" required />
-            <input id="spFile" type="file" accept="image/*,video/*" />
-            <textarea id="spTxt" rows="2" placeholder="Describe ongoing construction work..." required></textarea>
-            <button class="btn btn-amber">Publish Site Update & Notify All</button>
-          </form>
-        </div>
-        ${posts.map((p, i) => `
-          <div class="pro-card">
-            <strong>${esc(p.name)}</strong> <span class="badge-role">📍 ${esc(p.loc)}</span>
-            ${p.mediaUrl ? (p.mediaType === 'video' ? `<video src="${p.mediaUrl}" controls style="width:100%;border-radius:10px;margin-top:8px;"></video>` : `<img src="${p.mediaUrl}" style="width:100%;border-radius:10px;margin-top:8px;">`) : ''}
-            <p style="font-size:13px;margin:7px 0;">${esc(p.text)}</p>
-            <button class="chip" onclick="posts[${i}].likes++;save('posts',posts);render()">👍 ${p.likes}</button>
+        ${inventory.map(it => `
+          <div class="pro-card" style="display:flex;justify-content:space-between;align-items:center;">
+            <div><strong>${esc(it.name)}</strong><div class="muted">₹${it.price}/${esc(it.unit)} • Stock: ${it.stock}</div></div>
+            <button class="btn btn-amber btn-sm" style="width:auto;" onclick="startBookingWithOTP('Hardware: ${esc(it.name)}','919440112233','lakshmi.hw@example.com')">Order</button>
           </div>
         `).join('')}
       `;
     }
-    function addSitePost() {
-      const f = spFile.files[0];
-      let mediaUrl = null, mediaType = null;
-      if (f) { mediaUrl = URL.createObjectURL(f); mediaType = f.type.startsWith('video') ? 'video' : 'image'; }
-      const p = { id: uid(), name: me() ? me().name : 'Guest', loc: spLoc.value.trim(), text: spTxt.value.trim(), likes: 1, mediaUrl, mediaType };
-      posts.unshift(p);
-      notifs.unshift({ id: uid(), text: `📹 New work video posted from ${p.loc} by ${p.name}`, time: 'Just now' });
-      save('posts', posts); save('notifs', notifs);
-      showToast('Site update posted & notified!'); render();
-    }
+    function addInv() { inventory.unshift({ id: uid(), name: hwName.value, price: hwPrice.value, stock: hwStock.value, unit: hwUnit.value }); save('inventory', inventory); render(); }
 
     function rChat(el) {
-      const trDemo = sampleTranslations.telugu[lang] || sampleTranslations.telugu.en;
       el.innerHTML = `
         <div class="panel">
-          <h3>💬 Global Chat with Auto-Translator (${lang.toUpperCase()})</h3>
-          <p class="muted" style="margin-bottom:6px;">If someone messages in Telugu, it automatically translates to your selected language in Settings.</p>
+          <h3>💬 Chat, Image Send & Auto WhatsApp/Email</h3>
           <div id="chatBox" class="chat-box">
-            <div class="msg in">
-              మాకు రేపు హఫీజ్‌పేట్ సైట్‌లో 5 మంది మేస్త్రీలు కావాలి.
-              ${autoTr ? `<span class="tr-tag">🌐 Auto-Translated: ${esc(trDemo)}</span>` : ''}
-            </div>
+            ${chatMsgs.map(m => `<div class="msg ${m.from}">${esc(m.text)}${m.img ? `<img src="${m.img}">` : ''}${m.tr ? `<span class="tr-tag">${esc(m.tr)}</span>` : ''}</div>`).join('')}
           </div>
-          <div style="display:flex;gap:6px;">
-            <input id="cInp" placeholder="Type message in any language..." style="margin:0;flex:1;" onkeydown="if(event.key==='Enter')sendMsg()" />
+          <input type="file" id="chatImgInp" accept="image/*" style="margin-bottom:6px;" onchange="sendChatImage(this)" />
+          <div style="display:flex;gap:6px;margin-bottom:6px;">
+            <input id="cInp" placeholder="Type message..." style="margin:0;flex:1;" onkeydown="if(event.key==='Enter')sendMsg()" />
             <button class="btn btn-green btn-sm" style="width:auto;" onclick="sendMsg()">Send</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-wa btn-sm" onclick="openWhatsApp('', document.getElementById('cInp').value || 'Hello from OmniGrid!')">Send to WhatsApp</button>
+            <button class="btn btn-sm" onclick="openEmail('', 'OmniGrid Message', document.getElementById('cInp').value || 'Hello from OmniGrid!')">Send to Email</button>
           </div>
         </div>
       `;
     }
     function sendMsg() {
-      const i = document.getElementById('cInp'), tx = i.value.trim(); if (!tx) return;
-      const b = document.getElementById('chatBox');
-      b.innerHTML += `<div class="msg out">${esc(tx)}</div>`; i.value = ''; b.scrollTop = b.scrollHeight;
+      const tx = cInp.value.trim(); if (!tx) return;
+      chatMsgs.push({ from: 'out', text: tx }); save('chatMsgs', chatMsgs); cInp.value = ''; render();
+    }
+    function sendChatImage(inp) {
+      const f = inp.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = e => { chatMsgs.push({ from: 'out', text: '📷 Image sent', img: e.target.result }); save('chatMsgs', chatMsgs); render(); };
+      r.readAsDataURL(f);
     }
 
     function rBookings(el) {
       el.innerHTML = `
         <div class="panel">
-          <h3>📋 My Bookings (${bookings.length})</h3>
-          ${bookings.length ? bookings.map((b, i) => `
+          <h3>📋 Bookings (${bookings.length})</h3>
+          ${bookings.map((b, i) => `
             <div class="pro-card">
-              <strong>${esc(b.pro)}</strong> <span class="badge-ver">${esc(b.status)}</span>
-              <div class="muted">${esc(b.scope)} • ${esc(b.dur)} • 📍 ${esc(b.loc)}</div>
-              <button class="btn btn-red btn-sm" style="width:auto;margin-top:6px;" onclick="bookings.splice(${i},1);save('bookings',bookings);render()">Cancel</button>
+              <strong>${esc(b.pro)}</strong> <span class="badge-ver">OTP OK</span>
+              <div class="muted">${esc(b.scope)} • ${esc(b.dur)} • ${esc(b.loc)}</div>
+              <div class="btn-row-3" style="margin-top:6px;">
+                <button class="btn btn-wa btn-sm" onclick="openWhatsApp('${b.phone}', ${JSON.stringify(b.msg)})">WhatsApp</button>
+                <button class="btn btn-sm" onclick="openEmail('${b.email}','Booking Confirmation',${JSON.stringify(b.msg)})">Email</button>
+                <button class="btn btn-red btn-sm" onclick="bookings.splice(${i},1);save('bookings',bookings);render()">Cancel</button>
+              </div>
             </div>
-          `).join('') : '<p class="muted">No bookings yet. Go to Map or Home to book with OTP.</p>'}
+          `).join('') || '<p class="muted">No bookings yet.</p>'}
         </div>
       `;
     }
 
-    function openReview(name) { revTarget = name; document.getElementById('revTargetName').innerText = name; document.getElementById('reviewModal').classList.add('open'); }
-    function submitReview() {
-      const stars = parseInt(document.getElementById('revStars').value);
-      const text = document.getElementById('revTxt').value.trim() || 'Great work!';
-      reviews.unshift({ target: revTarget, stars, text });
-      save('reviews', reviews);
-      document.getElementById('reviewModal').classList.remove('open');
-      showToast('Review submitted!'); bpOpen('Reviews');
-    }
-    function rReviews(el) {
-      el.innerHTML = `
-        <div class="panel">
-          <h3>⭐ Verified Customer Reviews (${reviews.length})</h3>
-          ${reviews.map(r => `<div class="pro-card"><strong>${esc(r.target)}</strong> <span class="stars">${'★'.repeat(r.stars)}</span><p style="font-size:12.5px;margin:4px 0 0;">${esc(r.text)}</p></div>`).join('')}
-        </div>
-      `;
-    }
-
-    function rNotifications(el) {
-      el.innerHTML = `
-        <div class="panel">
-          <h3>🔔 Live Work & Booking Notifications</h3>
-          ${notifs.map(n => `<div class="pro-card"><div style="font-size:13px;">${esc(n.text)}</div><div class="muted">${esc(n.time)}</div></div>`).join('')}
-        </div>
-      `;
-    }
+    function openReview(name) { revTarget = name; revTargetName.innerText = name; reviewModal.classList.add('open'); }
+    function submitReview() { reviews.unshift({ target: revTarget, stars: +revStars.value, text: revTxt.value || 'Good work!' }); save('reviews', reviews); reviewModal.classList.remove('open'); bpOpen('Reviews'); }
+    function rReviews(el) { el.innerHTML = `<div class="panel"><h3>⭐ Reviews</h3>${reviews.map(r => `<div class="pro-card"><strong>${esc(r.target)}</strong> <span class="stars">${'★'.repeat(r.stars)}</span><p class="muted">${esc(r.text)}</p></div>`).join('')}</div>`; }
+    function rNotifications(el) { el.innerHTML = `<div class="panel"><h3>🔔 Notifications</h3>${notifs.map(n => `<div class="pro-card"><div>${esc(n.text)}</div><div class="muted">${esc(n.time)}</div></div>`).join('')}</div>`; }
 
     function rAccounts(el) {
       const u = me();
       el.innerHTML = `
         <div class="panel">
-          <h3>${u ? '👤 Logged-in Profile' : '🔑 Login Required'}</h3>
-          ${u ? `
-            <div class="pro-card" style="border-color:var(--green);">
-              <strong>${esc(u.name)} ${u.verified ? '<span class="badge-ver">✓ OTP VERIFIED</span>' : ''}</strong>
-              <div><span class="badge-role">${esc(u.role)}</span></div>
-              <div class="muted">📍 ${esc(u.city)} • 📞 ${esc(u.phone)}</div>
-            </div>
-            <button class="btn btn-red" onclick="loggedInId=null;save('loggedIn',null);showToast('Logged out!');render()">Logout Account</button>
-          ` : `
-            <div class="chips wrap">${users.map(x => `<button class="chip" onclick="loggedInId='${x.id}';save('loggedIn',loggedInId);showToast('Logged in!');render()">Login as ${esc(x.name)}</button>`).join('')}</div>
-          `}
+          <h3>${u ? '👤 ' + esc(u.name) : '🔑 Login'}</h3>
+          ${u ? `<div class="muted" style="margin-bottom:8px;">${esc(u.role)} • ${esc(u.city)} • ${esc(u.email || '')}</div><button class="btn btn-red" onclick="loggedInId=null;save('loggedIn',null);render()">Logout</button>` : users.map(x => `<button class="chip" style="margin:3px;" onclick="loggedInId='${x.id}';save('loggedIn',loggedInId);render()">${esc(x.name)}</button>`).join('')}
         </div>
         <div class="panel">
-          <h3>➕ Create New ID with OTP Verification</h3>
+          <h3>➕ Create ID (OTP Verified)</h3>
           <form onsubmit="event.preventDefault();regUser()">
-            <input id="rn" placeholder="Full Name / Shop / Company" required />
+            <input id="rn" placeholder="Name" required />
+            <input id="re" type="email" placeholder="Email Address" required />
             <select id="rr">${bpRoles.map(r => `<option>${esc(r)}</option>`).join('')}</select>
-            <input id="rc" value="Hafeezpet, Hyderabad" required />
-            <div style="display:flex;gap:6px;margin-bottom:8px;">
-              <input id="rp" placeholder="10-digit Mobile Number" style="margin:0;" required />
-              <button type="button" class="btn btn-amber btn-sm" style="width:auto;white-space:nowrap;" onclick="sendRegOTP()">Send OTP</button>
-            </div>
-            <input id="rOtp" placeholder="Enter 4-digit OTP" required />
-            <button class="btn btn-green">Verify OTP & Create ID</button>
+            <div style="display:flex;gap:6px;margin-bottom:8px;"><input id="rp" placeholder="Phone" style="margin:0;" required /><button type="button" class="btn btn-amber btn-sm" style="width:auto;" onclick="genOTP=String(Math.floor(1000+Math.random()*9000));showToast('Demo OTP: '+genOTP)">OTP</button></div>
+            <input id="rOtp" placeholder="Enter OTP" required />
+            <button class="btn btn-green">Verify & Create ID</button>
           </form>
         </div>
       `;
     }
-    function sendRegOTP() { genOTP = String(Math.floor(1000 + Math.random()*9000)); showToast('Demo OTP: ' + genOTP); }
     function regUser() {
-      if (document.getElementById('rOtp').value.trim() !== genOTP) return showToast('Send & enter correct Demo OTP!');
-      const u = { id: uid(), name: rn.value.trim(), role: rr.value, city: rc.value.trim(), phone: rp.value.trim(), verified: true, exp: 'New Member', rating: 5.0, lat: 17.4849, lng: 78.3562 };
-      users.push(u); loggedInId = u.id; save('users', users); save('loggedIn', loggedInId);
-      showToast('ID Created & Verified!'); render();
+      if (rOtp.value.trim() !== genOTP) return showToast('Wrong OTP!');
+      const u = { id: uid(), name: rn.value, email: re.value, role: rr.value, phone: rp.value, city: 'Hafeezpet, Hyderabad', verified: true, rating: 5.0, lat: 17.4849, lng: 78.3562 };
+      users.push(u); loggedInId = u.id; save('users', users); save('loggedIn', loggedInId); render(); showToast('Account created!');
     }
 
     function rSettings(el) {
       el.innerHTML = `
         <div class="panel">
-          <h3>🌍 Global Settings & Auto-Translate</h3>
-          <p class="muted">Select your language. Incoming Telugu, Hindi, Bangla or English messages auto-translate.</p>
-          <div class="chips wrap">
-            ${[['en','English'],['bn','বাংলা'],['hi','हिन्दी'],['te','తెలుగు'],['ta','தமிழ்'],['ar','العربية']].map(([k,n]) => `<button class="chip ${lang===k?'active':''}" onclick="lang='${k}';save('lang',lang);render();showToast('Language: ${n}')">${n}</button>`).join('')}
-          </div>
-          <div class="btn-row" style="margin-top:8px;">
-            <button class="btn ${autoTr?'btn-green':'btn-amber'}" onclick="autoTr=!autoTr;save('autoTr',autoTr);render()">Auto-Translate: ${autoTr?'ON':'OFF'}</button>
-            <button class="btn" onclick="document.body.classList.toggle('light')">Dark / Light</button>
-          </div>
+          <h3>🌍 Language & Theme</h3>
+          <div class="chips wrap">${[['en','English'],['bn','বাংলা'],['hi','हिन्दी'],['te','తెలుగు']].map(([k,n]) => `<button class="chip ${lang===k?'active':''}" onclick="lang='${k}';save('lang',lang);render()">${n}</button>`).join('')}</div>
+          <button class="btn" style="margin-top:8px;" onclick="document.body.classList.toggle('light')">Dark / Light Mode</button>
         </div>
         <div class="panel">
-          <h3>🔒 Admin & Reset (PIN: 5585)</h3>
-          <div style="display:flex;gap:8px;">
-            <input id="pinI" type="password" placeholder="PIN (5585)" style="margin:0;" />
-            <button class="btn" style="width:90px;" onclick="if(pinI.value==='5585'){admBox.style.display='block';}else showToast('Wrong PIN')">Unlock</button>
-          </div>
-          <div id="admBox" style="display:none;margin-top:10px;">
-            <p class="muted">Users: ${users.length} • Bookings: ${bookings.length} • Inventory: ${inventory.length}</p>
-            <button class="btn btn-red" onclick="if(confirm('Reset all data?')){localStorage.clear();location.reload();}">Reset App Data</button>
-          </div>
+          <h3>🔒 Admin Reset (PIN: 5585)</h3>
+          <div style="display:flex;gap:8px;"><input id="pinI" type="password" placeholder="PIN (5585)" style="margin:0;" /><button class="btn" style="width:90px;" onclick="if(pinI.value==='5585'){if(confirm('Reset?')){localStorage.clear();location.reload();}}else showToast('Wrong PIN')">Reset</button></div>
         </div>
       `;
     }
