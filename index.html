@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>OmniGrid Pro v4 — Fully Working Super App</title>
+  <title>OmniGrid Pro v5 — Long & Short Video, Global Auto-Translate, Payments & Real SVG Icons</title>
   <style>
     :root {
       --bg: #04070e;
-      --glass: rgba(16, 24, 40, 0.65);
-      --glass-strong: rgba(12, 18, 32, 0.90);
+      --glass: rgba(16, 24, 40, 0.70);
+      --glass-strong: rgba(10, 15, 28, 0.94);
       --border: rgba(255, 255, 255, 0.14);
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -18,16 +18,16 @@
       --amber: #f59e0b;
       --sky: #38bdf8;
       --top-h: 58px;
-      --nav-h: 68px;
+      --nav-h: 66px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 10% 8%, rgba(99,102,241,0.22), transparent 36%),
-        radial-gradient(circle at 90% 15%, rgba(0,242,169,0.16), transparent 34%),
-        radial-gradient(circle at 50% 92%, rgba(244,63,94,0.14), transparent 38%),
+        radial-gradient(circle at 12% 10%, rgba(99,102,241,0.20), transparent 38%),
+        radial-gradient(circle at 88% 15%, rgba(0,242,169,0.14), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(244,63,94,0.12), transparent 38%),
         var(--bg);
       color: var(--text);
       overflow-x: hidden;
@@ -35,37 +35,33 @@
       padding-bottom: var(--nav-h);
     }
 
-    /* 3D Glass Icon System */
-    .i3d {
-      display: grid; place-items: center; flex-shrink: 0;
-      border-radius: 13px;
-      background: linear-gradient(145deg, rgba(255,255,255,0.24), rgba(255,255,255,0.04));
-      border: 1px solid rgba(255,255,255,0.24);
-      box-shadow: 0 7px 16px rgba(0,0,0,0.45), inset 0 2px 3px rgba(255,255,255,0.34), inset 0 -3px 6px rgba(0,0,0,0.32);
-      backdrop-filter: blur(12px);
-      transition: transform 0.16s ease;
+    /* Clean Original SVG Icons (No emoji duplicates) */
+    .ic-btn {
+      width: 38px; height: 38px; border-radius: 12px;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(255,255,255,0.14), rgba(255,255,255,0.03));
+      color: var(--text); display: grid; place-items: center; cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.22);
+      transition: transform 0.14s ease;
     }
-    .i3d:active { transform: scale(0.92); }
-    .i3d.sm { width: 36px; height: 36px; border-radius: 12px; font-size: 16px; }
-    .i3d.md { width: 46px; height: 46px; border-radius: 15px; font-size: 20px; }
-    .i3d svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .ic-btn:active { transform: scale(0.92); }
+    .ic-btn svg, .svg-ic { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-    .g-em { background: linear-gradient(145deg, rgba(0,242,169,0.58), rgba(5,150,105,0.26)); }
-    .g-in { background: linear-gradient(145deg, rgba(99,102,241,0.62), rgba(67,56,202,0.26)); }
-    .g-ro { background: linear-gradient(145deg, rgba(244,63,94,0.62), rgba(190,18,60,0.26)); }
-    .g-am { background: linear-gradient(145deg, rgba(245,158,11,0.62), rgba(180,83,9,0.26)); }
-    .g-sk { background: linear-gradient(145deg, rgba(56,189,248,0.62), rgba(3,105,161,0.26)); }
-
-    /* Top Bar */
+    /* Header */
     .topbar {
       position: fixed; top: 0; left: 0; right: 0; height: var(--top-h);
       background: var(--glass-strong); backdrop-filter: blur(18px);
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 12px; border-bottom: 1px solid var(--border); z-index: 100;
     }
-    .brand { display: flex; align-items: center; gap: 9px; font-weight: 900; font-size: 18px; letter-spacing: -0.4px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 900; font-size: 17px; letter-spacing: -0.3px; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #04070e; display: grid; place-items: center;
+      box-shadow: 0 4px 14px rgba(0,242,169,0.35);
+    }
     .top-actions { display: flex; gap: 7px; }
-    .btn-ic { background: none; border: none; color: #fff; cursor: pointer; }
 
     /* Screens */
     .screen { display: none; min-height: 100vh; padding-top: var(--top-h); padding-bottom: 24px; }
@@ -75,96 +71,107 @@
     .card {
       background: var(--glass); backdrop-filter: blur(14px);
       border: 1px solid var(--border); border-radius: 16px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.1);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.32);
     }
 
-    /* Stories */
-    .stories { display: flex; gap: 11px; overflow-x: auto; padding: 12px 12px 8px; scrollbar-width: none; }
-    .stories::-webkit-scrollbar { display: none; }
-    .story { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 66px; cursor: pointer; }
-    .s-ring { width: 62px; height: 62px; border-radius: 19px; padding: 2.5px; background: linear-gradient(135deg, var(--primary), var(--sky), var(--pink)); }
-    .s-ring.me { background: rgba(255,255,255,0.2); }
-    .s-av { width: 100%; height: 100%; border-radius: 17px; background: #0b1120; display: grid; place-items: center; font-weight: 800; font-size: 20px; }
-    .story span { font-size: 11px; max-width: 66px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
     /* Pills */
-    .pills { display: flex; gap: 8px; overflow-x: auto; padding: 8px 12px; scrollbar-width: none; }
+    .pills { display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px 6px; scrollbar-width: none; }
     .pills::-webkit-scrollbar { display: none; }
     .pill {
       padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
       background: var(--glass); color: var(--muted); font-size: 12px; font-weight: 700;
       cursor: pointer; white-space: nowrap;
     }
-    .pill.active { background: linear-gradient(135deg, var(--primary), #10b981); color: #04100b; border-color: transparent; }
+    .pill.active { background: var(--primary); color: #04100b; border-color: transparent; }
 
-    /* Posts */
-    .post { margin: 8px 12px 14px; overflow: hidden; }
-    .post-h { display: flex; align-items: center; justify-content: space-between; padding: 11px 12px; }
+    /* Home Feed (Long Videos + Posts) */
+    .video-card { margin: 10px 12px 14px; overflow: hidden; }
+    .v-thumb {
+      width: 100%; aspect-ratio: 16/9; position: relative; overflow: hidden;
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .v-thumb img, .v-thumb video { width: 100%; height: 100%; object-fit: cover; }
+    .v-badge {
+      position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(0,0,0,0.68); backdrop-filter: blur(6px); font-size: 10.5px; font-weight: 800;
+      border: 1px solid rgba(255,255,255,0.18); z-index: 2;
+    }
+    .v-dur {
+      position: absolute; bottom: 8px; right: 8px; padding: 3px 7px; border-radius: 6px;
+      background: rgba(0,0,0,0.82); font-size: 11px; font-weight: 800; z-index: 2;
+    }
+    .v-meta { display: flex; gap: 10px; padding: 11px 12px 6px; align-items: flex-start; }
     .av {
-      width: 38px; height: 38px; border-radius: 13px; flex-shrink: 0;
+      width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
       display: grid; place-items: center; font-weight: 900; font-size: 15px;
-      background: linear-gradient(145deg, var(--accent), var(--primary)); color: #04100b;
+      background: linear-gradient(135deg, var(--accent), var(--primary)); color: #04070e;
+    }
+    .v-info { flex: 1; min-width: 0; }
+    .v-info h3 { font-size: 14.5px; line-height: 1.35; margin-bottom: 3px; }
+    .v-info p { font-size: 12px; color: var(--muted); }
+    .v-cap { padding: 0 12px 8px; font-size: 13px; line-height: 1.45; color: #e2e8f0; }
+    .tr-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      margin: 0 12px 10px; padding: 4px 10px; border-radius: 8px;
+      background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.35);
+      color: var(--sky); font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .v-acts { display: flex; justify-content: space-between; padding: 8px 12px 12px; border-top: 1px solid var(--border); }
+    .act-l { display: flex; gap: 14px; }
+    .act { background: none; border: none; color: #fff; font-size: 12.5px; font-weight: 600; display: flex; align-items: center; gap: 5px; cursor: pointer; }
+    .act.on { color: var(--primary); }
+
+    /* Fullscreen Shorts */
+    .short {
+      height: calc(100vh - var(--nav-h)); width: 100%; scroll-snap-align: start;
+      position: relative; display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 20px 14px 24px; overflow: hidden;
+    }
+    .short video, .short img.s-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+    .short-top { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: center; z-index: 6; }
+    .short-right { position: absolute; right: 12px; bottom: 26px; display: flex; flex-direction: column; gap: 14px; align-items: center; z-index: 6; }
+    .s-act { background: none; border: none; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .s-circ { width: 44px; height: 44px; border-radius: 50%; background: rgba(0,0,0,0.48); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.2); display: grid; place-items: center; }
+    .short-info { position: relative; z-index: 6; max-width: 78%; text-shadow: 0 2px 8px rgba(0,0,0,0.85); }
+    .cc-box {
+      margin-top: 8px; padding: 6px 10px; border-radius: 8px;
+      background: rgba(0,0,0,0.72); border: 1px solid rgba(255,255,255,0.18);
+      font-size: 12.5px; color: #fef08a; display: inline-block;
     }
     .f-btn {
-      padding: 6px 13px; border-radius: 999px; border: 1px solid rgba(0,242,169,0.45);
-      background: rgba(0,242,169,0.12); color: var(--primary); font-weight: 800; font-size: 11.5px; cursor: pointer;
+      padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(0,242,169,0.5);
+      background: rgba(0,242,169,0.14); color: var(--primary); font-weight: 800; font-size: 11.5px; cursor: pointer;
     }
     .f-btn.on { background: var(--primary); color: #04100b; }
-    .p-media { width: 100%; aspect-ratio: 16/9; display: grid; place-items: center; font-size: 56px; position: relative; overflow: hidden; }
-    .p-media img, .p-media video { width: 100%; height: 100%; object-fit: cover; }
-    .m-tag {
-      position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 999px;
-      background: rgba(0,0,0,0.62); backdrop-filter: blur(8px); font-size: 11px; font-weight: 700; border: 1px solid rgba(255,255,255,0.16); z-index: 2;
-    }
-    .p-acts { display: flex; justify-content: space-between; padding: 10px 12px 6px; }
-    .act-l { display: flex; gap: 14px; }
-    .act { background: none; border: none; color: #fff; font-size: 17px; cursor: pointer; display: flex; align-items: center; gap: 5px; }
-    .act span { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .p-txt { padding: 0 12px 10px; font-size: 13.5px; line-height: 1.45; }
-    .p-cta { display: flex; align-items: center; justify-content: space-between; margin: 0 12px 12px; padding: 9px 11px; border-radius: 11px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
 
-    /* Shorts */
-    .short { height: calc(100vh - var(--nav-h)); width: 100%; scroll-snap-align: start; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px 14px 24px; overflow: hidden; }
-    .short video, .short img.s-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
-    .short-top { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: center; z-index: 6; }
-    .short-c { position: absolute; inset: 0; display: grid; place-items: center; font-size: 74px; pointer-events: none; z-index: 2; }
-    .short-r { position: absolute; right: 12px; bottom: 26px; display: flex; flex-direction: column; gap: 13px; align-items: center; z-index: 6; }
-    .s-act { display: flex; flex-direction: column; align-items: center; gap: 3px; background: none; border: none; color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .short-info { position: relative; z-index: 6; max-width: 78%; text-shadow: 0 2px 6px rgba(0,0,0,0.8); }
-    .short-tag { display: inline-block; margin-top: 8px; padding: 6px 12px; border-radius: 10px; background: rgba(0,242,169,0.22); border: 1px solid rgba(0,242,169,0.55); color: var(--primary); font-size: 11.5px; font-weight: 800; cursor: pointer; }
-
-    /* Market */
+    /* Market & Payment Hub */
     .hdr { padding: 13px 12px 8px; font-size: 15px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
     .m-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 12px 12px; }
-    .m-card { padding: 12px; display: flex; flex-direction: column; gap: 7px; cursor: pointer; }
+    .m-card { padding: 12px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; }
     .price { font-size: 14px; font-weight: 900; color: var(--primary); }
-    .mrp { font-size: 11px; color: var(--muted); text-decoration: line-through; margin-left: 5px; }
-    .deal-banner { margin: 0 12px 10px; padding: 12px 14px; border-radius: 14px; background: linear-gradient(135deg, rgba(245,158,11,0.25), rgba(244,63,94,0.22)); border: 1px solid rgba(245,158,11,0.45); display: flex; justify-content: space-between; align-items: center; }
+    .wallet-banner {
+      margin: 10px 12px; padding: 14px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(0,242,169,0.22), rgba(99,102,241,0.26));
+      border: 1px solid rgba(0,242,169,0.4); display: flex; justify-content: space-between; align-items: center;
+    }
 
     /* Chats */
     .row { display: flex; align-items: center; gap: 11px; padding: 12px 13px; border-bottom: 1px solid var(--border); cursor: pointer; }
     .row-b { flex: 1; min-width: 0; }
     .row-t { display: flex; justify-content: space-between; margin-bottom: 3px; }
-    .row-t b { font-size: 14.5px; }
-    .row-t span { font-size: 11px; color: var(--muted); }
     .row-p { display: flex; justify-content: space-between; align-items: center; }
     .row-p p { font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .badge { background: var(--primary); color: #04100b; font-size: 11px; font-weight: 900; min-width: 20px; height: 20px; border-radius: 999px; display: grid; place-items: center; padding: 0 6px; }
 
-    /* Profile */
-    .prof-h { padding: 15px 14px; display: flex; align-items: center; gap: 15px; }
-    .p-av { width: 76px; height: 76px; border-radius: 23px; background: linear-gradient(145deg, var(--primary), var(--accent)); display: grid; place-items: center; font-size: 30px; font-weight: 900; color: #04100b; box-shadow: 0 8px 20px rgba(0,242,169,0.26); }
-    .p-stats { display: grid; grid-template-columns: repeat(3, 1fr); flex: 1; text-align: center; }
-    .p-stats b { font-size: 17px; display: block; }
-    .p-stats span { font-size: 11px; color: var(--muted); }
+    /* Profile & Settings */
+    .btn-p { padding: 10px 14px; border-radius: 11px; border: none; background: var(--primary); color: #04100b; font-weight: 900; font-size: 13px; cursor: pointer; }
     .btn-s { padding: 10px; border-radius: 11px; border: 1px solid var(--border); background: var(--glass); color: #fff; font-weight: 700; font-size: 12.5px; cursor: pointer; }
-    .btn-p { padding: 10px 14px; border-radius: 11px; border: none; background: linear-gradient(135deg, var(--primary), #10b981); color: #04100b; font-weight: 900; font-size: 13px; cursor: pointer; }
-    .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
-    .kpi { background: rgba(0,0,0,0.3); padding: 10px; border-radius: 12px; border: 1px solid var(--border); }
-    .kpi b { font-size: 16px; display: block; color: var(--primary); }
-    .kpi span { font-size: 11px; color: var(--muted); }
-    .bar { height: 8px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; margin-top: 6px; }
-    .bar > div { height: 100%; background: linear-gradient(90deg, var(--primary), var(--sky)); }
+    .sg { font-size: 11px; font-weight: 800; color: var(--primary); padding: 14px 16px 6px; text-transform: uppercase; letter-spacing: 0.7px; }
+    .si { display: flex; align-items: center; justify-content: space-between; padding: 13px 16px; border-bottom: 1px solid var(--border); font-size: 13.5px; cursor: pointer; }
+    .tog { width: 42px; height: 24px; border-radius: 999px; background: rgba(255,255,255,0.2); position: relative; transition: 0.2s; flex-shrink: 0; }
+    .tog::after { content: ""; width: 18px; height: 18px; border-radius: 50%; background: #fff; position: absolute; top: 3px; left: 3px; transition: 0.2s; }
+    .tog.on { background: var(--primary); }
+    .tog.on::after { left: 21px; background: #04100b; }
 
     /* Bottom Nav */
     .bnav {
@@ -172,42 +179,27 @@
       background: var(--glass-strong); backdrop-filter: blur(20px);
       border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); z-index: 120;
     }
-    .nb { border: none; background: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 10px; font-weight: 800; cursor: pointer; }
+    .nb { border: none; background: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 10.5px; font-weight: 700; cursor: pointer; }
     .nb.active { color: var(--primary); }
-    .nb .i3d.sm { width: 34px; height: 34px; opacity: 0.72; }
-    .nb.active .i3d.sm { opacity: 1; border-color: rgba(0,242,169,0.7); }
 
     /* Overlays & Sheets */
     .overlay { position: fixed; inset: 0; background: var(--bg); z-index: 250; display: none; flex-direction: column; }
     .overlay.open { display: flex; }
-    .sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.78); backdrop-filter: blur(6px); z-index: 260; display: none; align-items: flex-end; justify-content: center; }
+    .sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(6px); z-index: 260; display: none; align-items: flex-end; justify-content: center; }
     .sheet-bg.open { display: flex; }
     .sheet { width: 100%; max-width: 520px; background: #0e1526; border-radius: 22px 22px 0 0; padding: 18px 16px 26px; border-top: 1px solid var(--border); max-height: 88vh; overflow-y: auto; }
     input, select, textarea { width: 100%; padding: 10px 13px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: #fff; font-size: 14px; font-family: inherit; }
 
-    /* Chat Room */
     .msgs { flex: 1; overflow-y: auto; padding: 13px; display: flex; flex-direction: column; gap: 9px; }
     .bub { max-width: 82%; padding: 10px 12px; border-radius: 14px; font-size: 14px; line-height: 1.38; }
     .bub.them { align-self: flex-start; background: var(--glass); border: 1px solid var(--border); }
     .bub.me { align-self: flex-end; background: rgba(0,242,169,0.2); border: 1px solid rgba(0,242,169,0.35); }
     .bub small { display: block; font-size: 10px; color: rgba(255,255,255,0.65); text-align: right; margin-top: 3px; }
-    .att-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; padding: 13px; background: var(--glass-strong); border-top: 1px solid var(--border); }
-    .att { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); cursor: pointer; }
     .c-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: var(--glass-strong); border-top: 1px solid var(--border); }
 
-    /* Settings */
-    .sg { font-size: 11px; font-weight: 800; color: var(--primary); padding: 14px 16px 6px; text-transform: uppercase; letter-spacing: 0.7px; }
-    .si { display: flex; align-items: center; justify-content: space-between; padding: 13px 16px; border-bottom: 1px solid var(--border); font-size: 13.5px; cursor: pointer; }
-    .tog { width: 42px; height: 24px; border-radius: 999px; background: rgba(255,255,255,0.18); position: relative; transition: 0.2s; }
-    .tog::after { content: ""; width: 18px; height: 18px; border-radius: 50%; background: #fff; position: absolute; top: 3px; left: 3px; transition: 0.2s; }
-    .tog.on { background: var(--primary); }
-    .tog.on::after { left: 21px; background: #04100b; }
-
-    /* Comments */
     .cmt-item { padding: 10px 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 12px; margin-top: 8px; font-size: 13px; }
     .cmt-item b { color: var(--primary); margin-right: 6px; }
 
-    /* Toast */
     .toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: #132038; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 800; border: 1px solid var(--primary); z-index: 400; display: none; }
     .toast.show { display: block; }
   </style>
@@ -217,500 +209,415 @@
   <!-- Header -->
   <header class="topbar" id="topbar">
     <div class="brand">
-      <div class="i3d sm g-em"><svg viewBox="0 0 24 24"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><path d="M12 22V12"/><path d="M22 8.5L12 12 2 8.5"/></svg></div>
-      <span>OmniGrid <small style="color:var(--primary);font-size:10px;">v4 PRO</small></span>
+      <div class="brand-mark">
+        <svg class="svg-ic" viewBox="0 0 24 24" stroke="#04070e" stroke-width="2.4"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><path d="M12 22V12"/><path d="M22 8.5L12 12 2 8.5"/></svg>
+      </div>
+      <span>OmniGrid <small style="color:var(--primary);font-size:10px;">v5 PRO</small></span>
     </div>
     <div class="top-actions">
-      <button class="btn-ic" onclick="openSheet('createSheet')" title="Create"><div class="i3d sm g-ro">+</div></button>
-      <button class="btn-ic" onclick="openOverlay('studioOverlay')" title="Studio"><div class="i3d sm g-in">📊</div></button>
-      <button class="btn-ic" onclick="openOverlay('settingsOverlay')" title="Settings"><div class="i3d sm g-sk">⚙️</div></button>
+      <button class="ic-btn" onclick="openSheet('langSheet')" title="Global Language">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </button>
+      <button class="ic-btn" onclick="openSheet('createSheet')" title="Upload Long or Short">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <button class="ic-btn" onclick="openOverlay('settingsOverlay')" title="Settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
     </div>
   </header>
 
-  <!-- 1. HOME -->
+  <!-- 1. HOME (Long Videos + Feed + Auto-Translate) -->
   <main class="screen active" id="screen-home">
-    <div class="stories" id="storiesRow"></div>
     <div class="pills" id="homeCats"></div>
     <div id="feedBox"></div>
   </main>
 
-  <!-- 2. SHORTS -->
+  <!-- 2. SHORTS (Vertical Reels with Auto-Translate Captions) -->
   <section class="screen" id="screen-shorts"></section>
 
-  <!-- 3. MARKET -->
+  <!-- 3. MARKET & PAYMENTS -->
   <section class="screen" id="screen-market">
-    <div class="deal-banner">
-      <div><b style="font-size:13.5px;">⚡ OmniGrid Express & Deals</b><p style="font-size:11px;color:#fde68a;">9-Min Local Delivery • Under ₹499 Picks</p></div>
-      <button class="btn-p" style="padding:7px 11px;font-size:11px;" onclick="openSheet('sellSheet')">+ Sell</button>
+    <div class="wallet-banner">
+      <div>
+        <small style="color:var(--primary);font-weight:800;">OMNIGRID WALLET</small>
+        <div style="font-size:22px;font-weight:900;">₹<span id="walBal">2,500</span></div>
+        <div style="font-size:11px;color:var(--muted);">UPI • Cards • COD • Creator Payouts</div>
+      </div>
+      <button class="btn-p" onclick="openSheet('payAddSheet')">+ Add Money</button>
     </div>
-    <div class="pills">
-      <button class="pill active" onclick="filterMarket('all',this)">All</button>
-      <button class="pill" onclick="filterMarket('service',this)">Services</button>
-      <button class="pill" onclick="filterMarket('product',this)">Shop & Deals</button>
-      <button class="pill" onclick="filterMarket('vehicle',this)">Vehicles</button>
-      <button class="pill" onclick="filterMarket('fashion',this)">Fashion</button>
-    </div>
+    <div class="hdr"><span>Services & E-Commerce</span><button class="f-btn" onclick="openSheet('sellSheet')">+ Sell</button></div>
     <div class="m-grid" id="marketGrid"></div>
-    <div class="hdr"><span>📦 Orders & Active Bookings</span></div>
+    <div class="hdr"><span>Orders & Payment History</span></div>
     <div id="ordersBox"></div>
   </section>
 
-  <!-- 4. CHATS, CALLS, CHANNELS -->
+  <!-- 4. CHATS (With Auto-Translate) -->
   <section class="screen" id="screen-chats">
-    <div class="pills">
-      <button class="pill active" onclick="filterChats('all',this)">All</button>
-      <button class="pill" onclick="filterChats('unread',this)">Unread</button>
-      <button class="pill" onclick="filterChats('groups',this)">Groups</button>
-      <button class="pill" onclick="filterChats('channels',this)">Channels</button>
-    </div>
+    <div class="hdr"><span>Chats & Messages</span><small style="color:var(--sky);" id="chatLangBadge">Auto-Translate: ON</small></div>
     <div id="chatBox"></div>
-    <div id="chanBox" style="display:none;padding:0 12px;"></div>
   </section>
 
   <!-- 5. PROFILE -->
   <section class="screen" id="screen-profile">
-    <div class="prof-h">
-      <div class="p-av" id="pAv">M</div>
-      <div class="p-stats">
-        <div><b id="stPosts">0</b><span>Posts</span></div>
-        <div><b id="stFol">0</b><span>Saved</span></div>
-        <div><b id="stFng">0</b><span>Following</span></div>
+    <div style="padding:16px 14px;display:flex;align-items:center;gap:14px;">
+      <div class="av" style="width:68px;height:68px;font-size:26px;">M</div>
+      <div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;">
+        <div><b id="stPosts">0</b><div style="font-size:11px;color:var(--muted);">Videos</div></div>
+        <div><b id="stSaved">0</b><div style="font-size:11px;color:var(--muted);">Saved</div></div>
+        <div><b id="stFol">0</b><div style="font-size:11px;color:var(--muted);">Following</div></div>
       </div>
     </div>
-    <div style="padding:0 14px 12px;font-size:13px;line-height:1.45;">
-      <div style="display:flex;align-items:center;gap:6px;"><b style="font-size:16px;" id="pName">Majedul Mia</b><span id="vBadge" style="color:var(--primary);">✔</span></div>
-      <p style="color:var(--muted);">Status: <b id="vLbl" style="color:var(--amber);">Pending Verification</b></p>
-      <p>OmniGrid Super App Founder • Social, Shorts, Market & Services</p>
+    <div style="padding:0 14px 12px;">
+      <b style="font-size:16px;">Majedul Mia</b> <span id="vBadge" style="color:var(--primary);display:none;">✔</span>
+      <p style="font-size:12px;color:var(--muted);">Global Language: <b id="profLang" style="color:var(--sky);">English</b></p>
     </div>
-    <div class="card" style="margin:0 12px 12px;padding:13px;cursor:pointer;" onclick="openOverlay('studioOverlay')">
-      <div style="display:flex;justify-content:space-between;"><b>📊 Creator Dashboard & Payouts</b><span style="color:var(--primary);font-size:11.5px;">Open ›</span></div>
-      <div class="kpis">
-        <div class="kpi"><b>18.4K</b><span>30d Views</span></div>
-        <div class="kpi"><b>₹4,250</b><span>Est. Earnings</span></div>
-      </div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 12px;">
-      <button class="btn-s" onclick="openSheet('verifySheet')">📱 Verify Number</button>
-      <button class="btn-s" onclick="openSheet('accSheet')">Switch Account ▾</button>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 12px;">
-      <button class="btn-s" onclick="openOverlay('qrOverlay')">QR Share</button>
-      <button class="btn-s" onclick="renderSaved();openOverlay('archiveOverlay')">Saved/Vault</button>
-      <button class="btn-s" onclick="openOverlay('privacyOverlay')">Privacy</button>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px;">
+      <button class="btn-s" onclick="openSheet('langSheet')">Language & Translator</button>
+      <button class="btn-s" onclick="openOverlay('settingsOverlay')">Open Settings</button>
     </div>
   </section>
 
-  <!-- Bottom Nav -->
+  <!-- Bottom Nav (Clean SVG Icons) -->
   <nav class="bnav">
-    <button class="nb active" data-s="home" onclick="go('home')"><div class="i3d sm g-em">🏠</div><span>Home</span></button>
-    <button class="nb" data-s="shorts" onclick="go('shorts')"><div class="i3d sm g-ro">⚡</div><span>Shorts</span></button>
-    <button class="nb" data-s="market" onclick="go('market')"><div class="i3d sm g-am">🛒</div><span>Market</span></button>
-    <button class="nb" data-s="chats" onclick="go('chats')"><div class="i3d sm g-sk">💬</div><span>Chats</span></button>
-    <button class="nb" data-s="profile" onclick="go('profile')"><div class="i3d sm g-in">👤</div><span>Profile</span></button>
+    <button class="nb active" data-s="home" onclick="go('home')">
+      <svg class="svg-ic" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="nb" data-s="shorts" onclick="go('shorts')">
+      <svg class="svg-ic" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <span>Shorts</span>
+    </button>
+    <button class="nb" data-s="market" onclick="go('market')">
+      <svg class="svg-ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <span>Pay & Shop</span>
+    </button>
+    <button class="nb" data-s="chats" onclick="go('chats')">
+      <svg class="svg-ic" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>Chats</span>
+    </button>
+    <button class="nb" data-s="profile" onclick="go('profile')">
+      <svg class="svg-ic" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Profile</span>
+    </button>
   </nav>
 
-  <!-- Chat Room Overlay -->
-  <div class="overlay" id="chatOverlay">
-    <div class="topbar" style="position:relative;">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <button class="btn-ic" onclick="closeOv('chatOverlay')"><div class="i3d sm g-sk">←</div></button>
-        <div class="av" id="crAv">R</div>
-        <div><b id="crName" style="font-size:15px;">User</b><div style="font-size:11px;color:var(--primary);">Online • Encrypted</div></div>
-      </div>
-      <div class="top-actions">
-        <button class="btn-ic" onclick="toast('HD Video Call connecting...')"><div class="i3d sm g-em">📹</div></button>
-        <button class="btn-ic" onclick="toast('Voice Call connecting...')"><div class="i3d sm g-in">📞</div></button>
-      </div>
-    </div>
-    <div class="msgs" id="msgBox"></div>
-    <div class="att-grid" id="attMenu" style="display:none;">
-      <div class="att" onclick="sendAtt('Gallery Photo 🖼️')"><div class="i3d md g-sk">🖼️</div><span>Gallery</span></div>
-      <div class="att" onclick="sendAtt('Camera Snap 📸')"><div class="i3d md g-ro">📷</div><span>Camera</span></div>
-      <div class="att" onclick="sendAtt('Live Location 📍')"><div class="i3d md g-em">📍</div><span>Location</span></div>
-      <div class="att" onclick="sendAtt('Contact Card 👤')"><div class="i3d md g-in">👤</div><span>Contact</span></div>
-      <div class="att" onclick="sendAtt('Document File 📄')"><div class="i3d md g-in">📄</div><span>Document</span></div>
-      <div class="att" onclick="sendAtt('Poll Created 📊')"><div class="i3d md g-am">📊</div><span>Poll</span></div>
-      <div class="att" onclick="sendAtt('UPI Payment ₹500 💸')"><div class="i3d md g-em">₹</div><span>Payment</span></div>
-      <div class="att" onclick="sendAtt('Event Invite 📅')"><div class="i3d md g-ro">📅</div><span>Event</span></div>
-    </div>
-    <div class="c-bar">
-      <button class="btn-ic" onclick="togAtt()"><div class="i3d sm g-am">📎</div></button>
-      <input id="msgInp" placeholder="Message or order..." onkeypress="if(event.key==='Enter')sendMsg()" />
-      <button class="btn-ic" onclick="sendMsg()"><div class="i3d sm g-em">➤</div></button>
-    </div>
-  </div>
-
-  <!-- Comments Sheet -->
-  <div class="sheet-bg" id="commentSheet" onclick="if(event.target===this)closeSh('commentSheet')">
-    <div class="sheet">
-      <h3 style="margin-bottom:10px;">💬 Comments</h3>
-      <div style="display:flex;gap:8px;margin-bottom:10px;">
-        <input id="cmtInp" placeholder="Write a comment..." onkeypress="if(event.key==='Enter')addComment()" />
-        <button class="btn-p" onclick="addComment()">Post</button>
-      </div>
-      <div id="cmtList"></div>
-    </div>
-  </div>
-
-  <!-- Order / Booking Detail Sheet -->
-  <div class="sheet-bg" id="orderSheet" onclick="if(event.target===this)closeSh('orderSheet')">
-    <div class="sheet">
-      <h3 id="ordSheetTitle" style="margin-bottom:8px;">Confirm Order</h3>
-      <p id="ordSheetPrice" style="color:var(--primary);font-weight:800;margin-bottom:10px;"></p>
-      <input id="ordName" placeholder="Your Full Name" style="margin-bottom:8px;" />
-      <input id="ordPhone" type="tel" placeholder="Mobile Number" style="margin-bottom:8px;" />
-      <textarea id="ordAddr" rows="2" placeholder="Delivery / Site Address" style="margin-bottom:12px;"></textarea>
-      <button class="btn-p" style="width:100%;" onclick="confirmOrder()">Confirm Booking / Order</button>
-    </div>
-  </div>
-
-  <!-- Creator Studio Overlay -->
-  <div class="overlay" id="studioOverlay">
-    <div class="topbar" style="position:relative;">
-      <div style="display:flex;align-items:center;gap:10px;"><button class="btn-ic" onclick="closeOv('studioOverlay')"><div class="i3d sm g-in">←</div></button><b>Creator Studio & Payouts</b></div>
-    </div>
-    <div style="overflow-y:auto;flex:1;padding:12px;">
-      <div class="card" style="padding:14px;margin-bottom:12px;">
-        <span style="font-size:11px;color:var(--primary);font-weight:900;">MONETIZATION PROGRESS</span>
-        <div style="font-size:12px;display:flex;justify-content:space-between;margin-top:8px;"><span>Followers</span><span>226 / 1,000</span></div>
-        <div class="bar"><div style="width:23%;"></div></div>
-        <div style="font-size:12px;display:flex;justify-content:space-between;margin-top:10px;"><span>Valid Views (Shorts & Video)</span><span>18.4K / 50K</span></div>
-        <div class="bar"><div style="width:37%;"></div></div>
-        <div style="font-size:12px;display:flex;justify-content:space-between;margin-top:10px;"><span>Payout Minimum</span><span>₹4,250 / ₹8,000</span></div>
-        <div class="bar"><div style="width:53%;"></div></div>
-      </div>
-      <div class="kpis" style="margin-bottom:12px;">
-        <div class="kpi"><b>₹4,250</b><span>Estimated Earnings</span></div>
-        <div class="kpi"><b>1,420 hrs</b><span>Watch Time</span></div>
-        <div class="kpi"><b>6.8%</b><span>Click-Through Rate</span></div>
-        <div class="kpi"><b>94%</b><span>Engagement</span></div>
-      </div>
-      <div class="card" style="padding:13px;display:flex;justify-content:space-between;align-items:center;">
-        <div><b>🤖 Creator AI Assistant</b><p style="font-size:12px;color:var(--muted);">Get content ideas for today</p></div>
-        <button class="f-btn on" onclick="toast('AI Tip: Post a 45s Construction or Style Short today!')">Ask AI</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Settings Overlay (Now Persists to localStorage!) -->
+  <!-- Settings Overlay (Fully Persistent!) -->
   <div class="overlay" id="settingsOverlay">
     <div class="topbar" style="position:relative;">
-      <div style="display:flex;align-items:center;gap:10px;"><button class="btn-ic" onclick="closeOv('settingsOverlay')"><div class="i3d sm g-sk">←</div></button><b>Settings & Control Center</b></div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="ic-btn" onclick="closeOv('settingsOverlay')"><svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>
+        <b>Settings & Control Panel</b>
+      </div>
     </div>
     <div style="overflow-y:auto;flex:1;">
-      <div class="sg">Accounts & Security</div>
-      <div class="si" onclick="closeOv('settingsOverlay');openSheet('verifySheet');"><span>📱 Phone Number Verification (OTP)</span><span>›</span></div>
-      <div class="si" onclick="closeOv('settingsOverlay');openOverlay('privacyOverlay');"><span>🛡️ Privacy Checkup & Profile Lock</span><span>›</span></div>
-      <div class="sg">Video, Playback & Media</div>
-      <div class="si" onclick="togSet('hd','HD Quality')"><span>🎞️ HD Video & Shorts Quality</span><div class="tog" id="tog-hd"></div></div>
-      <div class="si" onclick="togSet('autoplay','Autoplay in Feeds')"><span>▶️ Autoplay in Feeds</span><div class="tog" id="tog-autoplay"></div></div>
-      <div class="si" onclick="togSet('captions','Auto Captions')"><span>💬 Automatic Closed Captions</span><div class="tog" id="tog-captions"></div></div>
-      <div class="si" onclick="togSet('datasaver','Data Saver')"><span>📶 Data Saver Mode</span><div class="tog" id="tog-datasaver"></div></div>
-      <div class="sg">Language & Data</div>
-      <div class="si" onclick="openSheet('langSheet')"><span>🌐 App Language (<span id="curLang">English</span>)</span><span>›</span></div>
-      <div class="si" onclick="resetDemoData()"><span>🔄 Reset Demo Data</span><span style="color:var(--pink);">Reset</span></div>
-    </div>
-  </div>
-
-  <!-- Privacy Overlay -->
-  <div class="overlay" id="privacyOverlay">
-    <div class="topbar" style="position:relative;">
-      <div style="display:flex;align-items:center;gap:10px;"><button class="btn-ic" onclick="closeOv('privacyOverlay')"><div class="i3d sm g-em">←</div></button><b>Privacy Centre</b></div>
-    </div>
-    <div style="padding:14px;">
-      <div class="card" style="padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;">
-        <div><b>Profile Lock</b><p style="font-size:12px;color:var(--muted);">Only friends see posts & stories</p></div>
-        <div class="tog" id="tog-lock" onclick="togSet('lock','Profile Lock')"></div>
-      </div>
-      <div class="card" style="padding:14px;"><b>🔒 End-to-End Encrypted Chats</b><p style="font-size:12px;color:var(--muted);margin-top:4px;">Your messages and calls stay private.</p></div>
-    </div>
-  </div>
-
-  <!-- Saved & Vault Overlay -->
-  <div class="overlay" id="archiveOverlay">
-    <div class="topbar" style="position:relative;">
-      <div style="display:flex;align-items:center;gap:10px;"><button class="btn-ic" onclick="closeOv('archiveOverlay')"><div class="i3d sm g-in">←</div></button><b>Saved Posts & Vault</b></div>
-    </div>
-    <div style="padding:12px;overflow-y:auto;flex:1;" id="savedBox"></div>
-  </div>
-
-  <!-- QR Overlay -->
-  <div class="overlay" id="qrOverlay">
-    <div class="topbar" style="position:relative;">
-      <div style="display:flex;align-items:center;gap:10px;"><button class="btn-ic" onclick="closeOv('qrOverlay')"><div class="i3d sm g-sk">←</div></button><b>Share Profile QR</b></div>
-    </div>
-    <div style="padding:36px 20px;text-align:center;">
-      <div class="card" style="padding:28px;display:inline-block;">
-        <div style="font-size:78px;line-height:1;">▦</div>
-        <b style="display:block;margin-top:12px;">@omnigrid_official</b>
-        <p style="font-size:12px;color:var(--muted);margin-top:4px;">Scan to chat, follow or book services</p>
-      </div>
-      <button class="btn-p" style="display:block;width:100%;max-width:260px;margin:20px auto 0;" onclick="toast('Profile link copied!')">Copy Profile Link</button>
-    </div>
-  </div>
-
-  <!-- Verify Sheet -->
-  <div class="sheet-bg" id="verifySheet" onclick="if(event.target===this)closeSh('verifySheet')">
-    <div class="sheet">
-      <h3 style="margin-bottom:8px;">📱 Phone OTP Verification</h3>
-      <input id="phInp" type="tel" placeholder="+91 98765 43210" style="margin-bottom:10px;" />
-      <button class="btn-s" style="width:100%;margin-bottom:10px;" onclick="toast('Demo OTP Sent: 1234')">Send OTP</button>
-      <input id="otpInp" placeholder="Enter OTP (Demo: 1234)" style="margin-bottom:12px;" />
-      <button class="btn-p" style="width:100%;" onclick="verifyOtp()">Verify Number</button>
-    </div>
-  </div>
-
-  <!-- Sell Sheet -->
-  <div class="sheet-bg" id="sellSheet" onclick="if(event.target===this)closeSh('sellSheet')">
-    <div class="sheet">
-      <h3 style="margin-bottom:10px;">+ Sell Product / Vehicle / Service</h3>
-      <select id="sType" style="margin-bottom:10px;"><option value="service">Big Work / Service</option><option value="product">Shop Product</option><option value="vehicle">Vehicle</option><option value="fashion">Fashion</option></select>
-      <input id="sTitle" placeholder="Title" style="margin-bottom:10px;" />
-      <input id="sPrice" placeholder="Price (e.g. ₹999)" style="margin-bottom:12px;" />
-      <button class="btn-p" style="width:100%;" onclick="addListing()">Publish Listing</button>
-    </div>
-  </div>
-
-  <!-- Create Sheet (With Real Gallery Preview!) -->
-  <div class="sheet-bg" id="createSheet" onclick="if(event.target===this)closeSh('createSheet')">
-    <div class="sheet">
-      <h3 style="margin-bottom:10px;">+ Create Post, Story or Short</h3>
-      <select id="cType" style="margin-bottom:8px;"><option value="short">⚡ Short / Reel</option><option value="post">📰 Feed Post</option></select>
-      <select id="cCat" style="margin-bottom:8px;"><option>Construction</option><option>Tech & AI</option><option>Entertainment</option><option>How-to & Style</option><option>Cooking</option><option>Education</option><option>Music</option><option>Comedy</option></select>
-      <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:5px;">Select Photo / Video (Optional)</label>
-      <input id="cFile" type="file" accept="image/*,video/*" style="margin-bottom:8px;" />
-      <textarea id="cTxt" rows="3" placeholder="Caption or video title..." style="margin-bottom:12px;"></textarea>
-      <button class="btn-p" style="width:100%;" onclick="publish()">Publish Now</button>
-    </div>
-  </div>
-
-  <!-- Account Sheet -->
-  <div class="sheet-bg" id="accSheet" onclick="if(event.target===this)closeSh('accSheet')">
-    <div class="sheet">
-      <h3 style="margin-bottom:10px;">Switch Account</h3>
-      <div class="row" onclick="setAcc('Majedul Mia','M')"><div class="av">M</div><div class="row-b"><b>Majedul Mia</b><p style="font-size:12px;color:var(--muted);">Personal Creator</p></div></div>
-      <div class="row" onclick="setAcc('OmniGrid Business','O')"><div class="av" style="background:linear-gradient(135deg,var(--amber),var(--pink));">O</div><div class="row-b"><b>OmniGrid Business</b><p style="font-size:12px;color:var(--muted);">Store & Services</p></div></div>
+      <div class="sg">Global Language & Auto-Translate</div>
+      <div class="si" onclick="openSheet('langSheet')"><span>Select Language (<b id="setLangLbl">English</b>)</span><span>›</span></div>
+      <div class="si" onclick="togSet('autoTranslate','Auto-Translate Captions & Posts')"><span>Auto-Translate USA → Local (Bangla/Hindi/Telugu)</span><div class="tog" id="tog-autoTranslate"></div></div>
+      <div class="sg">Video & Playback</div>
+      <div class="si" onclick="togSet('captions','Video Closed Captions (CC)')"><span>Show Video Captions (CC)</span><div class="tog" id="tog-captions"></div></div>
+      <div class="si" onclick="togSet('hd','HD Video Quality')"><span>HD Quality Playback</span><div class="tog" id="tog-hd"></div></div>
+      <div class="si" onclick="togSet('autoplay','Autoplay Videos')"><span>Autoplay in Feed</span><div class="tog" id="tog-autoplay"></div></div>
+      <div class="sg">Account & Data</div>
+      <div class="si" onclick="openSheet('verifySheet')"><span>Phone Verification (OTP)</span><span>›</span></div>
+      <div class="si" onclick="localStorage.removeItem('omnigridV5');location.reload();"><span>Reset App Data</span><span style="color:var(--pink);">Reset</span></div>
     </div>
   </div>
 
   <!-- Language Sheet -->
   <div class="sheet-bg" id="langSheet" onclick="if(event.target===this)closeSh('langSheet')">
     <div class="sheet">
-      <h3 style="margin-bottom:10px;">Select Language</h3>
-      <div class="si" onclick="setLang('English')">English (Default)</div>
-      <div class="si" onclick="setLang('বাংলা')">বাংলা (Bangla)</div>
-      <div class="si" onclick="setLang('हिन्दी')">हिन्दी (Hindi)</div>
-      <div class="si" onclick="setLang('తెలుగు')">తెలుగు (Telugu)</div>
+      <h3 style="margin-bottom:6px;">Global Language & Auto-Translator</h3>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Choose your language. Posts, captions & messages from the USA or anywhere will auto-translate.</p>
+      <div class="si" onclick="setLang('en','English')">English (Global)</div>
+      <div class="si" onclick="setLang('bn','বাংলা (Bengali)')">বাংলা (West Bengal / Bangladesh)</div>
+      <div class="si" onclick="setLang('hi','हिन्दी (Hindi)')">हिन्दी (India)</div>
+      <div class="si" onclick="setLang('te','తెలుగు (Telugu)')">తెలుగు (Telangana / AP)</div>
+    </div>
+  </div>
+
+  <!-- Create Long or Short Video Sheet -->
+  <div class="sheet-bg" id="createSheet" onclick="if(event.target===this)closeSh('createSheet')">
+    <div class="sheet">
+      <h3 style="margin-bottom:10px;">Upload Long Video or Short</h3>
+      <select id="cType" style="margin-bottom:8px;">
+        <option value="long">Long Video (YouTube Style 16:9)</option>
+        <option value="short">Short Video (Vertical Reels 9:16)</option>
+      </select>
+      <select id="cCat" style="margin-bottom:8px;">
+        <option>Construction</option><option>Tech & AI</option><option>Transport</option><option>Education</option><option>Music</option>
+      </select>
+      <input id="cFile" type="file" accept="image/*,video/*" style="margin-bottom:8px;" />
+      <input id="cTitle" placeholder="Video Title..." style="margin-bottom:8px;" />
+      <textarea id="cTxt" rows="3" placeholder="Caption / Description..." style="margin-bottom:12px;"></textarea>
+      <button class="btn-p" style="width:100%;" onclick="publish()">Publish Now</button>
+    </div>
+  </div>
+
+  <!-- Payment Checkout Sheet -->
+  <div class="sheet-bg" id="paySheet" onclick="if(event.target===this)closeSh('paySheet')">
+    <div class="sheet">
+      <h3 id="payTitle" style="margin-bottom:6px;">Checkout & Payment</h3>
+      <p id="payPrice" style="color:var(--primary);font-weight:900;margin-bottom:10px;"></p>
+      <select id="payMethod" style="margin-bottom:10px;">
+        <option value="Wallet">OmniGrid Wallet Balance</option>
+        <option value="UPI">UPI (PhonePe / GPay / Paytm)</option>
+        <option value="Card">Debit / Credit Card</option>
+        <option value="COD">Cash on Delivery / After Service</option>
+      </select>
+      <input id="payAddr" placeholder="Delivery / Site Address" style="margin-bottom:12px;" />
+      <button class="btn-p" style="width:100%;" onclick="completePayment()">Pay & Confirm Order</button>
+    </div>
+  </div>
+
+  <!-- Add Money to Wallet Sheet -->
+  <div class="sheet-bg" id="payAddSheet" onclick="if(event.target===this)closeSh('payAddSheet')">
+    <div class="sheet">
+      <h3 style="margin-bottom:10px;">Add Money to OmniGrid Wallet</h3>
+      <input id="addAmt" type="number" placeholder="Enter Amount (₹)" value="500" style="margin-bottom:12px;" />
+      <button class="btn-p" style="width:100%;" onclick="addMoney()">Add Funds (Demo UPI)</button>
+    </div>
+  </div>
+
+  <!-- Sell Sheet -->
+  <div class="sheet-bg" id="sellSheet" onclick="if(event.target===this)closeSh('sellSheet')">
+    <div class="sheet">
+      <h3 style="margin-bottom:10px;">List Product or Service</h3>
+      <input id="sTitle" placeholder="Item / Service Name" style="margin-bottom:8px;" />
+      <input id="sPrice" type="number" placeholder="Price in ₹" style="margin-bottom:12px;" />
+      <button class="btn-p" style="width:100%;" onclick="addListing()">Publish</button>
+    </div>
+  </div>
+
+  <!-- Chat Overlay -->
+  <div class="overlay" id="chatOverlay">
+    <div class="topbar" style="position:relative;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="ic-btn" onclick="closeOv('chatOverlay')"><svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>
+        <b id="crName">Chat</b>
+      </div>
+    </div>
+    <div class="msgs" id="msgBox"></div>
+    <div class="c-bar">
+      <input id="msgInp" placeholder="Type message..." onkeypress="if(event.key==='Enter')sendMsg()" />
+      <button class="btn-p" onclick="sendMsg()">Send</button>
+    </div>
+  </div>
+
+  <!-- Comments Sheet -->
+  <div class="sheet-bg" id="commentSheet" onclick="if(event.target===this)closeSh('commentSheet')">
+    <div class="sheet">
+      <h3 style="margin-bottom:10px;">Comments</h3>
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <input id="cmtInp" placeholder="Write comment..." onkeypress="if(event.key==='Enter')addComment()" />
+        <button class="btn-p" onclick="addComment()">Post</button>
+      </div>
+      <div id="cmtList"></div>
+    </div>
+  </div>
+
+  <!-- OTP Verify Sheet -->
+  <div class="sheet-bg" id="verifySheet" onclick="if(event.target===this)closeSh('verifySheet')">
+    <div class="sheet">
+      <h3 style="margin-bottom:8px;">Phone OTP Verification</h3>
+      <input id="otpInp" placeholder="Enter Demo OTP: 1234" style="margin-bottom:12px;" />
+      <button class="btn-p" style="width:100%;" onclick="if(otpInp.value==='1234'){S.verified=true;save();applyUI();closeSh('verifySheet');toast('Verified!');}else{toast('Use 1234');}">Verify</button>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    const CATS = ['All','Construction','Tech & AI','How-to & Style','Cooking','Education','Music','Comedy'];
-    const DEFAULT_STATE = {
+    const CATS = ['All','Long Video','Construction','Tech & AI','Transport','Education'];
+    const DEFAULT_S = {
       verified: false,
-      settings: { hd: true, autoplay: true, captions: true, datasaver: false, lock: false, lang: 'English' },
+      wallet: 2500,
+      settings: { lang: 'en', langName: 'English', autoTranslate: true, captions: true, hd: true, autoplay: true },
       posts: [
-        { id:'p1', u:'OmniGrid Builders', i:'O', c:'Construction', t:'2h ago', e:'🏗️', bg:'linear-gradient(135deg,#0f766e,#0b1120)', l:540, txt:'Full residential construction packages available with instant booking inside OmniGrid.' },
-        { id:'p2', u:'Skill Bangla', i:'S', c:'Tech & AI', t:'5h ago', e:'🤖', bg:'linear-gradient(135deg,#4f46e5,#0b1120)', l:1240, txt:'Build your own digital brand & super app ecosystem right from your mobile.' }
+        {
+          id: 'p1', type: 'long', u: 'USA Tech Labs (New York)', cat: 'Tech & AI', dur: '14:25',
+          title: {
+            en: 'New AI Building Robots Launched in America 2027',
+            bn: '২০২৭ সালে আমেরিকায় নতুন এআই বিল্ডিং রোবট চালু হলো',
+            hi: '2027 में अमेरिका में नए एआई बिल्डिंग रोबोट लॉन्च हुए',
+            te: '2027లో అమెరికాలో కొత్త AI బిల్డింగ్ రోబోట్లు విడుదల'
+          },
+          cap: {
+            en: 'This robot builds brick walls 5x faster and lowers construction costs globally.',
+            bn: 'এই রোবটটি ৫ গুণ দ্রুত ইটের গাঁথনি করে এবং বিশ্বজুড়ে বাড়ি তৈরির খরচ কমায়।',
+            hi: 'यह रोबोट 5 गुना तेजी से ईंट की दीवार बनाता है और निर्माण लागत कम करता है।',
+            te: 'ఈ రోబోట్ 5 రెట్లు వేగంగా గోడలు నిర్మిస్తుంది మరియు ఖర్చును తగ్గిస్తుంది.'
+          },
+          bg: 'linear-gradient(135deg,#1e3a8a,#0f172a)', likes: 1840
+        },
+        {
+          id: 'p2', type: 'long', u: 'OmniGrid Transport', cat: 'Transport', dur: '08:40',
+          title: {
+            en: 'Fast Highway Cargo & Shifting Guide Across India',
+            bn: 'সারা ভারতে দ্রুত হাইওয়ে কার্গো ও শিফটিং গাইড',
+            hi: 'पूरे भारत में तेज़ हाईवे कार्गो और शिफ्टिंग गाइड',
+            te: 'భారతదేశం అంతటా వేగవంతమైన కార్గో & షిఫ్టింగ్ గైడ్'
+          },
+          cap: {
+            en: 'Book verified mini trucks and drivers with live GPS tracking and instant UPI payment.',
+            bn: 'লাইভ জিপিএস ট্র্যাকিং ও ইউপিআই পেমেন্টসহ ভেরিফায়েড মিনি ট্রাক ও ড্রাইভার বুক করুন।',
+            hi: 'लाइव जीपीएस ट्रैकिंग और यूपीआई पेमेंट के साथ मिनी ट्रक और ड्राइवर बुक करें।',
+            te: 'లైవ్ GPS ట్రాకింగ్ మరియు UPI చెల్లింపుతో మినీ ట్రక్ & డ్రైవర్‌ను బుక్ చేయండి.'
+          },
+          bg: 'linear-gradient(135deg,#0f766e,#0b1120)', likes: 620
+        }
       ],
       shorts: [
-        { id:'s1', u:'MasonPro', c:'Construction', txt:'Smooth wall plastering trick in 45s 🔥', v:'64K views', e:'🧱', bg:'linear-gradient(160deg,#b45309,#04070e)', l:3420, cta:'Book Service' },
-        { id:'s2', u:'RiyaGlow', c:'How-to & Style', txt:'5-min festive makeup & saree style 💄', v:'118K views', e:'💄', bg:'linear-gradient(160deg,#be185d,#04070e)', l:8910, cta:'Shop Now' }
-      ],
-      channels: [
-        { id:'ch1', n:'AI Builders Hub', d:'142K members • Verified Channel', joined: true },
-        { id:'ch2', n:'Construction Jobs India', d:'68K members • Daily Updates', joined: false }
+        {
+          id: 's1', u: 'AmericaBuilders', cat: 'Construction',
+          cap: {
+            en: 'Pro laser leveling trick used in USA!',
+            bn: 'আমেরিকায় ব্যবহৃত প্রো লেজার লেভেলিং ট্রিক!',
+            hi: 'अमेरिका में इस्तेमाल होने वाली लेज़र लेवलिंग ट्रिक!',
+            te: 'అమెరికాలో ఉపయోగించే ప్రో లేజర్ లెవెలింగ్ ట్రిక్!'
+          },
+          bg: 'linear-gradient(160deg,#b45309,#04070e)', likes: 4320
+        },
+        {
+          id: 's2', u: 'GlobalLogistics', cat: 'Transport',
+          cap: {
+            en: 'Safe heavy cargo loading in 60 seconds.',
+            bn: '৬০ সেকেন্ডে নিরাপদ ভারী মাল লোডিং।',
+            hi: '60 सेकंड में सुरक्षित भारी माल लोडिंग।',
+            te: '60 సెకన్లలో సురక్షితమైన కార్గో లోడింగ్.'
+          },
+          bg: 'linear-gradient(160deg,#2563eb,#04070e)', likes: 2150
+        }
       ],
       market: [
-        { id:'m1', t:'service', n:'House Construction', p:'₹1,450/sqft', mrp:'₹1,650', e:'🏗️', g:'g-am' },
-        { id:'m2', t:'product', n:'Fridge Storage Box', p:'₹298', mrp:'₹999', e:'🧊', g:'g-em' },
-        { id:'m3', t:'vehicle', n:'Classic Cruiser Bike', p:'₹90,000', mrp:'₹1,15,000', e:'🏍️', g:'g-in' },
-        { id:'m4', t:'fashion', n:'Festive Silk Saree', p:'₹499', mrp:'₹1,299', e:'👗', g:'g-ro' }
+        { id:'m1', n:'House Construction Package', p:1450, unit:'/sqft' },
+        { id:'m2', n:'Mini Truck Transport Booking', p:499, unit:' flat' },
+        { id:'m3', n:'Mason & Plaster Team (Day)', p:850, unit:'/day' },
+        { id:'m4', n:'Heavy Duty Power Drill', p:2499, unit:'' }
       ],
-      orders: [{ n:'House Construction Site Visit', p:'Free Visit', st:'Confirmed', addr:'Hafeezpet, Hyderabad' }],
+      orders: [],
       chats: [
-        { id:'c1', n:'OmniGrid Support', i:'O', tm:'Now', m:'Welcome to OmniGrid v4 Pro!', u:1, ty:'unread' },
-        { id:'c2', n:'Daily Habit Group', i:'D', tm:'12:24 am', m:'Happy New Year 2027!', u:2, ty:'groups' },
-        { id:'c3', n:'Raju Bhai', i:'R', tm:'10:59 am', m:'📍 Location shared', u:0, ty:'all' }
+        { id:'c1', n:'John (USA Client)', m: { en:'Hello! Can we confirm the West Bengal project?', bn:'হ্যালো! আমরা কি পশ্চিমবঙ্গের প্রজেক্টটি কনফার্ম করতে পারি?', hi:'नमस्ते! क्या हम पश्चिम बंगाल प्रोजेक्ट कन्फर्म कर सकते हैं?', te:'హలో! పశ్చిమ బెంగాల్ ప్రాజెక్ట్‌ను కన్ఫర్మ్ చేద్దామా?' }, u:1 }
       ],
       hist: {
-        c1: [{ f:'them', tx:'Welcome! Everything here now saves properly.', tm:'Now' }],
-        c2: [{ f:'them', tx:'First day of 2027 plan shared!', tm:'12:24 am' }],
-        c3: [{ f:'them', tx:'Vai, location pathiye dilam.', tm:'10:59 am' }]
+        c1: [{ f:'them', tx: { en:'Hello from USA! Great work on OmniGrid.', bn:'আমেরিকা থেকে হ্যালো! অমনিগ্রিডে দারুণ কাজ হয়েছে।', hi:'अमेरिका से नमस्ते! ओमनीग्रिड पर शानदार काम।', te:'అమెరికా నుండి హలో! ఓమ్నిగ్రిడ్‌లో అద్భుతమైన పని.' } }]
       },
-      comments: { p1: [{ u:'Raju', tx:'Great service team!' }] },
-      liked: [], saved: [], fol: []
+      comments: {}, liked: [], saved: [], fol: []
     };
 
-    let S = JSON.parse(localStorage.getItem('omnigridV4') || 'null') || DEFAULT_STATE;
-    let cat='All', mkt='all', cid=null, cmtTarget=null, pendingMarketId=null;
+    let S = JSON.parse(localStorage.getItem('omnigridV5') || 'null') || DEFAULT_S;
+    let cat = 'All', cid = null, cmtTarget = null, payItem = null;
 
-    const save = () => { localStorage.setItem('omnigridV4', JSON.stringify(S)); updateStats(); };
+    const save = () => { localStorage.setItem('omnigridV5', JSON.stringify(S)); applyUI(); };
     const toast = m => { const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); };
+    const tr = obj => (typeof obj === 'string') ? obj : (S.settings.autoTranslate ? (obj[S.settings.lang] || obj.en) : obj.en);
 
-    function updateStats(){
-      document.getElementById('stPosts').textContent = S.posts.length + S.shorts.length;
-      document.getElementById('stFol').textContent = S.saved.length;
-      document.getElementById('stFng').textContent = S.fol.length;
-    }
-
-    function applySettingsUI(){
-      ['hd','autoplay','captions','datasaver','lock'].forEach(k => {
+    function applyUI(){
+      ['autoTranslate','captions','hd','autoplay'].forEach(k => {
         const el = document.getElementById('tog-' + k);
         if (el) el.classList.toggle('on', !!S.settings[k]);
       });
-      document.getElementById('curLang').textContent = S.settings.lang || 'English';
+      document.getElementById('setLangLbl').textContent = S.settings.langName;
+      document.getElementById('profLang').textContent = S.settings.langName;
+      document.getElementById('walBal').textContent = S.wallet.toLocaleString();
+      document.getElementById('stPosts').textContent = S.posts.length + S.shorts.length;
+      document.getElementById('stSaved').textContent = S.saved.length;
+      document.getElementById('stFol').textContent = S.fol.length;
+      document.getElementById('vBadge').style.display = S.verified ? 'inline' : 'none';
+      document.getElementById('chatLangBadge').textContent = S.settings.autoTranslate ? ('Auto-Translate: ' + S.settings.langName) : 'Auto-Translate: OFF';
     }
 
-    function togSet(key, label){
-      S.settings[key] = !S.settings[key];
-      save(); applySettingsUI();
-      toast(label + (S.settings[key] ? ' Enabled' : ' Disabled'));
-    }
+    function togSet(k, lbl){ S.settings[k] = !S.settings[k]; save(); renderAll(); toast(lbl + (S.settings[k]?' ON':' OFF')); }
+    function setLang(code, name){ S.settings.lang = code; S.settings.langName = name; save(); closeSh('langSheet'); renderAll(); toast('Translated to ' + name); }
 
-    function setLang(l){
-      S.settings.lang = l; save(); applySettingsUI(); closeSh('langSheet'); toast('Language set to ' + l);
+    function renderCats(){
+      document.getElementById('homeCats').innerHTML = CATS.map(c=>`<button class="pill ${c===cat?'active':''}" onclick="cat='${c}';renderCats();renderFeed();">${c}</button>`).join('');
     }
-
-    function resetDemoData(){
-      localStorage.removeItem('omnigridV4');
-      location.reload();
-    }
-
-    function renderStories(){
-      const arr=[{n:'Your story',i:'+',me:1},{n:'Raju',i:'R'},{n:'Priya',i:'P'},{n:'Chef',i:'C'},{n:'Omni',i:'O'}];
-      document.getElementById('storiesRow').innerHTML = arr.map(s=>`<div class="story" onclick="${s.me?"openSheet('createSheet')":`toast('Viewing ${s.n} story')`}"><div class="s-ring ${s.me?'me':''}"><div class="s-av">${s.i}</div></div><span>${s.n}</span></div>`).join('');
-    }
-    function renderHomeCats(){
-      document.getElementById('homeCats').innerHTML = CATS.map(c=>`<button class="pill ${c===cat?'active':''}" onclick="cat='${c}';renderHomeCats();renderFeed();">${c}</button>`).join('');
-    }
-
     function renderFeed(){
-      const list = S.posts.filter(p=>cat==='All'||p.c===cat);
-      document.getElementById('feedBox').innerHTML = list.map(p=>{
-        const L=S.liked.includes(p.id), F=S.fol.includes(p.u), Sv=S.saved.includes(p.id);
-        const cnt = (S.comments[p.id]||[]).length;
-        let media = p.mediaUrl ? (p.mediaType==='video' ? `<video src="${p.mediaUrl}" controls></video>` : `<img src="${p.mediaUrl}" />`) : p.e;
-        return `<article class="card post">
-          <div class="post-h"><div style="display:flex;align-items:center;gap:10px;"><div class="av">${p.i}</div><div><b style="font-size:14px;">${p.u}</b><div style="font-size:11px;color:var(--muted);">${p.c} • ${p.t}</div></div></div><button class="f-btn ${F?'on':''}" onclick="togFol('${p.u}')">${F?'Following':'Follow'}</button></div>
-          <div class="p-media" style="background:${p.bg}"><span class="m-tag">${p.c}</span>${media}</div>
-          <div class="p-acts"><div class="act-l"><button class="act" onclick="togLike('${p.id}')">${L?'❤️':'🤍'}<span>${p.l+(L?1:0)}</span></button><button class="act" onclick="openComments('${p.id}')">💬<span>${cnt}</span></button><button class="act" onclick="toast('Link copied!')">↗</button></div><button class="act" onclick="togSave('${p.id}')">${Sv?'🔖':'📑'}</button></div>
-          <div class="p-txt"><b>${p.u}</b> ${p.txt}</div>
-          <div class="p-cta"><span style="font-size:12px;color:var(--muted);">Book or Order Now</span><button class="btn-p" style="padding:6px 12px;font-size:11.5px;" onclick="go('market')">Open Market</button></div>
+      const list = S.posts.filter(p => cat==='All' || (cat==='Long Video' && p.type==='long') || p.cat===cat);
+      document.getElementById('feedBox').innerHTML = list.map(p => {
+        const L = S.liked.includes(p.id), F = S.fol.includes(p.u), Sv = S.saved.includes(p.id);
+        const media = p.mediaUrl ? (p.mediaType==='video'?`<video src="${p.mediaUrl}" controls></video>`:`<img src="${p.mediaUrl}">`) : `<svg class="svg-ic" style="width:44px;height:44px;opacity:0.85;" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>`;
+        return `<article class="card video-card">
+          <div class="v-thumb" style="background:${p.bg}"><span class="v-badge">${p.cat} • LONG</span>${media}<span class="v-dur">${p.dur||'05:00'}</span></div>
+          <div class="v-meta">
+            <div class="av">${p.u[0]}</div>
+            <div class="v-info"><h3>${tr(p.title)}</h3><p>${p.u}</p></div>
+            <button class="f-btn ${F?'on':''}" onclick="togFol('${p.u}')">${F?'Following':'Follow'}</button>
+          </div>
+          <div class="v-cap">${tr(p.cap)}</div>
+          <div class="tr-pill" onclick="openSheet('langSheet')">
+            <svg style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+            <span>${S.settings.autoTranslate ? 'Auto-Translated to '+S.settings.langName : 'Tap to Translate'}</span>
+          </div>
+          <div class="v-acts">
+            <div class="act-l">
+              <button class="act ${L?'on':''}" onclick="togLike('${p.id}')">Like (${p.likes+(L?1:0)})</button>
+              <button class="act" onclick="openComments('${p.id}')">Comments (${(S.comments[p.id]||[]).length})</button>
+            </div>
+            <button class="act ${Sv?'on':''}" onclick="togSave('${p.id}')">${Sv?'Saved':'Save'}</button>
+          </div>
         </article>`;
       }).join('');
     }
-
     function renderShorts(){
-      document.getElementById('screen-shorts').innerHTML = S.shorts.map(s=>{
-        const L=S.liked.includes(s.id), F=S.fol.includes(s.u), cnt=(S.comments[s.id]||[]).length;
-        const bgMedia = s.mediaUrl ? (s.mediaType==='video' ? `<video src="${s.mediaUrl}" autoplay loop muted playsinline></video>` : `<img class="s-bg-img" src="${s.mediaUrl}" />`) : `<div class="short-c">${s.e}</div>`;
-        return `<div class="short" style="background:${s.bg}">
-          ${bgMedia}
-          <div class="short-top"><b>⚡ OmniGrid Shorts</b><button class="btn-ic" onclick="openSheet('createSheet')"><div class="i3d sm g-ro">+</div></button></div>
-          <div class="short-r">
-            <button class="s-act" onclick="togLike('${s.id}')"><div class="i3d md g-ro">${L?'❤️':'🤍'}</div><span>${s.l+(L?1:0)}</span></button>
-            <button class="s-act" onclick="openComments('${s.id}')"><div class="i3d md g-sk">💬</div><span>${cnt}</span></button>
-            <button class="s-act" onclick="togSave('${s.id}')"><div class="i3d md g-em">${S.saved.includes(s.id)?'🔖':'📑'}</div><span>Save</span></button>
+      document.getElementById('screen-shorts').innerHTML = S.shorts.map(s => {
+        const L = S.liked.includes(s.id), F = S.fol.includes(s.u);
+        const bg = s.mediaUrl ? (s.mediaType==='video'?`<video src="${s.mediaUrl}" autoplay loop muted playsinline></video>`:`<img class="s-bg" src="${s.mediaUrl}">`) : '';
+        return `<div class="short" style="background:${s.bg}">${bg}
+          <div class="short-top"><b>OmniGrid Shorts</b><button class="ic-btn" onclick="openSheet('createSheet')">+</button></div>
+          <div class="short-right">
+            <button class="s-act" onclick="togLike('${s.id}')"><div class="s-circ" style="${L?'color:var(--primary);':''}">${L?'♥':'♡'}</div><span>${s.likes+(L?1:0)}</span></button>
+            <button class="s-act" onclick="openComments('${s.id}')"><div class="s-circ">💬</div><span>${(S.comments[s.id]||[]).length}</span></button>
           </div>
-          <div class="short-info"><div style="display:flex;align-items:center;gap:8px;"><b>@${s.u}</b><button class="f-btn ${F?'on':''}" onclick="togFol('${s.u}')">${F?'Following':'Follow'}</button></div><p style="margin-top:6px;">${s.txt}</p><small style="color:#cbd5e1;">#${s.c} • ${s.v}</small><br><span class="short-tag" onclick="go('market')">⚡ ${s.cta}</span></div>
+          <div class="short-info">
+            <div style="display:flex;align-items:center;gap:8px;"><b>@${s.u}</b><button class="f-btn ${F?'on':''}" onclick="togFol('${s.u}')">${F?'Following':'Follow'}</button></div>
+            ${S.settings.captions ? `<div class="cc-box">CC (${S.settings.langName}): ${tr(s.cap)}</div>` : ''}
+          </div>
         </div>`;
       }).join('');
     }
-
-    function openComments(id){
-      cmtTarget = id; renderComments(); openSheet('commentSheet');
-    }
-    function renderComments(){
-      const list = S.comments[cmtTarget] || [];
-      document.getElementById('cmtList').innerHTML = list.length ? list.map(c=>`<div class="cmt-item"><b>${c.u}</b>${c.tx}</div>`).join('') : `<p style="color:var(--muted);font-size:13px;">No comments yet. Be the first!</p>`;
-    }
-    function addComment(){
-      const inp = document.getElementById('cmtInp'), tx = inp.value.trim();
-      if(!tx || !cmtTarget) return;
-      if(!S.comments[cmtTarget]) S.comments[cmtTarget] = [];
-      S.comments[cmtTarget].unshift({ u: pName.textContent, tx });
-      inp.value = ''; save(); renderComments(); renderFeed(); renderShorts();
-    }
-
-    function togSave(id){
-      S.saved.includes(id) ? S.saved = S.saved.filter(x=>x!==id) : S.saved.push(id);
-      save(); renderFeed(); renderShorts(); toast(S.saved.includes(id)?'Saved to Vault!':'Removed from Saved');
-    }
-    function renderSaved(){
-      const items = [...S.posts, ...S.shorts].filter(x => S.saved.includes(x.id));
-      document.getElementById('savedBox').innerHTML = items.length ? items.map(x=>`<div class="card" style="padding:12px;margin-bottom:10px;"><b>${x.u}</b><p style="font-size:13px;color:var(--muted);margin-top:4px;">${x.txt}</p></div>`).join('') : `<p style="color:var(--muted);font-size:13.5px;">No saved posts yet. Tap the bookmark icon on any post or short!</p>`;
-    }
-
     function renderMarket(){
-      const list = S.market.filter(m=>mkt==='all'||m.t===mkt);
-      document.getElementById('marketGrid').innerHTML = list.map(m=>`<div class="card m-card" onclick="openOrderSheet('${m.id}')"><div class="i3d md ${m.g}">${m.e}</div><b style="font-size:13.5px;">${m.n}</b><div><span class="price">${m.p}</span><span class="mrp">${m.mrp||''}</span></div></div>`).join('');
-      document.getElementById('ordersBox').innerHTML = S.orders.map(o=>`<div class="card" style="margin:0 12px 9px;padding:12px;display:flex;justify-content:space-between;align-items:center;"><div><b style="font-size:13.5px;">${o.n}</b><div style="font-size:11.5px;color:var(--muted);">${o.p}${o.addr?' • '+o.addr:''}</div></div><span style="font-size:11px;font-weight:900;color:var(--primary);background:rgba(0,242,169,0.14);padding:4px 10px;border-radius:999px;">${o.st}</span></div>`).join('');
+      document.getElementById('marketGrid').innerHTML = S.market.map(m => `<div class="card m-card" onclick="openPay('${m.id}')"><b>${m.n}</b><div class="price">₹${m.p}${m.unit||''}</div><small style="color:var(--muted);">Tap to Pay / Book</small></div>`).join('');
+      document.getElementById('ordersBox').innerHTML = S.orders.length ? S.orders.map(o => `<div class="card" style="margin:0 12px 9px;padding:12px;display:flex;justify-content:space-between;"><div><b>${o.n}</b><div style="font-size:11px;color:var(--muted);">${o.method} • ${o.addr}</div></div><b style="color:var(--primary);">₹${o.p}</b></div>`).join('') : `<p style="padding:0 14px;font-size:13px;color:var(--muted);">No orders yet.</p>`;
     }
-    function filterMarket(t,b){ mkt=t; b.parentElement.querySelectorAll('.pill').forEach(x=>x.classList.remove('active')); b.classList.add('active'); renderMarket(); }
-    function openOrderSheet(id){
-      pendingMarketId = id; const m = S.market.find(x=>x.id===id); if(!m) return;
-      ordSheetTitle.textContent = 'Order: ' + m.n;
-      ordSheetPrice.textContent = 'Price: ' + m.p;
-      openSheet('orderSheet');
+    function openPay(id){ payItem = S.market.find(x=>x.id===id); if(!payItem)return; payTitle.textContent = payItem.n; payPrice.textContent = 'Total: ₹' + payItem.p; openSheet('paySheet'); }
+    function completePayment(){
+      const method = payMethod.value, addr = payAddr.value.trim() || 'Hafeezpet, Hyderabad';
+      if(method === 'Wallet'){ if(S.wallet < payItem.p) return toast('Insufficient Wallet Balance!'); S.wallet -= payItem.p; }
+      S.orders.unshift({ n: payItem.n, p: payItem.p, method, addr });
+      save(); renderMarket(); closeSh('paySheet'); toast('Payment Confirmed via ' + method);
     }
-    function confirmOrder(){
-      const m = S.market.find(x=>x.id===pendingMarketId); if(!m) return;
-      const addr = ordAddr.value.trim() || 'Hafeezpet, Hyderabad';
-      S.orders.unshift({ n: m.n, p: m.p, st: 'Confirmed', addr });
-      ordName.value=''; ordPhone.value=''; ordAddr.value='';
-      save(); renderMarket(); closeSh('orderSheet'); toast('Booking Confirmed: ' + m.n);
+    function addMoney(){ const a = parseInt(addAmt.value)||0; if(a<=0)return; S.wallet += a; save(); closeSh('payAddSheet'); toast('₹'+a+' added to Wallet!'); }
+    function addListing(){ const n=sTitle.value.trim(), p=parseInt(sPrice.value)||0; if(!n||!p)return; S.market.unshift({id:'m'+Date.now(),n,p,unit:''}); save(); renderMarket(); closeSh('sellSheet'); toast('Listed!'); }
+    function renderChats(){
+      document.getElementById('chatBox').innerHTML = S.chats.map(c => `<div class="row" onclick="openChat('${c.id}')"><div class="av">${c.n[0]}</div><div class="row-b"><div class="row-t"><b>${c.n}</b></div><div class="row-p"><p>${tr(c.m)}</p>${c.u?`<span class="badge">${c.u}</span>`:''}</div></div></div>`).join('');
     }
-    function addListing(){ const t=sType.value, n=sTitle.value.trim(), p=sPrice.value.trim(); if(!n||!p)return toast('Fill title & price'); S.market.unshift({id:'m'+Date.now(),t,n,p,mrp:'',e:'🛍️',g:'g-em'}); save(); renderMarket(); closeSh('sellSheet'); sTitle.value=''; sPrice.value=''; toast('Listed in Market!'); }
-
-    function renderChats(f='all'){
-      const cb=document.getElementById('chatBox'), ch=document.getElementById('chanBox');
-      if(f==='channels'){
-        cb.style.display='none'; ch.style.display='block';
-        ch.innerHTML = S.channels.map((c,i)=>`<div class="card" style="padding:14px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;"><div><b>${c.n}</b><p style="font-size:12px;color:var(--muted);">${c.d}</p></div><button class="f-btn ${c.joined?'on':''}" onclick="S.channels[${i}].joined=!S.channels[${i}].joined;save();renderChats('channels');">${c.joined?'Joined':'Join'}</button></div>`).join('');
-        return;
-      }
-      cb.style.display='block'; ch.style.display='none';
-      const list=S.chats.filter(c=>f==='all'||(f==='unread'&&c.u>0)||c.ty===f);
-      cb.innerHTML=list.map(c=>`<div class="row" onclick="openChat('${c.id}')"><div class="av">${c.i}</div><div class="row-b"><div class="row-t"><b>${c.n}</b><span>${c.tm}</span></div><div class="row-p"><p>${c.m}</p>${c.u?`<span class="badge">${c.u}</span>`:''}</div></div></div>`).join('');
-    }
-    function filterChats(f,b){ b.parentElement.querySelectorAll('.pill').forEach(x=>x.classList.remove('active')); b.classList.add('active'); renderChats(f); }
-    function openChat(id){ cid=id; const c=S.chats.find(x=>x.id===id); crName.textContent=c.n; crAv.textContent=c.i; attMenu.style.display='none'; renderMsgs(); openOverlay('chatOverlay'); }
-    function renderMsgs(){ msgBox.innerHTML=(S.hist[cid]||[]).map(m=>`<div class="bub ${m.f}">${m.tx}<small>${m.tm}</small></div>`).join(''); }
-    function sendMsg(){ const v=msgInp.value.trim(); if(!v||!cid)return; S.hist[cid].push({f:'me',tx:v,tm:'Now'}); msgInp.value=''; save(); renderMsgs(); }
-    function togAtt(){ attMenu.style.display = attMenu.style.display==='none'?'grid':'none'; }
-    function sendAtt(t){ S.hist[cid].push({f:'me',tx:t,tm:'Now'}); attMenu.style.display='none'; save(); renderMsgs(); }
-
-    function togLike(id){ S.liked.includes(id)?S.liked=S.liked.filter(x=>x!==id):S.liked.push(id); save(); renderFeed(); renderShorts(); }
-    function togFol(u){ S.fol.includes(u)?S.fol=S.fol.filter(x=>x!==u):S.fol.push(u); save(); renderFeed(); renderShorts(); }
-
+    function openChat(id){ cid=id; const c=S.chats.find(x=>x.id===id); crName.textContent=c.n; renderMsgs(); openOverlay('chatOverlay'); }
+    function renderMsgs(){ msgBox.innerHTML = (S.hist[cid]||[]).map(m => `<div class="bub ${m.f}">${tr(m.tx)}</div>`).join(''); }
+    function sendMsg(){ const v=msgInp.value.trim(); if(!v||!cid)return; S.hist[cid].push({f:'me',tx:v}); msgInp.value=''; save(); renderMsgs(); }
+    function openComments(id){ cmtTarget=id; renderCmts(); openSheet('commentSheet'); }
+    function renderCmts(){ cmtList.innerHTML = (S.comments[cmtTarget]||[]).map(c=>`<div class="cmt-item"><b>${c.u}</b>${c.tx}</div>`).join('') || '<p style="font-size:13px;color:var(--muted);">No comments yet.</p>'; }
+    function addComment(){ const v=cmtInp.value.trim(); if(!v)return; if(!S.comments[cmtTarget])S.comments[cmtTarget]=[]; S.comments[cmtTarget].unshift({u:'Majedul',tx:v}); cmtInp.value=''; save(); renderCmts(); renderAll(); }
+    function togLike(id){ S.liked.includes(id)?S.liked=S.liked.filter(x=>x!==id):S.liked.push(id); save(); renderAll(); }
+    function togSave(id){ S.saved.includes(id)?S.saved=S.saved.filter(x=>x!==id):S.saved.push(id); save(); renderAll(); }
+    function togFol(u){ S.fol.includes(u)?S.fol=S.fol.filter(x=>x!==u):S.fol.push(u); save(); renderAll(); }
     function publish(){
-      const ty=cType.value, c=cCat.value, tx=cTxt.value.trim(), file=cFile.files[0];
-      if(!tx && !file) return toast('Add caption or media first');
+      const ty=cType.value, cat=cCat.value, t=cTitle.value.trim()||'New Video', cap=cTxt.value.trim()||'Shared on OmniGrid', f=cFile.files[0];
       let mediaUrl=null, mediaType=null;
-      if(file){ mediaUrl=URL.createObjectURL(file); mediaType=file.type.startsWith('video')?'video':'image'; }
-      if(ty==='short'){
-        S.shorts.unshift({id:'s'+Date.now(),u:pName.textContent,c,txt:tx||'New Short',v:'Just now',e:'🔥',bg:'linear-gradient(160deg,#059669,#04070e)',l:0,cta:'Open Market',mediaUrl,mediaType});
-        save(); closeSh('createSheet'); go('shorts');
-      } else {
-        S.posts.unshift({id:'p'+Date.now(),u:pName.textContent,i:pName.textContent[0],c,t:'Just now',e:'🚀',bg:'linear-gradient(135deg,#00f2a9,#0b1120)',l:0,txt:tx||'New Post',mediaUrl,mediaType});
-        save(); closeSh('createSheet'); go('home');
-      }
-      cTxt.value=''; cFile.value=''; toast('Published successfully!');
+      if(f){ mediaUrl=URL.createObjectURL(f); mediaType=f.type.startsWith('video')?'video':'image'; }
+      if(ty==='short'){ S.shorts.unshift({id:'s'+Date.now(),u:'Majedul',cat,cap,bg:'linear-gradient(160deg,#059669,#04070e)',likes:0,mediaUrl,mediaType}); save(); closeSh('createSheet'); go('shorts'); }
+      else{ S.posts.unshift({id:'p'+Date.now(),type:'long',u:'Majedul',cat,dur:'04:15',title:t,cap,bg:'linear-gradient(135deg,#00f2a9,#0b1120)',likes:0,mediaUrl,mediaType}); save(); closeSh('createSheet'); go('home'); }
+      cTitle.value=''; cTxt.value=''; cFile.value=''; toast('Published!');
     }
-
-    function verifyOtp(){ if(otpInp.value.trim()==='1234'){ S.verified=true; save(); vUI(); closeSh('verifySheet'); toast('Verified Successfully ✔'); } else toast('Use demo OTP: 1234'); }
-    function vUI(){ vLbl.textContent=S.verified?'Verified ✔':'Pending Verification'; vLbl.style.color=S.verified?'var(--primary)':'var(--amber)'; vBadge.style.display=S.verified?'inline':'none'; }
-    function go(s){ document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active')); document.getElementById('screen-'+s).classList.add('active'); document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('active',b.dataset.s===s)); topbar.style.display=(s==='shorts')?'none':'flex'; if(s==='shorts')renderShorts(); if(s==='market')renderMarket(); }
-    function setAcc(n,i){ pName.textContent=n; pAv.textContent=i; closeSh('accSheet'); toast('Switched to '+n); }
+    function go(s){ document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active')); document.getElementById('screen-'+s).classList.add('active'); document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('active',b.dataset.s===s)); topbar.style.display=(s==='shorts')?'none':'flex'; renderAll(); }
+    function renderAll(){ renderCats(); renderFeed(); renderShorts(); renderMarket(); renderChats(); applyUI(); }
     const openOverlay=id=>document.getElementById(id).classList.add('open');
     const closeOv=id=>document.getElementById(id).classList.remove('open');
     const openSheet=id=>document.getElementById(id).classList.add('open');
     const closeSh=id=>document.getElementById(id).classList.remove('open');
 
-    applySettingsUI(); renderStories(); renderHomeCats(); renderFeed(); renderMarket(); renderChats('all'); vUI(); updateStats();
+    renderAll();
   </script>
 </body>
 </html>
