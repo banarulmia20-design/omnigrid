@@ -2,769 +2,731 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OmniGrid Building & Construction Pro • A-to-Z Super App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CreatorHub — Shorts & Video Platform</title>
   <style>
     :root {
-      --bg: #040812;
-      --panel: rgba(12, 20, 42, 0.94);
-      --card: rgba(18, 30, 58, 0.92);
-      --border: rgba(56, 189, 248, 0.25);
-      --text: #f0f7ff;
-      --muted: #93a7c8;
-      --cyan: #38bdf8;
-      --blue: #2563eb;
-      --green: #22c55e;
-      --amber: #f59e0b;
-      --orange: #ff7a18;
-      --purple: #a855f7;
-      --red: #ef4444;
+      --bg: #0b0e14;
+      --surface: #151a24;
+      --surface-2: #1e2533;
+      --text: #f4f6fb;
+      --muted: #98a2b3;
+      --primary: #ff3b5c;
+      --accent: #3b82f6;
+      --border: rgba(255,255,255,0.08);
+      --nav-h: 62px;
+      --top-h: 56px;
     }
-    body.light {
-      --bg: #eef2ff; --panel: rgba(255,255,255,0.97); --card: rgba(241,245,249,0.98);
-      --border: rgba(37,99,235,0.22); --text: #0f172a; --muted: #475569;
-    }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(56,189,248,0.16), transparent 35%),
-        radial-gradient(circle at 88% 15%, rgba(245,158,11,0.15), transparent 35%),
-        radial-gradient(circle at 50% 92%, rgba(34,197,94,0.10), transparent 40%),
-        var(--bg);
-      color: var(--text); padding-bottom: 92px; min-height: 100vh; overflow-x: hidden;
-    }
-    header {
-      position: sticky; top: 0; z-index: 60;
-      background: rgba(7, 12, 26, 0.94); backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border); padding: 10px 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    }
-    .brand { display: flex; align-items: center; gap: 9px; cursor: pointer; }
-    .logo-3d {
-      width: 38px; height: 38px; border-radius: 12px;
-      background: linear-gradient(145deg, #f59e0b, #ea580c 55%, #2563eb);
-      display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 13px;
-      box-shadow: 0 0 18px rgba(245,158,11,0.45);
-    }
-    .brand h1 { margin: 0; font-size: 14.5px; color: #fff; }
-    .brand p { margin: 0; font-size: 10px; color: #93a7c8; }
-    .hdr-right { display: flex; gap: 6px; align-items: center; }
-    .pill-btn {
-      padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      padding-bottom: var(--nav-h);
     }
 
-    main { max-width: 840px; margin: 0 auto; padding: 12px; }
-    .screen { display: none; animation: slideUp 0.2s ease; }
-    .screen.active { display: block; }
-    @keyframes slideUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-    .panel {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
-      padding: 13px; margin-bottom: 12px; backdrop-filter: blur(14px);
+    /* Header */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--top-h);
+      background: rgba(11,14,20,0.92);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
     }
-    .panel h3 { margin: 0 0 8px; font-size: 14.5px; display: flex; align-items: center; gap: 7px; }
-    .muted { color: var(--muted); font-size: 11.5px; line-height: 1.4; }
-
-    /* Voice Search Bar */
-    .voice-bar {
-      display: flex; align-items: center; gap: 6px; background: rgba(11,17,34,0.92);
-      border: 1px solid rgba(245,158,11,0.45); border-radius: 999px; padding: 5px 6px 5px 14px; margin-bottom: 10px;
+    .brand {
+      display: flex; align-items: center; gap: 8px;
+      font-weight: 800; font-size: 19px; letter-spacing: -0.3px;
     }
-    .voice-bar input { margin: 0; border: none; background: transparent; padding: 6px 4px; flex: 1; color: #fff; }
-    .voice-bar input:focus { outline: none; }
-    .mic-btn {
-      width: 36px; height: 36px; border-radius: 50%; border: none; cursor: pointer; flex-shrink: 0;
-      background: linear-gradient(135deg,#f59e0b,#ea580c); color: #fff; font-size: 16px; display: grid; place-items: center;
+    .brand-badge {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary), #ff7a18);
+      display: grid; place-items: center; font-size: 14px;
     }
-    .mic-btn.listening { background: var(--red); animation: pulse 1s infinite; }
-    @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0.7);} 50%{box-shadow:0 0 0 8px rgba(239,68,68,0);} }
-
-    /* Toast */
-    #toast {
-      position: fixed; top: 70px; left: 50%; transform: translateX(-50%) translateY(-20px);
-      z-index: 300; background: #0f172a; border: 1px solid var(--amber); color: #fff;
-      padding: 10px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.6); opacity: 0; pointer-events: none; transition: all 0.25s ease;
+    .top-actions { display: flex; gap: 10px; }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: none; background: var(--surface); color: var(--text);
+      font-size: 16px; cursor: pointer; display: grid; place-items: center;
     }
-    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Hero Banner */
-    .hero-banner {
-      background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(37,99,235,0.22), rgba(15,23,42,0.95));
-      border: 1px solid rgba(245,158,11,0.55); border-radius: 20px; padding: 15px; margin-bottom: 12px;
+    /* Category Bar */
+    .categories {
+      position: fixed;
+      top: var(--top-h); left: 0; right: 0;
+      display: flex; gap: 8px;
+      padding: 10px 14px;
+      background: rgba(11,14,20,0.94);
+      overflow-x: auto;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--border);
+      z-index: 95;
+      scrollbar-width: none;
     }
-    .hero-banner h2 { margin: 0 0 5px; font-size: 18px; color: #fff; }
-    .hero-banner p { margin: 0 0 10px; font-size: 12px; color: #dbeafe; line-height: 1.45; }
-
-    /* Chips / Nav */
-    .chips { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; margin: 5px 0; scrollbar-width: none; }
-    .chips::-webkit-scrollbar { display: none; }
-    .chips.wrap { flex-wrap: wrap; overflow-x: visible; }
+    .categories::-webkit-scrollbar { display: none; }
     .chip {
-      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); font-size: 11.5px; font-weight: 600;
-      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      padding: 7px 14px; border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface); color: var(--text);
+      font-size: 13px; font-weight: 600; cursor: pointer;
     }
-    .chip.active { background: linear-gradient(120deg, #f59e0b, #ea580c); border-color: transparent; color: #fff; }
+    .chip.active { background: var(--text); color: #000; border-color: var(--text); }
 
-    /* Grids & Cards */
-    .bp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 9px; }
-    .bp-card, .pro-card {
-      background: var(--card); border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; padding: 12px; margin-bottom: 9px;
-    }
-    .roadmap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 8px; }
-    .road-step {
-      background: rgba(15,23,42,0.92); border: 1px solid rgba(56,189,248,0.28);
-      border-radius: 14px; padding: 10px; cursor: pointer;
-    }
-    .step-num {
-      display: inline-block; background: linear-gradient(120deg,#f59e0b,#ea580c);
-      color: #fff; font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; margin-bottom: 4px;
-    }
+    /* Screens */
+    .screen { display: none; min-height: 100vh; }
+    .screen.active { display: block; }
+    #screen-home { padding-top: calc(var(--top-h) + 58px); padding-bottom: 24px; }
+    #screen-subs, #screen-profile { padding: calc(var(--top-h) + 16px) 14px 28px; }
 
+    /* Video Feed Cards (Long Videos) */
+    .section-title {
+      font-size: 16px; font-weight: 700;
+      padding: 10px 14px 8px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .video-list { display: flex; flex-direction: column; gap: 18px; padding: 0 12px; }
+    .video-card {
+      background: var(--surface);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .thumb {
+      position: relative;
+      width: 100%; aspect-ratio: 16/9;
+      display: grid; place-items: center;
+      font-size: 38px;
+    }
+    .thumb .duration {
+      position: absolute; bottom: 8px; right: 8px;
+      background: rgba(0,0,0,0.82); color: #fff;
+      font-size: 11px; font-weight: 700; padding: 3px 6px; border-radius: 5px;
+    }
+    .thumb .cat-tag {
+      position: absolute; top: 8px; left: 8px;
+      background: rgba(0,0,0,0.65); color: #fff;
+      font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .video-meta {
+      display: flex; gap: 10px; padding: 12px;
+      align-items: flex-start;
+    }
     .avatar {
-      width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
-      background: linear-gradient(135deg, #2563eb, #0ea5e9); display: grid; place-items: center;
-      font-weight: 900; font-size: 16px; color: #fff;
+      width: 38px; height: 38px; border-radius: 50%;
+      flex-shrink: 0; display: grid; place-items: center;
+      font-weight: 700; font-size: 15px; background: var(--accent);
     }
-    .badge-ver {
-      display: inline-block; background: #22c55e; color: #052e16;
-      font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 999px; margin-left: 4px;
+    .v-info h3 { font-size: 15px; line-height: 1.35; margin-bottom: 4px; }
+    .v-info p { font-size: 12px; color: var(--muted); }
+
+    /* Shorts Strip on Home */
+    .shorts-strip {
+      display: flex; gap: 10px; overflow-x: auto; padding: 0 14px 14px;
+      scrollbar-width: none;
     }
-    .badge-role {
-      display: inline-block; background: rgba(56,189,248,0.16); color: var(--cyan);
-      font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-top: 2px;
+    .shorts-strip::-webkit-scrollbar { display: none; }
+    .short-mini {
+      min-width: 130px; height: 210px; border-radius: 12px;
+      position: relative; overflow: hidden; padding: 10px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      border: 1px solid var(--border); cursor: pointer;
+    }
+    .short-mini h4 { font-size: 13px; line-height: 1.25; z-index: 2; text-shadow: 0 2px 6px rgba(0,0,0,0.8); }
+    .short-mini span { font-size: 11px; color: #e2e8f0; z-index: 2; margin-top: 3px; }
+    .short-mini .play-ic {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      font-size: 28px; opacity: 0.85;
     }
 
-    /* Inputs & Buttons */
-    input, select, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border);
-      background: rgba(11,17,34,0.92); color: #fff; margin-bottom: 8px; font-size: 12.5px;
+    /* Fullscreen Shorts Feed */
+    #screen-shorts {
+      height: calc(100vh - var(--nav-h));
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      background: #000;
     }
-    body.light input, body.light select, body.light textarea { background: #fff; color: #0f172a; }
-    label { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
-    .btn {
-      width: 100%; padding: 10px; border: none; border-radius: 11px; cursor: pointer;
-      font-weight: 700; font-size: 12px; color: #fff; background: linear-gradient(120deg, #2563eb, #0ea5e9);
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px; text-decoration: none;
+    .short-slide {
+      position: relative;
+      height: calc(100vh - var(--nav-h));
+      width: 100%;
+      scroll-snap-align: start;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 18px 14px 20px;
     }
-    .btn-amber { background: linear-gradient(120deg, #f59e0b, #ea580c); }
-    .btn-green { background: linear-gradient(120deg, #16a34a, #059669); }
-    .btn-red { background: linear-gradient(120deg, #ef4444, #dc2626); }
-    .btn-purple { background: linear-gradient(120deg, #9333ea, #6366f1); }
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .btn-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
-    .btn-row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
-    .btn-sm { padding: 7px 9px; font-size: 11px; }
+    .short-center {
+      position: absolute; inset: 0;
+      display: grid; place-items: center;
+      font-size: 64px; pointer-events: none; opacity: 0.9;
+    }
+    .short-actions {
+      position: absolute; right: 12px; bottom: 28px;
+      display: flex; flex-direction: column; gap: 16px; align-items: center; z-index: 10;
+    }
+    .s-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      background: none; border: none; color: #fff; font-size: 12px; cursor: pointer;
+    }
+    .s-btn .circle {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(0,0,0,0.45); backdrop-filter: blur(6px);
+      display: grid; place-items: center; font-size: 20px;
+    }
+    .s-btn.liked .circle { background: var(--primary); }
+    .short-footer { position: relative; z-index: 10; max-width: 78%; }
+    .creator-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .sub-btn {
+      padding: 5px 12px; border-radius: 999px; border: none;
+      background: var(--primary); color: #fff; font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .sub-btn.done { background: var(--surface-2); color: var(--text); }
+    .short-footer p { font-size: 14px; line-height: 1.4; }
+    .short-footer .s-cat { font-size: 12px; color: #cbd5e1; margin-top: 6px; }
 
-    /* Chat */
-    .chat-box {
-      background: #0b141a; border: 1px solid var(--border); border-radius: 14px;
-      height: 230px; overflow-y: auto; padding: 10px; margin-bottom: 8px;
-      display: flex; flex-direction: column; gap: 6px;
+    /* Profile & Subs */
+    .profile-card {
+      background: var(--surface); border-radius: 16px; padding: 18px;
+      border: 1px solid var(--border); text-align: center; margin-bottom: 16px;
     }
-    .msg { max-width: 82%; padding: 8px 12px; border-radius: 12px; font-size: 12.5px; color: #fff; }
-    .msg.in { background: #202c33; align-self: flex-start; }
-    .msg.out { background: #005c4b; align-self: flex-end; }
+    .profile-card .avatar-lg {
+      width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid; place-items: center; font-size: 28px; font-weight: 800;
+    }
+    .stats-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px;
+    }
+    .stat-box {
+      background: var(--surface-2); padding: 10px; border-radius: 10px;
+    }
+    .stat-box b { display: block; font-size: 17px; }
+    .stat-box span { font-size: 11px; color: var(--muted); }
 
-    /* Bottom Dock */
-    nav.dock {
-      position: fixed; bottom: 8px; left: 10px; right: 10px; z-index: 90; max-width: 680px; margin: 0 auto;
-      background: rgba(11, 18, 38, 0.96); border: 1px solid rgba(245,158,11,0.4); border-radius: 22px;
-      padding: 8px 6px; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center;
-      backdrop-filter: blur(18px);
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: rgba(11,14,20,0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      z-index: 120;
     }
-    .dock-btn {
-      background: none; border: none; color: #94a3b8; font-size: 10px; font-weight: 600;
-      display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
+    .nav-item {
+      border: none; background: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; font-size: 11px; font-weight: 600; cursor: pointer;
     }
-    .dock-btn.active { color: var(--amber); font-weight: 800; }
-    .dock-ico { font-size: 17px; }
+    .nav-item .ic { font-size: 19px; }
+    .nav-item.active { color: var(--text); }
+    .nav-upload .ic {
+      width: 40px; height: 32px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #ff7a18);
+      color: #fff; display: grid; place-items: center; font-size: 20px;
+    }
 
-    /* Modal */
-    .modal { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(3, 6, 15, 0.92); align-items: center; justify-content: center; padding: 14px; }
+    /* Modals */
+    .modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.78);
+      display: none; align-items: flex-end; justify-content: center;
+      z-index: 200;
+    }
     .modal.open { display: flex; }
-    .modal-card { max-width: 420px; width: 100%; background: #0f172a; border: 1px solid rgba(245,158,11,0.45); border-radius: 20px; padding: 16px; text-align: center; }
+    .modal-sheet {
+      width: 100%; max-width: 520px;
+      background: var(--surface); border-radius: 20px 20px 0 0;
+      padding: 18px 16px 26px; border-top: 1px solid var(--border);
+      max-height: 88vh; overflow-y: auto;
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px;
+    }
+    .close-btn {
+      width: 32px; height: 32px; border-radius: 50%; border: none;
+      background: var(--surface-2); color: #fff; font-size: 16px; cursor: pointer;
+    }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 5px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      font-size: 14px; font-family: inherit;
+    }
+    .primary-btn {
+      width: 100%; margin-top: 16px; padding: 12px; border-radius: 12px;
+      border: none; background: var(--primary); color: #fff;
+      font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Player Box */
+    .player-stage {
+      width: 100%; aspect-ratio: 16/9; border-radius: 12px;
+      display: grid; place-items: center; font-size: 48px; margin-bottom: 12px;
+    }
+    .action-bar {
+      display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap;
+    }
+    .pill-btn {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .comment-box { display: flex; gap: 8px; margin-top: 10px; }
+    .comment-item {
+      padding: 10px; background: var(--surface-2); border-radius: 10px;
+      margin-top: 8px; font-size: 13px;
+    }
   </style>
 </head>
 <body>
 
-  <div id="toast"></div>
-
-  <header>
-    <div class="brand" onclick="bpOpen('Home')">
-      <div class="logo-3d">OG</div>
-      <div>
-        <h1 id="hdrTitle">OmniGrid Building Pro</h1>
-        <p id="hdrSub">Hafeezpet, Hyderabad • A-to-Z Construction</p>
-      </div>
+  <!-- Top Header -->
+  <header class="topbar" id="topbar">
+    <div class="brand">
+      <div class="brand-badge">▶</div>
+      <span>CreatorHub</span>
     </div>
-    <div class="hdr-right">
-      <button class="pill-btn" onclick="bpOpen('Settings')" id="hdrLangBtn">EN</button>
-      <button class="pill-btn" onclick="bpOpen('Accounts')" id="activeAcctPill">👤 Account</button>
+    <div class="top-actions">
+      <button class="icon-btn" onclick="openSearch()" title="Search">🔍</button>
+      <button class="icon-btn" onclick="alert('No new notifications yet!')" title="Notifications">🔔</button>
     </div>
   </header>
 
-  <main>
-    <!-- GLOBAL VOICE & TEXT SEARCH -->
-    <div class="voice-bar">
-      <input id="globalSearchInp" placeholder="Speak or search: mistri, plumber, cement, flat, jcb..." onkeydown="if(event.key==='Enter') smartSearch(this.value)" />
-      <button class="mic-btn" id="micBtn" onclick="startVoiceSearch()" title="Voice Search">🎙️</button>
-    </div>
+  <!-- Category Chips -->
+  <div class="categories" id="categoryBar"></div>
 
-    <!-- TOP MODULE TABS -->
-    <div class="panel" style="padding:8px;">
-      <div id="bpNav" class="chips"></div>
+  <!-- Screen 1: Home (Shorts strip + Long Videos) -->
+  <main class="screen active" id="screen-home">
+    <div class="section-title">
+      <span>🔥 Trending Shorts</span>
+      <span style="font-size:12px;color:var(--primary);cursor:pointer;" onclick="switchScreen('shorts')">See all</span>
     </div>
+    <div class="shorts-strip" id="homeShortsStrip"></div>
 
-    <!-- DYNAMIC CONTENT -->
-    <div id="bpContent"></div>
+    <div class="section-title">
+      <span>📺 Recommended Videos</span>
+    </div>
+    <div class="video-list" id="videoFeed"></div>
   </main>
 
-  <nav class="dock">
-    <button class="dock-btn active" id="d-Home" onclick="bpOpen('Home')"><span class="dock-ico">🏗️</span><span>Home</span></button>
-    <button class="dock-btn" id="d-Map" onclick="bpOpen('Map')"><span class="dock-ico">🗺️</span><span>Map</span></button>
-    <button class="dock-btn" id="d-Social" onclick="bpOpen('Social')"><span class="dock-ico">🎬</span><span>Reels</span></button>
-    <button class="dock-btn" id="d-Chat" onclick="bpOpen('Chat')"><span class="dock-ico">💬</span><span>Calls/Chat</span></button>
-    <button class="dock-btn" id="d-Accounts" onclick="bpOpen('Accounts')"><span class="dock-ico">👤</span><span>Profile</span></button>
+  <!-- Screen 2: Shorts Fullscreen Feed -->
+  <section class="screen" id="screen-shorts"></section>
+
+  <!-- Screen 3: Subscriptions -->
+  <section class="screen" id="screen-subs">
+    <h2 style="margin-bottom:12px;">Subscriptions</h2>
+    <div id="subsList"></div>
+  </section>
+
+  <!-- Screen 4: Profile -->
+  <section class="screen" id="screen-profile">
+    <div class="profile-card">
+      <div class="avatar-lg">M</div>
+      <h2>Majedul Mia</h2>
+      <p style="color:var(--muted);font-size:13px;">Digital Creator • OmniGrid Builder</p>
+      <div class="stats-row">
+        <div class="stat-box"><b id="statUploads">0</b><span>Uploads</span></div>
+        <div class="stat-box"><b id="statLikes">0</b><span>Liked</span></div>
+        <div class="stat-box"><b id="statSubs">0</b><span>Following</span></div>
+      </div>
+    </div>
+    <h3 style="margin-bottom:10px;">Your Uploads</h3>
+    <div id="myUploadsList"></div>
+  </section>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-screen="home" onclick="switchScreen('home')">
+      <span class="ic">🏠</span><span>Home</span>
+    </button>
+    <button class="nav-item" data-screen="shorts" onclick="switchScreen('shorts')">
+      <span class="ic">⚡</span><span>Shorts</span>
+    </button>
+    <button class="nav-item nav-upload" onclick="openModal('uploadModal')">
+      <span class="ic">+</span>
+    </button>
+    <button class="nav-item" data-screen="subs" onclick="switchScreen('subs')">
+      <span class="ic">👥</span><span>Subs</span>
+    </button>
+    <button class="nav-item" data-screen="profile" onclick="switchScreen('profile')">
+      <span class="ic">👤</span><span>Profile</span>
+    </button>
   </nav>
 
-  <!-- Call Modal (Audio / Video / Group Call Demo) -->
-  <div id="callModal" class="modal">
-    <div class="modal-card">
-      <div style="font-size:44px;margin-bottom:8px;" id="callIco">📞</div>
-      <h3 id="callTitle" style="margin:0 0 4px;">Audio Call</h3>
-      <p id="callTarget" class="muted" style="margin:0 0 16px;">Connecting...</p>
-      <div class="btn-row-3" style="margin-bottom:14px;">
-        <button class="chip" onclick="showToast('Mic muted')">🔇 Mute</button>
-        <button class="chip" onclick="showToast('Speaker ON')">🔊 Speaker</button>
-        <button class="chip" onclick="showToast('Added Engineer to Group Call!')">👥 + Group</button>
+  <!-- Upload Modal -->
+  <div class="modal" id="uploadModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Post a New Video / Short</h3>
+        <button class="close-btn" onclick="closeModal('uploadModal')">✕</button>
       </div>
-      <button class="btn btn-red" onclick="document.getElementById('callModal').classList.remove('open')">End Call</button>
+      <label>Video Type</label>
+      <select id="upType">
+        <option value="short">Short Video (Vertical Reels/Shorts)</option>
+        <option value="long">Long Video (YouTube Style)</option>
+      </select>
+      <label>Title</label>
+      <input id="upTitle" type="text" placeholder="Enter video title..." />
+      <label>Category</label>
+      <select id="upCat">
+        <option>Construction</option>
+        <option>Tech</option>
+        <option>Comedy</option>
+        <option>Education</option>
+        <option>Music</option>
+        <option>Vlog</option>
+      </select>
+      <label>Description</label>
+      <textarea id="upDesc" rows="3" placeholder="Write a short description..."></textarea>
+      <button class="primary-btn" onclick="publishVideo()">Publish Now</button>
+    </div>
+  </div>
+
+  <!-- Video Player Modal -->
+  <div class="modal" id="playerModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="playerTitle" style="font-size:16px;">Video Title</h3>
+        <button class="close-btn" onclick="closeModal('playerModal')">✕</button>
+      </div>
+      <div class="player-stage" id="playerStage">▶</div>
+      <p id="playerMeta" style="font-size:13px;color:var(--muted);"></p>
+      <div class="action-bar">
+        <button class="pill-btn" id="playerLikeBtn" onclick="toggleCurrentLike()">👍 Like</button>
+        <button class="pill-btn" id="playerSubBtn" onclick="toggleCurrentSub()">Subscribe</button>
+        <button class="pill-btn" onclick="alert('Link copied!')">↗ Share</button>
+      </div>
+      <p id="playerDesc" style="font-size:13px;line-height:1.45;margin-bottom:10px;"></p>
+      <h4 style="font-size:14px;margin-top:10px;">Comments</h4>
+      <div class="comment-box">
+        <input id="commentInput" type="text" placeholder="Write a comment..." />
+        <button class="pill-btn" style="background:var(--accent);border:none;" onclick="addComment()">Post</button>
+      </div>
+      <div id="commentsList"></div>
     </div>
   </div>
 
   <script>
-    const i18n = {
-      en: { title: "OmniGrid Building Pro", sub: "Hafeezpet, Hyderabad • A-to-Z Construction", hero: "Build Everything Under One Roof" },
-      bn: { title: "OmniGrid বিল্ডিং প্রো", sub: "হাফেজপেট, হায়দ্রাবাদ • এ-টু-জেড কনস্ট্রাকশন", hero: "একই ছাদের নিচে সব কনস্ট্রাকশন সেবা" },
-      hi: { title: "OmniGrid बिल्डिंग प्रो", sub: "हफ़ीज़पेट, हैदराबाद • A-to-Z कंस्ट्रक्शन", hero: "एक ही छत के नीचे सब निर्माण सेवाएँ" },
-      te: { title: "OmniGrid బిల్డింగ్ ప్రో", sub: "హఫీజ్‌పేట్, హైదరాబాద్ • A-to-Z కన్‌స్ట్రక్షన్", hero: "ఒకే పైకప్పు కింద అన్ని నిర్మాణ సేవలు" },
-      ta: { title: "OmniGrid பில்டிங் புரோ", sub: "ஹபீஸ்பேட், ஹைதராபாத் • A-to-Z கட்டுமானம்", hero: "ஒரே கூரையின் கீழ் அனைத்து சேவைகளும்" },
-      ar: { title: "أومني جريد للبناء", sub: "حيدر أباد • جميع خدمات البناء", hero: "كل خدمات البناء تحت سقف واحد" },
-      ur: { title: "اومنی گرڈ بلڈنگ پرو", sub: "حفیظ پیٹ، حیدرآباد • A-to-Z تعمیرات", hero: "ایک ہی چھت کے نیچے تمام تعمیراتی خدمات" }
+    const CATEGORIES = ['All', 'Shorts', 'Long Video', 'Construction', 'Tech', 'Comedy', 'Education', 'Music', 'Vlog'];
+
+    const DEFAULT_VIDEOS = [
+      {
+        id: 'v1', type: 'short', title: 'Modern Brick Wall Plastering Trick 🔥',
+        creator: 'Mason Pro', cat: 'Construction', views: '45K views', duration: '0:42',
+        likes: 1240, emoji: '🧱', bg: 'linear-gradient(135deg,#b45309,#1e293b)',
+        desc: 'Fast and smooth wall plastering technique for residential sites.'
+      },
+      {
+        id: 'v2', type: 'short', title: 'Build Apps on Mobile with AI in 60s 🚀',
+        creator: 'CodeWithAI', cat: 'Tech', views: '98K views', duration: '0:58',
+        likes: 4320, emoji: '📱', bg: 'linear-gradient(135deg,#2563eb,#0f172a)',
+        desc: 'How solo creators build working prototypes right from their phone.'
+      },
+      {
+        id: 'v3', type: 'short', title: 'Site Life Funny Moment 😂',
+        creator: 'Desi Creators', cat: 'Comedy', views: '120K views', duration: '0:35',
+        likes: 6110, emoji: '😂', bg: 'linear-gradient(135deg,#db2777,#1f2937)',
+        desc: 'When the supervisor checks the work right before tea break.'
+      },
+      {
+        id: 'v4', type: 'long', title: 'House Construction Complete Guide: Foundation to Roof',
+        creator: 'OmniGrid Builders', cat: 'Construction', views: '18K views • 2 days ago', duration: '14:20',
+        likes: 890, emoji: '🏗️', bg: 'linear-gradient(135deg,#ea580c,#111827)',
+        desc: 'Step-by-step guide covering materials, labor planning, and cost estimation.'
+      },
+      {
+        id: 'v5', type: 'long', title: 'Digital Marketing Roadmap for Beginners (Free Tools)',
+        creator: 'Skill Bangla', cat: 'Education', views: '34K views • 1 week ago', duration: '18:05',
+        likes: 2150, emoji: '📈', bg: 'linear-gradient(135deg,#059669,#0f172a)',
+        desc: 'Learn SEO, social media growth, and freelancing from zero.'
+      },
+      {
+        id: 'v6', type: 'long', title: 'Bengali Folk Acoustic Session — Late Night Vibes',
+        creator: 'Surodhara', cat: 'Music', views: '62K views • 4 days ago', duration: '06:48',
+        likes: 3400, emoji: '🎵', bg: 'linear-gradient(135deg,#7c3aed,#0b0e14)',
+        desc: 'Original soulful Bengali folk song recorded live.'
+      }
+    ];
+
+    let state = JSON.parse(localStorage.getItem('creatorHubState') || 'null') || {
+      videos: DEFAULT_VIDEOS,
+      likedIds: [],
+      subs: [],
+      comments: {}
     };
 
-    const bpRoadmap = [
-      { step: 1, title: "Planning & Architect", sub: "2D/3D Plan, Engineer, Permits", cat: "01 · Planning & Consultancy" },
-      { step: 2, title: "Site Prep & JCB", sub: "Excavation, Soil Test, Borewell", cat: "02 · Site Preparation & Earthwork" },
-      { step: 3, title: "Foundation & RCC", sub: "Steel Fixer, Shuttering, Slab", cat: "03 · Foundation & RCC" },
-      { step: 4, title: "Masonry & Labour", sub: "Raj Mistri, Bricks, Daily Labour", cat: "04 · Masonry & Plaster" },
-      { step: 5, title: "Plumbing & Electrical", sub: "CPVC, Wiring, Solar, Drainage", cat: "06 · Plumbing & Drainage" },
-      { step: 6, title: "Tiles, Marble & Paint", sub: "Flooring, Putty, Ceiling, Wood", cat: "08 · Flooring & Stone" },
-      { step: 7, title: "Hardware & Materials", sub: "Cement, TMT Steel, Sand, Pipes", cat: "14 · Building Materials & Hardware" },
-      { step: 8, title: "Real Estate Buy/Sell", sub: "Land, Flat, House & Rentals", cat: "RealEstate" },
-      { step: 9, title: "Maintenance & AMC", sub: "Repairs, Waterproofing, Cleaning", cat: "20 · Maintenance & Repair" }
-    ];
+    let activeCat = 'All';
+    let currentVideoId = null;
 
-    const bpServices = {
-      "01 · Planning & Consultancy": ["Architect", "Civil Engineer", "Structural Engineer", "3D Elevation Designer", "Surveyor", "Cost Estimator", "Permit Consultant", "Project Manager", "Site Engineer", "Interior Designer"],
-      "02 · Site Preparation & Earthwork": ["Site Clearing Contractor", "Excavation Contractor", "Soil Testing Lab", "Land Survey Service", "Borewell Contractor", "JCB Operator", "Dumper Operator"],
-      "03 · Foundation & RCC": ["Foundation Contractor", "RCC Contractor", "Bar Bender / Steel Fixer", "Shuttering Carpenter", "Concrete Mixer Operator", "Slab Casting Team", "Waterproofing Contractor"],
-      "04 · Masonry & Plaster": ["Raj Mistri / Mason", "Brick & Block Mason", "Plaster Mason", "Construction Helper", "Labour Supplier", "Scaffolding Worker"],
-      "05 · Roofing & Waterproofing": ["Roofing Contractor", "Terrace Waterproofing", "Bathroom Waterproofing", "Metal Truss Fabricator", "Roof Repair"],
-      "06 · Plumbing & Drainage": ["Plumber", "CPVC Pipe Installer", "Drainage Contractor", "Water Pump Technician", "Rainwater Harvesting", "Septic Tank Contractor"],
-      "07 · Electrical & Lighting": ["Electrician", "High-Voltage Wiring", "Panel & Earthing Tech", "Solar Installer", "Inverter & Generator Tech"],
-      "08 · Flooring & Stone": ["Tile Mason", "Marble & Granite Mason", "Floor Polisher", "Paver Block Installer", "Epoxy Flooring"],
-      "09 · Painting & Finishing": ["Painter", "Wall Putty Worker", "POP & Gypsum Worker", "False Ceiling Installer", "Wood Polish Worker"],
-      "10 · Carpentry & Interior": ["Carpenter", "Modular Kitchen Designer", "Wardrobe Installer", "Door & Window Fitter", "Furniture Maker"],
-      "14 · Building Materials & Hardware": ["Cement Dealer", "TMT Steel Dealer", "Sand & M-Sand Supplier", "Brick & AAC Block Dealer", "Hardware Shop", "Paint & Sanitary Dealer", "Tiles & Marble Dealer"],
-      "15 · Machinery & Rental": ["JCB & Excavator Rental", "Crane / Hydra Rental", "Concrete Mixer Rental", "Scaffolding & Shuttering Rental", "Generator & Tool Rental"],
-      "16 · Labour & Workforce": ["Daily Wage Labour", "Skilled Helper Team", "Labour Contractor", "Loading & Unloading Team"],
-      "20 · Maintenance & Repair": ["Building Maintenance", "Plumbing Repair", "Electrical Repair", "Water Tank Cleaning", "AC & Lift Service"]
-    };
-
-    const bpMaterials = {
-      "Raw Materials": ["OPC/PPC Cement (50kg)", "TMT Steel Bars (Fe550D)", "River Sand / M-Sand", "20mm & 12mm Aggregate", "Red Bricks / AAC Blocks", "Ready Mix Concrete (RMC)", "Binding Wire"],
-      "Hardware & Tools": ["Shuttering Plywood", "Steel Scaffolding Pipes", "Nails, Bolts & Fasteners", "Concrete Vibrator", "Safety Helmets & Boots"],
-      "Plumbing & Electrical": ["CPVC / PVC Pipes", "Water Tank (1000L/2000L)", "Copper Wiring Cables", "MCB & Distribution Box", "LED Lights & Switches", "Submersible Pump"],
-      "Finishing & Tiles": ["Wall Putty & Primer", "Interior/Exterior Paint", "Ceramic & Vitrified Tiles", "Tile Adhesive & Grout", "Granite / Marble Slabs", "Gypsum Board & Plywood"]
-    };
-
-    const bpRoles = [
-      "Customer / Land Owner", "Builder / Developer", "Civil Contractor", "Architect / Civil Engineer",
-      "Raj Mistri / Mason", "Daily Wage Labour / Helper", "Plumber / Electrician",
-      "Hardware Shop", "Material Supplier", "Real Estate Agent", "Machinery Rental"
-    ];
-
-    const defaultUsers = [
-      { id: "u_cust", name: "Banarul Mia (Owner)", role: "Customer / Land Owner", city: "Hafeezpet, Hyderabad", phone: "9876543210", verified: true, exp: "Home Owner", rating: "4.9" },
-      { id: "u_arch", name: "Ar. Rajesh Reddy & Team", role: "Architect / Civil Engineer", city: "Hafeezpet, Hyderabad", phone: "9848011223", verified: true, exp: "12 Yrs • 85+ Plans", rating: "4.9" },
-      { id: "u_bld", name: "Deccan BuildTech Pvt Ltd", role: "Builder / Developer", city: "Kondapur, Hyderabad", phone: "9908123456", verified: true, exp: "15 Yrs • Turnkey Villas", rating: "4.8" },
-      { id: "u_mst", name: "Md. Rahman & 12 Mistri Team", role: "Raj Mistri / Mason", city: "Hafeezpet, Hyderabad", phone: "9701122334", verified: true, exp: "10 Yrs • Slab & Brick", rating: "4.9" },
-      { id: "u_hw", name: "Sri Lakshmi Hardware & Cement", role: "Hardware Shop", city: "Hafeezpet Main Rd", phone: "9440112233", verified: true, exp: "Cement, Steel, Pipes", rating: "4.7" },
-      { id: "u_el", name: "Raju Plumbing & Voltage Care", role: "Plumber / Electrician", city: "Miyapur, Hyderabad", phone: "9866123450", verified: true, exp: "8 Yrs • 24/7 Service", rating: "4.8" }
-    ];
-
-    const defaultListings = [
-      { id: "l1", uid: "u_arch", type: "Services", name: "2D/3D Building Plan & Approval", price: "15000", unit: "Project", desc: "Complete municipal plan + 3D elevation." },
-      { id: "l2", uid: "u_bld", type: "Services", name: "Full House Turnkey Package", price: "1750", unit: "Sq.ft", desc: "Material + Labour complete house with agreement." },
-      { id: "l3", uid: "u_mst", type: "Services", name: "Raj Mistri / Mason & Helper Team", price: "850", unit: "Day", desc: "₹850/day Mistri • ₹550/day Helper. Available now." },
-      { id: "l4", uid: "u_hw", type: "Materials", name: "UltraTech / ACC Cement (50kg)", price: "395", unit: "Bag", desc: "Same-day site delivery near Hafeezpet." },
-      { id: "l5", uid: "u_hw", type: "Materials", name: "TMT Steel Bars Fe550D", price: "56500", unit: "Ton", desc: "Direct mill supply with test certificate." },
-      { id: "l6", uid: "u_el", type: "Services", name: "Full House Plumbing & Wiring", price: "12000", unit: "Package", desc: "Concealed wiring, MCB board & CPVC pipeline." }
-    ];
-
-    const defaultProps = [
-      { id: "pr1", title: "200 Sq.Yd Residential Plot", price: "85,00,000", type: "Buy / Sale", loc: "Hafeezpet, Hyderabad", owner: "Deccan BuildTech" },
-      { id: "pr2", title: "3BHK New Independent House (G+1)", price: "1,45,00,000", type: "Buy / Sale", loc: "Miyapur, Hyderabad", owner: "Ar. Rajesh Reddy" },
-      { id: "pr3", title: "2BHK Flat for Rent (Near Metro)", price: "18,000 / Month", type: "Rent", loc: "Hafeezpet, Hyderabad", owner: "Banarul Mia" }
-    ];
-
-    const defaultPosts = [
-      { id: "ps1", name: "Md. Rahman & Team", role: "Raj Mistri", text: "Completed 2,400 sq.ft slab casting in Hafeezpet today! Booking open for next week. #Construction #Slab", likes: 42 },
-      { id: "ps2", name: "Sri Lakshmi Hardware", role: "Hardware Shop", text: "Fresh stock of UltraTech Cement & Fe550D TMT Steel available at wholesale rates. Free nearby delivery!", likes: 28 }
-    ];
-
-    const read = (k, d) => { try { const v = localStorage.getItem('ogz_' + k); return v ? JSON.parse(v) : d; } catch(e) { return d; } };
-    const save = (k, v) => localStorage.setItem('ogz_' + k, JSON.stringify(v));
-    const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
-
-    let users = read('users', defaultUsers);
-    let listings = read('listings', defaultListings);
-    let activeId = read('active', 'u_cust');
-    let orders = read('orders', []);
-    let props = read('props', defaultProps);
-    let posts = read('posts', defaultPosts);
-    let bal = parseFloat(read('bal', 50000));
-    let txns = read('txns', []);
-    let lang = read('lang', 'en');
-    let tab = 'Home', cat = '', query = '', genOTP = null;
-
-    const tabs = ['Home', 'Services', 'Materials', 'Map', 'RealEstate', 'Social', 'Chat', 'Bookings', 'Wallet', 'Accounts', 'Settings'];
-    const me = () => users.find(u => u.id === activeId) || users[0];
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.innerText = msg; t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2500);
+    function saveState() {
+      localStorage.setItem('creatorHubState', JSON.stringify(state));
+      updateStats();
     }
 
-    function openCall(type, target) {
-      document.getElementById('callIco').innerText = type === 'Video' ? '📹' : (type === 'Group' ? '👥' : '📞');
-      document.getElementById('callTitle').innerText = type + ' Call';
-      document.getElementById('callTarget').innerText = 'Connected with ' + target + ' (Demo)';
-      document.getElementById('callModal').classList.add('open');
-    }
-
-    function startVoiceSearch() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) { showToast('Voice search not supported in this browser.'); return; }
-      const rec = new SR();
-      rec.lang = lang === 'bn' ? 'bn-IN' : (lang === 'hi' ? 'hi-IN' : (lang === 'te' ? 'te-IN' : 'en-IN'));
-      document.getElementById('micBtn').classList.add('listening');
-      showToast('Listening... speak now');
-      rec.onresult = (e) => {
-        const txt = e.results[0][0].transcript;
-        document.getElementById('globalSearchInp').value = txt;
-        smartSearch(txt);
-      };
-      rec.onerror = () => showToast('Try speaking again.');
-      rec.onend = () => document.getElementById('micBtn').classList.remove('listening');
-      rec.start();
-    }
-
-    function smartSearch(raw) {
-      const q = (raw || '').toLowerCase().trim();
-      if (!q) return;
-      if (q.includes('cement') || q.includes('steel') || q.includes('sand') || q.includes('hardware') || q.includes('pipe')) { query = q; return bpOpen('Materials'); }
-      if (q.includes('flat') || q.includes('land') || q.includes('plot') || q.includes('rent') || q.includes('house')) return bpOpen('RealEstate');
-      if (q.includes('map') || q.includes('near')) return bpOpen('Map');
-      if (q.includes('call') || q.includes('chat') || q.includes('msg')) return bpOpen('Chat');
-      if (q.includes('reel') || q.includes('video') || q.includes('post')) return bpOpen('Social');
-      query = q; bpOpen('Services');
-    }
-
-    function bpOpen(t = 'Home', c = '') {
-      tab = t; cat = c;
-      document.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('d-' + t)?.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      render();
-    }
-
-    function render() {
-      const tr = i18n[lang] || i18n.en;
-      document.getElementById('hdrTitle').innerText = tr.title;
-      document.getElementById('hdrSub').innerText = tr.sub;
-      document.getElementById('hdrLangBtn').innerText = lang.toUpperCase();
-      document.getElementById('activeAcctPill').innerText = '👤 ' + me().name.split(' ')[0];
-      document.body.dir = (lang === 'ar' || lang === 'ur') ? 'rtl' : 'ltr';
-
-      document.getElementById('bpNav').innerHTML = tabs.map(t =>
-        `<button class="chip ${t === tab ? 'active' : ''}" onclick="bpOpen('${t}')">${t}</button>`
+    function renderCategories() {
+      const bar = document.getElementById('categoryBar');
+      bar.innerHTML = CATEGORIES.map(cat =>
+        `<button class="chip ${cat === activeCat ? 'active' : ''}" onclick="setCategory('${cat}')">${cat}</button>`
       ).join('');
-
-      const el = document.getElementById('bpContent');
-      if (tab === 'Home') return rHome(el, tr);
-      if (tab === 'Services' || tab === 'Materials') return rCatalog(el);
-      if (tab === 'Map') return rMap(el);
-      if (tab === 'RealEstate') return rRealEstate(el);
-      if (tab === 'Social') return rSocial(el);
-      if (tab === 'Chat') return rChat(el);
-      if (tab === 'Bookings') return rBookings(el);
-      if (tab === 'Wallet') return rWallet(el);
-      if (tab === 'Accounts') return rAccounts(el);
-      if (tab === 'Settings') return rSettings(el);
     }
 
-    function rHome(el, tr) {
-      el.innerHTML = `
-        <div class="hero-banner">
-          <h2>${tr.hero}</h2>
-          <p>Architects, Civil Engineers, Builders, Raj Mistris, Labour, Plumbers, Electricians, Hardware Shops, Real Estate, Calls, Reels & Payments — all in one app.</p>
-          <div class="btn-row">
-            <button class="btn btn-amber" onclick="bpOpen('Map')">🗺️ Nearby Map</button>
-            <button class="btn btn-green" onclick="bpOpen('Materials')">🧱 Hardware & Rates</button>
-          </div>
-        </div>
-        <div class="panel">
-          <h3>🗺️ A-to-Z Building Roadmap</h3>
-          <div class="roadmap-grid">
-            ${bpRoadmap.map(r => `
-              <div class="road-step" onclick="bpOpen('${r.step === 7 ? 'Materials' : (r.step === 8 ? 'RealEstate' : 'Services')}', '${r.step === 7 || r.step === 8 ? '' : esc(r.cat)}')">
-                <span class="step-num">STEP ${r.step}</span>
-                <strong style="display:block;font-size:12.5px;color:#fff;">${esc(r.title)}</strong>
-                <div class="muted">${esc(r.sub)}</div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-        <div class="panel">
-          <h3>⭐ Verified Nearby Pros & Shops</h3>
-          ${users.slice(1, 4).map(u => `
-            <div class="pro-card">
-              <div style="display:flex;gap:10px;">
-                <div class="avatar">${u.name[0]}</div>
-                <div>
-                  <strong>${esc(u.name)} ${u.verified ? '<span class="badge-ver">✓ OTP VERIFIED</span>' : ''}</strong>
-                  <div><span class="badge-role">${esc(u.role)}</span></div>
-                  <div class="muted">📍 ${esc(u.city)} • ${esc(u.exp)} • ⭐ ${u.rating}</div>
-                </div>
-              </div>
-              <div class="btn-row-4" style="margin-top:8px;">
-                <button class="btn btn-sm" onclick="openCall('Audio','${esc(u.name)}')">📞</button>
-                <button class="btn btn-purple btn-sm" onclick="openCall('Video','${esc(u.name)}')">📹</button>
-                <button class="btn btn-green btn-sm" onclick="bpOpen('Chat')">💬</button>
-                <button class="btn btn-amber btn-sm" onclick="bpOpen('Map')">Book</button>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      `;
+    function setCategory(cat) {
+      activeCat = cat;
+      renderCategories();
+      renderHome();
     }
 
-    function rCatalog(el) {
-      const src = tab === 'Services' ? bpServices : bpMaterials;
-      el.innerHTML = `
-        <div class="panel">
-          <h3>${tab === 'Services' ? '👷 All Construction Services & Labour' : '🧱 Hardware & Raw Materials'}</h3>
-          <input id="catQ" placeholder="Filter..." value="${esc(query)}" oninput="query=this.value;rCatRes()" />
-          <div class="chips">
-            <button class="chip ${!cat ? 'active' : ''}" onclick="cat='';render()">All</button>
-            ${Object.keys(src).map((k, i) => `<button class="chip ${cat === k ? 'active' : ''}" onclick="cat=Object.keys(${tab === 'Services' ? 'bpServices' : 'bpMaterials'})[${i}];render()">${esc(k)}</button>`).join('')}
-          </div>
-          <div id="catRes" style="margin-top:8px;"></div>
-        </div>
-      `;
-      rCatRes();
-    }
-
-    function rCatRes() {
-      const src = tab === 'Services' ? bpServices : bpMaterials;
-      const q = (query || '').toLowerCase();
-      let html = '';
-      Object.entries(src).forEach(([k, items]) => {
-        if (cat && cat !== k) return;
-        const list = items.filter(x => (k + ' ' + x).toLowerCase().includes(q));
-        if (!list.length) return;
-        html += `<h3 style="color:var(--cyan);margin-top:10px;">${esc(k)}</h3><div class="bp-grid">` +
-          list.map(x => `<div class="bp-card"><strong>${esc(x)}</strong><div class="muted">${tab === 'Services' ? 'Skilled Pro / Team' : 'Nearby Hardware Supply'}</div><button class="btn btn-amber btn-sm" style="margin-top:6px;" onclick="bpOpen('Map')">Find & Book</button></div>`).join('') + `</div>`;
+    function getFilteredVideos() {
+      return state.videos.filter(v => {
+        if (activeCat === 'All') return true;
+        if (activeCat === 'Shorts') return v.type === 'short';
+        if (activeCat === 'Long Video') return v.type === 'long';
+        return v.cat === activeCat;
       });
-      document.getElementById('catRes').innerHTML = html || '<p class="muted">No matching items.</p>';
     }
 
-    function rMap(el) {
-      el.innerHTML = `
-        <div class="panel">
-          <h3>🗺️ Live Nearby Map & Tracking</h3>
-          <iframe title="OpenStreetMap" style="width:100%;height:210px;border:0;border-radius:14px;" loading="lazy"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=78.30%2C17.44%2C78.42%2C17.54&layer=mapnik"></iframe>
-          <p class="muted" style="margin-top:6px;">Showing nearby Engineers, Raj Mistris, Labour Teams & Hardware Shops around Hafeezpet, Hyderabad.</p>
+    function renderHome() {
+      const list = getFilteredVideos();
+      const shorts = list.filter(v => v.type === 'short');
+      const longs = list.filter(v => v.type === 'long');
+
+      const strip = document.getElementById('homeShortsStrip');
+      strip.innerHTML = (shorts.length ? shorts : state.videos.filter(v => v.type === 'short')).map(s => `
+        <div class="short-mini" style="background:${s.bg}" onclick="openVideo('${s.id}')">
+          <div class="play-ic">${s.emoji}</div>
+          <h4>${s.title}</h4>
+          <span>${s.views}</span>
         </div>
-        <div class="panel">
-          <h3>📍 Book Nearby Services & Materials</h3>
-          ${listings.map(l => {
-            const u = users.find(x => x.id === l.uid);
-            return u ? `
-              <div class="pro-card">
-                <strong>${esc(u.name)} <span class="badge-ver">✓</span></strong>
-                <div><span class="badge-role">${esc(u.role)}</span></div>
-                <div style="color:#fde047;font-weight:700;margin-top:4px;">${esc(l.name)} — ₹${esc(l.price)} / ${esc(l.unit)}</div>
-                <div class="muted">${esc(l.desc)} • 📍 ${esc(u.city)}</div>
-                <div class="btn-row-4" style="margin-top:8px;">
-                  <button class="btn btn-sm" onclick="openCall('Audio','${esc(u.name)}')">📞 Call</button>
-                  <button class="btn btn-purple btn-sm" onclick="openCall('Video','${esc(u.name)}')">📹 Vid</button>
-                  <button class="btn btn-green btn-sm" onclick="openCall('Group','${esc(u.name)} + Site')">👥 Grp</button>
-                  <button class="btn btn-amber btn-sm" onclick="rBookForm('${l.id}')">Book</button>
-                </div>
+      `).join('');
+
+      const feed = document.getElementById('videoFeed');
+      const displayList = activeCat === 'Shorts' ? shorts : (longs.length ? longs : list);
+      feed.innerHTML = displayList.map(v => `
+        <article class="video-card" onclick="openVideo('${v.id}')">
+          <div class="thumb" style="background:${v.bg}">
+            <span class="cat-tag">${v.cat}</span>
+            <span>${v.emoji}</span>
+            <span class="duration">${v.duration}</span>
+          </div>
+          <div class="video-meta">
+            <div class="avatar">${v.creator[0]}</div>
+            <div class="v-info">
+              <h3>${v.title}</h3>
+              <p>${v.creator} • ${v.views}</p>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderShortsFeed() {
+      const container = document.getElementById('screen-shorts');
+      const shorts = state.videos.filter(v => v.type === 'short');
+      container.innerHTML = shorts.map(s => {
+        const liked = state.likedIds.includes(s.id);
+        const subbed = state.subs.includes(s.creator);
+        return `
+          <div class="short-slide" style="background:${s.bg}">
+            <div class="short-center">${s.emoji}</div>
+            <div class="short-actions">
+              <button class="s-btn ${liked ? 'liked' : ''}" onclick="toggleLike('${s.id}')">
+                <div class="circle">♥</div>
+                <span>${s.likes + (liked ? 1 : 0)}</span>
+              </button>
+              <button class="s-btn" onclick="openVideo('${s.id}')">
+                <div class="circle">💬</div>
+                <span>${(state.comments[s.id] || []).length}</span>
+              </button>
+              <button class="s-btn" onclick="alert('Share link copied!')">
+                <div class="circle">↗</div>
+                <span>Share</span>
+              </button>
+            </div>
+            <div class="short-footer">
+              <div class="creator-row">
+                <div class="avatar" style="width:32px;height:32px;font-size:13px;">${s.creator[0]}</div>
+                <b>@${s.creator.replace(/\s+/g,'')}</b>
+                <button class="sub-btn ${subbed ? 'done' : ''}" onclick="toggleSub('${s.creator}')">
+                  ${subbed ? 'Following' : 'Follow'}
+                </button>
               </div>
-            ` : '';
-          }).join('')}
-        </div>
-      `;
-    }
-
-    function rBookForm(lid) {
-      const l = listings.find(x => x.id === lid);
-      const u = users.find(x => x.id === l.uid);
-      document.getElementById('bpContent').innerHTML = `
-        <div class="panel">
-          <h3>📅 Professional Booking (Day / Month / Year)</h3>
-          <p class="muted"><b>${esc(l.name)}</b> — ${esc(u.name)} (₹${esc(l.price)} / ${esc(l.unit)})</p>
-          <form onsubmit="event.preventDefault();submitBook('${lid}')">
-            <label>Booking Plan</label>
-            <select id="bkPlan"><option>Daily (Day Wise)</option><option>Monthly Contract</option><option>Yearly AMC / Full Project</option><option>One-Time Material Delivery</option></select>
-            <label>Start Date</label>
-            <input type="date" id="bkDate" required />
-            <label>Site Location</label>
-            <input id="bkSite" value="Hafeezpet, Hyderabad" required />
-            <label>Quantity (Workers / Bags / Tons / Sq.ft)</label>
-            <input id="bkQty" placeholder="e.g. 5 Workers, 10 Days OR 100 Cement Bags" required />
-            <div class="btn-row">
-              <button type="button" class="btn" style="background:#334155;" onclick="bpOpen('Map')">Cancel</button>
-              <button type="submit" class="btn btn-green">Confirm & Book</button>
-            </div>
-          </form>
-        </div>
-      `;
-    }
-
-    function submitBook(lid) {
-      const l = listings.find(x => x.id === lid);
-      orders.unshift({
-        id: uid(), item: l.name, provider: users.find(x => x.id === l.uid)?.name,
-        plan: document.getElementById('bkPlan').value,
-        date: document.getElementById('bkDate').value,
-        site: document.getElementById('bkSite').value,
-        qty: document.getElementById('bkQty').value,
-        status: 'Confirmed'
-      });
-      save('orders', orders); showToast('Booking confirmed!'); bpOpen('Bookings');
-    }
-
-    function rRealEstate(el) {
-      el.innerHTML = `
-        <div class="panel">
-          <h3>🏢 Real Estate Buy, Sell & Rent</h3>
-          <form onsubmit="event.preventDefault();addProp()">
-            <input id="prTitle" placeholder="Property (e.g. 200 Sq.Yd Plot / 2BHK Flat)" required />
-            <input id="prPrice" placeholder="Price / Rent (₹)" required />
-            <select id="prType"><option>Buy / Sale</option><option>Rent</option><option>Lease</option></select>
-            <input id="prLoc" value="Hafeezpet, Hyderabad" required />
-            <button class="btn btn-green">+ Post Property</button>
-          </form>
-        </div>
-        ${props.map(p => `
-          <div class="pro-card">
-            <div style="display:flex;justify-content:space-between;"><strong>${esc(p.title)}</strong><span class="badge-role">${esc(p.type)}</span></div>
-            <div style="color:#4ade80;font-weight:800;font-size:15px;margin:4px 0;">₹${esc(p.price)}</div>
-            <div class="muted">📍 ${esc(p.loc)} • Owner: ${esc(p.owner)}</div>
-            <div class="btn-row" style="margin-top:8px;">
-              <button class="btn btn-sm" onclick="openCall('Audio','${esc(p.owner)}')">📞 Call Owner</button>
-              <button class="btn btn-amber btn-sm" onclick="bpOpen('Chat')">💬 Message</button>
+              <p>${s.title}</p>
+              <div class="s-cat">#${s.cat} • ${s.views}</div>
             </div>
           </div>
-        `).join('')}
-      `;
-    }
-    function addProp() {
-      props.unshift({ id: uid(), title: document.getElementById('prTitle').value, price: document.getElementById('prPrice').value, type: document.getElementById('prType').value, loc: document.getElementById('prLoc').value, owner: me().name });
-      save('props', props); showToast('Property listed!'); render();
+        `;
+      }).join('');
     }
 
-    function rSocial(el) {
-      el.innerHTML = `
-        <div class="panel" style="background:radial-gradient(circle at 30% 20%,#1e3a8a,#050814);">
-          <h3>🎬 Construction Reels & Videos</h3>
-          <p class="muted">@omnigrid_construction • Live Site Updates, Slab Demos & Hardware Offers</p>
-          <div class="btn-row-3">
-            <button class="chip active" onclick="showToast('Liked Reel!')">❤️ Like 1.4K</button>
-            <button class="chip" onclick="showToast('Following!')">+ Follow</button>
-            <button class="chip" onclick="openCall('Video','Live Site Broadcast')">🔴 Go Live</button>
+    function renderSubs() {
+      const el = document.getElementById('subsList');
+      if (!state.subs.length) {
+        el.innerHTML = `<p style="color:var(--muted);font-size:14px;">You haven't followed any creators yet. Tap Follow on any video or Short!</p>`;
+        return;
+      }
+      el.innerHTML = state.subs.map(c => `
+        <div class="video-card" style="padding:12px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="avatar">${c[0]}</div>
+            <b>${c}</b>
           </div>
+          <button class="sub-btn done" onclick="toggleSub('${c}')">Following</button>
         </div>
-        <div class="panel">
-          <h3>✍️ Create Post (Facebook-Style Feed)</h3>
-          <textarea id="psTxt" rows="2" placeholder="Share site work, photos, or offer..."></textarea>
-          <button class="btn btn-green" onclick="addPost()">Publish Post</button>
-        </div>
-        ${posts.map((p, i) => `
-          <div class="pro-card">
-            <strong>${esc(p.name)}</strong> <span class="badge-role">${esc(p.role)}</span>
-            <p style="font-size:13px;margin:7px 0;">${esc(p.text)}</p>
-            <div class="btn-row-3">
-              <button class="chip" onclick="posts[${i}].likes++;save('posts',posts);render()">👍 ${p.likes}</button>
-              <button class="chip" onclick="bpOpen('Chat')">💬 Comment</button>
-              <button class="chip" onclick="showToast('Link copied!')">↗ Share</button>
-            </div>
-          </div>
-        `).join('')}
-      `;
-    }
-    function addPost() {
-      const t = document.getElementById('psTxt').value.trim(); if (!t) return;
-      posts.unshift({ id: uid(), name: me().name, role: me().role, text: t, likes: 1 });
-      save('posts', posts); showToast('Post published!'); render();
+      `).join('');
     }
 
-    function rChat(el) {
-      el.innerHTML = `
-        <div class="panel">
-          <h3>💬 Chat, Audio, Video & Group Calling</h3>
-          <div class="btn-row-3" style="margin-bottom:8px;">
-            <button class="btn btn-sm" onclick="openCall('Audio','Mistri & Engineer')">📞 Audio</button>
-            <button class="btn btn-purple btn-sm" onclick="openCall('Video','Architect / Site')">📹 Video</button>
-            <button class="btn btn-amber btn-sm" onclick="openCall('Group','Full Site Team')">👥 Group Call</button>
-          </div>
-          <div id="chatBox" class="chat-box">
-            <div class="msg in">Welcome to OmniGrid Chat! Ask for quotes, share site photos, or start a group call.</div>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <input id="cInp" placeholder="Type message..." style="margin:0;flex:1;" onkeydown="if(event.key==='Enter') sendMsg()" />
-            <button class="btn btn-green btn-sm" style="width:auto;" onclick="sendMsg()">Send</button>
-          </div>
+    function renderProfile() {
+      updateStats();
+      const mine = state.videos.filter(v => v.creator === 'Majedul Mia');
+      const el = document.getElementById('myUploadsList');
+      if (!mine.length) {
+        el.innerHTML = `<p style="color:var(--muted);font-size:13px;">No uploads yet. Tap the <b>+</b> button below to publish your first Short or Video!</p>`;
+        return;
+      }
+      el.innerHTML = mine.map(v => `
+        <div class="video-card" style="padding:12px;margin-bottom:10px;" onclick="openVideo('${v.id}')">
+          <b>${v.title}</b>
+          <p style="font-size:12px;color:var(--muted);margin-top:4px;">${v.type.toUpperCase()} • ${v.cat} • ${v.views}</p>
         </div>
-      `;
-    }
-    function sendMsg() {
-      const i = document.getElementById('cInp'), tx = i.value.trim(); if (!tx) return;
-      const b = document.getElementById('chatBox');
-      b.innerHTML += `<div class="msg out">${esc(tx)}</div>`; i.value = '';
-      setTimeout(() => { b.innerHTML += `<div class="msg in">Message received! Our verified team will reply shortly.</div>`; b.scrollTop = b.scrollHeight; }, 300);
+      `).join('');
     }
 
-    function rBookings(el) {
-      el.innerHTML = `
-        <div class="panel">
-          <h3>📦 My Bookings & Orders (${orders.length})</h3>
-          ${orders.length ? orders.map((o, i) => `
-            <div class="pro-card">
-              <strong>${esc(o.item)}</strong> <span class="badge-ver">${esc(o.status)}</span>
-              <div class="muted">${esc(o.provider)} • ${esc(o.plan)}</div>
-              <div class="muted">📅 ${esc(o.date)} • 📍 ${esc(o.site)} • 📦 ${esc(o.qty)}</div>
-              <button class="btn btn-red btn-sm" style="margin-top:6px;width:auto;" onclick="orders.splice(${i},1);save('orders',orders);render()">Cancel</button>
-            </div>
-          `).join('') : '<p class="muted">No bookings yet. Go to Map to book a pro or order materials.</p>'}
-        </div>
-      `;
+    function updateStats() {
+      document.getElementById('statUploads').textContent = state.videos.filter(v => v.creator === 'Majedul Mia').length;
+      document.getElementById('statLikes').textContent = state.likedIds.length;
+      document.getElementById('statSubs').textContent = state.subs.length;
     }
 
-    function rWallet(el) {
-      el.innerHTML = `
-        <div class="panel" style="background:linear-gradient(135deg,#064e3b,#0f172a);border-color:#22c55e;">
-          <div class="muted" style="color:#a7f3d0;">OmniGrid Wallet & Escrow Gateway (Demo)</div>
-          <div style="font-size:26px;font-weight:900;margin:4px 0;">₹${bal.toLocaleString('en-IN')}</div>
-          <div class="btn-row">
-            <button class="btn btn-green" onclick="bal+=5000;save('bal',bal);render();showToast('₹5,000 added (Demo)')">+ Add Money</button>
-            <button class="btn btn-amber" onclick="showToast('Escrow holds money safely until work finishes.')">Escrow Safe</button>
-          </div>
-        </div>
-        <div class="panel">
-          <h3>Pay via UPI / Card / Escrow</h3>
-          <input id="pTo" placeholder="Worker / Hardware Shop / UPI ID" />
-          <input id="pAmt" type="number" placeholder="Amount (₹)" />
-          <select id="pMode"><option>UPI (PhonePe / GPay / Paytm)</option><option>Escrow Lock (Site Milestone)</option><option>Bank Transfer / Card</option></select>
-          <button class="btn btn-green" onclick="doPay()">Pay Now (Demo)</button>
-        </div>
-        <div class="panel"><h3>History</h3>${txns.map(x => `<div class="muted">• ${esc(x.to)} — ₹${x.amt} (${esc(x.m)})</div>`).join('') || '<p class="muted">No transactions yet.</p>'}</div>
-      `;
-    }
-    function doPay() {
-      const to = document.getElementById('pTo').value.trim(), amt = parseFloat(document.getElementById('pAmt').value), m = document.getElementById('pMode').value;
-      if (!to || !amt) return; bal -= amt; txns.unshift({ to, amt, m }); save('bal', bal); save('txns', txns); showToast('Payment sent (Demo)'); render();
+    function switchScreen(name) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + name).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.screen === name));
+
+      const showTop = (name !== 'shorts');
+      document.getElementById('topbar').style.display = showTop ? 'flex' : 'none';
+      document.getElementById('categoryBar').style.display = (name === 'home') ? 'flex' : 'none';
+
+      if (name === 'home') renderHome();
+      if (name === 'shorts') renderShortsFeed();
+      if (name === 'subs') renderSubs();
+      if (name === 'profile') renderProfile();
     }
 
-    function rAccounts(el) {
-      const u = me();
-      el.innerHTML = `
-        <div class="panel">
-          <h3>👤 Active Profile & Number Verification</h3>
-          <div class="pro-card" style="border-color:var(--amber);">
-            <strong>${esc(u.name)} ${u.verified ? '<span class="badge-ver">✓ VERIFIED</span>' : ''}</strong>
-            <div><span class="badge-role">${esc(u.role)}</span></div>
-            <div class="muted">📍 ${esc(u.city)} • 📞 ${esc(u.phone)}</div>
-          </div>
-          <div style="display:flex;gap:6px;margin-bottom:8px;">
-            <input id="vPhone" value="${esc(u.phone)}" style="margin:0;" placeholder="Mobile number" />
-            <button class="btn btn-amber btn-sm" style="width:auto;white-space:nowrap;" onclick="sendOTP()">Send OTP</button>
-          </div>
-          <div id="otpRow" style="display:none;gap:6px;margin-bottom:8px;">
-            <input id="vOtp" placeholder="Enter 4-digit OTP" style="margin:0;" />
-            <button class="btn btn-green btn-sm" style="width:auto;" onclick="checkOTP()">Verify</button>
-          </div>
-          <h3>Switch Profile (Demo)</h3>
-          <div class="chips wrap">${users.map(x => `<button class="chip ${x.id === activeId ? 'active' : ''}" onclick="activeId='${x.id}';save('active',activeId);render()">${esc(x.name.split(' ')[0])}</button>`).join('')}</div>
-        </div>
-        <div class="panel">
-          <h3>➕ Create Profile (Choose Multiple Skills)</h3>
-          <form onsubmit="event.preventDefault();regUser()">
-            <input id="rn" placeholder="Full Name / Shop / Company" required />
-            <select id="rr">${bpRoles.map(r => `<option>${esc(r)}</option>`).join('')}</select>
-            <input id="rp" placeholder="10-digit Mobile Number" required />
-            <input id="rc" value="Hafeezpet, Hyderabad" required />
-            <label>Tap all skills you are expert in:</label>
-            <div class="chips wrap" id="skPick">${["Mason","Labour","Plumber","Electrician","Architect","Engineer","Painter","Tiles","Hardware","Real Estate"].map(s => `<button type="button" class="chip" onclick="this.classList.toggle('active')">${s}</button>`).join('')}</div>
-            <button class="btn btn-green" style="margin-top:8px;">Create Account</button>
-          </form>
-        </div>
-      `;
-    }
-    function sendOTP() { genOTP = String(Math.floor(1000 + Math.random()*9000)); document.getElementById('otpRow').style.display = 'flex'; showToast('Demo OTP: ' + genOTP); }
-    function checkOTP() { if (document.getElementById('vOtp').value.trim() === genOTP) { me().verified = true; save('users', users); showToast('Number Verified!'); render(); } else showToast('Wrong OTP'); }
-    function regUser() {
-      const skills = [...document.querySelectorAll('#skPick .chip.active')].map(c => c.innerText).join(', ') || 'General';
-      const u = { id: uid(), name: document.getElementById('rn').value.trim(), role: document.getElementById('rr').value, phone: document.getElementById('rp').value.trim(), city: document.getElementById('rc').value.trim(), exp: skills, verified: false, rating: "5.0" };
-      users.push(u); activeId = u.id; save('users', users); save('active', activeId); showToast('Profile created!'); render();
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function openVideo(id) {
+      currentVideoId = id;
+      const v = state.videos.find(x => x.id === id);
+      if (!v) return;
+      document.getElementById('playerTitle').textContent = v.title;
+      const stage = document.getElementById('playerStage');
+      stage.style.background = v.bg;
+      stage.textContent = v.emoji;
+      document.getElementById('playerMeta').textContent = `${v.creator} • ${v.cat} • ${v.views}`;
+      document.getElementById('playerDesc').textContent = v.desc || '';
+      refreshPlayerButtons();
+      renderComments();
+      openModal('playerModal');
     }
 
-    function rSettings(el) {
-      el.innerHTML = `
-        <div class="panel">
-          <h3>🌍 Global Languages (Auto-Switch UI)</h3>
-          <div class="chips wrap">
-            ${[['en','English'],['bn','বাংলা'],['hi','हिन्दी'],['te','తెలుగు'],['ta','தமிழ்'],['ar','العربية'],['ur','اردو']].map(([k,n]) => `<button class="chip ${lang===k?'active':''}" onclick="lang='${k}';save('lang',lang);render();showToast('Language: ${n}')">${n}</button>`).join('')}
-          </div>
-          <button class="btn btn-amber" style="margin-top:8px;" onclick="document.body.classList.toggle('light')">Toggle Dark / Light Mode</button>
-        </div>
-        <div class="panel">
-          <h3>🔒 Privacy, Security & Admin Panel (PIN: 5585)</h3>
-          <div style="display:flex;gap:8px;">
-            <input id="pinI" type="password" placeholder="Enter Admin PIN (5585)" style="margin:0;" />
-            <button class="btn" style="width:95px;" onclick="if(document.getElementById('pinI').value==='5585'){document.getElementById('admBox').style.display='block';showToast('Admin Unlocked');}else showToast('Wrong PIN')">Unlock</button>
-          </div>
-          <div id="admBox" style="display:none;margin-top:10px;">
-            <p class="muted">Users: ${users.length} • Bookings: ${orders.length} • Properties: ${props.length}</p>
-            <button class="btn btn-red" onclick="if(confirm('Reset all demo data?')){localStorage.clear();location.reload();}">Reset App Data</button>
-          </div>
-        </div>
-      `;
+    function refreshPlayerButtons() {
+      const v = state.videos.find(x => x.id === currentVideoId);
+      if (!v) return;
+      const liked = state.likedIds.includes(v.id);
+      const subbed = state.subs.includes(v.creator);
+      document.getElementById('playerLikeBtn').textContent = liked ? `♥ Liked (${v.likes + 1})` : `👍 Like (${v.likes})`;
+      document.getElementById('playerSubBtn').textContent = subbed ? 'Following' : 'Follow';
     }
 
-    bpOpen('Home');
+    function toggleLike(id) {
+      if (state.likedIds.includes(id)) state.likedIds = state.likedIds.filter(x => x !== id);
+      else state.likedIds.push(id);
+      saveState();
+      renderShortsFeed();
+      if (currentVideoId === id) refreshPlayerButtons();
+    }
+
+    function toggleCurrentLike() { if (currentVideoId) toggleLike(currentVideoId); }
+
+    function toggleSub(creator) {
+      if (state.subs.includes(creator)) state.subs = state.subs.filter(x => x !== creator);
+      else state.subs.push(creator);
+      saveState();
+      renderShortsFeed();
+      renderSubs();
+      if (currentVideoId) refreshPlayerButtons();
+    }
+
+    function toggleCurrentSub() {
+      const v = state.videos.find(x => x.id === currentVideoId);
+      if (v) toggleSub(v.creator);
+    }
+
+    function renderComments() {
+      const list = state.comments[currentVideoId] || [];
+      document.getElementById('commentsList').innerHTML = list.map(c =>
+        `<div class="comment-item"><b>${c.user}:</b> ${c.text}</div>`
+      ).join('');
+    }
+
+    function addComment() {
+      const inp = document.getElementById('commentInput');
+      const text = inp.value.trim();
+      if (!text || !currentVideoId) return;
+      if (!state.comments[currentVideoId]) state.comments[currentVideoId] = [];
+      state.comments[currentVideoId].unshift({ user: 'Majedul', text });
+      inp.value = '';
+      saveState();
+      renderComments();
+      renderShortsFeed();
+    }
+
+    function publishVideo() {
+      const type = document.getElementById('upType').value;
+      const title = document.getElementById('upTitle').value.trim();
+      const cat = document.getElementById('upCat').value;
+      const desc = document.getElementById('upDesc').value.trim();
+      if (!title) { alert('Please enter a title!'); return; }
+
+      const newVid = {
+        id: 'v' + Date.now(),
+        type, title, creator: 'Majedul Mia', cat,
+        views: 'Just now',
+        duration: type === 'short' ? '0:45' : '08:12',
+        likes: 0,
+        emoji: type === 'short' ? '⚡' : '🎬',
+        bg: 'linear-gradient(135deg,#ff3b5c,#1e293b)',
+        desc: desc || 'Uploaded via CreatorHub mobile app.'
+      };
+      state.videos.unshift(newVid);
+      saveState();
+      document.getElementById('upTitle').value = '';
+      document.getElementById('upDesc').value = '';
+      closeModal('uploadModal');
+      switchScreen(type === 'short' ? 'shorts' : 'home');
+    }
+
+    function openSearch() {
+      const q = prompt('Search videos or categories:');
+      if (!q) return;
+      const match = CATEGORIES.find(c => c.toLowerCase().includes(q.toLowerCase()));
+      if (match) { setCategory(match); return; }
+      const found = state.videos.find(v => v.title.toLowerCase().includes(q.toLowerCase()));
+      if (found) openVideo(found.id);
+      else alert('No matching video found.');
+    }
+
+    renderCategories();
+    renderHome();
+    updateStats();
   </script>
 </body>
 </html>
