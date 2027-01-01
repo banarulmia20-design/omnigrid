@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>OmniGrid Pro v5 — Long & Short Video, Global Auto-Translate, Payments & Real SVG Icons</title>
+  <title>OmniGrid Pro v6 — Stories, All-India Languages, Video Call, Reels, Long Video & Full Studio</title>
   <style>
     :root {
       --bg: #04070e;
-      --glass: rgba(16, 24, 40, 0.70);
+      --glass: rgba(16, 24, 40, 0.72);
       --glass-strong: rgba(10, 15, 28, 0.94);
       --border: rgba(255, 255, 255, 0.14);
       --text: #f8fafc;
@@ -25,9 +25,8 @@
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 12% 10%, rgba(99,102,241,0.20), transparent 38%),
-        radial-gradient(circle at 88% 15%, rgba(0,242,169,0.14), transparent 34%),
-        radial-gradient(circle at 50% 90%, rgba(244,63,94,0.12), transparent 38%),
+        radial-gradient(circle at 10% 8%, rgba(99,102,241,0.22), transparent 36%),
+        radial-gradient(circle at 90% 15%, rgba(0,242,169,0.16), transparent 34%),
         var(--bg);
       color: var(--text);
       overflow-x: hidden;
@@ -35,13 +34,12 @@
       padding-bottom: var(--nav-h);
     }
 
-    /* Clean Original SVG Icons (No emoji duplicates) */
+    /* Clean Vector SVG Icons */
     .ic-btn {
       width: 38px; height: 38px; border-radius: 12px;
       border: 1px solid var(--border);
       background: linear-gradient(145deg, rgba(255,255,255,0.14), rgba(255,255,255,0.03));
       color: var(--text); display: grid; place-items: center; cursor: pointer;
-      box-shadow: 0 6px 14px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.22);
       transition: transform 0.14s ease;
     }
     .ic-btn:active { transform: scale(0.92); }
@@ -54,12 +52,11 @@
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 12px; border-bottom: 1px solid var(--border); z-index: 100;
     }
-    .brand { display: flex; align-items: center; gap: 9px; font-weight: 900; font-size: 17px; letter-spacing: -0.3px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 900; font-size: 17px; }
     .brand-mark {
       width: 34px; height: 34px; border-radius: 11px;
       background: linear-gradient(135deg, var(--primary), var(--accent));
       color: #04070e; display: grid; place-items: center;
-      box-shadow: 0 4px 14px rgba(0,242,169,0.35);
     }
     .top-actions { display: flex; gap: 7px; }
 
@@ -74,6 +71,26 @@
       box-shadow: 0 8px 24px rgba(0,0,0,0.32);
     }
 
+    /* Stories Bar (Restored!) */
+    .stories-row {
+      display: flex; gap: 12px; overflow-x: auto; padding: 12px 12px 8px;
+      border-bottom: 1px solid var(--border); scrollbar-width: none;
+    }
+    .stories-row::-webkit-scrollbar { display: none; }
+    .story-item { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 68px; cursor: pointer; }
+    .story-ring {
+      width: 64px; height: 64px; border-radius: 50%; padding: 2.5px;
+      background: linear-gradient(135deg, var(--primary), var(--sky), var(--pink));
+      display: grid; place-items: center;
+    }
+    .story-ring.me { background: rgba(255,255,255,0.22); }
+    .story-avatar {
+      width: 100%; height: 100%; border-radius: 50%; background: #0b1120;
+      display: grid; place-items: center; font-weight: 800; font-size: 20px; border: 2px solid var(--bg); overflow: hidden;
+    }
+    .story-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .story-item span { font-size: 11px; max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
     /* Pills */
     .pills { display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px 6px; scrollbar-width: none; }
     .pills::-webkit-scrollbar { display: none; }
@@ -84,78 +101,36 @@
     }
     .pill.active { background: var(--primary); color: #04100b; border-color: transparent; }
 
-    /* Home Feed (Long Videos + Posts) */
-    .video-card { margin: 10px 12px 14px; overflow: hidden; }
-    .v-thumb {
-      width: 100%; aspect-ratio: 16/9; position: relative; overflow: hidden;
-      display: grid; place-items: center; cursor: pointer;
-    }
+    /* Video / Feed Cards */
+    .v-card { margin: 10px 12px 14px; overflow: hidden; }
+    .v-thumb { width: 100%; aspect-ratio: 16/9; position: relative; display: grid; place-items: center; overflow: hidden; }
     .v-thumb img, .v-thumb video { width: 100%; height: 100%; object-fit: cover; }
-    .v-badge {
-      position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 999px;
-      background: rgba(0,0,0,0.68); backdrop-filter: blur(6px); font-size: 10.5px; font-weight: 800;
-      border: 1px solid rgba(255,255,255,0.18); z-index: 2;
-    }
-    .v-dur {
-      position: absolute; bottom: 8px; right: 8px; padding: 3px 7px; border-radius: 6px;
-      background: rgba(0,0,0,0.82); font-size: 11px; font-weight: 800; z-index: 2;
-    }
+    .v-badge { position: absolute; top: 10px; left: 10px; padding: 4px 9px; border-radius: 999px; background: rgba(0,0,0,0.7); font-size: 10.5px; font-weight: 800; z-index: 2; }
+    .v-dur { position: absolute; bottom: 8px; right: 8px; padding: 3px 7px; border-radius: 6px; background: rgba(0,0,0,0.85); font-size: 11px; font-weight: 800; z-index: 2; }
     .v-meta { display: flex; gap: 10px; padding: 11px 12px 6px; align-items: flex-start; }
-    .av {
-      width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
-      display: grid; place-items: center; font-weight: 900; font-size: 15px;
-      background: linear-gradient(135deg, var(--accent), var(--primary)); color: #04070e;
-    }
+    .av { width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0; display: grid; place-items: center; font-weight: 900; font-size: 15px; background: linear-gradient(135deg, var(--accent), var(--primary)); color: #04070e; }
     .v-info { flex: 1; min-width: 0; }
     .v-info h3 { font-size: 14.5px; line-height: 1.35; margin-bottom: 3px; }
     .v-info p { font-size: 12px; color: var(--muted); }
     .v-cap { padding: 0 12px 8px; font-size: 13px; line-height: 1.45; color: #e2e8f0; }
-    .tr-pill {
-      display: inline-flex; align-items: center; gap: 5px;
-      margin: 0 12px 10px; padding: 4px 10px; border-radius: 8px;
-      background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.35);
-      color: var(--sky); font-size: 11px; font-weight: 700; cursor: pointer;
-    }
     .v-acts { display: flex; justify-content: space-between; padding: 8px 12px 12px; border-top: 1px solid var(--border); }
     .act-l { display: flex; gap: 14px; }
-    .act { background: none; border: none; color: #fff; font-size: 12.5px; font-weight: 600; display: flex; align-items: center; gap: 5px; cursor: pointer; }
+    .act { background: none; border: none; color: #fff; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; gap: 5px; cursor: pointer; }
     .act.on { color: var(--primary); }
+    .f-btn { padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(0,242,169,0.5); background: rgba(0,242,169,0.14); color: var(--primary); font-weight: 800; font-size: 11.5px; cursor: pointer; }
+    .f-btn.on { background: var(--primary); color: #04100b; }
 
-    /* Fullscreen Shorts */
-    .short {
-      height: calc(100vh - var(--nav-h)); width: 100%; scroll-snap-align: start;
-      position: relative; display: flex; flex-direction: column; justify-content: flex-end;
-      padding: 20px 14px 24px; overflow: hidden;
-    }
+    /* Shorts */
+    .short { height: calc(100vh - var(--nav-h)); width: 100%; scroll-snap-align: start; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px 14px 24px; overflow: hidden; }
     .short video, .short img.s-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
     .short-top { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: center; z-index: 6; }
     .short-right { position: absolute; right: 12px; bottom: 26px; display: flex; flex-direction: column; gap: 14px; align-items: center; z-index: 6; }
     .s-act { background: none; border: none; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .s-circ { width: 44px; height: 44px; border-radius: 50%; background: rgba(0,0,0,0.48); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.2); display: grid; place-items: center; }
+    .s-circ { width: 44px; height: 44px; border-radius: 50%; background: rgba(0,0,0,0.5); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.22); display: grid; place-items: center; }
     .short-info { position: relative; z-index: 6; max-width: 78%; text-shadow: 0 2px 8px rgba(0,0,0,0.85); }
-    .cc-box {
-      margin-top: 8px; padding: 6px 10px; border-radius: 8px;
-      background: rgba(0,0,0,0.72); border: 1px solid rgba(255,255,255,0.18);
-      font-size: 12.5px; color: #fef08a; display: inline-block;
-    }
-    .f-btn {
-      padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(0,242,169,0.5);
-      background: rgba(0,242,169,0.14); color: var(--primary); font-weight: 800; font-size: 11.5px; cursor: pointer;
-    }
-    .f-btn.on { background: var(--primary); color: #04100b; }
+    .cc-box { margin-top: 8px; padding: 6px 10px; border-radius: 8px; background: rgba(0,0,0,0.75); border: 1px solid rgba(255,255,255,0.18); font-size: 12.5px; color: #fef08a; display: inline-block; }
 
-    /* Market & Payment Hub */
-    .hdr { padding: 13px 12px 8px; font-size: 15px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
-    .m-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 12px 12px; }
-    .m-card { padding: 12px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; }
-    .price { font-size: 14px; font-weight: 900; color: var(--primary); }
-    .wallet-banner {
-      margin: 10px 12px; padding: 14px; border-radius: 16px;
-      background: linear-gradient(135deg, rgba(0,242,169,0.22), rgba(99,102,241,0.26));
-      border: 1px solid rgba(0,242,169,0.4); display: flex; justify-content: space-between; align-items: center;
-    }
-
-    /* Chats */
+    /* Chats & Calls */
     .row { display: flex; align-items: center; gap: 11px; padding: 12px 13px; border-bottom: 1px solid var(--border); cursor: pointer; }
     .row-b { flex: 1; min-width: 0; }
     .row-t { display: flex; justify-content: space-between; margin-bottom: 3px; }
@@ -163,7 +138,13 @@
     .row-p p { font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .badge { background: var(--primary); color: #04100b; font-size: 11px; font-weight: 900; min-width: 20px; height: 20px; border-radius: 999px; display: grid; place-items: center; padding: 0 6px; }
 
-    /* Profile & Settings */
+    /* Market */
+    .hdr { padding: 13px 12px 8px; font-size: 15px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+    .m-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 12px 12px; }
+    .m-card { padding: 12px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; }
+    .price { font-size: 14px; font-weight: 900; color: var(--primary); }
+
+    /* Settings & Dashboard */
     .btn-p { padding: 10px 14px; border-radius: 11px; border: none; background: var(--primary); color: #04100b; font-weight: 900; font-size: 13px; cursor: pointer; }
     .btn-s { padding: 10px; border-radius: 11px; border: 1px solid var(--border); background: var(--glass); color: #fff; font-weight: 700; font-size: 12.5px; cursor: pointer; }
     .sg { font-size: 11px; font-weight: 800; color: var(--primary); padding: 14px 16px 6px; text-transform: uppercase; letter-spacing: 0.7px; }
@@ -172,33 +153,42 @@
     .tog::after { content: ""; width: 18px; height: 18px; border-radius: 50%; background: #fff; position: absolute; top: 3px; left: 3px; transition: 0.2s; }
     .tog.on { background: var(--primary); }
     .tog.on::after { left: 21px; background: #04100b; }
+    .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    .kpi { background: rgba(0,0,0,0.32); padding: 10px; border-radius: 12px; border: 1px solid var(--border); }
+    .kpi b { font-size: 16px; display: block; color: var(--primary); }
+    .kpi span { font-size: 11px; color: var(--muted); }
+    .bar { height: 8px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .bar > div { height: 100%; background: linear-gradient(90deg, var(--primary), var(--sky)); }
 
     /* Bottom Nav */
-    .bnav {
-      position: fixed; bottom: 0; left: 0; right: 0; height: var(--nav-h);
-      background: var(--glass-strong); backdrop-filter: blur(20px);
-      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); z-index: 120;
-    }
+    .bnav { position: fixed; bottom: 0; left: 0; right: 0; height: var(--nav-h); background: var(--glass-strong); backdrop-filter: blur(20px); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); z-index: 120; }
     .nb { border: none; background: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 10.5px; font-weight: 700; cursor: pointer; }
     .nb.active { color: var(--primary); }
 
     /* Overlays & Sheets */
     .overlay { position: fixed; inset: 0; background: var(--bg); z-index: 250; display: none; flex-direction: column; }
     .overlay.open { display: flex; }
-    .sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(6px); z-index: 260; display: none; align-items: flex-end; justify-content: center; }
+    .sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.82); backdrop-filter: blur(6px); z-index: 260; display: none; align-items: flex-end; justify-content: center; }
     .sheet-bg.open { display: flex; }
     .sheet { width: 100%; max-width: 520px; background: #0e1526; border-radius: 22px 22px 0 0; padding: 18px 16px 26px; border-top: 1px solid var(--border); max-height: 88vh; overflow-y: auto; }
     input, select, textarea { width: 100%; padding: 10px 13px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: #fff; font-size: 14px; font-family: inherit; }
 
+    /* Story Viewer */
+    .story-view { flex: 1; display: grid; place-items: center; position: relative; padding: 20px; text-align: center; background: linear-gradient(160deg,#1e3a8a,#04070e); }
+    .story-view img, .story-view video { max-width: 100%; max-height: 76vh; border-radius: 16px; }
+    .story-prog { position: absolute; top: 10px; left: 10px; right: 10px; height: 4px; background: rgba(255,255,255,0.25); border-radius: 99px; overflow: hidden; }
+    .story-prog div { height: 100%; width: 65%; background: var(--primary); }
+
+    /* Video Call Overlay */
+    .call-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 48px 20px 42px; background: radial-gradient(circle at center,#1e293b,#04070e); }
+    .call-btns { display: flex; gap: 18px; }
+    .c-btn { width: 56px; height: 56px; border-radius: 50%; border: none; color: #fff; font-size: 20px; display: grid; place-items: center; cursor: pointer; }
+
     .msgs { flex: 1; overflow-y: auto; padding: 13px; display: flex; flex-direction: column; gap: 9px; }
-    .bub { max-width: 82%; padding: 10px 12px; border-radius: 14px; font-size: 14px; line-height: 1.38; }
+    .bub { max-width: 82%; padding: 10px 12px; border-radius: 14px; font-size: 14px; }
     .bub.them { align-self: flex-start; background: var(--glass); border: 1px solid var(--border); }
     .bub.me { align-self: flex-end; background: rgba(0,242,169,0.2); border: 1px solid rgba(0,242,169,0.35); }
-    .bub small { display: block; font-size: 10px; color: rgba(255,255,255,0.65); text-align: right; margin-top: 3px; }
     .c-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: var(--glass-strong); border-top: 1px solid var(--border); }
-
-    .cmt-item { padding: 10px 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 12px; margin-top: 8px; font-size: 13px; }
-    .cmt-item b { color: var(--primary); margin-right: 6px; }
 
     .toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: #132038; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 800; border: 1px solid var(--primary); z-index: 400; display: none; }
     .toast.show { display: block; }
@@ -209,52 +199,36 @@
   <!-- Header -->
   <header class="topbar" id="topbar">
     <div class="brand">
-      <div class="brand-mark">
-        <svg class="svg-ic" viewBox="0 0 24 24" stroke="#04070e" stroke-width="2.4"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><path d="M12 22V12"/><path d="M22 8.5L12 12 2 8.5"/></svg>
-      </div>
-      <span>OmniGrid <small style="color:var(--primary);font-size:10px;">v5 PRO</small></span>
+      <div class="brand-mark"><svg class="svg-ic" viewBox="0 0 24 24" stroke="#04070e" stroke-width="2.4"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><path d="M12 22V12"/><path d="M22 8.5L12 12 2 8.5"/></svg></div>
+      <span>OmniGrid <small style="color:var(--primary);font-size:10px;">v6 PRO</small></span>
     </div>
     <div class="top-actions">
-      <button class="ic-btn" onclick="openSheet('langSheet')" title="Global Language">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-      </button>
-      <button class="ic-btn" onclick="openSheet('createSheet')" title="Upload Long or Short">
-        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      </button>
-      <button class="ic-btn" onclick="openOverlay('settingsOverlay')" title="Settings">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      </button>
+      <button class="ic-btn" onclick="openSheet('langSheet')" title="All Languages"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></button>
+      <button class="ic-btn" onclick="openSheet('createSheet')" title="Upload Video / Story"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+      <button class="ic-btn" onclick="openOverlay('studioOverlay')" title="Creator Dashboard"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></button>
+      <button class="ic-btn" onclick="openOverlay('settingsOverlay')" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     </div>
   </header>
 
-  <!-- 1. HOME (Long Videos + Feed + Auto-Translate) -->
+  <!-- 1. HOME (Stories + Long Videos + Categories) -->
   <main class="screen active" id="screen-home">
+    <div class="stories-row" id="storiesRow"></div>
     <div class="pills" id="homeCats"></div>
     <div id="feedBox"></div>
   </main>
 
-  <!-- 2. SHORTS (Vertical Reels with Auto-Translate Captions) -->
+  <!-- 2. SHORTS (Reels) -->
   <section class="screen" id="screen-shorts"></section>
 
   <!-- 3. MARKET & PAYMENTS -->
   <section class="screen" id="screen-market">
-    <div class="wallet-banner">
-      <div>
-        <small style="color:var(--primary);font-weight:800;">OMNIGRID WALLET</small>
-        <div style="font-size:22px;font-weight:900;">₹<span id="walBal">2,500</span></div>
-        <div style="font-size:11px;color:var(--muted);">UPI • Cards • COD • Creator Payouts</div>
-      </div>
-      <button class="btn-p" onclick="openSheet('payAddSheet')">+ Add Money</button>
-    </div>
-    <div class="hdr"><span>Services & E-Commerce</span><button class="f-btn" onclick="openSheet('sellSheet')">+ Sell</button></div>
+    <div class="hdr"><span>OmniGrid Market & Pay</span><span style="color:var(--primary);">Wallet: ₹<span id="walBal">2500</span></span></div>
     <div class="m-grid" id="marketGrid"></div>
-    <div class="hdr"><span>Orders & Payment History</span></div>
-    <div id="ordersBox"></div>
   </section>
 
-  <!-- 4. CHATS (With Auto-Translate) -->
+  <!-- 4. CHATS & VIDEO CALLS -->
   <section class="screen" id="screen-chats">
-    <div class="hdr"><span>Chats & Messages</span><small style="color:var(--sky);" id="chatLangBadge">Auto-Translate: ON</small></div>
+    <div class="hdr"><span>Chats & Calls</span><small style="color:var(--sky);" id="langBadge">English</small></div>
     <div id="chatBox"></div>
   </section>
 
@@ -264,137 +238,153 @@
       <div class="av" style="width:68px;height:68px;font-size:26px;">M</div>
       <div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;">
         <div><b id="stPosts">0</b><div style="font-size:11px;color:var(--muted);">Videos</div></div>
-        <div><b id="stSaved">0</b><div style="font-size:11px;color:var(--muted);">Saved</div></div>
+        <div><b id="stStories">0</b><div style="font-size:11px;color:var(--muted);">Stories</div></div>
         <div><b id="stFol">0</b><div style="font-size:11px;color:var(--muted);">Following</div></div>
       </div>
     </div>
     <div style="padding:0 14px 12px;">
-      <b style="font-size:16px;">Majedul Mia</b> <span id="vBadge" style="color:var(--primary);display:none;">✔</span>
-      <p style="font-size:12px;color:var(--muted);">Global Language: <b id="profLang" style="color:var(--sky);">English</b></p>
+      <b style="font-size:16px;">Majedul Mia</b>
+      <p style="font-size:12px;color:var(--muted);">Language: <b id="profLang" style="color:var(--sky);">English</b> • Video Quality: <b id="profQual" style="color:var(--primary);">1080p HD</b></p>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px;">
-      <button class="btn-s" onclick="openSheet('langSheet')">Language & Translator</button>
-      <button class="btn-s" onclick="openOverlay('settingsOverlay')">Open Settings</button>
+      <button class="btn-s" onclick="openOverlay('studioOverlay')">Creator Dashboard</button>
+      <button class="btn-s" onclick="openOverlay('settingsOverlay')">All Settings</button>
     </div>
   </section>
 
-  <!-- Bottom Nav (Clean SVG Icons) -->
+  <!-- Bottom Nav -->
   <nav class="bnav">
-    <button class="nb active" data-s="home" onclick="go('home')">
-      <svg class="svg-ic" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
-      <span>Home</span>
-    </button>
-    <button class="nb" data-s="shorts" onclick="go('shorts')">
-      <svg class="svg-ic" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-      <span>Shorts</span>
-    </button>
-    <button class="nb" data-s="market" onclick="go('market')">
-      <svg class="svg-ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-      <span>Pay & Shop</span>
-    </button>
-    <button class="nb" data-s="chats" onclick="go('chats')">
-      <svg class="svg-ic" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-      <span>Chats</span>
-    </button>
-    <button class="nb" data-s="profile" onclick="go('profile')">
-      <svg class="svg-ic" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      <span>Profile</span>
-    </button>
+    <button class="nb active" data-s="home" onclick="go('home')"><svg class="svg-ic" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+    <button class="nb" data-s="shorts" onclick="go('shorts')"><svg class="svg-ic" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Shorts</span></button>
+    <button class="nb" data-s="market" onclick="go('market')"><svg class="svg-ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span>Market</span></button>
+    <button class="nb" data-s="chats" onclick="go('chats')"><svg class="svg-ic" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>Chats</span></button>
+    <button class="nb" data-s="profile" onclick="go('profile')"><svg class="svg-ic" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></button>
   </nav>
 
-  <!-- Settings Overlay (Fully Persistent!) -->
+  <!-- Story Viewer Overlay -->
+  <div class="overlay" id="storyOverlay">
+    <div class="topbar" style="position:relative;background:rgba(0,0,0,0.6);">
+      <b id="svName">Story</b>
+      <button class="ic-btn" onclick="closeOv('storyOverlay')">✕</button>
+    </div>
+    <div class="story-view">
+      <div class="story-prog"><div></div></div>
+      <div id="svContent"></div>
+      <p id="svText" style="position:absolute;bottom:34px;left:18px;right:18px;font-size:16px;font-weight:700;text-shadow:0 2px 8px #000;"></p>
+    </div>
+  </div>
+
+  <!-- Video / Voice Call Overlay -->
+  <div class="overlay" id="callOverlay">
+    <div class="call-stage">
+      <div style="text-align:center;">
+        <div class="av" style="width:92px;height:92px;font-size:36px;margin:0 auto 14px;" id="callAv">J</div>
+        <h2 id="callName">John (USA)</h2>
+        <p id="callStatus" style="color:var(--primary);margin-top:6px;">HD Video Call • Connected</p>
+      </div>
+      <div class="call-btns">
+        <button class="c-btn" style="background:rgba(255,255,255,0.16);" onclick="toast('Mic toggled')">🎙️</button>
+        <button class="c-btn" style="background:var(--pink);" onclick="closeOv('callOverlay');toast('Call ended')">✕</button>
+        <button class="c-btn" style="background:rgba(255,255,255,0.16);" onclick="toast('Camera switched')">🔄</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Creator Dashboard Overlay -->
+  <div class="overlay" id="studioOverlay">
+    <div class="topbar" style="position:relative;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="ic-btn" onclick="closeOv('studioOverlay')">←</button>
+        <b>Creator & Business Dashboard</b>
+      </div>
+    </div>
+    <div style="overflow-y:auto;flex:1;padding:12px;">
+      <div class="card" style="padding:14px;margin-bottom:12px;">
+        <span style="font-size:11px;color:var(--primary);font-weight:900;">MONETIZATION DASHBOARD</span>
+        <div class="kpis">
+          <div class="kpi"><b>18.4K</b><span>30d Views</span></div>
+          <div class="kpi"><b>₹4,250</b><span>Est. Revenue</span></div>
+          <div class="kpi"><b>1,420 hrs</b><span>Watch Time</span></div>
+          <div class="kpi"><b>226 / 1K</b><span>Subscribers</span></div>
+        </div>
+        <div style="font-size:12px;margin-top:12px;display:flex;justify-content:space-between;"><span>Payout Progress</span><span>₹4,250 / ₹8,000</span></div>
+        <div class="bar"><div style="width:53%;"></div></div>
+      </div>
+      <div class="card" style="padding:14px;margin-bottom:10px;"><b>Upload & Content Dashboard</b><p style="font-size:12px;color:var(--muted);margin-top:4px;">Manage Long Videos, Shorts, Stories & Drafts.</p></div>
+      <div class="card" style="padding:14px;margin-bottom:10px;"><b>Seller & Booking Dashboard</b><p style="font-size:12px;color:var(--muted);margin-top:4px;">Track Market orders, services & UPI payouts.</p></div>
+      <div class="card" style="padding:14px;"><b>Live & Audience Analytics</b><p style="font-size:12px;color:var(--muted);margin-top:4px;">India 78% • USA 12% • Global 10%</p></div>
+    </div>
+  </div>
+
+  <!-- Settings Overlay -->
   <div class="overlay" id="settingsOverlay">
     <div class="topbar" style="position:relative;">
       <div style="display:flex;align-items:center;gap:10px;">
-        <button class="ic-btn" onclick="closeOv('settingsOverlay')"><svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>
-        <b>Settings & Control Panel</b>
+        <button class="ic-btn" onclick="closeOv('settingsOverlay')">←</button>
+        <b>All Settings & Control Center</b>
       </div>
     </div>
     <div style="overflow-y:auto;flex:1;">
-      <div class="sg">Global Language & Auto-Translate</div>
-      <div class="si" onclick="openSheet('langSheet')"><span>Select Language (<b id="setLangLbl">English</b>)</span><span>›</span></div>
-      <div class="si" onclick="togSet('autoTranslate','Auto-Translate Captions & Posts')"><span>Auto-Translate USA → Local (Bangla/Hindi/Telugu)</span><div class="tog" id="tog-autoTranslate"></div></div>
-      <div class="sg">Video & Playback</div>
-      <div class="si" onclick="togSet('captions','Video Closed Captions (CC)')"><span>Show Video Captions (CC)</span><div class="tog" id="tog-captions"></div></div>
-      <div class="si" onclick="togSet('hd','HD Video Quality')"><span>HD Quality Playback</span><div class="tog" id="tog-hd"></div></div>
-      <div class="si" onclick="togSet('autoplay','Autoplay Videos')"><span>Autoplay in Feed</span><div class="tog" id="tog-autoplay"></div></div>
-      <div class="sg">Account & Data</div>
-      <div class="si" onclick="openSheet('verifySheet')"><span>Phone Verification (OTP)</span><span>›</span></div>
-      <div class="si" onclick="localStorage.removeItem('omnigridV5');location.reload();"><span>Reset App Data</span><span style="color:var(--pink);">Reset</span></div>
+      <div class="sg">Global & All-India Languages (22+ Languages)</div>
+      <div class="si" onclick="openSheet('langSheet')"><span>App Language & Auto-Translate (<b id="setLang">English</b>)</span><span>›</span></div>
+      <div class="si" onclick="togSet('autoTranslate','Auto-Translate')"><span>Auto-Translate Posts & Captions</span><div class="tog" id="tog-autoTranslate"></div></div>
+      <div class="sg">Video, Story & Upload Quality</div>
+      <div class="si" onclick="openSheet('qualSheet')"><span>Default Quality (<b id="setQual">1080p HD</b>)</span><span>›</span></div>
+      <div class="si" onclick="togSet('storyAuto','Save Stories to Archive')"><span>Auto-Save Stories to Archive</span><div class="tog" id="tog-storyAuto"></div></div>
+      <div class="si" onclick="togSet('captions','Auto Captions (CC)')"><span>Show Auto Captions on Shorts/Reels</span><div class="tog" id="tog-captions"></div></div>
+      <div class="sg">Calls, Security & Reset</div>
+      <div class="si" onclick="togSet('hdCall','HD Video Calling')"><span>HD Video & Voice Calling</span><div class="tog" id="tog-hdCall"></div></div>
+      <div class="si" onclick="localStorage.removeItem('omnigridV6');location.reload();"><span>Reset Demo Data</span><span style="color:var(--pink);">Reset</span></div>
     </div>
   </div>
 
-  <!-- Language Sheet -->
+  <!-- Language Sheet (India + Global) -->
   <div class="sheet-bg" id="langSheet" onclick="if(event.target===this)closeSh('langSheet')">
     <div class="sheet">
-      <h3 style="margin-bottom:6px;">Global Language & Auto-Translator</h3>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Choose your language. Posts, captions & messages from the USA or anywhere will auto-translate.</p>
-      <div class="si" onclick="setLang('en','English')">English (Global)</div>
-      <div class="si" onclick="setLang('bn','বাংলা (Bengali)')">বাংলা (West Bengal / Bangladesh)</div>
-      <div class="si" onclick="setLang('hi','हिन्दी (Hindi)')">हिन्दी (India)</div>
-      <div class="si" onclick="setLang('te','తెలుగు (Telugu)')">తెలుగు (Telangana / AP)</div>
+      <h3 style="margin-bottom:8px;">Global & All-India Languages</h3>
+      <input id="langSearch" placeholder="Search language (Bangla, Hindi, Telugu, Tamil...)" oninput="renderLangs()" style="margin-bottom:10px;" />
+      <div id="langList"></div>
     </div>
   </div>
 
-  <!-- Create Long or Short Video Sheet -->
+  <!-- Quality Sheet -->
+  <div class="sheet-bg" id="qualSheet" onclick="if(event.target===this)closeSh('qualSheet')">
+    <div class="sheet">
+      <h3 style="margin-bottom:10px;">Select Video / Reel / Story Quality</h3>
+      <div class="si" onclick="setQual('4K Ultra HD')">4K Ultra HD (Best)</div>
+      <div class="si" onclick="setQual('1080p HD')">1080p Full HD (Recommended)</div>
+      <div class="si" onclick="setQual('720p HD')">720p HD</div>
+      <div class="si" onclick="setQual('480p Data Saver')">480p (Data Saver)</div>
+      <div class="si" onclick="setQual('Auto')">Auto (Network Based)</div>
+    </div>
+  </div>
+
+  <!-- Upload Story / Short / Long Video Sheet -->
   <div class="sheet-bg" id="createSheet" onclick="if(event.target===this)closeSh('createSheet')">
     <div class="sheet">
-      <h3 style="margin-bottom:10px;">Upload Long Video or Short</h3>
+      <h3 style="margin-bottom:10px;">Upload Story, Short or Long Video</h3>
       <select id="cType" style="margin-bottom:8px;">
-        <option value="long">Long Video (YouTube Style 16:9)</option>
-        <option value="short">Short Video (Vertical Reels 9:16)</option>
-      </select>
-      <select id="cCat" style="margin-bottom:8px;">
-        <option>Construction</option><option>Tech & AI</option><option>Transport</option><option>Education</option><option>Music</option>
+        <option value="story">Story (24h Status / Ring)</option>
+        <option value="short">Short / Reel (9:16 Vertical)</option>
+        <option value="long">Long Video (16:9 YouTube Style)</option>
       </select>
       <input id="cFile" type="file" accept="image/*,video/*" style="margin-bottom:8px;" />
-      <input id="cTitle" placeholder="Video Title..." style="margin-bottom:8px;" />
-      <textarea id="cTxt" rows="3" placeholder="Caption / Description..." style="margin-bottom:12px;"></textarea>
-      <button class="btn-p" style="width:100%;" onclick="publish()">Publish Now</button>
+      <input id="cTitle" placeholder="Title (for Long Video)" style="margin-bottom:8px;" />
+      <textarea id="cTxt" rows="3" placeholder="Caption / Story text..." style="margin-bottom:12px;"></textarea>
+      <button class="btn-p" style="width:100%;" onclick="publish()">Upload & Publish</button>
     </div>
   </div>
 
-  <!-- Payment Checkout Sheet -->
-  <div class="sheet-bg" id="paySheet" onclick="if(event.target===this)closeSh('paySheet')">
-    <div class="sheet">
-      <h3 id="payTitle" style="margin-bottom:6px;">Checkout & Payment</h3>
-      <p id="payPrice" style="color:var(--primary);font-weight:900;margin-bottom:10px;"></p>
-      <select id="payMethod" style="margin-bottom:10px;">
-        <option value="Wallet">OmniGrid Wallet Balance</option>
-        <option value="UPI">UPI (PhonePe / GPay / Paytm)</option>
-        <option value="Card">Debit / Credit Card</option>
-        <option value="COD">Cash on Delivery / After Service</option>
-      </select>
-      <input id="payAddr" placeholder="Delivery / Site Address" style="margin-bottom:12px;" />
-      <button class="btn-p" style="width:100%;" onclick="completePayment()">Pay & Confirm Order</button>
-    </div>
-  </div>
-
-  <!-- Add Money to Wallet Sheet -->
-  <div class="sheet-bg" id="payAddSheet" onclick="if(event.target===this)closeSh('payAddSheet')">
-    <div class="sheet">
-      <h3 style="margin-bottom:10px;">Add Money to OmniGrid Wallet</h3>
-      <input id="addAmt" type="number" placeholder="Enter Amount (₹)" value="500" style="margin-bottom:12px;" />
-      <button class="btn-p" style="width:100%;" onclick="addMoney()">Add Funds (Demo UPI)</button>
-    </div>
-  </div>
-
-  <!-- Sell Sheet -->
-  <div class="sheet-bg" id="sellSheet" onclick="if(event.target===this)closeSh('sellSheet')">
-    <div class="sheet">
-      <h3 style="margin-bottom:10px;">List Product or Service</h3>
-      <input id="sTitle" placeholder="Item / Service Name" style="margin-bottom:8px;" />
-      <input id="sPrice" type="number" placeholder="Price in ₹" style="margin-bottom:12px;" />
-      <button class="btn-p" style="width:100%;" onclick="addListing()">Publish</button>
-    </div>
-  </div>
-
-  <!-- Chat Overlay -->
+  <!-- Chat Room Overlay -->
   <div class="overlay" id="chatOverlay">
     <div class="topbar" style="position:relative;">
       <div style="display:flex;align-items:center;gap:10px;">
-        <button class="ic-btn" onclick="closeOv('chatOverlay')"><svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>
+        <button class="ic-btn" onclick="closeOv('chatOverlay')">←</button>
         <b id="crName">Chat</b>
+      </div>
+      <div class="top-actions">
+        <button class="ic-btn" onclick="startCall('HD Video Call')" title="Video Call"><svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></button>
+        <button class="ic-btn" onclick="startCall('Voice Call')" title="Voice Call"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
       </div>
     </div>
     <div class="msgs" id="msgBox"></div>
@@ -404,214 +394,132 @@
     </div>
   </div>
 
-  <!-- Comments Sheet -->
-  <div class="sheet-bg" id="commentSheet" onclick="if(event.target===this)closeSh('commentSheet')">
-    <div class="sheet">
-      <h3 style="margin-bottom:10px;">Comments</h3>
-      <div style="display:flex;gap:8px;margin-bottom:10px;">
-        <input id="cmtInp" placeholder="Write comment..." onkeypress="if(event.key==='Enter')addComment()" />
-        <button class="btn-p" onclick="addComment()">Post</button>
-      </div>
-      <div id="cmtList"></div>
-    </div>
-  </div>
-
-  <!-- OTP Verify Sheet -->
-  <div class="sheet-bg" id="verifySheet" onclick="if(event.target===this)closeSh('verifySheet')">
-    <div class="sheet">
-      <h3 style="margin-bottom:8px;">Phone OTP Verification</h3>
-      <input id="otpInp" placeholder="Enter Demo OTP: 1234" style="margin-bottom:12px;" />
-      <button class="btn-p" style="width:100%;" onclick="if(otpInp.value==='1234'){S.verified=true;save();applyUI();closeSh('verifySheet');toast('Verified!');}else{toast('Use 1234');}">Verify</button>
-    </div>
-  </div>
-
   <div class="toast" id="toast"></div>
 
   <script>
-    const CATS = ['All','Long Video','Construction','Tech & AI','Transport','Education'];
+    const ALL_LANGS = [
+      { code:'en', name:'English (Global)' },
+      { code:'bn', name:'বাংলা (Bengali)' },
+      { code:'hi', name:'हिन्दी (Hindi)' },
+      { code:'te', name:'తెలుగు (Telugu)' },
+      { code:'ta', name:'தமிழ் (Tamil)' },
+      { code:'mr', name:'मराठी (Marathi)' },
+      { code:'gu', name:'ગુજરાતી (Gujarati)' },
+      { code:'kn', name:'ಕನ್ನಡ (Kannada)' },
+      { code:'ml', name:'മലയാളം (Malayalam)' },
+      { code:'pa', name:'ਪੰਜਾਬੀ (Punjabi)' },
+      { code:'or', name:'ଓଡ଼ିଆ (Odia)' },
+      { code:'as', name:'অসমীয়া (Assamese)' },
+      { code:'ur', name:'اردو (Urdu)' },
+      { code:'ne', name:'नेपाली (Nepali)' },
+      { code:'ar', name:'العربية (Arabic)' },
+      { code:'es', name:'Español (Spanish)' },
+      { code:'fr', name:'Français (French)' },
+      { code:'zh', name:'中文 (Chinese)' },
+      { code:'ja', name:'日本語 (Japanese)' }
+    ];
+
     const DEFAULT_S = {
-      verified: false,
       wallet: 2500,
-      settings: { lang: 'en', langName: 'English', autoTranslate: true, captions: true, hd: true, autoplay: true },
+      settings: { lang:'en', langName:'English (Global)', qual:'1080p HD', autoTranslate:true, storyAuto:true, captions:true, hdCall:true },
+      stories: [
+        { id:'st1', u:'Your story', i:'+', me:true, txt:'Tap + to add your story!' },
+        { id:'st2', u:'Raju', i:'R', txt:'Site work going super fast today!' },
+        { id:'st3', u:'Priya', i:'P', txt:'New festive collection live now!' },
+        { id:'st4', u:'John (USA)', i:'J', txt:'Greetings from New York to West Bengal!' }
+      ],
       posts: [
-        {
-          id: 'p1', type: 'long', u: 'USA Tech Labs (New York)', cat: 'Tech & AI', dur: '14:25',
-          title: {
-            en: 'New AI Building Robots Launched in America 2027',
-            bn: '২০২৭ সালে আমেরিকায় নতুন এআই বিল্ডিং রোবট চালু হলো',
-            hi: '2027 में अमेरिका में नए एआई बिल्डिंग रोबोट लॉन्च हुए',
-            te: '2027లో అమెరికాలో కొత్త AI బిల్డింగ్ రోబోట్లు విడుదల'
-          },
-          cap: {
-            en: 'This robot builds brick walls 5x faster and lowers construction costs globally.',
-            bn: 'এই রোবটটি ৫ গুণ দ্রুত ইটের গাঁথনি করে এবং বিশ্বজুড়ে বাড়ি তৈরির খরচ কমায়।',
-            hi: 'यह रोबोट 5 गुना तेजी से ईंट की दीवार बनाता है और निर्माण लागत कम करता है।',
-            te: 'ఈ రోబోట్ 5 రెట్లు వేగంగా గోడలు నిర్మిస్తుంది మరియు ఖర్చును తగ్గిస్తుంది.'
-          },
-          bg: 'linear-gradient(135deg,#1e3a8a,#0f172a)', likes: 1840
-        },
-        {
-          id: 'p2', type: 'long', u: 'OmniGrid Transport', cat: 'Transport', dur: '08:40',
-          title: {
-            en: 'Fast Highway Cargo & Shifting Guide Across India',
-            bn: 'সারা ভারতে দ্রুত হাইওয়ে কার্গো ও শিফটিং গাইড',
-            hi: 'पूरे भारत में तेज़ हाईवे कार्गो और शिफ्टिंग गाइड',
-            te: 'భారతదేశం అంతటా వేగవంతమైన కార్గో & షిఫ్టింగ్ గైడ్'
-          },
-          cap: {
-            en: 'Book verified mini trucks and drivers with live GPS tracking and instant UPI payment.',
-            bn: 'লাইভ জিপিএস ট্র্যাকিং ও ইউপিআই পেমেন্টসহ ভেরিফায়েড মিনি ট্রাক ও ড্রাইভার বুক করুন।',
-            hi: 'लाइव जीपीएस ट्रैकिंग और यूपीआई पेमेंट के साथ मिनी ट्रक और ड्राइवर बुक करें।',
-            te: 'లైవ్ GPS ట్రాకింగ్ మరియు UPI చెల్లింపుతో మినీ ట్రక్ & డ్రైవర్‌ను బుక్ చేయండి.'
-          },
-          bg: 'linear-gradient(135deg,#0f766e,#0b1120)', likes: 620
-        }
+        { id:'p1', u:'USA Tech Labs', dur:'12:40', cat:'Tech & AI', title:{en:'AI Robots Building Homes in 2027',bn:'২০২৭ সালে বাড়ি তৈরিতে এআই রোবট',hi:'2027 में घर बनाने वाले एआई रोबोट'}, cap:{en:'Faster, safer construction worldwide.',bn:'বিশ্বজুড়ে দ্রুত ও নিরাপদ নির্মাণ কাজ।',hi:'दुनिया भर में तेज़ और सुरक्षित निर्माण।'}, bg:'linear-gradient(135deg,#1e3a8a,#0f172a)', likes:920 }
       ],
       shorts: [
-        {
-          id: 's1', u: 'AmericaBuilders', cat: 'Construction',
-          cap: {
-            en: 'Pro laser leveling trick used in USA!',
-            bn: 'আমেরিকায় ব্যবহৃত প্রো লেজার লেভেলিং ট্রিক!',
-            hi: 'अमेरिका में इस्तेमाल होने वाली लेज़र लेवलिंग ट्रिक!',
-            te: 'అమెరికాలో ఉపయోగించే ప్రో లేజర్ లెవెలింగ్ ట్రిక్!'
-          },
-          bg: 'linear-gradient(160deg,#b45309,#04070e)', likes: 4320
-        },
-        {
-          id: 's2', u: 'GlobalLogistics', cat: 'Transport',
-          cap: {
-            en: 'Safe heavy cargo loading in 60 seconds.',
-            bn: '৬০ সেকেন্ডে নিরাপদ ভারী মাল লোডিং।',
-            hi: '60 सेकंड में सुरक्षित भारी माल लोडिंग।',
-            te: '60 సెకన్లలో సురక్షితమైన కార్గో లోడింగ్.'
-          },
-          bg: 'linear-gradient(160deg,#2563eb,#04070e)', likes: 2150
-        }
+        { id:'s1', u:'OmniBuilders', cap:{en:'Pro laser leveling trick!',bn:'প্রো লেজার লেভেলিং ট্রিক!',hi:'प्रो लेज़र लेवलिंग ट्रिक!'}, bg:'linear-gradient(160deg,#b45309,#04070e)', likes:3100 }
       ],
       market: [
-        { id:'m1', n:'House Construction Package', p:1450, unit:'/sqft' },
-        { id:'m2', n:'Mini Truck Transport Booking', p:499, unit:' flat' },
-        { id:'m3', n:'Mason & Plaster Team (Day)', p:850, unit:'/day' },
-        { id:'m4', n:'Heavy Duty Power Drill', p:2499, unit:'' }
+        { n:'House Construction', p:1450 }, { n:'Mini Truck Booking', p:499 }
       ],
-      orders: [],
       chats: [
-        { id:'c1', n:'John (USA Client)', m: { en:'Hello! Can we confirm the West Bengal project?', bn:'হ্যালো! আমরা কি পশ্চিমবঙ্গের প্রজেক্টটি কনফার্ম করতে পারি?', hi:'नमस्ते! क्या हम पश्चिम बंगाल प्रोजेक्ट कन्फर्म कर सकते हैं?', te:'హలో! పశ్చిమ బెంగాల్ ప్రాజెక్ట్‌ను కన్ఫర్మ్ చేద్దామా?' }, u:1 }
+        { id:'c1', n:'John (USA)', m:'Hey! Ready for the video call?' },
+        { id:'c2', n:'Raju Bhai', m:'Location shared.' }
       ],
-      hist: {
-        c1: [{ f:'them', tx: { en:'Hello from USA! Great work on OmniGrid.', bn:'আমেরিকা থেকে হ্যালো! অমনিগ্রিডে দারুণ কাজ হয়েছে।', hi:'अमेरिका से नमस्ते! ओमनीग्रिड पर शानदार काम।', te:'అమెరికా నుండి హలో! ఓమ్నిగ్రిడ్‌లో అద్భుతమైన పని.' } }]
-      },
-      comments: {}, liked: [], saved: [], fol: []
+      hist: { c1:[{f:'them',tx:'Hey! Ready for the video call?'}], c2:[{f:'them',tx:'Vai, site location pathiye dilam.'}] },
+      liked:[], fol:[]
     };
 
-    let S = JSON.parse(localStorage.getItem('omnigridV5') || 'null') || DEFAULT_S;
-    let cat = 'All', cid = null, cmtTarget = null, payItem = null;
-
-    const save = () => { localStorage.setItem('omnigridV5', JSON.stringify(S)); applyUI(); };
+    let S = JSON.parse(localStorage.getItem('omnigridV6') || 'null') || DEFAULT_S;
+    let cid = null;
+    const save = () => { localStorage.setItem('omnigridV6', JSON.stringify(S)); applyUI(); };
     const toast = m => { const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); };
-    const tr = obj => (typeof obj === 'string') ? obj : (S.settings.autoTranslate ? (obj[S.settings.lang] || obj.en) : obj.en);
+    const tr = o => typeof o==='string' ? o : (S.settings.autoTranslate ? (o[S.settings.lang] || o.en) : o.en);
 
     function applyUI(){
-      ['autoTranslate','captions','hd','autoplay'].forEach(k => {
-        const el = document.getElementById('tog-' + k);
-        if (el) el.classList.toggle('on', !!S.settings[k]);
-      });
-      document.getElementById('setLangLbl').textContent = S.settings.langName;
-      document.getElementById('profLang').textContent = S.settings.langName;
-      document.getElementById('walBal').textContent = S.wallet.toLocaleString();
-      document.getElementById('stPosts').textContent = S.posts.length + S.shorts.length;
-      document.getElementById('stSaved').textContent = S.saved.length;
-      document.getElementById('stFol').textContent = S.fol.length;
-      document.getElementById('vBadge').style.display = S.verified ? 'inline' : 'none';
-      document.getElementById('chatLangBadge').textContent = S.settings.autoTranslate ? ('Auto-Translate: ' + S.settings.langName) : 'Auto-Translate: OFF';
+      ['autoTranslate','storyAuto','captions','hdCall'].forEach(k=>{ const el=document.getElementById('tog-'+k); if(el) el.classList.toggle('on', !!S.settings[k]); });
+      setLang.textContent = S.settings.langName; profLang.textContent = S.settings.langName; langBadge.textContent = S.settings.langName;
+      setQual.textContent = S.settings.qual; profQual.textContent = S.settings.qual;
+      stPosts.textContent = S.posts.length + S.shorts.length;
+      stStories.textContent = S.stories.length - 1;
+      stFol.textContent = S.fol.length;
+      walBal.textContent = S.wallet;
     }
 
-    function togSet(k, lbl){ S.settings[k] = !S.settings[k]; save(); renderAll(); toast(lbl + (S.settings[k]?' ON':' OFF')); }
-    function setLang(code, name){ S.settings.lang = code; S.settings.langName = name; save(); closeSh('langSheet'); renderAll(); toast('Translated to ' + name); }
-
-    function renderCats(){
-      document.getElementById('homeCats').innerHTML = CATS.map(c=>`<button class="pill ${c===cat?'active':''}" onclick="cat='${c}';renderCats();renderFeed();">${c}</button>`).join('');
+    function renderStories(){
+      storiesRow.innerHTML = S.stories.map(s=>`<div class="story-item" onclick="${s.me?"openSheet('createSheet')":`viewStory('${s.id}')`}"><div class="story-ring ${s.me?'me':''}"><div class="story-avatar">${s.mediaUrl?`<img src="${s.mediaUrl}">`:s.i}</div></div><span>${s.u}</span></div>`).join('');
     }
+    function viewStory(id){
+      const s = S.stories.find(x=>x.id===id); if(!s) return;
+      svName.textContent = s.u; svText.textContent = s.txt || '';
+      svContent.innerHTML = s.mediaUrl ? (s.mediaType==='video'?`<video src="${s.mediaUrl}" autoplay controls></video>`:`<img src="${s.mediaUrl}">`) : `<div style="font-size:64px;">${s.i}</div>`;
+      openOverlay('storyOverlay');
+    }
+
+    function renderLangs(){
+      const q = (langSearch.value||'').toLowerCase();
+      langList.innerHTML = ALL_LANGS.filter(l=>l.name.toLowerCase().includes(q)).map(l=>`<div class="si" onclick="chooseLang('${l.code}','${l.name}')"><span>${l.name}</span>${S.settings.lang===l.code?'<b style="color:var(--primary);">✔</b>':''}</div>`).join('');
+    }
+    function chooseLang(c,n){ S.settings.lang=c; S.settings.langName=n; save(); renderAll(); closeSh('langSheet'); toast('Language: '+n); }
+    function setQual(q){ S.settings.qual=q; save(); closeSh('qualSheet'); toast('Quality: '+q); }
+    function togSet(k,l){ S.settings[k]=!S.settings[k]; save(); renderAll(); toast(l+(S.settings[k]?' ON':' OFF')); }
+
     function renderFeed(){
-      const list = S.posts.filter(p => cat==='All' || (cat==='Long Video' && p.type==='long') || p.cat===cat);
-      document.getElementById('feedBox').innerHTML = list.map(p => {
-        const L = S.liked.includes(p.id), F = S.fol.includes(p.u), Sv = S.saved.includes(p.id);
-        const media = p.mediaUrl ? (p.mediaType==='video'?`<video src="${p.mediaUrl}" controls></video>`:`<img src="${p.mediaUrl}">`) : `<svg class="svg-ic" style="width:44px;height:44px;opacity:0.85;" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>`;
-        return `<article class="card video-card">
-          <div class="v-thumb" style="background:${p.bg}"><span class="v-badge">${p.cat} • LONG</span>${media}<span class="v-dur">${p.dur||'05:00'}</span></div>
-          <div class="v-meta">
-            <div class="av">${p.u[0]}</div>
-            <div class="v-info"><h3>${tr(p.title)}</h3><p>${p.u}</p></div>
-            <button class="f-btn ${F?'on':''}" onclick="togFol('${p.u}')">${F?'Following':'Follow'}</button>
-          </div>
+      feedBox.innerHTML = S.posts.map(p=>{
+        const L=S.liked.includes(p.id), F=S.fol.includes(p.u);
+        const media = p.mediaUrl ? (p.mediaType==='video'?`<video src="${p.mediaUrl}" controls></video>`:`<img src="${p.mediaUrl}">`) : `<svg class="svg-ic" style="width:42px;height:42px;" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>`;
+        return `<article class="card v-card"><div class="v-thumb" style="background:${p.bg}"><span class="v-badge">${p.cat} • ${S.settings.qual}</span>${media}<span class="v-dur">${p.dur}</span></div>
+          <div class="v-meta"><div class="av">${p.u[0]}</div><div class="v-info"><h3>${tr(p.title)}</h3><p>${p.u}</p></div><button class="f-btn ${F?'on':''}" onclick="togFol('${p.u}')">${F?'Following':'Follow'}</button></div>
           <div class="v-cap">${tr(p.cap)}</div>
-          <div class="tr-pill" onclick="openSheet('langSheet')">
-            <svg style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
-            <span>${S.settings.autoTranslate ? 'Auto-Translated to '+S.settings.langName : 'Tap to Translate'}</span>
-          </div>
-          <div class="v-acts">
-            <div class="act-l">
-              <button class="act ${L?'on':''}" onclick="togLike('${p.id}')">Like (${p.likes+(L?1:0)})</button>
-              <button class="act" onclick="openComments('${p.id}')">Comments (${(S.comments[p.id]||[]).length})</button>
-            </div>
-            <button class="act ${Sv?'on':''}" onclick="togSave('${p.id}')">${Sv?'Saved':'Save'}</button>
-          </div>
-        </article>`;
+          <div class="v-acts"><div class="act-l"><button class="act ${L?'on':''}" onclick="togLike('${p.id}')">Like (${p.likes+(L?1:0)})</button></div><button class="act" onclick="toast('Shared!')">Share</button></div></article>`;
       }).join('');
     }
     function renderShorts(){
-      document.getElementById('screen-shorts').innerHTML = S.shorts.map(s => {
-        const L = S.liked.includes(s.id), F = S.fol.includes(s.u);
+      document.getElementById('screen-shorts').innerHTML = S.shorts.map(s=>{
+        const L=S.liked.includes(s.id);
         const bg = s.mediaUrl ? (s.mediaType==='video'?`<video src="${s.mediaUrl}" autoplay loop muted playsinline></video>`:`<img class="s-bg" src="${s.mediaUrl}">`) : '';
-        return `<div class="short" style="background:${s.bg}">${bg}
-          <div class="short-top"><b>OmniGrid Shorts</b><button class="ic-btn" onclick="openSheet('createSheet')">+</button></div>
-          <div class="short-right">
-            <button class="s-act" onclick="togLike('${s.id}')"><div class="s-circ" style="${L?'color:var(--primary);':''}">${L?'♥':'♡'}</div><span>${s.likes+(L?1:0)}</span></button>
-            <button class="s-act" onclick="openComments('${s.id}')"><div class="s-circ">💬</div><span>${(S.comments[s.id]||[]).length}</span></button>
-          </div>
-          <div class="short-info">
-            <div style="display:flex;align-items:center;gap:8px;"><b>@${s.u}</b><button class="f-btn ${F?'on':''}" onclick="togFol('${s.u}')">${F?'Following':'Follow'}</button></div>
-            ${S.settings.captions ? `<div class="cc-box">CC (${S.settings.langName}): ${tr(s.cap)}</div>` : ''}
-          </div>
-        </div>`;
+        return `<div class="short" style="background:${s.bg}">${bg}<div class="short-top"><b>Reels / Shorts • ${S.settings.qual}</b><button class="ic-btn" onclick="openSheet('createSheet')">+</button></div>
+          <div class="short-right"><button class="s-act" onclick="togLike('${s.id}')"><div class="s-circ">${L?'♥':'♡'}</div><span>${s.likes+(L?1:0)}</span></button></div>
+          <div class="short-info"><b>@${s.u}</b>${S.settings.captions?`<div class="cc-box">CC: ${tr(s.cap)}</div>`:''}</div></div>`;
       }).join('');
     }
-    function renderMarket(){
-      document.getElementById('marketGrid').innerHTML = S.market.map(m => `<div class="card m-card" onclick="openPay('${m.id}')"><b>${m.n}</b><div class="price">₹${m.p}${m.unit||''}</div><small style="color:var(--muted);">Tap to Pay / Book</small></div>`).join('');
-      document.getElementById('ordersBox').innerHTML = S.orders.length ? S.orders.map(o => `<div class="card" style="margin:0 12px 9px;padding:12px;display:flex;justify-content:space-between;"><div><b>${o.n}</b><div style="font-size:11px;color:var(--muted);">${o.method} • ${o.addr}</div></div><b style="color:var(--primary);">₹${o.p}</b></div>`).join('') : `<p style="padding:0 14px;font-size:13px;color:var(--muted);">No orders yet.</p>`;
-    }
-    function openPay(id){ payItem = S.market.find(x=>x.id===id); if(!payItem)return; payTitle.textContent = payItem.n; payPrice.textContent = 'Total: ₹' + payItem.p; openSheet('paySheet'); }
-    function completePayment(){
-      const method = payMethod.value, addr = payAddr.value.trim() || 'Hafeezpet, Hyderabad';
-      if(method === 'Wallet'){ if(S.wallet < payItem.p) return toast('Insufficient Wallet Balance!'); S.wallet -= payItem.p; }
-      S.orders.unshift({ n: payItem.n, p: payItem.p, method, addr });
-      save(); renderMarket(); closeSh('paySheet'); toast('Payment Confirmed via ' + method);
-    }
-    function addMoney(){ const a = parseInt(addAmt.value)||0; if(a<=0)return; S.wallet += a; save(); closeSh('payAddSheet'); toast('₹'+a+' added to Wallet!'); }
-    function addListing(){ const n=sTitle.value.trim(), p=parseInt(sPrice.value)||0; if(!n||!p)return; S.market.unshift({id:'m'+Date.now(),n,p,unit:''}); save(); renderMarket(); closeSh('sellSheet'); toast('Listed!'); }
-    function renderChats(){
-      document.getElementById('chatBox').innerHTML = S.chats.map(c => `<div class="row" onclick="openChat('${c.id}')"><div class="av">${c.n[0]}</div><div class="row-b"><div class="row-t"><b>${c.n}</b></div><div class="row-p"><p>${tr(c.m)}</p>${c.u?`<span class="badge">${c.u}</span>`:''}</div></div></div>`).join('');
-    }
-    function openChat(id){ cid=id; const c=S.chats.find(x=>x.id===id); crName.textContent=c.n; renderMsgs(); openOverlay('chatOverlay'); }
-    function renderMsgs(){ msgBox.innerHTML = (S.hist[cid]||[]).map(m => `<div class="bub ${m.f}">${tr(m.tx)}</div>`).join(''); }
+    function renderMarket(){ marketGrid.innerHTML = S.market.map(m=>`<div class="card m-card" onclick="toast('Order placed: ${m.n}')"><b>${m.n}</b><div class="price">₹${m.p}</div></div>`).join(''); }
+    function renderChats(){ chatBox.innerHTML = S.chats.map(c=>`<div class="row" onclick="openChat('${c.id}')"><div class="av">${c.n[0]}</div><div class="row-b"><div class="row-t"><b>${c.n}</b></div><div class="row-p"><p>${c.m}</p></div></div></div>`).join(''); }
+    function openChat(id){ cid=id; const c=S.chats.find(x=>x.id===id); crName.textContent=c.n; callName.textContent=c.n; callAv.textContent=c.n[0]; renderMsgs(); openOverlay('chatOverlay'); }
+    function renderMsgs(){ msgBox.innerHTML = (S.hist[cid]||[]).map(m=>`<div class="bub ${m.f}">${m.tx}</div>`).join(''); }
     function sendMsg(){ const v=msgInp.value.trim(); if(!v||!cid)return; S.hist[cid].push({f:'me',tx:v}); msgInp.value=''; save(); renderMsgs(); }
-    function openComments(id){ cmtTarget=id; renderCmts(); openSheet('commentSheet'); }
-    function renderCmts(){ cmtList.innerHTML = (S.comments[cmtTarget]||[]).map(c=>`<div class="cmt-item"><b>${c.u}</b>${c.tx}</div>`).join('') || '<p style="font-size:13px;color:var(--muted);">No comments yet.</p>'; }
-    function addComment(){ const v=cmtInp.value.trim(); if(!v)return; if(!S.comments[cmtTarget])S.comments[cmtTarget]=[]; S.comments[cmtTarget].unshift({u:'Majedul',tx:v}); cmtInp.value=''; save(); renderCmts(); renderAll(); }
+    function startCall(type){ callStatus.textContent = type + ' • Connected'; openOverlay('callOverlay'); }
+
     function togLike(id){ S.liked.includes(id)?S.liked=S.liked.filter(x=>x!==id):S.liked.push(id); save(); renderAll(); }
-    function togSave(id){ S.saved.includes(id)?S.saved=S.saved.filter(x=>x!==id):S.saved.push(id); save(); renderAll(); }
     function togFol(u){ S.fol.includes(u)?S.fol=S.fol.filter(x=>x!==u):S.fol.push(u); save(); renderAll(); }
+
     function publish(){
-      const ty=cType.value, cat=cCat.value, t=cTitle.value.trim()||'New Video', cap=cTxt.value.trim()||'Shared on OmniGrid', f=cFile.files[0];
+      const ty=cType.value, t=cTitle.value.trim()||'New Video', tx=cTxt.value.trim()||'Shared on OmniGrid', f=cFile.files[0];
       let mediaUrl=null, mediaType=null;
       if(f){ mediaUrl=URL.createObjectURL(f); mediaType=f.type.startsWith('video')?'video':'image'; }
-      if(ty==='short'){ S.shorts.unshift({id:'s'+Date.now(),u:'Majedul',cat,cap,bg:'linear-gradient(160deg,#059669,#04070e)',likes:0,mediaUrl,mediaType}); save(); closeSh('createSheet'); go('shorts'); }
-      else{ S.posts.unshift({id:'p'+Date.now(),type:'long',u:'Majedul',cat,dur:'04:15',title:t,cap,bg:'linear-gradient(135deg,#00f2a9,#0b1120)',likes:0,mediaUrl,mediaType}); save(); closeSh('createSheet'); go('home'); }
-      cTitle.value=''; cTxt.value=''; cFile.value=''; toast('Published!');
+      if(ty==='story'){ S.stories.splice(1,0,{id:'st'+Date.now(),u:'My Story',i:'M',txt:tx,mediaUrl,mediaType}); save(); closeSh('createSheet'); go('home'); }
+      else if(ty==='short'){ S.shorts.unshift({id:'s'+Date.now(),u:'Majedul',cap:tx,bg:'linear-gradient(160deg,#059669,#04070e)',likes:0,mediaUrl,mediaType}); save(); closeSh('createSheet'); go('shorts'); }
+      else{ S.posts.unshift({id:'p'+Date.now(),u:'Majedul',dur:'04:10',cat:'General',title:t,cap:tx,bg:'linear-gradient(135deg,#00f2a9,#0b1120)',likes:0,mediaUrl,mediaType}); save(); closeSh('createSheet'); go('home'); }
+      cTitle.value=''; cTxt.value=''; cFile.value=''; toast('Uploaded successfully!');
     }
+
     function go(s){ document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active')); document.getElementById('screen-'+s).classList.add('active'); document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('active',b.dataset.s===s)); topbar.style.display=(s==='shorts')?'none':'flex'; renderAll(); }
-    function renderAll(){ renderCats(); renderFeed(); renderShorts(); renderMarket(); renderChats(); applyUI(); }
+    function renderAll(){ renderStories(); renderFeed(); renderShorts(); renderMarket(); renderChats(); renderLangs(); applyUI(); }
     const openOverlay=id=>document.getElementById(id).classList.add('open');
     const closeOv=id=>document.getElementById(id).classList.remove('open');
     const openSheet=id=>document.getElementById(id).classList.add('open');
