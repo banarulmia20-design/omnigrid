@@ -348,7 +348,7 @@
     let lang = read('lang', 'en');
     let tab = 'Home', genOTP = null, bookingOTP = null, pendingBookTarget = null, revTarget = '', liveMap = null;
 
-    const tabs = ['Home', 'Map', 'RealEstate', 'Hardware', 'Charts', 'Chat', 'Bookings', 'Reviews', 'Notifications', 'Accounts', 'Settings'];
+    const tabs = ['Home', 'Services', 'Map', 'RealEstate', 'Hardware', 'Charts', 'Chat', 'Bookings', 'Reviews', 'Notifications', 'Accounts', 'Settings'];
     const me = () => loggedInId ? users.find(u => u.id === loggedInId) : null;
 
     function showToast(msg) {
@@ -397,6 +397,7 @@
 
     function smartSearch(raw) {
       const q = (raw || '').toLowerCase();
+      if (q.includes('service') || q.includes('construction') || q.includes('mason') || q.includes('মিস্ত্রি')) return bpOpen('Services');
       if (q.includes('flat') || q.includes('land') || q.includes('plot') || q.includes('rent')) return bpOpen('RealEstate');
       if (q.includes('hardware') || q.includes('cement') || q.includes('steel')) return bpOpen('Hardware');
       if (q.includes('chart') || q.includes('report')) return bpOpen('Charts');
@@ -426,6 +427,7 @@
 
       const el = document.getElementById('bpContent');
       if (tab === 'Home') return rHome(el, tr);
+      if (tab === 'Services') return rServices(el);
       if (tab === 'Map') return rMap(el);
       if (tab === 'RealEstate') return rRealEstate(el);
       if (tab === 'Hardware') return rHardware(el);
@@ -463,6 +465,7 @@
             <button class="btn btn-purple" onclick="bpOpen('Charts')">📊 View Charts</button>
           </div>
         </div>
+        <div class="panel"><h3>🏗️ A to Z Construction Services</h3><p class="muted">Building, hardware, real estate and project support.</p><button class="btn btn-amber" onclick="bpOpen('Services')">Explore all services</button></div>
         <div class="panel">
           <h3>⭐ Verified Pros & Quick Auto-Send</h3>
           ${users.slice(1).map(u => `
@@ -758,6 +761,60 @@ OTP Verified.`;
       `;
     }
 
+
+    // Service catalogue: requests are stored on this device only.
+    const serviceGroups = [
+      ['Planning & Design', ['Site survey', 'Architectural design', 'Structural design', 'Building approval assistance', 'Estimation & BOQ', '3D elevation']],
+      ['Civil Construction', ['Excavation & earthwork', 'Foundation work', 'RCC structure', 'Column & beam work', 'Slab casting', 'Brick & block masonry', 'Plastering', 'Compound wall', 'Turnkey building']],
+      ['Finishing & Interiors', ['Flooring & tiles', 'Painting & polishing', 'False ceiling', 'Modular kitchen', 'Carpentry & furniture', 'Doors & windows', 'Waterproofing']],
+      ['Electrical & Plumbing', ['House wiring', 'Electrical fittings', 'Plumbing & drainage', 'Water tank installation', 'Solar installation', 'CCTV installation']],
+      ['Hardware & Materials', ['Cement supply', 'TMT steel supply', 'Bricks & blocks', 'Sand & aggregate', 'Pipes & fittings', 'Paint & chemicals', 'Tools & safety equipment']],
+      ['Real Estate', ['Plot buying & selling', 'House & villa sale', 'Flat sale', 'Rental property', 'Commercial property', 'Property documentation assistance']],
+      ['Labour & Machinery', ['Mason & helper booking', 'Labour supply', 'Bar bending & shuttering', 'JCB & excavator rental', 'Concrete mixer rental', 'Scaffolding rental']],
+      ['Renovation & Maintenance', ['Home renovation', 'Leak repair', 'Building maintenance', 'Demolition & debris removal', 'Repair & painting']],
+      ['Project Management', ['Site supervision', 'Contractor coordination', 'Quality inspection', 'Project costing', 'Work progress reporting']]
+    ];
+    let serviceFilter = '';
+    let serviceCategory = '';
+    let serviceRequests = read('serviceRequests', []);
+    function rServices(el) {
+      const q = serviceFilter.toLowerCase();
+      el.innerHTML = `<div class="hero-banner"><h2>🏗️ Building & Construction — A to Z</h2><p>Building, hardware, real estate, labour and maintenance services. Choose a service to prepare an enquiry.</p><div class="btn-row"><button class="btn btn-amber" onclick="bpOpen('Hardware')">🏪 Hardware</button><button class="btn btn-purple" onclick="bpOpen('RealEstate')">🏢 Real Estate</button></div></div>
+      <div class="panel"><h3>🔎 Service Directory</h3>
+      <input id="svcSearch" placeholder="Search services..." value="${esc(serviceFilter)}" oninput="filterServices(this.value)" />
+      <select onchange="serviceCategory=this.value;render()"><option value="">All categories</option>${serviceGroups.map(([g])=>`<option ${g===serviceCategory?'selected':''} value="${esc(g)}">${esc(g)}</option>`).join('')}</select>
+      <div id="svcList">${serviceListHTML(q)}</div></div>
+      <div class="panel"><h3>📋 My Service Enquiries</h3><p class="muted">Saved on this device. Share an enquiry with a provider to send it.</p>${serviceRequests.length?serviceRequests.map((r,i)=>`<div class="pro-card"><strong>${esc(r.service)}</strong><p class="muted">${esc(r.location)} • ${esc(r.date)}</p><p>${esc(r.details)}</p><button class="btn btn-wa" onclick="shareServiceRequest(${i})">Share enquiry</button></div>`).join(''):'<p class="muted">No enquiries yet.</p>'}</div>`;
+    }
+    function serviceListHTML(q) {
+      let count=0;
+      const html=serviceGroups.filter(([g])=>!serviceCategory||g===serviceCategory).map(([g,items])=>{
+        const matches=items.filter(x=>(g+' '+x).toLowerCase().includes(q)); count+=matches.length;
+        if(!matches.length)return '';
+        return `<div class="pro-card"><strong>${esc(g)}</strong><div class="chips wrap">${matches.map(x=>`<button class="chip" data-service="${esc(x)}" onclick="prepareService(this.dataset.service)">${esc(x)}</button>`).join('')}</div></div>`;
+      }).join('');
+      return count?html:'<p class="muted">No matching services.</p>';
+    }
+    function filterServices(v){serviceFilter=v;document.getElementById('svcList').innerHTML=serviceListHTML(v.toLowerCase());}
+    function prepareService(name){
+      const el=document.getElementById('bpContent');
+      el.innerHTML=`<div class="panel"><h3>📋 Service Enquiry</h3><p><strong>${esc(name)}</strong></p>
+      <form id="svcForm"><label>Site location</label><input name="location" required placeholder="Area / city" value="Hafeezpet, Hyderabad">
+      <label>Work details</label><textarea name="details" required rows="4" placeholder="Work scope, area, quantity, requirements"></textarea>
+      <label>Preferred date</label><input name="date" type="date">
+      <label>Estimated budget (optional)</label><input name="budget" placeholder="₹">
+      <button class="btn btn-green" type="submit">Save enquiry</button>
+      <button class="btn" type="button" style="margin-top:8px" onclick="bpOpen('Services')">Back</button></form></div>`;
+      document.getElementById('svcForm').onsubmit=e=>{
+        e.preventDefault();const f=new FormData(e.target);
+        serviceRequests.unshift({service:name,location:f.get('location'),details:f.get('details'),date:f.get('date')||'Flexible',budget:f.get('budget')});
+        try{save('serviceRequests',serviceRequests);showToast('Enquiry saved locally');bpOpen('Services');}catch(err){showToast('Storage full; enquiry not saved');}
+      };
+    }
+    function shareServiceRequest(i){
+      const r=serviceRequests[i];if(!r)return;
+      smartShare('Construction service enquiry',`Service: ${r.service}\nLocation: ${r.location}\nDate: ${r.date}\nBudget: ${r.budget||'Not specified'}\nDetails: ${r.details}`);
+    }
     bpOpen('Home');
   </script>
 </body>
