@@ -3,584 +3,693 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>OmniGrid — Building, Construction & Smart Service Super App</title>
-  <!-- Leaflet Live Map CSS -->
+  <title>OmniGrid Global Construction Pro — A-to-Z Super App</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     :root {
-      --bg: #070b14;
-      --surface: #111827;
-      --surface-2: #1a2335;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #00e699;
-      --accent: #3b82f6;
+      --bg: #040812;
+      --panel: rgba(12, 20, 42, 0.94);
+      --card: rgba(18, 30, 58, 0.92);
+      --border: rgba(56, 189, 248, 0.25);
+      --text: #f0f7ff;
+      --muted: #93a7c8;
+      --cyan: #38bdf8;
+      --blue: #2563eb;
+      --green: #22c55e;
       --amber: #f59e0b;
-      --danger: #f43f5e;
-      --border: rgba(255,255,255,0.09);
-      --top-h: 58px;
-      --nav-h: 64px;
+      --orange: #ff7a18;
+      --purple: #a855f7;
+      --red: #ef4444;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body.light {
+      --bg: #eef2ff; --panel: rgba(255,255,255,0.97); --card: rgba(241,245,249,0.98);
+      --border: rgba(37,99,235,0.22); --text: #0f172a; --muted: #475569;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      overflow-x: hidden;
-      padding-bottom: var(--nav-h);
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(56,189,248,0.16), transparent 35%),
+        radial-gradient(circle at 88% 15%, rgba(245,158,11,0.15), transparent 35%),
+        var(--bg);
+      color: var(--text); padding-bottom: 92px; min-height: 100vh; overflow-x: hidden;
+    }
+    header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(7, 12, 26, 0.95); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border); padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+    .logo-3d {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(145deg, #f59e0b, #ea580c 55%, #2563eb);
+      display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 13px;
+      box-shadow: 0 0 16px rgba(245,158,11,0.45);
+    }
+    .brand h1 { margin: 0; font-size: 14.5px; color: #fff; }
+    .brand p { margin: 0; font-size: 10px; color: #93a7c8; }
+    .hdr-right { display: flex; gap: 6px; align-items: center; }
+    .pill-btn {
+      padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer; position: relative;
+    }
+    .notif-dot {
+      position: absolute; top: -3px; right: -3px; background: var(--red); color: #fff;
+      font-size: 9px; font-weight: 900; border-radius: 999px; padding: 1px 5px;
     }
 
-    /* Header */
-    .topbar {
-      position: fixed; top: 0; left: 0; right: 0; height: var(--top-h);
-      background: rgba(7,11,20,0.95); backdrop-filter: blur(12px);
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 14px; border-bottom: 1px solid var(--border); z-index: 1000;
+    main { max-width: 840px; margin: 0 auto; padding: 12px; }
+    .panel {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
+      padding: 13px; margin-bottom: 12px; backdrop-filter: blur(14px);
     }
-    .brand { display: flex; align-items: center; gap: 9px; font-weight: 900; font-size: 18px; }
-    .brand-logo {
-      width: 32px; height: 32px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #05080f; display: grid; place-items: center; font-weight: 900; font-size: 16px;
-    }
-    .top-actions { display: flex; gap: 8px; }
-    .ic-btn {
-      width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface); color: #fff; font-size: 16px;
-      display: grid; place-items: center; cursor: pointer;
-    }
+    .panel h3 { margin: 0 0 8px; font-size: 14.5px; display: flex; align-items: center; gap: 7px; }
+    .muted { color: var(--muted); font-size: 11.5px; line-height: 1.4; }
 
-    /* Screens */
-    .screen { display: none; min-height: 100vh; padding: calc(var(--top-h) + 12px) 12px 24px; }
-    .screen.active { display: block; }
-
-    /* Cards */
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px; margin-bottom: 12px;
+    /* Voice Search Bar */
+    .voice-bar {
+      display: flex; align-items: center; gap: 6px; background: rgba(11,17,34,0.92);
+      border: 1px solid rgba(245,158,11,0.45); border-radius: 999px; padding: 5px 6px 5px 14px; margin-bottom: 10px;
     }
-    .section-title {
-      font-size: 15px; font-weight: 800; margin: 12px 0 8px;
-      display: flex; justify-content: space-between; align-items: center;
+    .voice-bar input { margin: 0; border: none; background: transparent; padding: 6px 4px; flex: 1; color: #fff; }
+    .voice-bar input:focus { outline: none; }
+    .mic-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: none; cursor: pointer; flex-shrink: 0;
+      background: linear-gradient(135deg,#f59e0b,#ea580c); color: #fff; font-size: 16px; display: grid; place-items: center;
     }
+    .mic-btn.listening { background: var(--red); animation: pulse 1s infinite; }
+    @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0.7);} 50%{box-shadow:0 0 0 8px rgba(239,68,68,0);} }
 
-    /* Location Banner */
-    .loc-bar {
-      background: linear-gradient(135deg, rgba(0,230,153,0.16), rgba(59,130,246,0.14));
-      border: 1px solid rgba(0,230,153,0.3);
-      border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;
-      display: flex; justify-content: space-between; align-items: center; font-size: 13px;
+    #toast {
+      position: fixed; top: 70px; left: 50%; transform: translateX(-50%) translateY(-20px);
+      z-index: 300; background: #0f172a; border: 1px solid var(--amber); color: #fff;
+      padding: 10px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.6); opacity: 0; pointer-events: none; transition: all 0.25s ease;
     }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Category Grid */
-    .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    .cat-tile {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px 6px; text-align: center;
-      cursor: pointer; transition: 0.15s;
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(37,99,235,0.22), rgba(15,23,42,0.95));
+      border: 1px solid rgba(245,158,11,0.55); border-radius: 20px; padding: 15px; margin-bottom: 12px;
     }
-    .cat-tile:active { transform: scale(0.95); }
-    .cat-tile .em { font-size: 24px; margin-bottom: 5px; display: block; }
-    .cat-tile b { font-size: 11.5px; display: block; line-height: 1.25; }
+    .hero-banner h2 { margin: 0 0 5px; font-size: 18px; color: #fff; }
+    .hero-banner p { margin: 0 0 10px; font-size: 12px; color: #dbeafe; line-height: 1.45; }
 
-    /* Map */
-    #liveMap { width: 100%; height: 220px; border-radius: 12px; border: 1px solid var(--border); z-index: 1; }
+    .chips { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; margin: 5px 0; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chips.wrap { flex-wrap: wrap; overflow-x: visible; }
+    .chip {
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 11.5px; font-weight: 600;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .chip.active { background: linear-gradient(120deg, #f59e0b, #ea580c); border-color: transparent; color: #fff; }
 
-    /* Professionals List */
-    .pro-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 12px; margin-bottom: 10px;
-      display: flex; align-items: center; gap: 12px;
+    .bp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 9px; }
+    .bp-card, .pro-card {
+      background: var(--card); border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; padding: 12px; margin-bottom: 9px;
     }
     .avatar {
-      width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0;
-      background: linear-gradient(135deg, var(--accent), var(--primary));
-      color: #05080f; font-weight: 900; font-size: 18px;
-      display: grid; place-items: center;
+      width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9); display: grid; place-items: center;
+      font-weight: 900; font-size: 16px; color: #fff;
     }
-    .pro-info { flex: 1; min-width: 0; }
-    .pro-info h4 { font-size: 14.5px; margin-bottom: 2px; }
-    .pro-info p { font-size: 12px; color: var(--muted); }
-    .pro-acts { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .badge-ver { display: inline-block; background: #22c55e; color: #052e16; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 999px; margin-left: 4px; }
+    .badge-role { display: inline-block; background: rgba(56,189,248,0.16); color: var(--cyan); font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-top: 2px; }
+    .stars { color: #facc15; font-size: 12px; font-weight: 700; }
 
-    /* Buttons */
-    .btn {
-      padding: 7px 12px; border-radius: 9px; border: none;
-      font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .btn-pri { background: var(--primary); color: #05080f; }
-    .btn-sec { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-blue { background: var(--accent); color: #fff; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-full { width: 100%; padding: 12px; font-size: 14px; margin-top: 8px; }
-
-    /* Forms */
-    label { display: block; font-size: 12.5px; color: var(--muted); margin: 10px 0 4px; }
     input, select, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--surface-2);
-      color: var(--text); font-size: 14px; font-family: inherit;
+      width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border);
+      background: rgba(11,17,34,0.92); color: #fff; margin-bottom: 8px; font-size: 12.5px;
     }
+    body.light input, body.light select, body.light textarea { background: #fff; color: #0f172a; }
+    label { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
+    .btn {
+      width: 100%; padding: 10px; border: none; border-radius: 11px; cursor: pointer;
+      font-weight: 700; font-size: 12px; color: #fff; background: linear-gradient(120deg, #2563eb, #0ea5e9);
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .btn-amber { background: linear-gradient(120deg, #f59e0b, #ea580c); }
+    .btn-green { background: linear-gradient(120deg, #16a34a, #059669); }
+    .btn-red { background: linear-gradient(120deg, #ef4444, #dc2626); }
+    .btn-purple { background: linear-gradient(120deg, #9333ea, #6366f1); }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .btn-row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .btn-sm { padding: 7px 9px; font-size: 11px; }
 
-    /* Booking & Partner Cards */
-    .status-badge {
-      font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
-      background: rgba(245,158,11,0.18); color: var(--amber);
-    }
-    .status-badge.accepted, .status-badge.completed {
-      background: rgba(0,230,153,0.18); color: var(--primary);
-    }
-    .status-badge.rejected {
-      background: rgba(244,63,94,0.18); color: var(--danger);
-    }
-    .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .metric {
-      background: var(--surface-2); padding: 10px; border-radius: 10px; text-align: center;
-      border: 1px solid var(--border);
-    }
-    .metric b { display: block; font-size: 18px; color: var(--primary); }
-    .metric span { font-size: 11px; color: var(--muted); }
+    #liveMap { width: 100%; height: 220px; border-radius: 14px; border: 1px solid var(--border); z-index: 1; }
 
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; height: var(--nav-h);
-      background: rgba(7,11,20,0.97); backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr); z-index: 1000;
+    /* Chat */
+    .chat-box {
+      background: #0b141a; border: 1px solid var(--border); border-radius: 14px;
+      height: 240px; overflow-y: auto; padding: 10px; margin-bottom: 8px;
+      display: flex; flex-direction: column; gap: 6px;
     }
-    .nav-btn {
-      border: none; background: none; color: var(--muted);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 3px; font-size: 10.5px; font-weight: 700; cursor: pointer;
-    }
-    .nav-btn .ic { font-size: 19px; }
-    .nav-btn.active { color: var(--primary); }
+    .msg { max-width: 84%; padding: 8px 12px; border-radius: 12px; font-size: 12.5px; color: #fff; line-height: 1.4; }
+    .msg.in { background: #202c33; align-self: flex-start; }
+    .msg.out { background: #005c4b; align-self: flex-end; }
+    .tr-tag { display: block; font-size: 10px; color: #38bdf8; margin-top: 3px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2px; }
 
-    /* Overlays (Chat & Call) */
-    .overlay {
-      position: fixed; inset: 0; background: var(--bg); z-index: 2000;
-      display: none; flex-direction: column;
+    /* Bottom Dock */
+    nav.dock {
+      position: fixed; bottom: 8px; left: 10px; right: 10px; z-index: 90; max-width: 680px; margin: 0 auto;
+      background: rgba(11, 18, 38, 0.96); border: 1px solid rgba(245,158,11,0.4); border-radius: 22px;
+      padding: 8px 6px; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center;
+      backdrop-filter: blur(18px);
     }
-    .overlay.open { display: flex; }
-    .chat-msgs { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .bub { max-width: 80%; padding: 10px 13px; border-radius: 13px; font-size: 14px; }
-    .bub.them { align-self: flex-start; background: var(--surface); }
-    .bub.me { align-self: flex-end; background: #0d4a3a; }
-    .chat-bar { display: flex; gap: 8px; padding: 10px 12px; background: var(--surface); border-top: 1px solid var(--border); }
+    .dock-btn {
+      background: none; border: none; color: #94a3b8; font-size: 10px; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
+    }
+    .dock-btn.active { color: var(--amber); font-weight: 800; }
+    .dock-ico { font-size: 17px; }
 
-    .toast {
-      position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%);
-      background: #1e293b; color: #fff; padding: 9px 16px; border-radius: 999px;
-      font-size: 12.5px; font-weight: 700; border: 1px solid var(--primary);
-      z-index: 3000; display: none;
-    }
-    .toast.show { display: block; }
+    .modal { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(3, 6, 15, 0.92); align-items: center; justify-content: center; padding: 14px; }
+    .modal.open { display: flex; }
+    .modal-card { max-width: 420px; width: 100%; background: #0f172a; border: 1px solid rgba(245,158,11,0.45); border-radius: 20px; padding: 16px; text-align: center; }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-logo">O</div>
-      <span>OmniGrid <small style="color:var(--primary);font-size:11px;">PRO</small></span>
+  <div id="toast"></div>
+
+  <header>
+    <div class="brand" onclick="bpOpen('Home')">
+      <div class="logo-3d">OG</div>
+      <div>
+        <h1 id="hdrTitle">OmniGrid Global Pro</h1>
+        <p id="hdrSub">Hafeezpet, Hyderabad • Worldwide Building Network</p>
+      </div>
     </div>
-    <div class="top-actions">
-      <button class="ic-btn" onclick="openAdminPin()" title="Admin Panel">🔒</button>
-      <button class="ic-btn" onclick="getLiveLocation()" title="Live GPS">📍</button>
+    <div class="hdr-right">
+      <button class="pill-btn" onclick="bpOpen('Notifications')">🔔<span class="notif-dot" id="notifCount">2</span></button>
+      <button class="pill-btn" onclick="bpOpen('Settings')" id="hdrLangBtn">EN</button>
+      <button class="pill-btn" onclick="bpOpen('Accounts')" id="activeAcctPill">👤</button>
     </div>
   </header>
 
-  <!-- 1. HOME SCREEN -->
-  <main class="screen active" id="screen-home">
-    <div class="loc-bar">
-      <span>📍 <b id="locLabel">Hafeezpet, Hyderabad</b></span>
-      <button class="btn btn-sec" style="padding:4px 9px;font-size:11px;" onclick="getLiveLocation()">Refresh</button>
+  <main>
+    <div class="voice-bar">
+      <input id="globalSearchInp" placeholder="Speak or search: mistri, plumber, cement, hardware, outside state..." onkeydown="if(event.key==='Enter') smartSearch(this.value)" />
+      <button class="mic-btn" id="micBtn" onclick="startVoiceSearch()" title="Voice Search">🎙️</button>
     </div>
 
-    <div class="section-title"><span>Live Nearby Professionals Map</span></div>
-    <div class="card" style="padding:6px;">
-      <div id="liveMap"></div>
+    <div class="panel" style="padding:8px;">
+      <div id="bpNav" class="chips"></div>
     </div>
 
-    <div class="section-title"><span>Service Categories</span></div>
-    <div class="cat-grid" id="catGrid"></div>
-
-    <div class="section-title"><span>Verified Professionals Near You</span></div>
-    <div id="proList"></div>
+    <div id="bpContent"></div>
   </main>
 
-  <!-- 2. POST A NEW JOB -->
-  <section class="screen" id="screen-post">
-    <h2 style="font-size:19px;margin-bottom:6px;">Post a New Job</h2>
-    <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Your job request will appear in both Booking Hub and Partner Panel.</p>
-    <div class="card">
-      <label>Job / Service Category</label>
-      <select id="jobCat">
-        <option>House Construction Package</option>
-        <option>Mason & Plastering</option>
-        <option>Electrician & Wiring</option>
-        <option>Plumbing & Sanitary</option>
-        <option>Painting & Interior</option>
-        <option>Transport & Driver</option>
-        <option>Wedding & Events</option>
-      </select>
-      <label>Customer Name</label>
-      <input id="jobName" type="text" placeholder="e.g. Majedul Mia" />
-      <label>Phone Number</label>
-      <input id="jobPhone" type="tel" placeholder="+91 98765 43210" />
-      <label>Location / Site Address</label>
-      <input id="jobLoc" type="text" value="Hafeezpet, Hyderabad" />
-      <label>Estimated Budget (₹)</label>
-      <input id="jobBudget" type="number" placeholder="e.g. 5000" />
-      <label>Work Details</label>
-      <textarea id="jobDesc" rows="3" placeholder="Describe the work needed..."></textarea>
-      <button class="btn btn-pri btn-full" onclick="submitJobPost()">Post Job Now</button>
-    </div>
-  </section>
-
-  <!-- 3. BOOKING HUB -->
-  <section class="screen" id="screen-booking-dashboard">
-    <h2 style="font-size:19px;margin-bottom:6px;">Booking Hub</h2>
-    <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Track or cancel your booked services (saved in localStorage).</p>
-    <div id="bookingList"></div>
-  </section>
-
-  <!-- 4. PARTNER PANEL -->
-  <section class="screen" id="screen-partner">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h2 style="font-size:19px;">Partner Panel</h2>
-      <button class="btn btn-pri" id="onlineToggleBtn" onclick="togglePartnerOnline()">● Online</button>
-    </div>
-
-    <div class="metrics-grid">
-      <div class="metric"><b id="mPending">0</b><span>Pending</span></div>
-      <div class="metric"><b id="mAccepted">0</b><span>Accepted</span></div>
-      <div class="metric"><b id="mDone">0</b><span>Completed</span></div>
-    </div>
-
-    <div class="section-title">
-      <span>Incoming Orders & Jobs</span>
-      <button class="btn btn-sec" style="font-size:11px;padding:4px 8px;" onclick="clearAllPartnerOrders()">Clear All</button>
-    </div>
-    <div id="partnerOrderList"></div>
-
-    <div class="card" style="margin-top:14px;">
-      <h3 style="font-size:15px;margin-bottom:6px;">Partner Registration</h3>
-      <input id="ptName" placeholder="Your Name / Company" style="margin-bottom:8px;" />
-      <input id="ptSkill" placeholder="Skill (e.g. Mason, Electrician)" style="margin-bottom:8px;" />
-      <button class="btn btn-blue btn-full" onclick="registerPartner()">Save Partner Profile</button>
-    </div>
-  </section>
-
-  <!-- 5. ADMIN PANEL (PIN Protected) -->
-  <section class="screen" id="screen-admin">
-    <h2 style="font-size:19px;margin-bottom:6px;">Admin Control Panel</h2>
-    <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Manage bookings, partner statuses & system data.</p>
-    <div class="card">
-      <p><b>Total Bookings / Jobs:</b> <span id="admTotal">0</span></p>
-      <p style="margin-top:6px;"><b>Location:</b> Hafeezpet, Hyderabad</p>
-      <button class="btn btn-danger btn-full" style="margin-top:12px;" onclick="resetAllData()">Reset Demo Data</button>
-    </div>
-  </section>
-
-  <!-- Bottom Navigation -->
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-s="home" onclick="go('home')"><span class="ic">🏠</span><span>Home</span></button>
-    <button class="nav-btn" data-s="post" onclick="go('post')"><span class="ic">➕</span><span>Post</span></button>
-    <button class="nav-btn" data-s="booking-dashboard" onclick="go('booking-dashboard')"><span class="ic">📋</span><span>Bookings</span></button>
-    <button class="nav-btn" data-s="partner" onclick="go('partner')"><span class="ic">🛠️</span><span>Partner</span></button>
-    <button class="nav-btn" onclick="openAdminPin()"><span class="ic">🔒</span><span>Admin</span></button>
+  <nav class="dock">
+    <button class="dock-btn active" id="d-Home" onclick="bpOpen('Home')"><span class="dock-ico">🏗️</span><span>Home</span></button>
+    <button class="dock-btn" id="d-Map" onclick="bpOpen('Map')"><span class="dock-ico">🗺️</span><span>Map</span></button>
+    <button class="dock-btn" id="d-Hardware" onclick="bpOpen('Hardware')"><span class="dock-ico">🏪</span><span>Hardware</span></button>
+    <button class="dock-btn" id="d-Chat" onclick="bpOpen('Chat')"><span class="dock-ico">💬</span><span>Chat</span></button>
+    <button class="dock-btn" id="d-Accounts" onclick="bpOpen('Accounts')"><span class="dock-ico">👤</span><span>Profile</span></button>
   </nav>
 
-  <!-- Chat Overlay -->
-  <div class="overlay" id="chatOverlay">
-    <div class="topbar" style="position:relative;">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <button class="ic-btn" onclick="closeChatRoom()">←</button>
-        <div>
-          <b id="chatProName" style="font-size:15px;">Professional</b>
-          <div style="font-size:11px;color:var(--primary);">Online • Ready for Work</div>
-        </div>
+  <!-- Call Modal -->
+  <div id="callModal" class="modal">
+    <div class="modal-card">
+      <div style="font-size:44px;margin-bottom:8px;" id="callIco">📞</div>
+      <h3 id="callTitle" style="margin:0 0 4px;">Call</h3>
+      <p id="callTarget" class="muted" style="margin:0 0 16px;">Connecting...</p>
+      <div class="btn-row-3" style="margin-bottom:14px;">
+        <button class="chip" onclick="showToast('Mic muted')">🔇 Mute</button>
+        <button class="chip" onclick="showToast('Speaker ON')">🔊 Speaker</button>
+        <button class="chip" onclick="showToast('Added Site Engineer')">👥 + Group</button>
       </div>
-      <button class="ic-btn" onclick="startCall(currentChatPro)">📞</button>
-    </div>
-    <div class="chat-msgs" id="chatMsgs"></div>
-    <div class="chat-bar">
-      <input id="chatInp" placeholder="Type message..." onkeypress="if(event.key==='Enter')sendChatMessage()" />
-      <button class="btn btn-pri" onclick="sendChatMessage()">Send</button>
+      <button class="btn btn-red" onclick="document.getElementById('callModal').classList.remove('open')">End Call</button>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <!-- Review Modal -->
+  <div id="reviewModal" class="modal">
+    <div class="modal-card" style="text-align:left;">
+      <h3 style="margin:0 0 8px;">⭐ Rate & Review</h3>
+      <p class="muted" id="revTargetName" style="margin-bottom:8px;"></p>
+      <select id="revStars"><option value="5">⭐⭐⭐⭐⭐ (5 - Excellent)</option><option value="4">⭐⭐⭐⭐ (4 - Good)</option><option value="3">⭐⭐⭐ (3 - Average)</option><option value="2">⭐⭐ (2 - Below Average)</option></select>
+      <textarea id="revTxt" rows="3" placeholder="Write your review about work quality & timing..."></textarea>
+      <div class="btn-row">
+        <button class="btn" style="background:#334155;" onclick="document.getElementById('reviewModal').classList.remove('open')">Cancel</button>
+        <button class="btn btn-green" onclick="submitReview()">Submit Review</button>
+      </div>
+    </div>
+  </div>
 
-  <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    const CATEGORIES = [
-      { name: 'Construction', em: '🏗️' },
-      { name: 'Mason & Civil', em: '🧱' },
-      { name: 'Real Estate', em: '🏢' },
-      { name: 'Transport', em: '🚚' },
-      { name: 'Wedding', em: '🎉' },
-      { name: 'Health', em: '🏥' },
-      { name: 'Education', em: '📚' },
-      { name: 'Marketplace', em: '🛒' },
-      { name: 'Agriculture', em: '🌾' }
+    const i18n = {
+      en: { title: "OmniGrid Global Pro", sub: "Hafeezpet, Hyderabad • Worldwide Building Network", hero: "A-to-Z Building, Hardware & Global Workforce" },
+      bn: { title: "OmniGrid গ্লোবাল প্রো", sub: "হাফেজপেট, হায়দ্রাবাদ • বিশ্বব্যাপী বিল্ডিং নেটওয়ার্ক", hero: "এ-টু-জেড বিল্ডিং, হার্ডওয়্যার ও গ্লোবাল ওয়ার্কার" },
+      hi: { title: "OmniGrid ग्लोबल प्रो", sub: "हफ़ीज़पेट, हैदराबाद • वैश्विक निर्माण नेटवर्क", hero: "A-to-Z बिल्डिंग, हार्डवेयर और ग्लोबल वर्कफोर्स" },
+      te: { title: "OmniGrid గ్లోబల్ ప్రో", sub: "హఫీజ్‌పేట్, హైదరాబాద్ • ప్రపంచ నిర్మాణ నెట్‌వర్క్", hero: "A-to-Z బిల్డింగ్, హార్డ్‌వేర్ & గ్లోబల్ వర్క్‌ఫోర్స్" },
+      ta: { title: "OmniGrid குளோபல் புரோ", sub: "ஹபீஸ்பேட், ஹைதராபாத் • உலகளாவிய கட்டுமானம்", hero: "A-to-Z பில்டிங் மற்றும் ஹார்டுவேர்" },
+      ar: { title: "أومني جريد العالمي", sub: "شبكة البناء العالمية", hero: "كل خدمات البناء والعمال والمعدات" }
+    };
+
+    const sampleTranslations = {
+      "telugu": {
+        en: "Telugu Msg: We need 5 masons tomorrow at Hafeezpet site.",
+        bn: "বাংলা অনুবাদ: আমাদের আগামীকাল হাফেজপেট সাইটে ৫ জন রাজমিস্ত্রি লাগবে।",
+        hi: "हिन्दी अनुवाद: हमें कल हफ़ीज़पेट साइट पर 5 राजमिस्त्री चाहिए।",
+        te: "మాకు రేపు హఫీజ్‌పేట్ సైట్‌లో 5 మంది మేస్త్రీలు కావాలి."
+      }
+    };
+
+    const bpRoles = [
+      "Customer / Land Owner", "Builder / Developer", "Civil Contractor", "Architect / Civil Engineer",
+      "Raj Mistri / Mason", "Daily Wage Labour / Helper", "Plumber / Electrician",
+      "Painter / Tiles / Marble", "Hardware Shop Owner", "Material Supplier", "Real Estate Agent", "Machinery / JCB Rental"
     ];
 
-    const PROS = [
-      { id: 'pr1', name: 'Md. Rahman', role: 'Senior Mason & Contractor', rate: '₹850/day', rating: '4.9', lat: 17.4849, lng: 78.3562 },
-      { id: 'pr2', name: 'Sayed Hasan', role: 'Electrician & Wiring', rate: '₹350/visit', rating: '4.8', lat: 17.4910, lng: 78.3610 },
-      { id: 'pr3', name: 'Nusrat Akter', role: 'Architect & Interior Designer', rate: '₹1,500/plan', rating: '4.9', lat: 17.4795, lng: 78.3520 },
-      { id: 'pr4', name: 'Karim Driver', role: 'Mini Truck & Transport', rate: '₹500/trip', rating: '4.7', lat: 17.4865, lng: 78.3680 }
+    const defaultUsers = [
+      { id: "u_cust", name: "Banarul Mia", role: "Customer / Land Owner", city: "Hafeezpet, Hyderabad", phone: "9876543210", verified: true, exp: "Owner", rating: 4.9, lat: 17.4849, lng: 78.3562 },
+      { id: "u_mst", name: "Md. Rahman & Team", role: "Raj Mistri / Mason", city: "Hafeezpet, Hyderabad", phone: "9701122334", verified: true, exp: "10 Yrs • Out-of-state available", rating: 4.9, lat: 17.4870, lng: 78.3590 },
+      { id: "u_hw", name: "Sri Lakshmi Hardware", role: "Hardware Shop Owner", city: "Hafeezpet Main Rd", phone: "9440112233", verified: true, exp: "Cement, TMT Steel, Pipes", rating: 4.8, lat: 17.4820, lng: 78.3540 },
+      { id: "u_el", name: "Raju Plumbing & Electrical", role: "Plumber / Electrician", city: "Miyapur, Hyderabad", phone: "9866123450", verified: true, exp: "8 Yrs • 24/7 Service", rating: 4.7, lat: 17.4920, lng: 78.3610 }
     ];
 
-    const DEFAULT_BOOKINGS = [
-      { id: 'b1', service: 'House Construction Package', customer: 'Demo Customer', loc: 'Hafeezpet, Hyderabad', budget: '₹1,450/sqft', status: 'Pending' },
-      { id: 'b2', service: 'House Construction Package', customer: 'Anand Rao', loc: 'Hafeezpet, Hyderabad', budget: '₹45,000', status: 'Accepted' },
-      { id: 'b3', service: 'House Construction Package', customer: 'Raju Bhai', loc: 'Adityanagar, Hyderabad', budget: '₹28,000', status: 'Completed' }
+    const defaultInventory = [
+      { id: "i1", name: "UltraTech Cement (50kg)", price: 395, stock: 420, unit: "Bag" },
+      { id: "i2", name: "TMT Steel Bars Fe550D", price: 56500, stock: 18, unit: "Ton" },
+      { id: "i3", name: "Red Bricks (First Class)", price: 9, stock: 12000, unit: "Piece" },
+      { id: "i4", name: "CPVC Pipe 1 Inch (10ft)", price: 245, stock: 150, unit: "Length" }
     ];
 
-    let bookings = JSON.parse(localStorage.getItem('omnigrid_bookings') || 'null') || DEFAULT_BOOKINGS;
-    let partnerOnline = true;
+    const defaultNotifs = [
+      { id: "n1", text: "📍 New slab casting work started in Hafeezpet, Hyderabad.", time: "10m ago" },
+      { id: "n2", text: "🚚 Out-of-state Mason Team from West Bengal is now available for booking.", time: "1h ago" }
+    ];
+
+    const defaultPosts = [
+      { id: "ps1", name: "Md. Rahman & Team", loc: "Hafeezpet, Hyderabad", text: "Completed 2,400 sq.ft slab casting today! Available for out-of-state contracts.", likes: 42 },
+      { id: "ps2", name: "Sri Lakshmi Hardware", loc: "Hafeezpet Main Rd", text: "Wholesale Cement & TMT Steel ready for immediate site delivery.", likes: 29 }
+    ];
+
+    const read = (k, d) => { try { const v = localStorage.getItem('ogg_' + k); return v ? JSON.parse(v) : d; } catch(e) { return d; } };
+    const save = (k, v) => localStorage.setItem('ogg_' + k, JSON.stringify(v));
+    const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+
+    let users = read('users', defaultUsers);
+    let loggedInId = read('loggedIn', 'u_cust');
+    let bookings = read('bookings', []);
+    let inventory = read('inventory', defaultInventory);
+    let notifs = read('notifs', defaultNotifs);
+    let posts = read('posts', defaultPosts);
+    let reviews = read('reviews', [{ target: 'Md. Rahman & Team', stars: 5, text: 'Very neat brick work and on-time completion!' }]);
+    let lang = read('lang', 'en');
+    let autoTr = read('autoTr', true);
+    let tab = 'Home', genOTP = null, bookingOTP = null, pendingBookPro = null, revTarget = '';
     let liveMap = null;
-    let currentChatPro = '';
-    let chatHistory = {};
 
-    const saveBookings = () => {
-      localStorage.setItem('omnigrid_bookings', JSON.stringify(bookings));
-      loadBookings();
-      loadPartnerOrders();
-      document.getElementById('admTotal').textContent = bookings.length;
-    };
+    const tabs = ['Home', 'Map', 'Hardware', 'SiteUpdates', 'Chat', 'Bookings', 'Reviews', 'Notifications', 'Accounts', 'Settings'];
+    const me = () => loggedInId ? users.find(u => u.id === loggedInId) : null;
 
-    const showToast = (msg) => {
+    function showToast(msg) {
       const t = document.getElementById('toast');
-      t.textContent = msg; t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2200);
-    };
-
-    function go(screen) {
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById('screen-' + screen).classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.s === screen));
-      if (screen === 'home' && liveMap) setTimeout(() => liveMap.invalidateSize(), 200);
-      if (screen === 'booking-dashboard') loadBookings();
-      if (screen === 'partner') loadPartnerOrders();
+      t.innerText = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
     }
 
-    function initMap() {
-      if (typeof L === 'undefined') return;
-      liveMap = L.map('liveMap').setView([17.4849, 78.3562], 13);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© OpenStreetMap'
-      }).addTo(liveMap);
-
-      PROS.forEach(p => {
-        L.marker([p.lat, p.lng]).addTo(liveMap)
-          .bindPopup(`<b>${p.name}</b><br>${p.role}<br><button onclick="selectMapPro('${p.name}')" style="margin-top:4px;padding:3px 8px;background:#00e699;border:none;border-radius:4px;font-weight:700;">Select</button>`);
-      });
+    function openCall(type, target) {
+      document.getElementById('callIco').innerText = type === 'Video' ? '📹' : (type === 'Group' ? '👥' : '📞');
+      document.getElementById('callTitle').innerText = type + ' Call';
+      document.getElementById('callTarget').innerText = 'Connected with ' + target;
+      document.getElementById('callModal').classList.add('open');
     }
 
-    function selectMapPro(name) {
-      showToast('Selected: ' + name);
-      openChatRoom(name);
+    function startVoiceSearch() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return showToast('Voice search not supported here.');
+      const rec = new SR();
+      rec.lang = lang === 'bn' ? 'bn-IN' : (lang === 'hi' ? 'hi-IN' : (lang === 'te' ? 'te-IN' : 'en-IN'));
+      document.getElementById('micBtn').classList.add('listening');
+      rec.onresult = (e) => {
+        const txt = e.results[0][0].transcript;
+        document.getElementById('globalSearchInp').value = txt;
+        smartSearch(txt);
+      };
+      rec.onend = () => document.getElementById('micBtn').classList.remove('listening');
+      rec.start();
     }
 
-    function getLiveLocation() {
-      if (!navigator.geolocation) { showToast('GPS not supported on this device'); return; }
-      navigator.geolocation.getCurrentPosition(pos => {
-        const { latitude, longitude } = pos.coords;
-        document.getElementById('locLabel').textContent = `GPS: ${latitude.toFixed(4)}, ${longitude.toFixed(4)}`;
-        if (liveMap) {
-          liveMap.setView([latitude, longitude], 14);
-          L.circleMarker([latitude, longitude], { radius: 8, color: '#00e699' }).addTo(liveMap).bindPopup('You are here').openPopup();
-        }
-        showToast('Live location updated!');
-      }, () => {
-        showToast('Location permission denied — using Hafeezpet default.');
-      });
+    function smartSearch(raw) {
+      const q = (raw || '').toLowerCase();
+      if (q.includes('hardware') || q.includes('cement') || q.includes('steel')) return bpOpen('Hardware');
+      if (q.includes('map') || q.includes('near') || q.includes('mistri')) return bpOpen('Map');
+      if (q.includes('chat') || q.includes('msg') || q.includes('telugu')) return bpOpen('Chat');
+      if (q.includes('video') || q.includes('site') || q.includes('post')) return bpOpen('SiteUpdates');
+      bpOpen('Map');
     }
 
-    function renderHome() {
-      document.getElementById('catGrid').innerHTML = CATEGORIES.map(c =>
-        `<div class="cat-tile" onclick="document.getElementById('jobCat').value='${c.name}';go('post');">
-          <span class="em">${c.em}</span><b>${c.name}</b>
-        </div>`
+    function bpOpen(t = 'Home') {
+      tab = t;
+      document.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('d-' + t)?.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    }
+
+    function render() {
+      const tr = i18n[lang] || i18n.en;
+      document.getElementById('hdrTitle').innerText = tr.title;
+      document.getElementById('hdrSub').innerText = tr.sub;
+      document.getElementById('hdrLangBtn').innerText = lang.toUpperCase();
+      document.getElementById('notifCount').innerText = notifs.length;
+      document.getElementById('activeAcctPill').innerText = me() ? ('👤 ' + me().name.split(' ')[0]) : '🔑 Login';
+      document.body.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+      document.getElementById('bpNav').innerHTML = tabs.map(t =>
+        `<button class="chip ${t === tab ? 'active' : ''}" onclick="bpOpen('${t}')">${t}</button>`
       ).join('');
 
-      document.getElementById('proList').innerHTML = PROS.map(p => `
-        <div class="pro-card">
-          <div class="avatar">${p.name[0]}</div>
-          <div class="pro-info">
-            <h4>${p.name} <small style="color:var(--primary);">★ ${p.rating}</small></h4>
-            <p>${p.role} • ${p.rate}</p>
-            <div class="pro-acts">
-              <button class="btn btn-pri" onclick="confirmBooking('${p.name}', '${p.role}', '${p.rate}')">Book Now</button>
-              <button class="btn btn-blue" onclick="openChatRoom('${p.name}')">Chat</button>
-              <button class="btn btn-sec" onclick="startCall('${p.name}')">Call</button>
+      const el = document.getElementById('bpContent');
+      if (tab === 'Home') return rHome(el, tr);
+      if (tab === 'Map') return rMap(el);
+      if (tab === 'Hardware') return rHardware(el);
+      if (tab === 'SiteUpdates') return rSiteUpdates(el);
+      if (tab === 'Chat') return rChat(el);
+      if (tab === 'Bookings') return rBookings(el);
+      if (tab === 'Reviews') return rReviews(el);
+      if (tab === 'Notifications') return rNotifications(el);
+      if (tab === 'Accounts') return rAccounts(el);
+      if (tab === 'Settings') return rSettings(el);
+    }
+
+    function rHome(el, tr) {
+      el.innerHTML = `
+        <div class="hero-banner">
+          <h2>${tr.hero}</h2>
+          <p>Separate Dashboards for Customers, Workers, Builders & Hardware Shops • Out-of-State Booking with OTP • Auto-Translating Chat • Live Site Notifications.</p>
+          <div class="btn-row">
+            <button class="btn btn-amber" onclick="bpOpen('Map')">🗺️ Nearby Mistri Map</button>
+            <button class="btn btn-green" onclick="bpOpen('Hardware')">🏪 Hardware Dashboard</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>🚀 Quick Access Modules</h3>
+          <div class="bp-grid">
+            <div class="bp-card" onclick="bpOpen('SiteUpdates')" style="cursor:pointer;"><strong>📹 Live Site Videos</strong><div class="muted">Where work is going on</div></div>
+            <div class="bp-card" onclick="bpOpen('Chat')" style="cursor:pointer;"><strong>🌐 Auto-Translate Chat</strong><div class="muted">Telugu → Bangla/Hindi/EN</div></div>
+            <div class="bp-card" onclick="bpOpen('Bookings')" style="cursor:pointer;"><strong>🔐 OTP Job Booking</strong><div class="muted">Day / Month / Out-of-state</div></div>
+            <div class="bp-card" onclick="bpOpen('Reviews')" style="cursor:pointer;"><strong>⭐ Ratings & Reviews</strong><div class="muted">Trusted worker profiles</div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>⭐ Verified Building Pros & Teams</h3>
+          ${users.map(u => `
+            <div class="pro-card">
+              <div style="display:flex;gap:10px;">
+                <div class="avatar">${u.name[0]}</div>
+                <div>
+                  <strong>${esc(u.name)} ${u.verified ? '<span class="badge-ver">✓ OTP</span>' : ''}</strong>
+                  <div><span class="badge-role">${esc(u.role)}</span></div>
+                  <div class="muted">📍 ${esc(u.city)} • ${esc(u.exp)} • <span class="stars">★ ${u.rating}</span></div>
+                </div>
+              </div>
+              <div class="btn-row-4" style="margin-top:8px;">
+                <button class="btn btn-sm" onclick="openCall('Audio','${esc(u.name)}')">📞</button>
+                <button class="btn btn-purple btn-sm" onclick="openCall('Video','${esc(u.name)}')">📹</button>
+                <button class="btn btn-amber btn-sm" onclick="startBookingWithOTP('${esc(u.name)}')">Book</button>
+                <button class="btn btn-green btn-sm" onclick="openReview('${esc(u.name)}')">★ Rate</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function rMap(el) {
+      el.innerHTML = `
+        <div class="panel">
+          <h3>🗺️ Live Nearby Mistri & Hardware Map</h3>
+          <div id="liveMap"></div>
+          <p class="muted" style="margin-top:6px;">Tap any pin to book nearby Raj Mistri, Electrician, Plumber, or Hardware Shop.</p>
+        </div>
+        <div class="panel">
+          <h3>📍 Fast Nearby & Out-of-State Booking</h3>
+          ${users.slice(1).map(u => `
+            <div class="pro-card" style="display:flex;justify-content:space-between;align-items:center;">
+              <div><strong>${esc(u.name)}</strong><div class="muted">${esc(u.role)} • ${esc(u.city)}</div></div>
+              <button class="btn btn-amber btn-sm" style="width:auto;" onclick="startBookingWithOTP('${esc(u.name)}')">Book + OTP</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      setTimeout(() => {
+        if (typeof L === 'undefined') return;
+        liveMap = L.map('liveMap').setView([17.4849, 78.3562], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(liveMap);
+        users.forEach(u => {
+          L.marker([u.lat || 17.4849, u.lng || 78.3562]).addTo(liveMap)
+            .bindPopup(`<b>${esc(u.name)}</b><br>${esc(u.role)}<br><button onclick="startBookingWithOTP('${esc(u.name)}')" style="margin-top:4px;padding:3px 8px;background:#f59e0b;border:none;border-radius:4px;font-weight:700;">Book Now</button>`);
+        });
+      }, 100);
+    }
+
+    function startBookingWithOTP(proName) {
+      pendingBookPro = proName;
+      bookingOTP = String(Math.floor(1000 + Math.random() * 9000));
+      document.getElementById('bpContent').innerHTML = `
+        <div class="panel">
+          <h3>🔐 Confirm Booking with OTP</h3>
+          <p class="muted">Booking: <b>${esc(proName)}</b></p>
+          <form onsubmit="event.preventDefault();confirmOTPBooking()">
+            <label>Work Scope (Local or Out-of-State)</label>
+            <select id="bkScope"><option>Local Site (Same City)</option><option>Out-of-State Contract (Multi-Day)</option><option>International / Global Project</option></select>
+            <label>Duration (Days / Months)</label>
+            <input id="bkDur" placeholder="e.g. 15 Days / 2 Months" required />
+            <label>Site Location</label>
+            <input id="bkLoc" value="Hafeezpet, Hyderabad" required />
+            <div class="pro-card" style="border-color:var(--green);margin-top:8px;">
+              <strong>Demo Booking OTP: <span style="color:var(--amber);">${bookingOTP}</span></strong>
+              <input id="bkOtpInp" placeholder="Enter 4-digit OTP to confirm" required style="margin-top:6px;margin-bottom:0;" />
+            </div>
+            <div class="btn-row" style="margin-top:8px;">
+              <button type="button" class="btn" style="background:#334155;" onclick="bpOpen('Home')">Cancel</button>
+              <button type="submit" class="btn btn-green">Verify OTP & Book</button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function confirmOTPBooking() {
+      if (document.getElementById('bkOtpInp').value.trim() !== bookingOTP) return showToast('Wrong Booking OTP!');
+      const scope = document.getElementById('bkScope').value;
+      const dur = document.getElementById('bkDur').value;
+      const loc = document.getElementById('bkLoc').value;
+      bookings.unshift({ id: uid(), pro: pendingBookPro, scope, dur, loc, status: 'OTP Verified & Booked' });
+      notifs.unshift({ id: uid(), text: `✅ Booking confirmed with ${pendingBookPro} (${scope}) at ${loc}.`, time: 'Just now' });
+      save('bookings', bookings); save('notifs', notifs);
+      showToast('Booking Confirmed via OTP!'); bpOpen('Bookings');
+    }
+
+    function rHardware(el) {
+      el.innerHTML = `
+        <div class="panel">
+          <h3>🏪 Hardware Shop Separate Dashboard</h3>
+          <p class="muted">Manage Cement, TMT Steel, Bricks, Pipes & Site Deliveries.</p>
+          <form onsubmit="event.preventDefault();addInventory()">
+            <div class="btn-row">
+              <input id="hwName" placeholder="Product Name" required />
+              <input id="hwPrice" type="number" placeholder="Price (₹)" required />
+            </div>
+            <div class="btn-row">
+              <input id="hwStock" type="number" placeholder="Stock Qty" required />
+              <input id="hwUnit" placeholder="Unit (Bag/Ton/Pc)" required />
+            </div>
+            <button class="btn btn-green">+ Add Hardware Item</button>
+          </form>
+        </div>
+        <div class="panel">
+          <h3>📦 Live Stock & Orders (${inventory.length} Items)</h3>
+          ${inventory.map((it, i) => `
+            <div class="pro-card" style="display:flex;justify-content:space-between;align-items:center;">
+              <div><strong>${esc(it.name)}</strong><div class="muted">₹${it.price} / ${esc(it.unit)} • Stock: <b>${it.stock}</b></div></div>
+              <button class="btn btn-amber btn-sm" style="width:auto;" onclick="startBookingWithOTP('Hardware: ${esc(it.name)}')">Order</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+    function addInventory() {
+      inventory.unshift({ id: uid(), name: hwName.value.trim(), price: hwPrice.value, stock: hwStock.value, unit: hwUnit.value.trim() });
+      save('inventory', inventory); showToast('Hardware item added!'); render();
+    }
+
+    function rSiteUpdates(el) {
+      el.innerHTML = `
+        <div class="panel">
+          <h3>📹 Post Ongoing Site Work & Videos</h3>
+          <form onsubmit="event.preventDefault();addSitePost()">
+            <input id="spLoc" placeholder="Where is work running? (e.g. Hafeezpet, Hyderabad)" required />
+            <input id="spFile" type="file" accept="image/*,video/*" />
+            <textarea id="spTxt" rows="2" placeholder="Describe ongoing construction work..." required></textarea>
+            <button class="btn btn-amber">Publish Site Update & Notify All</button>
+          </form>
+        </div>
+        ${posts.map((p, i) => `
+          <div class="pro-card">
+            <strong>${esc(p.name)}</strong> <span class="badge-role">📍 ${esc(p.loc)}</span>
+            ${p.mediaUrl ? (p.mediaType === 'video' ? `<video src="${p.mediaUrl}" controls style="width:100%;border-radius:10px;margin-top:8px;"></video>` : `<img src="${p.mediaUrl}" style="width:100%;border-radius:10px;margin-top:8px;">`) : ''}
+            <p style="font-size:13px;margin:7px 0;">${esc(p.text)}</p>
+            <button class="chip" onclick="posts[${i}].likes++;save('posts',posts);render()">👍 ${p.likes}</button>
+          </div>
+        `).join('')}
+      `;
+    }
+    function addSitePost() {
+      const f = spFile.files[0];
+      let mediaUrl = null, mediaType = null;
+      if (f) { mediaUrl = URL.createObjectURL(f); mediaType = f.type.startsWith('video') ? 'video' : 'image'; }
+      const p = { id: uid(), name: me() ? me().name : 'Guest', loc: spLoc.value.trim(), text: spTxt.value.trim(), likes: 1, mediaUrl, mediaType };
+      posts.unshift(p);
+      notifs.unshift({ id: uid(), text: `📹 New work video posted from ${p.loc} by ${p.name}`, time: 'Just now' });
+      save('posts', posts); save('notifs', notifs);
+      showToast('Site update posted & notified!'); render();
+    }
+
+    function rChat(el) {
+      const trDemo = sampleTranslations.telugu[lang] || sampleTranslations.telugu.en;
+      el.innerHTML = `
+        <div class="panel">
+          <h3>💬 Global Chat with Auto-Translator (${lang.toUpperCase()})</h3>
+          <p class="muted" style="margin-bottom:6px;">If someone messages in Telugu, it automatically translates to your selected language in Settings.</p>
+          <div id="chatBox" class="chat-box">
+            <div class="msg in">
+              మాకు రేపు హఫీజ్‌పేట్ సైట్‌లో 5 మంది మేస్త్రీలు కావాలి.
+              ${autoTr ? `<span class="tr-tag">🌐 Auto-Translated: ${esc(trDemo)}</span>` : ''}
             </div>
           </div>
+          <div style="display:flex;gap:6px;">
+            <input id="cInp" placeholder="Type message in any language..." style="margin:0;flex:1;" onkeydown="if(event.key==='Enter')sendMsg()" />
+            <button class="btn btn-green btn-sm" style="width:auto;" onclick="sendMsg()">Send</button>
+          </div>
         </div>
-      `).join('');
+      `;
+    }
+    function sendMsg() {
+      const i = document.getElementById('cInp'), tx = i.value.trim(); if (!tx) return;
+      const b = document.getElementById('chatBox');
+      b.innerHTML += `<div class="msg out">${esc(tx)}</div>`; i.value = ''; b.scrollTop = b.scrollHeight;
     }
 
-    function confirmBooking(proName, role, rate) {
-      bookings.unshift({
-        id: 'b' + Date.now(),
-        service: `${role} (${proName})`,
-        customer: 'You',
-        loc: document.getElementById('locLabel').textContent,
-        budget: rate,
-        status: 'Pending'
-      });
-      saveBookings();
-      showToast('Booked ' + proName + '!');
-      go('booking-dashboard');
-    }
-
-    function submitJobPost() {
-      const cat = document.getElementById('jobCat').value;
-      const name = document.getElementById('jobName').value.trim() || 'Customer';
-      const loc = document.getElementById('jobLoc').value.trim() || 'Hafeezpet, Hyderabad';
-      const budget = document.getElementById('jobBudget').value.trim();
-      bookings.unshift({
-        id: 'j' + Date.now(),
-        service: cat,
-        customer: name,
-        loc,
-        budget: budget ? '₹' + budget : 'Negotiable',
-        status: 'Pending'
-      });
-      saveBookings();
-      document.getElementById('jobName').value = '';
-      document.getElementById('jobBudget').value = '';
-      document.getElementById('jobDesc').value = '';
-      showToast('Job posted to Booking Hub & Partner Panel!');
-      go('booking-dashboard');
-    }
-
-    function loadBookings() {
-      const box = document.getElementById('bookingList');
-      if (!bookings.length) {
-        box.innerHTML = `<p style="color:var(--muted);font-size:13.5px;">No bookings yet. Book a pro from Home or post a job!</p>`;
-        return;
-      }
-      box.innerHTML = bookings.map(b => `
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
-            <div>
-              <b style="font-size:14.5px;">${b.service}</b>
-              <p style="font-size:12px;color:var(--muted);margin-top:3px;">${b.loc} • ${b.budget}</p>
+    function rBookings(el) {
+      el.innerHTML = `
+        <div class="panel">
+          <h3>📋 My Bookings (${bookings.length})</h3>
+          ${bookings.length ? bookings.map((b, i) => `
+            <div class="pro-card">
+              <strong>${esc(b.pro)}</strong> <span class="badge-ver">${esc(b.status)}</span>
+              <div class="muted">${esc(b.scope)} • ${esc(b.dur)} • 📍 ${esc(b.loc)}</div>
+              <button class="btn btn-red btn-sm" style="width:auto;margin-top:6px;" onclick="bookings.splice(${i},1);save('bookings',bookings);render()">Cancel</button>
             </div>
-            <span class="status-badge ${b.status.toLowerCase()}">${b.status}</span>
+          `).join('') : '<p class="muted">No bookings yet. Go to Map or Home to book with OTP.</p>'}
+        </div>
+      `;
+    }
+
+    function openReview(name) { revTarget = name; document.getElementById('revTargetName').innerText = name; document.getElementById('reviewModal').classList.add('open'); }
+    function submitReview() {
+      const stars = parseInt(document.getElementById('revStars').value);
+      const text = document.getElementById('revTxt').value.trim() || 'Great work!';
+      reviews.unshift({ target: revTarget, stars, text });
+      save('reviews', reviews);
+      document.getElementById('reviewModal').classList.remove('open');
+      showToast('Review submitted!'); bpOpen('Reviews');
+    }
+    function rReviews(el) {
+      el.innerHTML = `
+        <div class="panel">
+          <h3>⭐ Verified Customer Reviews (${reviews.length})</h3>
+          ${reviews.map(r => `<div class="pro-card"><strong>${esc(r.target)}</strong> <span class="stars">${'★'.repeat(r.stars)}</span><p style="font-size:12.5px;margin:4px 0 0;">${esc(r.text)}</p></div>`).join('')}
+        </div>
+      `;
+    }
+
+    function rNotifications(el) {
+      el.innerHTML = `
+        <div class="panel">
+          <h3>🔔 Live Work & Booking Notifications</h3>
+          ${notifs.map(n => `<div class="pro-card"><div style="font-size:13px;">${esc(n.text)}</div><div class="muted">${esc(n.time)}</div></div>`).join('')}
+        </div>
+      `;
+    }
+
+    function rAccounts(el) {
+      const u = me();
+      el.innerHTML = `
+        <div class="panel">
+          <h3>${u ? '👤 Logged-in Profile' : '🔑 Login Required'}</h3>
+          ${u ? `
+            <div class="pro-card" style="border-color:var(--green);">
+              <strong>${esc(u.name)} ${u.verified ? '<span class="badge-ver">✓ OTP VERIFIED</span>' : ''}</strong>
+              <div><span class="badge-role">${esc(u.role)}</span></div>
+              <div class="muted">📍 ${esc(u.city)} • 📞 ${esc(u.phone)}</div>
+            </div>
+            <button class="btn btn-red" onclick="loggedInId=null;save('loggedIn',null);showToast('Logged out!');render()">Logout Account</button>
+          ` : `
+            <div class="chips wrap">${users.map(x => `<button class="chip" onclick="loggedInId='${x.id}';save('loggedIn',loggedInId);showToast('Logged in!');render()">Login as ${esc(x.name)}</button>`).join('')}</div>
+          `}
+        </div>
+        <div class="panel">
+          <h3>➕ Create New ID with OTP Verification</h3>
+          <form onsubmit="event.preventDefault();regUser()">
+            <input id="rn" placeholder="Full Name / Shop / Company" required />
+            <select id="rr">${bpRoles.map(r => `<option>${esc(r)}</option>`).join('')}</select>
+            <input id="rc" value="Hafeezpet, Hyderabad" required />
+            <div style="display:flex;gap:6px;margin-bottom:8px;">
+              <input id="rp" placeholder="10-digit Mobile Number" style="margin:0;" required />
+              <button type="button" class="btn btn-amber btn-sm" style="width:auto;white-space:nowrap;" onclick="sendRegOTP()">Send OTP</button>
+            </div>
+            <input id="rOtp" placeholder="Enter 4-digit OTP" required />
+            <button class="btn btn-green">Verify OTP & Create ID</button>
+          </form>
+        </div>
+      `;
+    }
+    function sendRegOTP() { genOTP = String(Math.floor(1000 + Math.random()*9000)); showToast('Demo OTP: ' + genOTP); }
+    function regUser() {
+      if (document.getElementById('rOtp').value.trim() !== genOTP) return showToast('Send & enter correct Demo OTP!');
+      const u = { id: uid(), name: rn.value.trim(), role: rr.value, city: rc.value.trim(), phone: rp.value.trim(), verified: true, exp: 'New Member', rating: 5.0, lat: 17.4849, lng: 78.3562 };
+      users.push(u); loggedInId = u.id; save('users', users); save('loggedIn', loggedInId);
+      showToast('ID Created & Verified!'); render();
+    }
+
+    function rSettings(el) {
+      el.innerHTML = `
+        <div class="panel">
+          <h3>🌍 Global Settings & Auto-Translate</h3>
+          <p class="muted">Select your language. Incoming Telugu, Hindi, Bangla or English messages auto-translate.</p>
+          <div class="chips wrap">
+            ${[['en','English'],['bn','বাংলা'],['hi','हिन्दी'],['te','తెలుగు'],['ta','தமிழ்'],['ar','العربية']].map(([k,n]) => `<button class="chip ${lang===k?'active':''}" onclick="lang='${k}';save('lang',lang);render();showToast('Language: ${n}')">${n}</button>`).join('')}
           </div>
-          <div style="margin-top:10px;display:flex;gap:8px;">
-            <button class="btn btn-danger" onclick="deleteBooking('${b.id}')">Cancel</button>
+          <div class="btn-row" style="margin-top:8px;">
+            <button class="btn ${autoTr?'btn-green':'btn-amber'}" onclick="autoTr=!autoTr;save('autoTr',autoTr);render()">Auto-Translate: ${autoTr?'ON':'OFF'}</button>
+            <button class="btn" onclick="document.body.classList.toggle('light')">Dark / Light</button>
           </div>
         </div>
-      `).join('');
-    }
-
-    function deleteBooking(id) {
-      bookings = bookings.filter(b => b.id !== id);
-      saveBookings();
-      showToast('Booking cancelled');
-    }
-
-    function loadPartnerOrders() {
-      document.getElementById('mPending').textContent = bookings.filter(b => b.status === 'Pending').length;
-      document.getElementById('mAccepted').textContent = bookings.filter(b => b.status === 'Accepted').length;
-      document.getElementById('mDone').textContent = bookings.filter(b => b.status === 'Completed').length;
-
-      const box = document.getElementById('partnerOrderList');
-      if (!bookings.length) {
-        box.innerHTML = `<p style="color:var(--muted);font-size:13px;">No incoming orders.</p>`;
-        return;
-      }
-      box.innerHTML = bookings.map(b => `
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <b>${b.service}</b>
-            <span class="status-badge ${b.status.toLowerCase()}">${b.status}</span>
+        <div class="panel">
+          <h3>🔒 Admin & Reset (PIN: 5585)</h3>
+          <div style="display:flex;gap:8px;">
+            <input id="pinI" type="password" placeholder="PIN (5585)" style="margin:0;" />
+            <button class="btn" style="width:90px;" onclick="if(pinI.value==='5585'){admBox.style.display='block';}else showToast('Wrong PIN')">Unlock</button>
           </div>
-          <p style="font-size:12px;color:var(--muted);margin:4px 0 8px;">Customer: ${b.customer} • ${b.loc} • ${b.budget}</p>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            ${b.status === 'Pending' ? `
-              <button class="btn btn-pri" onclick="updateOrderStatus('${b.id}','Accepted')">Accept</button>
-              <button class="btn btn-danger" onclick="updateOrderStatus('${b.id}','Rejected')">Reject</button>
-            ` : ''}
-            ${b.status === 'Accepted' ? `
-              <button class="btn btn-blue" onclick="updateOrderStatus('${b.id}','Completed')">Mark Completed</button>
-            ` : ''}
+          <div id="admBox" style="display:none;margin-top:10px;">
+            <p class="muted">Users: ${users.length} • Bookings: ${bookings.length} • Inventory: ${inventory.length}</p>
+            <button class="btn btn-red" onclick="if(confirm('Reset all data?')){localStorage.clear();location.reload();}">Reset App Data</button>
           </div>
         </div>
-      `).join('');
+      `;
     }
 
-    function updateOrderStatus(id, status) {
-      const b = bookings.find(x => x.id === id);
-      if (b) { b.status = status; saveBookings(); showToast('Order marked as ' + status); }
-    }
-
-    function clearAllPartnerOrders() {
-      if (confirm('Clear all orders?')) { bookings = []; saveBookings(); }
-    }
-
-    function togglePartnerOnline() {
-      partnerOnline = !partnerOnline;
-      const btn = document.getElementById('onlineToggleBtn');
-      btn.textContent = partnerOnline ? '● Online' : '● Offline';
-      btn.className = partnerOnline ? 'btn btn-pri' : 'btn btn-sec';
-      showToast(partnerOnline ? 'You are now Online' : 'You are now Offline');
-    }
-
-    function registerPartner() {
-      const n = document.getElementById('ptName').value.trim();
-      const s = document.getElementById('ptSkill').value.trim();
-      if (!n || !s) return showToast('Enter name and skill');
-      showToast('Partner profile saved for ' + n);
-      document.getElementById('ptName').value = '';
-      document.getElementById('ptSkill').value = '';
-    }
-
-    function openChatRoom(name) {
-      currentChatPro = name;
-      document.getElementById('chatProName').textContent = name;
-      if (!chatHistory[name]) chatHistory[name] = [{ from: 'them', text: 'Hello! How can I help with your work today?' }];
-      renderChatMsgs();
-      document.getElementById('chatOverlay').classList.add('open');
-    }
-    function closeChatRoom() { document.getElementById('chatOverlay').classList.remove('open'); }
-    function renderChatMsgs() {
-      const list = chatHistory[currentChatPro] || [];
-      document.getElementById('chatMsgs').innerHTML = list.map(m => `<div class="bub ${m.from}">${m.text}</div>`).join('');
-    }
-    function sendChatMessage() {
-      const inp = document.getElementById('chatInp'), tx = inp.value.trim();
-      if (!tx) return;
-      chatHistory[currentChatPro].push({ from: 'me', text: tx });
-      inp.value = ''; renderChatMsgs();
-    }
-    function startCall(name) { showToast('Calling ' + name + '...'); }
-
-    function openAdminPin() {
-      const pin = prompt('Enter Admin PIN (Default: 1234):');
-      if (pin === '1234') go('admin');
-      else if (pin !== null) showToast('Wrong PIN');
-    }
-    function resetAllData() {
-      localStorage.removeItem('omnigrid_bookings');
-      location.reload();
-    }
-
-    renderHome();
-    initMap();
-    loadBookings();
-    loadPartnerOrders();
-    document.getElementById('admTotal').textContent = bookings.length;
+    bpOpen('Home');
   </script>
 </body>
 </html>
