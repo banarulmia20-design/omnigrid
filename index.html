@@ -135,6 +135,20 @@
     .st-av img { width: 100%; height: 100%; object-fit: cover; }
     .st-item span { font-size: 10.5px; max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+    /* Story Quick Replies & Privacy Options */
+    .og-quick-replies { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+    .og-qr-btn {
+      background: #1e293b; color: #e2e8f0; border: 1px solid #334155;
+      padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .og-qr-btn:hover { background: var(--orange); color: #fff; border-color: var(--orange); }
+    .og-privacy-option {
+      display: flex; align-items: center; gap: 10px; padding: 9px 10px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 11px; margin-bottom: 6px; cursor: pointer; text-align: left;
+    }
+    .og-privacy-option input { width: auto; margin: 0; accent-color: var(--wa); }
+
     /* Inputs & Buttons */
     input, select, textarea {
       width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border);
@@ -267,12 +281,13 @@
       z-index: 300; background: #0f172a; border: 1px solid var(--amber); color: #fff;
       padding: 10px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
       box-shadow: 0 12px 28px rgba(0,0,0,0.6); opacity: 0; pointer-events: none; transition: all 0.25s ease;
+      max-width: 92vw; text-align: center;
     }
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .modal { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(3, 6, 15, 0.92); align-items: center; justify-content: center; padding: 14px; }
     .modal.open { display: flex; }
-    .modal-card { max-width: 420px; width: 100%; background: #0f172a; border: 1px solid rgba(245,158,11,0.45); border-radius: 20px; padding: 16px; text-align: center; }
+    .modal-card { max-width: 420px; width: 100%; max-height: 92vh; overflow-y: auto; background: #0f172a; border: 1px solid rgba(245,158,11,0.45); border-radius: 20px; padding: 16px; text-align: center; }
   </style>
 </head>
 <body>
@@ -331,25 +346,67 @@
     </div>
   </div>
 
-  <!-- Status Viewer Modal -->
+  <!-- Enhanced Status Viewer Modal (With Quick Reply + Any Language Message Request) -->
   <div id="statusModal" class="modal">
     <div class="modal-card" style="text-align:left;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <strong id="svUser">Status</strong>
+        <div>
+          <strong id="svUser">Status</strong>
+          <span class="badge-ver">✓ OTP</span>
+          <div class="muted" id="svPrivacy" style="font-size:10px;">🌍 Everyone (Nearby)</div>
+        </div>
         <button class="chip" onclick="document.getElementById('statusModal').classList.remove('open')">✕</button>
       </div>
       <div id="svMedia" style="text-align:center;margin-bottom:8px;"></div>
-      <p id="svText" style="font-size:13px;margin:0 0 10px;"></p>
+      <p id="svText" style="font-size:13px;margin:0 0 10px;line-height:1.45;"></p>
+
+      <!-- Quick Reply Buttons in English -->
+      <div class="muted" style="font-size:10.5px;margin-bottom:4px;">Quick Work Request (Reply in English or any language):</div>
+      <div class="og-quick-replies">
+        <button class="og-qr-btn" onclick="sendStoryRequest('What is the rate for this work?')">What is the rate?</button>
+        <button class="og-qr-btn" onclick="sendStoryRequest('Are you available tomorrow?')">Available tomorrow?</button>
+        <button class="og-qr-btn" onclick="sendStoryRequest('Please call me regarding work')">Call me</button>
+        <button class="og-qr-btn" onclick="sendStoryRequest('I want to book your team')">Book Now</button>
+      </div>
+
+      <!-- Custom Reply Box (Any Language Supported) -->
+      <div style="display:flex;gap:6px;margin-bottom:10px;">
+        <input id="svReplyInp" placeholder="Reply in any language (Bangla, Hindi, Telugu, English)..." style="margin:0;flex:1;border-radius:999px;" onkeydown="if(event.key==='Enter')sendCustomStoryReply()" />
+        <button class="btn btn-amber" style="width:auto;padding:0 14px;border-radius:999px;" onclick="sendCustomStoryReply()">Send</button>
+      </div>
+
       <button class="btn btn-wa" id="svWaBtn">Share Status on WhatsApp</button>
     </div>
   </div>
 
-  <!-- Add Status Modal -->
+  <!-- Enhanced Add Status Modal (With Privacy Options) -->
   <div id="addStatusModal" class="modal">
     <div class="modal-card" style="text-align:left;">
-      <h3 style="margin:0 0 8px;">📸 Post 24h Status / Work Story</h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 style="margin:0;">📸 Post 24h Status & Privacy</h3>
+        <button class="chip" onclick="document.getElementById('addStatusModal').classList.remove('open')">✕</button>
+      </div>
       <input type="file" id="stFile" accept="image/*" />
-      <textarea id="stTxt" rows="3" placeholder="Today's work, slab casting, labour available, or hardware offer..."></textarea>
+      <textarea id="stTxt" rows="3" placeholder="Today's work, slab casting, labour available, or hardware offer (any language)..."></textarea>
+
+      <div class="muted" style="font-size:11px;margin:4px 0 6px;font-weight:700;">Who can see this 24h work story?</div>
+      <label class="og-privacy-option">
+        <input type="radio" name="ogPrivacy" value="Everyone (Nearby)" checked />
+        <div><strong>🌍 Everyone (Nearby)</strong><br /><span class="muted">Best for getting new work orders</span></div>
+      </label>
+      <label class="og-privacy-option">
+        <input type="radio" name="ogPrivacy" value="My Contacts Only" />
+        <div><strong>👥 My Contacts</strong><br /><span class="muted">Only saved phone numbers</span></div>
+      </label>
+      <label class="og-privacy-option">
+        <input type="radio" name="ogPrivacy" value="Selected Team / Clients" />
+        <div><strong>✅ Only Share With...</strong><br /><span class="muted">Specific people you select</span></div>
+      </label>
+      <label class="og-privacy-option" style="margin-bottom:10px;">
+        <input type="radio" name="ogPrivacy" value="Close Friends" />
+        <div><strong>💜 Close Friends</strong><br /><span class="muted">Private group</span></div>
+      </label>
+
       <div class="btn-row">
         <button class="btn" style="background:#334155;" onclick="document.getElementById('addStatusModal').classList.remove('open')">Cancel</button>
         <button class="btn btn-wa" onclick="saveNewStatus()">Publish Status</button>
@@ -399,8 +456,8 @@
     ];
 
     const defaultStatuses = [
-      { id: "st1", user: "Md. Rahman", text: "Today 2,400 sq.ft slab casting completed in Hafeezpet! 4 masons free tomorrow.", img: null },
-      { id: "st2", user: "Lakshmi HW", text: "UltraTech Cement ₹395/bag special offer today only!", img: null }
+      { id: "st1", user: "Md. Rahman", text: "Today 2,400 sq.ft slab casting completed in Hafeezpet! 4 masons free tomorrow.", img: null, privacy: "Everyone (Nearby)" },
+      { id: "st2", user: "Lakshmi HW", text: "UltraTech Cement ₹395/bag special offer today only!", img: null, privacy: "Everyone (Nearby)" }
     ];
 
     const defaultProps = [
@@ -463,7 +520,7 @@
 
     let tab = 'Home', activeChatId = null, chatFilter = 'all', attachOpen = false;
     let genOTP = null, bookingOTP = null, pendingBookTarget = null, revTarget = '', liveMap = null;
-    let callInterval = null, callSeconds = 0;
+    let callInterval = null, callSeconds = 0, activeStoryUser = '';
 
     const tabs = ['Home', 'RealEstate', 'Hardware', 'Charts', 'Chat', 'Map', 'Bookings', 'Reviews', 'Notifications', 'Accounts', 'Settings'];
     const me = () => loggedInId ? users.find(u => u.id === loggedInId) : null;
@@ -471,7 +528,7 @@
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.innerText = msg; t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2600);
+      setTimeout(() => t.classList.remove('show'), 2800);
     }
 
     function openWhatsApp(phone, text) {
@@ -702,7 +759,7 @@
 
         <div class="chat-composer">
           <button class="round-btn" style="background:rgba(255,255,255,0.12);" onclick="attachOpen=!attachOpen;render()">📎</button>
-          <input id="cInp" placeholder="Type message..." onkeydown="if(event.key==='Enter')sendMsg()" />
+          <input id="cInp" placeholder="Type message in any language..." onkeydown="if(event.key==='Enter')sendMsg()" />
           <button class="round-btn" style="background:var(--wa);color:#052e16;" onclick="sendMsg()">➤</button>
         </div>
       `;
@@ -811,17 +868,54 @@
       `;
     }
 
-    /* Real Estate, Hardware, Charts, Map, Bookings, Reviews, Notifications, Accounts */
+    /* Enhanced Status Functions (Privacy + Quick Replies + Any Language Request) */
     function viewStatus(i) {
       const s = statuses[i];
-      svUser.innerText = s.user; svText.innerText = s.text;
-      svMedia.innerHTML = s.img ? `<img src="${s.img}" style="max-width:100%;max-height:260px;border-radius:12px;">` : '';
+      activeStoryUser = s.user;
+      svUser.innerText = s.user;
+      svText.innerText = s.text;
+      svPrivacy.innerText = '👁️ Visible to: ' + (s.privacy || 'Everyone (Nearby)');
+      svMedia.innerHTML = s.img ? `<img src="${s.img}" style="max-width:100%;max-height:240px;border-radius:12px;">` : '';
       svWaBtn.onclick = () => openWhatsApp('', `${s.user} on OmniGrid Status: ${s.text}`);
       statusModal.classList.add('open');
     }
+
+    function sendStoryRequest(messageText) {
+      if (!activeStoryUser) return;
+      // Add to notifications
+      notifs.unshift({ id: uid(), text: `📩 Request to ${activeStoryUser}: "${messageText}"`, time: 'Just now' });
+      save('notifs', notifs);
+      // Also push into matching chat thread if found
+      const th = threads.find(t => t.name.toLowerCase().includes(activeStoryUser.split(' ')[0].toLowerCase()));
+      if (th) {
+        th.msgs.push({ from: 'out', text: `[Story Reply] ${messageText}`, time: nowTime() });
+        save('threads', threads);
+      }
+      statusModal.classList.remove('open');
+      render();
+      showToast('Request sent to ' + activeStoryUser + ': "' + messageText + '"');
+    }
+
+    function sendCustomStoryReply() {
+      const inp = document.getElementById('svReplyInp');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      sendStoryRequest(txt);
+      inp.value = '';
+    }
+
     function saveNewStatus() {
       const f = stFile.files[0], text = stTxt.value.trim() || 'Live work update on OmniGrid!';
-      const fin = (img) => { statuses.unshift({ id: uid(), user: me()?me().name:'Guest', text, img }); save('statuses', statuses); addStatusModal.classList.remove('open'); stTxt.value=''; showToast('Status published!'); render(); };
+      const selectedPrivacy = document.querySelector('input[name="ogPrivacy"]:checked')?.value || 'Everyone (Nearby)';
+      const fin = (img) => {
+        statuses.unshift({ id: uid(), user: me() ? me().name : 'Guest', text, img, privacy: selectedPrivacy });
+        save('statuses', statuses);
+        addStatusModal.classList.remove('open');
+        stTxt.value = '';
+        stFile.value = '';
+        showToast('Status posted! Visible to: ' + selectedPrivacy);
+        render();
+      };
       if (f) { const r = new FileReader(); r.onload = e => fin(e.target.result); r.readAsDataURL(f); } else fin(null);
     }
 
@@ -923,11 +1017,7 @@
     }
     function confirmOTPBooking() {
       if (bkOtpInp.value.trim() !== bookingOTP) return showToast('Wrong OTP!');
-      const msg = `OmniGrid Booking Confirmed!
-Provider: ${pendingBookTarget.name}
-Scope: ${bkScope.value}
-Duration: ${bkDur.value}
-Location: ${bkLoc.value}`;
+      const msg = `OmniGrid Booking Confirmed!\nProvider: ${pendingBookTarget.name}\nScope: ${bkScope.value}\nDuration: ${bkDur.value}\nLocation: ${bkLoc.value}`;
       bookings.unshift({ id: uid(), pro: pendingBookTarget.name, scope: bkScope.value, dur: bkDur.value, loc: bkLoc.value, phone: pendingBookTarget.phone, email: pendingBookTarget.email, msg });
       notifs.unshift({ id: uid(), text: `✅ Booked ${pendingBookTarget.name}`, time: 'Just now' });
       save('bookings', bookings); save('notifs', notifs); bpOpen('Bookings'); showToast('Booking confirmed!');
