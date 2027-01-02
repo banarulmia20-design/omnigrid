@@ -1,1046 +1,853 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>OmniGrid Pro Max — Home, Real Estate, Hardware, Charts & WhatsApp-Style Chat</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <style>
-    :root {
-      --bg: #040812;
-      --panel: rgba(12, 20, 42, 0.94);
-      --card: rgba(18, 30, 58, 0.92);
-      --glass: rgba(255, 255, 255, 0.06);
-      --border: rgba(56, 189, 248, 0.24);
-      --text: #f0f7ff;
-      --muted: #93a7c8;
-      --cyan: #38bdf8;
-      --blue: #2563eb;
-      --green: #22c55e;
-      --wa: #25d366;
-      --wa-bg: #0b141a;
-      --wa-out: #005c4b;
-      --wa-in: #202c33;
-      --amber: #f59e0b;
-      --orange: #ff7a18;
-      --purple: #a855f7;
-      --red: #ef4444;
-    }
-    body.light {
-      --bg: #eef2ff; --panel: rgba(255,255,255,0.97); --card: rgba(241,245,249,0.98);
-      --glass: rgba(15,23,42,0.04); --border: rgba(37,99,235,0.22); --text: #0f172a; --muted: #475569;
-      --wa-bg: #efeae2; --wa-out: #d9fdd3; --wa-in: #ffffff;
-    }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(56,189,248,0.16), transparent 36%),
-        radial-gradient(circle at 88% 15%, rgba(245,158,11,0.14), transparent 34%),
-        radial-gradient(circle at 50% 90%, rgba(37,211,102,0.10), transparent 38%),
-        var(--bg);
-      color: var(--text); padding-bottom: 92px; min-height: 100vh; overflow-x: hidden;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMGRID - Build Smart, Live Better</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#070C16',
+                            900: '#0A111E',
+                            850: '#0F172A',
+                            800: '#162032',
+                            700: '#1E293B',
+                        },
+                        brand: {
+                            orange: '#F59E0B',
+                            amber: '#FF8C00',
+                            dark: '#D97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar Hiding */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
 
-    /* Clean Header */
-    header {
-      position: sticky; top: 0; z-index: 60;
-      background: rgba(7, 12, 26, 0.94); backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border); padding: 10px 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .logo-3d {
-      width: 38px; height: 38px; border-radius: 12px;
-      background: linear-gradient(145deg, #fff2b0, #f59e0b 32%, #c65d12 72%, #2563eb);
-      display: grid; place-items: center; color: #2b1806; font-weight: 900; font-size: 13px;
-      border: 1px solid rgba(255,231,166,0.75);
-      box-shadow: inset 0 2px 2px rgba(255,255,255,0.7), 0 4px 14px rgba(245,158,11,0.35);
-    }
-    .brand h1 { margin: 0; font-size: 14.5px; color: #fff; }
-    .brand p { margin: 0; font-size: 10px; color: #93a7c8; }
-    .hdr-right { display: flex; gap: 6px; align-items: center; }
-    .pill-btn {
-      padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer; position: relative;
-      display: inline-flex; align-items: center; gap: 4px;
-    }
-    .notif-dot {
-      position: absolute; top: -4px; right: -4px; background: var(--red); color: #fff;
-      font-size: 9px; font-weight: 900; border-radius: 999px; padding: 1px 5px;
-    }
-
-    main { max-width: 860px; margin: 0 auto; padding: 12px; }
-    .panel {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
-      padding: 13px; margin-bottom: 12px; backdrop-filter: blur(14px);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 8px 24px rgba(0,0,0,0.28);
-    }
-    .panel h3 { margin: 0 0 8px; font-size: 14.5px; display: flex; align-items: center; gap: 7px; }
-    .muted { color: var(--muted); font-size: 11.5px; line-height: 1.4; }
-
-    /* Voice Search */
-    .voice-bar {
-      display: flex; align-items: center; gap: 6px; background: rgba(11,17,34,0.92);
-      border: 1px solid rgba(245,158,11,0.45); border-radius: 999px; padding: 5px 6px 5px 14px; margin-bottom: 10px;
-    }
-    .voice-bar input { margin: 0; border: none; background: transparent; padding: 6px 4px; flex: 1; color: #fff; font-size: 13px; }
-    .voice-bar input:focus { outline: none; }
-    .mic-btn {
-      width: 36px; height: 36px; border-radius: 50%; border: none; cursor: pointer; flex-shrink: 0;
-      background: linear-gradient(135deg,#f59e0b,#ea580c); color: #fff; font-size: 15px; display: grid; place-items: center;
-    }
-    .mic-btn.listening { background: var(--red); animation: pulse 1s infinite; }
-    @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0.7);} 50%{box-shadow:0 0 0 8px rgba(239,68,68,0);} }
-
-    /* Chips */
-    .chips { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; margin: 4px 0; scrollbar-width: none; }
-    .chips::-webkit-scrollbar { display: none; }
-    .chips.wrap { flex-wrap: wrap; overflow-x: visible; }
-    .chip {
-      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); font-size: 11.5px; font-weight: 600;
-      cursor: pointer; white-space: nowrap; flex-shrink: 0;
-    }
-    .chip.active { background: linear-gradient(120deg, #f59e0b, #ea580c); border-color: transparent; color: #fff; }
-
-    /* Hero & Grids */
-    .hero-banner {
-      background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(37,99,235,0.24), rgba(15,23,42,0.96));
-      border: 1px solid rgba(245,158,11,0.5); border-radius: 20px; padding: 15px; margin-bottom: 12px;
-    }
-    .hero-banner h2 { margin: 0 0 5px; font-size: 18px; color: #fff; }
-    .hero-banner p { margin: 0 0 10px; font-size: 12px; color: #dbeafe; line-height: 1.45; }
-
-    .bp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 9px; }
-    .bp-card, .pro-card {
-      background: var(--card); border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; padding: 12px; margin-bottom: 9px;
-    }
-    .avatar {
-      width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0;
-      background: linear-gradient(135deg, #2563eb, #0ea5e9); display: grid; place-items: center;
-      font-weight: 900; font-size: 16px; color: #fff;
-    }
-    .badge-ver { display: inline-block; background: #22c55e; color: #052e16; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 999px; margin-left: 4px; }
-    .badge-role { display: inline-block; background: rgba(56,189,248,0.16); color: var(--cyan); font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-top: 2px; }
-    .stars { color: #facc15; font-size: 12px; font-weight: 700; }
-
-    /* Status Bar */
-    .status-bar { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
-    .status-bar::-webkit-scrollbar { display: none; }
-    .st-item { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; cursor: pointer; }
-    .st-ring { width: 56px; height: 56px; border-radius: 50%; padding: 2.5px; background: linear-gradient(135deg, var(--wa), var(--amber), var(--cyan)); display: grid; place-items: center; }
-    .st-ring.me { background: rgba(255,255,255,0.22); }
-    .st-av { width: 100%; height: 100%; border-radius: 50%; background: #0b1120; display: grid; place-items: center; font-weight: 800; font-size: 18px; border: 2px solid var(--bg); overflow: hidden; }
-    .st-av img { width: 100%; height: 100%; object-fit: cover; }
-    .st-item span { font-size: 10.5px; max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-    /* Story Quick Replies & Privacy Options */
-    .og-quick-replies { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
-    .og-qr-btn {
-      background: #1e293b; color: #e2e8f0; border: 1px solid #334155;
-      padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 600; cursor: pointer;
-    }
-    .og-qr-btn:hover { background: var(--orange); color: #fff; border-color: var(--orange); }
-    .og-privacy-option {
-      display: flex; align-items: center; gap: 10px; padding: 9px 10px;
-      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 11px; margin-bottom: 6px; cursor: pointer; text-align: left;
-    }
-    .og-privacy-option input { width: auto; margin: 0; accent-color: var(--wa); }
-
-    /* Inputs & Buttons */
-    input, select, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border);
-      background: rgba(11,17,34,0.92); color: #fff; margin-bottom: 8px; font-size: 12.5px;
-    }
-    body.light input, body.light select, body.light textarea { background: #fff; color: #0f172a; }
-    label { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
-    .btn {
-      width: 100%; padding: 10px; border: none; border-radius: 11px; cursor: pointer;
-      font-weight: 700; font-size: 12px; color: #fff; background: linear-gradient(120deg, #2563eb, #0ea5e9);
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-    }
-    .btn-wa { background: linear-gradient(120deg, #25d366, #128c7e); color: #052e16; }
-    .btn-amber { background: linear-gradient(120deg, #f59e0b, #ea580c); }
-    .btn-green { background: linear-gradient(120deg, #16a34a, #059669); }
-    .btn-red { background: linear-gradient(120deg, #ef4444, #dc2626); }
-    .btn-purple { background: linear-gradient(120deg, #9333ea, #6366f1); }
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .btn-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
-    .btn-row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
-    .btn-sm { padding: 7px 9px; font-size: 11px; }
-
-    /* Charts */
-    .chart-bar-row { margin-bottom: 10px; }
-    .chart-label { display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 4px; }
-    .chart-track { width: 100%; height: 10px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
-    .chart-fill { height: 100%; border-radius: 999px; }
-
-    /* WhatsApp-Style Chat System */
-    .chat-list-row {
-      display: flex; align-items: center; gap: 11px; padding: 11px;
-      border-bottom: 1px solid rgba(255,255,255,0.07); cursor: pointer;
-    }
-    .chat-list-row:hover { background: rgba(56,189,248,0.07); border-radius: 12px; }
-    .chat-unread {
-      background: var(--wa); color: #042110; font-size: 10px; font-weight: 900;
-      min-width: 19px; height: 19px; border-radius: 999px; display: grid; place-items: center; padding: 0 5px;
-    }
-    .chat-hdr {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px; background: rgba(18, 28, 48, 0.96); border-radius: 14px 14px 0 0;
-      border: 1px solid var(--border); border-bottom: none;
-    }
-    .chat-box {
-      background: var(--wa-bg); border: 1px solid var(--border);
-      height: 300px; overflow-y: auto; padding: 10px;
-      display: flex; flex-direction: column; gap: 7px;
-    }
-    .msg { max-width: 84%; padding: 8px 11px; border-radius: 12px; font-size: 12.5px; line-height: 1.4; position: relative; }
-    .msg.in { background: var(--wa-in); color: var(--text); align-self: flex-start; border-top-left-radius: 3px; }
-    .msg.out { background: var(--wa-out); color: #fff; align-self: flex-end; border-top-right-radius: 3px; }
-    body.light .msg.out { color: #0f172a; }
-    .msg img { width: 100%; max-width: 210px; border-radius: 8px; margin-top: 4px; display: block; }
-    .msg-meta { font-size: 9.5px; color: rgba(255,255,255,0.62); text-align: right; margin-top: 3px; }
-    body.light .msg-meta { color: #475569; }
-    .msg-file {
-      display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 9px;
-      background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.12); margin-top: 4px;
-    }
-    .msg-file a { color: var(--cyan); font-size: 11px; font-weight: 700; text-decoration: none; }
-    .tr-tag { display: block; font-size: 10px; color: var(--cyan); margin-top: 3px; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 2px; }
-    .attach-drawer {
-      display: none; grid-template-columns: repeat(4, 1fr); gap: 8px;
-      padding: 12px; background: #0f192d; border: 1px solid var(--border); border-top: none;
-    }
-    .attach-drawer.open { display: grid; }
-    .att-btn {
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
-      background: none; border: none; color: var(--text); font-size: 10.5px; cursor: pointer;
-    }
-    .att-ico {
-      width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center;
-      font-size: 19px; color: #fff; box-shadow: inset 0 1px 2px rgba(255,255,255,0.35);
-    }
-    .chat-composer {
-      display: flex; align-items: center; gap: 6px; padding: 8px;
-      background: rgba(15, 24, 44, 0.96); border: 1px solid var(--border); border-top: none; border-radius: 0 0 14px 14px;
-    }
-    .chat-composer input { margin: 0; border-radius: 999px; flex: 1; }
-    .round-btn {
-      width: 38px; height: 38px; border-radius: 50%; border: none; cursor: pointer;
-      display: grid; place-items: center; font-size: 16px; color: #fff; flex-shrink: 0;
-    }
-
-    /* Settings toggles */
-    .set-group { font-size: 10.5px; font-weight: 800; color: var(--amber); text-transform: uppercase; letter-spacing: 0.6px; margin: 12px 0 6px; }
-    .set-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.07); gap: 10px;
-    }
-    .set-row b { font-size: 13px; display: block; }
-    .set-row span { font-size: 11px; color: var(--muted); }
-    .tog {
-      width: 44px; height: 24px; border-radius: 999px; background: rgba(255,255,255,0.18);
-      position: relative; cursor: pointer; flex-shrink: 0; transition: 0.2s;
-    }
-    .tog::after {
-      content: ""; width: 18px; height: 18px; border-radius: 50%; background: #fff;
-      position: absolute; top: 3px; left: 3px; transition: 0.2s;
-    }
-    .tog.on { background: var(--green); }
-    .tog.on::after { left: 23px; }
-
-    /* Bottom 3D Glass Dock */
-    nav.dock {
-      position: fixed; bottom: 8px; left: 10px; right: 10px; z-index: 90; max-width: 680px; margin: 0 auto;
-      background: linear-gradient(165deg, rgba(32,48,76,0.95), rgba(8,14,28,0.97));
-      border: 1px solid rgba(117,149,186,0.45); border-radius: 22px;
-      padding: 8px 6px; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center;
-      backdrop-filter: blur(18px); box-shadow: 0 12px 30px rgba(0,0,0,0.55), inset 0 1px 1px rgba(255,255,255,0.28);
-    }
-    .dock-btn {
-      background: none; border: none; color: #b6c8e2; font-size: 10px; font-weight: 600;
-      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
-    }
-    .dock-ico {
-      width: 40px; height: 38px; border-radius: 13px; display: grid; place-items: center; font-size: 18px;
-      background: linear-gradient(145deg, rgba(124,215,255,0.22), rgba(35,75,128,0.24));
-      border: 1px solid rgba(155,220,255,0.32);
-      box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 3px 6px rgba(0,0,0,0.35);
-    }
-    .dock-btn.active { color: var(--amber); font-weight: 800; }
-    .dock-btn.active .dock-ico {
-      border-color: #7dd3fc; box-shadow: inset 0 1px 2px #fff, 0 0 14px rgba(56,189,248,0.45);
-    }
-
-    #liveMap { width: 100%; height: 220px; border-radius: 14px; border: 1px solid var(--border); z-index: 1; }
-    #toast {
-      position: fixed; top: 70px; left: 50%; transform: translateX(-50%) translateY(-20px);
-      z-index: 300; background: #0f172a; border: 1px solid var(--amber); color: #fff;
-      padding: 10px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.6); opacity: 0; pointer-events: none; transition: all 0.25s ease;
-      max-width: 92vw; text-align: center;
-    }
-    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    .modal { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(3, 6, 15, 0.92); align-items: center; justify-content: center; padding: 14px; }
-    .modal.open { display: flex; }
-    .modal-card { max-width: 420px; width: 100%; max-height: 92vh; overflow-y: auto; background: #0f172a; border: 1px solid rgba(245,158,11,0.45); border-radius: 20px; padding: 16px; text-align: center; }
-  </style>
+        /* Subtle Glassmorphism & Dark Cards */
+        body {
+            background-color: #050911;
+            color: #F8FAFC;
+        }
+        .app-frame {
+            background: linear-gradient(180deg, #0A111E 0%, #0F172A 100%);
+            min-height: 100vh;
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.85);
+        }
+        .glass-card {
+            background: rgba(22, 32, 50, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .service-tile {
+            background: linear-gradient(145deg, #1A2538 0%, #111827 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.2s ease;
+        }
+        .service-tile:active {
+            transform: scale(0.95);
+            border-color: #F59E0B;
+        }
+        .story-ring-live {
+            background: linear-gradient(135deg, #EF4444, #F59E0B);
+        }
+        .story-ring-blue {
+            background: linear-gradient(135deg, #3B82F6, #10B981);
+        }
+        .story-ring-orange {
+            background: linear-gradient(135deg, #F59E0B, #FACC15);
+        }
+        .hero-bg {
+            background-image: linear-gradient(90deg, rgba(10, 17, 30, 0.94) 0%, rgba(10, 17, 30, 0.72) 55%, rgba(10, 17, 30, 0.25) 100%),
+                              url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .mini-map-bg {
+            background-color: #E2E8F0;
+            background-image: 
+                linear-gradient(to right, rgba(148, 163, 184, 0.35) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.35) 1px, transparent 1px),
+                radial-gradient(circle at 30% 40%, #CBD5E1 0%, transparent 45%),
+                radial-gradient(circle at 75% 70%, #BBF7D0 0%, transparent 40%);
+            background-size: 24px 24px, 24px 24px, 100% 100%, 100% 100%;
+        }
+        .ultratech-banner {
+            background: linear-gradient(105deg, #FACC15 0%, #EAB308 55%, #1E293B 55%, #0F172A 100%);
+        }
+        /* Modal animation */
+        .modal-enter {
+            animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .fade-in {
+            animation: fadeIn 0.2s ease forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        /* Pulse animation for map pins */
+        @keyframes ping-slow {
+            75%, 100% { transform: scale(1.8); opacity: 0; }
+        }
+        .pin-pulse {
+            animation: ping-slow 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+    </style>
 </head>
-<body>
+<body class="font-sans antialiased flex justify-center">
 
-  <div id="toast"></div>
+    <!-- Mobile App Frame Container (Max 430px centered on desktop) -->
+    <div class="app-frame w-full max-w-[430px] relative flex flex-col pb-24 overflow-x-hidden">
 
-  <header>
-    <div class="brand" onclick="bpOpen('Home')">
-      <div class="logo-3d">OG</div>
-      <div>
-        <h1 id="hdrTitle">OmniGrid Pro Max</h1>
-        <p id="hdrSub">Hafeezpet, Hyderabad • WhatsApp + Real Estate + Charts</p>
-      </div>
-    </div>
-    <div class="hdr-right">
-      <button class="pill-btn" onclick="bpOpen('Notifications')">🔔<span class="notif-dot" id="notifCount">2</span></button>
-      <button class="pill-btn" onclick="bpOpen('Settings')" id="hdrLangBtn">EN</button>
-      <button class="pill-btn" onclick="bpOpen('Accounts')" id="activeAcctPill">👤</button>
-    </div>
-  </header>
-
-  <main>
-    <div class="voice-bar">
-      <input id="globalSearchInp" placeholder="Speak or search: mistri, flat, cement, hardware, chat..." onkeydown="if(event.key==='Enter') smartSearch(this.value)" />
-      <button class="mic-btn" id="micBtn" onclick="startVoiceSearch()" title="Voice Search">🎙️</button>
-    </div>
-
-    <div class="panel" style="padding:8px;">
-      <div id="bpNav" class="chips"></div>
-    </div>
-
-    <div id="bpContent"></div>
-  </main>
-
-  <nav class="dock">
-    <button class="dock-btn active" id="d-Home" onclick="bpOpen('Home')"><span class="dock-ico">🏗️</span><span>Home</span></button>
-    <button class="dock-btn" id="d-RealEstate" onclick="bpOpen('RealEstate')"><span class="dock-ico">🏢</span><span>RealEstate</span></button>
-    <button class="dock-btn" id="d-Hardware" onclick="bpOpen('Hardware')"><span class="dock-ico">🏪</span><span>Hardware</span></button>
-    <button class="dock-btn" id="d-Charts" onclick="bpOpen('Charts')"><span class="dock-ico">📊</span><span>Charts</span></button>
-    <button class="dock-btn" id="d-Chat" onclick="bpOpen('Chat')"><span class="dock-ico">💬</span><span>Chat</span></button>
-  </nav>
-
-  <!-- Call Modal (Audio / Video / Group) -->
-  <div id="callModal" class="modal">
-    <div class="modal-card">
-      <div style="font-size:48px;margin-bottom:8px;" id="callIco">📹</div>
-      <h3 id="callTitle" style="margin:0 0 4px;">Video Call</h3>
-      <p id="callTarget" class="muted" style="margin:0 0 6px;">Connecting...</p>
-      <p id="callTimer" style="font-size:18px;font-weight:900;color:var(--green);margin:0 0 16px;">00:00</p>
-      <div class="btn-row-3" style="margin-bottom:14px;">
-        <button class="chip" id="muteBtn" onclick="this.classList.toggle('active');showToast('Mic toggled')">🔇 Mute</button>
-        <button class="chip" onclick="this.classList.toggle('active');showToast('Speaker toggled')">🔊 Speaker</button>
-        <button class="chip" onclick="showToast('Camera switched')">🔄 Flip</button>
-      </div>
-      <button class="btn btn-red" onclick="endCall()">End Call</button>
-    </div>
-  </div>
-
-  <!-- Enhanced Status Viewer Modal (With Quick Reply + Any Language Message Request) -->
-  <div id="statusModal" class="modal">
-    <div class="modal-card" style="text-align:left;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <div>
-          <strong id="svUser">Status</strong>
-          <span class="badge-ver">✓ OTP</span>
-          <div class="muted" id="svPrivacy" style="font-size:10px;">🌍 Everyone (Nearby)</div>
-        </div>
-        <button class="chip" onclick="document.getElementById('statusModal').classList.remove('open')">✕</button>
-      </div>
-      <div id="svMedia" style="text-align:center;margin-bottom:8px;"></div>
-      <p id="svText" style="font-size:13px;margin:0 0 10px;line-height:1.45;"></p>
-
-      <!-- Quick Reply Buttons in English -->
-      <div class="muted" style="font-size:10.5px;margin-bottom:4px;">Quick Work Request (Reply in English or any language):</div>
-      <div class="og-quick-replies">
-        <button class="og-qr-btn" onclick="sendStoryRequest('What is the rate for this work?')">What is the rate?</button>
-        <button class="og-qr-btn" onclick="sendStoryRequest('Are you available tomorrow?')">Available tomorrow?</button>
-        <button class="og-qr-btn" onclick="sendStoryRequest('Please call me regarding work')">Call me</button>
-        <button class="og-qr-btn" onclick="sendStoryRequest('I want to book your team')">Book Now</button>
-      </div>
-
-      <!-- Custom Reply Box (Any Language Supported) -->
-      <div style="display:flex;gap:6px;margin-bottom:10px;">
-        <input id="svReplyInp" placeholder="Reply in any language (Bangla, Hindi, Telugu, English)..." style="margin:0;flex:1;border-radius:999px;" onkeydown="if(event.key==='Enter')sendCustomStoryReply()" />
-        <button class="btn btn-amber" style="width:auto;padding:0 14px;border-radius:999px;" onclick="sendCustomStoryReply()">Send</button>
-      </div>
-
-      <button class="btn btn-wa" id="svWaBtn">Share Status on WhatsApp</button>
-    </div>
-  </div>
-
-  <!-- Enhanced Add Status Modal (With Privacy Options) -->
-  <div id="addStatusModal" class="modal">
-    <div class="modal-card" style="text-align:left;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <h3 style="margin:0;">📸 Post 24h Status & Privacy</h3>
-        <button class="chip" onclick="document.getElementById('addStatusModal').classList.remove('open')">✕</button>
-      </div>
-      <input type="file" id="stFile" accept="image/*" />
-      <textarea id="stTxt" rows="3" placeholder="Today's work, slab casting, labour available, or hardware offer (any language)..."></textarea>
-
-      <div class="muted" style="font-size:11px;margin:4px 0 6px;font-weight:700;">Who can see this 24h work story?</div>
-      <label class="og-privacy-option">
-        <input type="radio" name="ogPrivacy" value="Everyone (Nearby)" checked />
-        <div><strong>🌍 Everyone (Nearby)</strong><br /><span class="muted">Best for getting new work orders</span></div>
-      </label>
-      <label class="og-privacy-option">
-        <input type="radio" name="ogPrivacy" value="My Contacts Only" />
-        <div><strong>👥 My Contacts</strong><br /><span class="muted">Only saved phone numbers</span></div>
-      </label>
-      <label class="og-privacy-option">
-        <input type="radio" name="ogPrivacy" value="Selected Team / Clients" />
-        <div><strong>✅ Only Share With...</strong><br /><span class="muted">Specific people you select</span></div>
-      </label>
-      <label class="og-privacy-option" style="margin-bottom:10px;">
-        <input type="radio" name="ogPrivacy" value="Close Friends" />
-        <div><strong>💜 Close Friends</strong><br /><span class="muted">Private group</span></div>
-      </label>
-
-      <div class="btn-row">
-        <button class="btn" style="background:#334155;" onclick="document.getElementById('addStatusModal').classList.remove('open')">Cancel</button>
-        <button class="btn btn-wa" onclick="saveNewStatus()">Publish Status</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Review Modal -->
-  <div id="reviewModal" class="modal">
-    <div class="modal-card" style="text-align:left;">
-      <h3 style="margin:0 0 8px;">⭐ Rate & Review</h3>
-      <p class="muted" id="revTargetName" style="margin-bottom:8px;"></p>
-      <select id="revStars"><option value="5">⭐⭐⭐⭐⭐ (5 - Excellent)</option><option value="4">⭐⭐⭐⭐ (4 - Good)</option><option value="3">⭐⭐⭐ (3 - Average)</option></select>
-      <textarea id="revTxt" rows="3" placeholder="Write your review..."></textarea>
-      <div class="btn-row">
-        <button class="btn" style="background:#334155;" onclick="document.getElementById('reviewModal').classList.remove('open')">Cancel</button>
-        <button class="btn btn-green" onclick="submitReview()">Submit</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Hidden file pickers for Chat -->
-  <input type="file" id="chatImgPicker" accept="image/*" style="display:none;" onchange="handleChatFile(this,'image')" />
-  <input type="file" id="chatPdfPicker" accept=".pdf,.doc,.docx,.txt,application/pdf" style="display:none;" onchange="handleChatFile(this,'pdf')" />
-  <input type="file" id="chatVidPicker" accept="video/*" style="display:none;" onchange="handleChatFile(this,'video')" />
-
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script>
-    const i18n = {
-      en: { title: "OmniGrid Pro Max", sub: "Hafeezpet, Hyderabad • Home, RealEstate, Hardware, Charts & Chat", hero: "A-to-Z Building, Real Estate & WhatsApp-Style Chat" },
-      bn: { title: "OmniGrid প্রো ম্যাক্স", sub: "হাফেজপেট, হায়দ্রাবাদ • হোম, রিয়েল এস্টেট, হার্ডওয়্যার ও চ্যাট", hero: "এ-টু-জেড বিল্ডিং, রিয়েল এস্টেট ও হোয়াটসঅ্যাপ চ্যাট" },
-      hi: { title: "OmniGrid प्रो मैक्स", sub: "हफ़ीज़पेट, हैदराबाद • होम, रियल एस्टेट, हार्डवेयर और चैट", hero: "A-to-Z बिल्डिंग, रियल एस्टेट और व्हाट्सऐप चैट" },
-      te: { title: "OmniGrid ప్రో మ్యాక్స్", sub: "హఫీజ్‌పేట్, హైదరాబాద్ • హోమ్, రియల్ ఎస్టేట్, హార్డ్‌వేర్ & చాట్", hero: "A-to-Z బిల్డింగ్, రియల్ ఎస్టేట్ & వాట్సాప్ చాట్" }
-    };
-
-    const bpRoles = [
-      "Customer / Land Owner", "Builder / Developer", "Civil Contractor", "Architect / Civil Engineer",
-      "Raj Mistri / Mason", "Daily Wage Labour / Helper", "Plumber / Electrician",
-      "Hardware Shop Owner", "Material Supplier", "Real Estate Agent", "Machinery / JCB Rental"
-    ];
-
-    const defaultUsers = [
-      { id: "u_cust", name: "Banarul Mia", role: "Customer / Land Owner", city: "Hafeezpet, Hyderabad", phone: "919876543210", email: "banarulmia20@gmail.com", verified: true, rating: 4.9, lat: 17.4849, lng: 78.3562 },
-      { id: "u_mst", name: "Md. Rahman & Team", role: "Raj Mistri / Mason", city: "Hafeezpet, Hyderabad", phone: "919701122334", email: "rahman.mason@example.com", verified: true, rating: 4.9, lat: 17.4870, lng: 78.3590 },
-      { id: "u_hw", name: "Sri Lakshmi Hardware", role: "Hardware Shop Owner", city: "Hafeezpet Main Rd", phone: "919440112233", email: "lakshmi.hw@example.com", verified: true, rating: 4.8, lat: 17.4820, lng: 78.3540 },
-      { id: "u_el", name: "Raju Plumbing & Electrical", role: "Plumber / Electrician", city: "Miyapur, Hyderabad", phone: "919866123450", email: "raju.elec@example.com", verified: true, rating: 4.7, lat: 17.4920, lng: 78.3610 }
-    ];
-
-    const defaultStatuses = [
-      { id: "st1", user: "Md. Rahman", text: "Today 2,400 sq.ft slab casting completed in Hafeezpet! 4 masons free tomorrow.", img: null, privacy: "Everyone (Nearby)" },
-      { id: "st2", user: "Lakshmi HW", text: "UltraTech Cement ₹395/bag special offer today only!", img: null, privacy: "Everyone (Nearby)" }
-    ];
-
-    const defaultProps = [
-      { id: "pr1", title: "200 Sq.Yd Residential Plot", price: "85,00,000", type: "Buy / Sale", loc: "Hafeezpet, Hyderabad", owner: "Deccan BuildTech", phone: "919908123456" },
-      { id: "pr2", title: "3BHK Independent House", price: "1,45,00,000", type: "Buy / Sale", loc: "Miyapur, Hyderabad", owner: "Ar. Rajesh Reddy", phone: "919848011223" },
-      { id: "pr3", title: "2BHK Flat (Near Metro)", price: "18,000 / Mo", type: "Rent", loc: "Hafeezpet, Hyderabad", owner: "Banarul Mia", phone: "919876543210" }
-    ];
-
-    const defaultInventory = [
-      { id: "i1", name: "UltraTech Cement (50kg)", price: 395, stock: 420, unit: "Bag" },
-      { id: "i2", name: "TMT Steel Bars Fe550D", price: 56500, stock: 18, unit: "Ton" },
-      { id: "i3", name: "Red Bricks (First Class)", price: 9, stock: 12000, unit: "Piece" }
-    ];
-
-    const defaultThreads = [
-      { id: "u_mst", name: "Md. Rahman & Team", phone: "919701122334", email: "rahman.mason@example.com", role: "Raj Mistri", unread: 1, msgs: [
-        { from: "in", text: "మాకు రేపు హఫీజ్‌పేట్ సైట్‌లో 5 మంది మేస్త్రీలు కావాలి.", tr: "Auto-Translated: We need 5 masons tomorrow at Hafeezpet site.", time: "10:12 AM" }
-      ]},
-      { id: "u_hw", name: "Sri Lakshmi Hardware", phone: "919440112233", email: "lakshmi.hw@example.com", role: "Hardware Shop", unread: 0, msgs: [
-        { from: "in", text: "UltraTech Cement rate updated to ₹395/bag. Send PDF BOQ for bulk discount!", time: "Yesterday" }
-      ]},
-      { id: "u_el", name: "Raju Plumbing & Electrical", phone: "919866123450", email: "raju.elec@example.com", role: "Plumber / Elec", unread: 2, msgs: [
-        { from: "in", text: "Site wiring quote ready. Share your location on WhatsApp.", time: "9:40 AM" }
-      ]}
-    ];
-
-    const defaultSettings = {
-      autoTranslate: true,
-      readReceipts: true,
-      lastSeen: true,
-      typingInd: true,
-      autoDownloadPdf: true,
-      hdCalls: true,
-      disappearTimer: "Off",
-      notifSound: true,
-      notifVibrate: true,
-      dataSaver: false,
-      appLock: false,
-      twoFA: true,
-      backupDaily: true
-    };
-
-    const read = (k, d) => { try { const v = localStorage.getItem('ogpm_' + k); return v ? JSON.parse(v) : d; } catch(e) { return d; } };
-    const save = (k, v) => localStorage.setItem('ogpm_' + k, JSON.stringify(v));
-    const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
-    const nowTime = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-    let users = read('users', defaultUsers);
-    let loggedInId = read('loggedIn', 'u_cust');
-    let statuses = read('statuses', defaultStatuses);
-    let props = read('props', defaultProps);
-    let bookings = read('bookings', []);
-    let inventory = read('inventory', defaultInventory);
-    let threads = read('threads', defaultThreads);
-    let notifs = read('notifs', [{ id: 'n1', text: 'OmniGrid Pro Max ready! Try PDF, Image, Audio & Video Call in Chat.', time: 'Now' }]);
-    let reviews = read('reviews', [{ target: 'Md. Rahman & Team', stars: 5, text: 'Excellent work and fast team!' }]);
-    let lang = read('lang', 'en');
-    let prefs = read('prefs', defaultSettings);
-
-    let tab = 'Home', activeChatId = null, chatFilter = 'all', attachOpen = false;
-    let genOTP = null, bookingOTP = null, pendingBookTarget = null, revTarget = '', liveMap = null;
-    let callInterval = null, callSeconds = 0, activeStoryUser = '';
-
-    const tabs = ['Home', 'RealEstate', 'Hardware', 'Charts', 'Chat', 'Map', 'Bookings', 'Reviews', 'Notifications', 'Accounts', 'Settings'];
-    const me = () => loggedInId ? users.find(u => u.id === loggedInId) : null;
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.innerText = msg; t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2800);
-    }
-
-    function openWhatsApp(phone, text) {
-      const clean = (phone || '919876543210').replace(/\D/g, '');
-      window.open(`https://wa.me/${clean}?text=${encodeURIComponent(text)}`, '_blank');
-    }
-    function openEmail(email, subject, body) {
-      window.open(`mailto:${email || ''}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, '_blank');
-    }
-    function smartShare(title, text) {
-      if (navigator.share) navigator.share({ title, text }).catch(() => {});
-      else openWhatsApp('', text);
-    }
-
-    /* Call Timer */
-    function openCall(type, target) {
-      document.getElementById('callIco').innerText = type === 'Video' ? '📹' : (type === 'Group' ? '👥' : '📞');
-      document.getElementById('callTitle').innerText = type + ' Call' + (prefs.hdCalls ? ' (HD)' : '');
-      document.getElementById('callTarget').innerText = 'Connected with ' + target;
-      callSeconds = 0;
-      document.getElementById('callTimer').innerText = '00:00';
-      document.getElementById('callModal').classList.add('open');
-      clearInterval(callInterval);
-      callInterval = setInterval(() => {
-        callSeconds++;
-        const m = String(Math.floor(callSeconds / 60)).padStart(2, '0');
-        const s = String(callSeconds % 60).padStart(2, '0');
-        document.getElementById('callTimer').innerText = `${m}:${s}`;
-      }, 1000);
-    }
-    function endCall() {
-      clearInterval(callInterval);
-      document.getElementById('callModal').classList.remove('open');
-      showToast('Call ended');
-    }
-
-    function startVoiceSearch() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return showToast('Voice search not supported.');
-      const rec = new SR();
-      rec.lang = lang === 'bn' ? 'bn-IN' : (lang === 'hi' ? 'hi-IN' : (lang === 'te' ? 'te-IN' : 'en-IN'));
-      document.getElementById('micBtn').classList.add('listening');
-      rec.onresult = (e) => {
-        const txt = e.results[0][0].transcript;
-        document.getElementById('globalSearchInp').value = txt;
-        smartSearch(txt);
-      };
-      rec.onend = () => document.getElementById('micBtn').classList.remove('listening');
-      rec.start();
-    }
-
-    function smartSearch(raw) {
-      const q = (raw || '').toLowerCase();
-      if (q.includes('flat') || q.includes('land') || q.includes('plot') || q.includes('rent')) return bpOpen('RealEstate');
-      if (q.includes('hardware') || q.includes('cement') || q.includes('steel')) return bpOpen('Hardware');
-      if (q.includes('chart') || q.includes('report')) return bpOpen('Charts');
-      if (q.includes('chat') || q.includes('whatsapp') || q.includes('pdf') || q.includes('email')) return bpOpen('Chat');
-      if (q.includes('setting')) return bpOpen('Settings');
-      bpOpen('Map');
-    }
-
-    function bpOpen(t = 'Home') {
-      tab = t;
-      document.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('d-' + t)?.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      render();
-    }
-
-    function render() {
-      const tr = i18n[lang] || i18n.en;
-      document.getElementById('hdrTitle').innerText = tr.title;
-      document.getElementById('hdrSub').innerText = tr.sub;
-      document.getElementById('hdrLangBtn').innerText = lang.toUpperCase();
-      document.getElementById('notifCount').innerText = notifs.length;
-      document.getElementById('activeAcctPill').innerText = me() ? ('👤 ' + me().name.split(' ')[0]) : '🔑 Login';
-
-      document.getElementById('bpNav').innerHTML = tabs.map(t =>
-        `<button class="chip ${t === tab ? 'active' : ''}" onclick="bpOpen('${t}')">${t}</button>`
-      ).join('');
-
-      const el = document.getElementById('bpContent');
-      if (tab === 'Home') return rHome(el, tr);
-      if (tab === 'RealEstate') return rRealEstate(el);
-      if (tab === 'Hardware') return rHardware(el);
-      if (tab === 'Charts') return rCharts(el);
-      if (tab === 'Chat') return rChat(el);
-      if (tab === 'Map') return rMap(el);
-      if (tab === 'Bookings') return rBookings(el);
-      if (tab === 'Reviews') return rReviews(el);
-      if (tab === 'Notifications') return rNotifications(el);
-      if (tab === 'Accounts') return rAccounts(el);
-      if (tab === 'Settings') return rSettings(el);
-    }
-
-    function rHome(el, tr) {
-      el.innerHTML = `
-        <div class="panel">
-          <h3>🟢 24h Status & Live Work Stories</h3>
-          <div class="status-bar">
-            <div class="st-item" onclick="document.getElementById('addStatusModal').classList.add('open')">
-              <div class="st-ring me"><div class="st-av">+</div></div><span>Add Status</span>
-            </div>
-            ${statuses.map((s, i) => `
-              <div class="st-item" onclick="viewStatus(${i})">
-                <div class="st-ring"><div class="st-av">${s.img ? `<img src="${s.img}">` : esc(s.user[0])}</div></div>
-                <span>${esc(s.user.split(' ')[0])}</span>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-        <div class="hero-banner">
-          <h2>${tr.hero}</h2>
-          <p>WhatsApp-style Chat with PDF, Files, Images, Video, Audio/Video Calls, Email Dispatch, Real Estate, Hardware & Live Analytics Charts.</p>
-          <div class="btn-row">
-            <button class="btn btn-wa" onclick="bpOpen('Chat')">💬 Open Pro Chat</button>
-            <button class="btn btn-purple" onclick="bpOpen('Charts')">📊 Analytics Charts</button>
-          </div>
-        </div>
-        <div class="panel">
-          <h3>⭐ Verified Building Pros</h3>
-          ${users.slice(1).map(u => `
-            <div class="pro-card">
-              <div style="display:flex;gap:10px;">
-                <div class="avatar">${u.name[0]}</div>
-                <div>
-                  <strong>${esc(u.name)} <span class="badge-ver">✓ OTP</span></strong>
-                  <div><span class="badge-role">${esc(u.role)}</span></div>
-                  <div class="muted">📍 ${esc(u.city)} • <span class="stars">★ ${u.rating}</span></div>
-                </div>
-              </div>
-              <div class="btn-row-4" style="margin-top:8px;">
-                <button class="btn btn-wa btn-sm" onclick="openWhatsApp('${u.phone}','Hi ${esc(u.name)}, found you on OmniGrid!')">WA</button>
-                <button class="btn btn-sm" onclick="openEmail('${u.email}','OmniGrid Inquiry','Hi ${esc(u.name)}, need your service.')">Mail</button>
-                <button class="btn btn-purple btn-sm" onclick="openCall('Video','${esc(u.name)}')">Vid</button>
-                <button class="btn btn-amber btn-sm" onclick="startBookingWithOTP('${esc(u.name)}','${u.phone}','${u.email}')">Book</button>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    /* Full WhatsApp-Style Chat Hub & Room */
-    function rChat(el) {
-      if (activeChatId) return rChatRoom(el);
-      const list = threads.filter(t => chatFilter === 'all' || (chatFilter === 'unread' && t.unread > 0));
-      el.innerHTML = `
-        <div class="panel">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <h3 style="margin:0;">💬 WhatsApp-Style Chats</h3>
-            <button class="chip" onclick="openCall('Group','Full Site Team')">👥 Group Call</button>
-          </div>
-          <div class="chips">
-            <button class="chip ${chatFilter==='all'?'active':''}" onclick="chatFilter='all';render()">All</button>
-            <button class="chip ${chatFilter==='unread'?'active':''}" onclick="chatFilter='unread';render()">Unread</button>
-            <button class="chip" onclick="openWhatsApp('','Hello from OmniGrid!')">Open WhatsApp ↗</button>
-            <button class="chip" onclick="openEmail('','OmniGrid Inquiry','Hello!')">Compose Email ✉️</button>
-          </div>
-          <div style="margin-top:6px;">
-            ${list.map(t => {
-              const last = t.msgs[t.msgs.length - 1] || { text: 'No messages yet', time: '' };
-              return `
-                <div class="chat-list-row" onclick="activeChatId='${t.id}';threads.find(x=>x.id==='${t.id}').unread=0;save('threads',threads);render()">
-                  <div class="avatar">${esc(t.name[0])}</div>
-                  <div style="flex:1;min-width:0;">
-                    <div style="display:flex;justify-content:space-between;">
-                      <strong style="font-size:13.5px;">${esc(t.name)}</strong>
-                      <span class="muted" style="font-size:10px;">${esc(last.time || '')}</span>
+        <!-- 1. Top Header -->
+        <header class="sticky top-0 z-30 bg-navy-900/90 backdrop-blur-md px-4 pt-3 pb-2.5 flex items-center justify-between border-b border-white/5">
+            <div class="flex items-center gap-3">
+                <button onclick="openToast('Menu opened: Dashboard, Vendors, Settings')" class="w-9 h-9 rounded-xl bg-navy-800 flex items-center justify-center text-gray-200 hover:text-brand-orange transition">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+                <!-- OMGRID Custom SVG Logo -->
+                <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    <svg class="w-9 h-9 flex-shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 21L24 7L42 21V40C42 41.1046 41.1046 42 40 42H8C6.89543 42 6 41.1046 6 40V21Z" stroke="#FF8C00" stroke-width="3.5" stroke-linejoin="round"/>
+                        <path d="M16 42V26H32V42" stroke="#F59E0B" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M24 14V42M10 32H38" stroke="#FF8C00" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+                        <circle cx="24" cy="20" r="2.5" fill="#FACC15"/>
+                    </svg>
+                    <div class="leading-none">
+                        <div class="font-display font-extrabold text-xl tracking-wide flex items-center">
+                            <span class="text-white">OM</span><span class="text-brand-orange">GRID</span>
+                        </div>
+                        <p class="text-[10px] text-gray-400 font-medium tracking-tight mt-0.5">Build Smart, Live Better</p>
                     </div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px;">
-                      <span class="muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(last.text)}</span>
-                      ${t.unread ? `<span class="chat-unread">${t.unread}</span>` : ''}
-                    </div>
-                  </div>
                 </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    function rChatRoom(el) {
-      const th = threads.find(t => t.id === activeChatId);
-      if (!th) { activeChatId = null; return rChat(el); }
-      const ticks = prefs.readReceipts ? ' ✓✓' : ' ✓';
-      el.innerHTML = `
-        <div class="chat-hdr">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <button class="chip" style="padding:5px 9px;" onclick="activeChatId=null;attachOpen=false;render()">←</button>
-            <div class="avatar" style="width:36px;height:36px;font-size:14px;">${esc(th.name[0])}</div>
-            <div>
-              <strong style="font-size:13.5px;display:block;">${esc(th.name)}</strong>
-              <span class="muted" style="color:var(--wa);font-size:10px;">${prefs.lastSeen ? 'Online' : 'OmniGrid Encrypted'}</span>
             </div>
-          </div>
-          <div style="display:flex;gap:5px;">
-            <button class="pill-btn" onclick="openCall('Video','${esc(th.name)}')" title="Video Call">📹</button>
-            <button class="pill-btn" onclick="openCall('Audio','${esc(th.name)}')" title="Audio Call">📞</button>
-            <button class="pill-btn" onclick="openWhatsApp('${th.phone}','Hello ${esc(th.name)}, from OmniGrid!')" title="WhatsApp">WA</button>
-            <button class="pill-btn" onclick="openEmail('${th.email}','OmniGrid Message','Hello ${esc(th.name)}')" title="Email">✉️</button>
-          </div>
-        </div>
 
-        <div id="chatBox" class="chat-box">
-          ${th.msgs.map(m => `
-            <div class="msg ${m.from}">
-              ${esc(m.text)}
-              ${m.img ? `<img src="${m.img}">` : ''}
-              ${m.fileName ? `<div class="msg-file"><span style="font-size:20px;">📄</span><div style="flex:1;min-width:0;"><strong style="font-size:11.5px;display:block;overflow:hidden;text-overflow:ellipsis;">${esc(m.fileName)}</strong><span class="muted">${esc(m.fileSize || 'PDF/File')}</span></div>${m.fileUrl ? `<a href="${m.fileUrl}" download="${esc(m.fileName)}">Download</a>` : ''}</div>` : ''}
-              ${(prefs.autoTranslate && m.tr) ? `<span class="tr-tag">${esc(m.tr)}</span>` : ''}
-              <div class="msg-meta">${esc(m.time || '')}${m.from === 'out' ? ticks : ''}</div>
+            <!-- Right Icons with Badges -->
+            <div class="flex items-center gap-2.5">
+                <button onclick="openNotificationsModal()" class="relative w-9 h-9 rounded-xl bg-navy-800 flex items-center justify-center text-gray-200 hover:bg-navy-700 transition">
+                    <i class="fa-regular fa-bell text-lg"></i>
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-white text-[9px] font-bold w-4.5 h-4.5 min-w-[18px] h-[18px] rounded-full flex items-center justify-center border-2 border-navy-900">12</span>
+                </button>
+                <button onclick="openChatModal()" class="relative w-9 h-9 rounded-xl bg-navy-800 flex items-center justify-center text-gray-200 hover:bg-navy-700 transition">
+                    <i class="fa-regular fa-comment-dots text-lg"></i>
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-white text-[9px] font-bold min-w-[18px] h-[18px] rounded-full flex items-center justify-center border-2 border-navy-900">8</span>
+                </button>
             </div>
-          `).join('')}
+        </header>
+
+        <!-- Main Scrollable Content -->
+        <main class="px-3.5 pt-3 space-y-4">
+
+            <!-- 2. Stories / Status Row -->
+            <section class="flex gap-3 overflow-x-auto no-scrollbar pb-1">
+                <!-- My Status -->
+                <div onclick="openStoryModal('My Status', 'Upload a live update from your construction site or hardware shop!', 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80')" class="flex flex-col items-center flex-shrink-0 w-[64px] cursor-pointer group">
+                    <div class="w-[58px] h-[58px] rounded-full bg-navy-800 border-2 border-dashed border-gray-500 flex items-center justify-center group-hover:border-brand-orange transition">
+                        <i class="fa-solid fa-plus text-white text-xl"></i>
+                    </div>
+                    <span class="text-[11px] text-gray-300 mt-1.5 font-medium truncate w-full text-center">My Status</span>
+                </div>
+
+                <!-- Site Update LIVE -->
+                <div onclick="openStoryModal('Site Update (LIVE)', '3rd Floor Slab Casting in progress at Aziznagar, Hyderabad. 14 workers on site.', 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=80')" class="flex flex-col items-center flex-shrink-0 w-[64px] cursor-pointer">
+                    <div class="relative p-[2.5px] rounded-full story-ring-live">
+                        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=150&q=80" onerror="this.src='https://placehold.co/100x100/1E293B/F59E0B?text=SITE'" alt="Site Update" class="w-[53px] h-[53px] rounded-full object-cover border-2 border-navy-900">
+                        <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-red-600 text-white text-[8px] font-bold px-1.5 py-[1px] rounded-sm uppercase tracking-wider shadow">LIVE</span>
+                    </div>
+                    <span class="text-[11px] text-gray-200 mt-1.5 font-medium truncate w-full text-center">Site Update</span>
+                </div>
+
+                <!-- Rajmistri Pro -->
+                <div onclick="openStoryModal('Rajmistri Pro', 'Verified Senior Mason • 12+ Years Experience in Tile, Marble & Brick Work.', 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80')" class="flex flex-col items-center flex-shrink-0 w-[64px] cursor-pointer">
+                    <div class="relative p-[2.5px] rounded-full story-ring-blue">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=150&q=80" onerror="this.src='https://placehold.co/100x100/1E293B/FFFFFF?text=PRO'" alt="Rajmistri Pro" class="w-[53px] h-[53px] rounded-full object-cover border-2 border-navy-900">
+                        <span class="absolute top-0 right-0 bg-blue-500 text-white text-[8px] w-4 h-4 rounded-full flex items-center justify-center border border-navy-900">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                        <span class="absolute bottom-0.5 right-0.5 bg-emerald-500 w-3 h-3 rounded-full border-2 border-navy-900"></span>
+                    </div>
+                    <span class="text-[11px] text-gray-200 mt-1.5 font-medium truncate w-full text-center">Rajmistri Pro</span>
+                </div>
+
+                <!-- Hardware -->
+                <div onclick="openOSKVendorModal()" class="flex flex-col items-center flex-shrink-0 w-[64px] cursor-pointer">
+                    <div class="relative p-[2.5px] rounded-full story-ring-orange">
+                        <img src="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=150&q=80" onerror="this.src='https://placehold.co/100x100/1E293B/F59E0B?text=HW'" alt="Hardware" class="w-[53px] h-[53px] rounded-full object-cover border-2 border-navy-900">
+                        <span class="absolute bottom-0.5 right-0.5 bg-emerald-500 w-3 h-3 rounded-full border-2 border-navy-900"></span>
+                    </div>
+                    <span class="text-[11px] text-gray-200 mt-1.5 font-medium truncate w-full text-center">Hardware</span>
+                </div>
+
+                <!-- Dream Home -->
+                <div onclick="openStoryModal('Dream Home Showcase', '3BHK Modern Duplex completed on time in Vikarabad by OMGRID Partner Team.', 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80')" class="flex flex-col items-center flex-shrink-0 w-[64px] cursor-pointer">
+                    <div class="relative p-[2.5px] rounded-full story-ring-blue">
+                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=150&q=80" onerror="this.src='https://placehold.co/100x100/1E293B/FFFFFF?text=HOME'" alt="Dream Home" class="w-[53px] h-[53px] rounded-full object-cover border-2 border-navy-900">
+                        <span class="absolute bottom-0.5 right-0.5 bg-emerald-500 w-3 h-3 rounded-full border-2 border-navy-900"></span>
+                    </div>
+                    <span class="text-[11px] text-gray-200 mt-1.5 font-medium truncate w-full text-center">Dream Home</span>
+                </div>
+
+                <!-- Cement Offer -->
+                <div onclick="openToast('UltraTech Cement Special: ₹15 OFF per bag on orders of 50+ bags!')" class="flex flex-col items-center flex-shrink-0 w-[64px] cursor-pointer">
+                    <div class="relative p-[2.5px] rounded-full story-ring-orange">
+                        <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=150&q=80" onerror="this.src='https://placehold.co/100x100/FACC15/0F172A?text=OFFER'" alt="Cement Offer" class="w-[53px] h-[53px] rounded-full object-cover border-2 border-navy-900">
+                        <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-gradient-to-r from-orange-500 to-amber-400 text-navy-950 text-[8px] font-extrabold px-1.5 py-[1px] rounded-sm shadow flex items-center gap-0.5">
+                            <i class="fa-solid fa-fire text-[7px]"></i>Offer
+                        </span>
+                    </div>
+                    <span class="text-[11px] text-gray-200 mt-1.5 font-medium truncate w-full text-center">Cement Offer</span>
+                </div>
+            </section>
+
+            <!-- 3. Search & Location Bar -->
+            <section class="flex items-center gap-2">
+                <div class="flex-1 flex items-center bg-navy-800 border border-white/10 rounded-xl px-3 py-2.5 focus-within:border-brand-orange transition">
+                    <i class="fa-solid fa-magnifying-glass text-gray-400 text-sm mr-2.5"></i>
+                    <input id="searchInput" type="text" oninput="filterServices(this.value)" placeholder="Search for mistri, material, or service..." class="bg-transparent text-xs text-white placeholder-gray-400 w-full focus:outline-none">
+                </div>
+                <div class="relative">
+                    <button id="locationBtn" onclick="toggleLocationDropdown()" class="flex items-center gap-1.5 bg-navy-800 border border-white/10 rounded-xl px-3 py-2.5 text-xs font-semibold text-white hover:border-brand-orange transition whitespace-nowrap">
+                        <i class="fa-solid fa-location-dot text-brand-orange"></i>
+                        <span id="currentLocation">Hyderabad</span>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-gray-400 ml-0.5"></i>
+                    </button>
+                    <!-- Dropdown -->
+                    <div id="locationDropdown" class="hidden absolute right-0 mt-1.5 w-40 bg-navy-800 border border-white/10 rounded-xl shadow-2xl overflow-hidden z-40">
+                        <button onclick="selectLocation('Hyderabad')" class="w-full text-left px-3.5 py-2.5 text-xs text-gray-200 hover:bg-navy-700 hover:text-brand-orange flex items-center justify-between">Hyderabad <i class="fa-solid fa-check text-brand-orange text-[10px]"></i></button>
+                        <button onclick="selectLocation('Vikarabad')" class="w-full text-left px-3.5 py-2.5 text-xs text-gray-200 hover:bg-navy-700 hover:text-brand-orange">Vikarabad</button>
+                        <button onclick="selectLocation('Sangareddy')" class="w-full text-left px-3.5 py-2.5 text-xs text-gray-200 hover:bg-navy-700 hover:text-brand-orange">Sangareddy</button>
+                        <button onclick="selectLocation('Dhaka')" class="w-full text-left px-3.5 py-2.5 text-xs text-gray-200 hover:bg-navy-700 hover:text-brand-orange">Dhaka</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Hero Banner Carousel -->
+            <section class="relative rounded-2xl overflow-hidden hero-bg border border-white/10 p-4 min-h-[168px] flex flex-col justify-between shadow-lg">
+                <!-- Golden 100% Trusted Badge -->
+                <div class="absolute top-3 right-3 w-14 h-14 rounded-full bg-gradient-to-br from-yellow-300 via-amber-400 to-yellow-600 p-[2px] shadow-lg flex items-center justify-center">
+                    <div class="w-full h-full rounded-full bg-navy-900/90 border border-yellow-400/60 flex flex-col items-center justify-center leading-none">
+                        <span class="text-yellow-400 font-extrabold text-xs">100%</span>
+                        <span class="text-white text-[8px] font-semibold mt-0.5">Trusted</span>
+                    </div>
+                </div>
+
+                <div class="max-w-[75%]">
+                    <h1 id="heroTitle" class="font-display font-bold text-lg leading-tight text-white">
+                        Build Your Dream Home<br>with <span class="text-brand-orange">Omgrid</span>
+                    </h1>
+                    <p id="heroDesc" class="text-[11px] text-gray-200 mt-1.5 font-medium">
+                        Expert Team • Quality Materials<br>On-Time Completion
+                    </p>
+                </div>
+
+                <div class="flex items-center justify-between mt-3">
+                    <button onclick="openBookingModal('Start New Project')" class="bg-gradient-to-r from-brand-amber to-brand-orange hover:brightness-110 text-navy-950 font-bold text-xs px-4 py-2 rounded-full shadow-lg flex items-center gap-1.5 transition">
+                        Start Project <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </button>
+                    <!-- Carousel Dots -->
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="setSlide(0)" class="hero-dot w-4 h-1.5 rounded-full bg-brand-orange transition-all"></button>
+                        <button onclick="setSlide(1)" class="hero-dot w-1.5 h-1.5 rounded-full bg-white/40 transition-all"></button>
+                        <button onclick="setSlide(2)" class="hero-dot w-1.5 h-1.5 rounded-full bg-white/40 transition-all"></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. 10-Tile Service Grid (5 columns x 2 rows) -->
+            <section>
+                <div id="servicesGrid" class="grid grid-cols-5 gap-2">
+                    <!-- Tile 1: Book Mistri -->
+                    <div onclick="openBookingModal('Book Mistri')" data-name="book mistri mason rajmistri worker" class="service-item service-tile rounded-xl p-1.5 flex flex-col items-center text-center cursor-pointer">
+                        <div class="w-10 h-10 rounded-lg bg-blue-500/15 text-blue-400 flex items-center justify-center text-lg mb-1">
+                            <i class="fa-solid fa-helmet-safety"></i>
+                        </div>
+                        <span class="text-[9.5px] font-semibold text-gray-200 leading-tight">Book<br>Mistri</span>
+                    </div>
+
+                    <!-- Tile 2: Building Materials -->
+                    <div onclick="openBookingModal('Building Materials')" data-name="building materials cement sand brick rod" class="service-item service-tile rounded-xl p-1.5 flex flex-col items-center text-center cursor-pointer">
+                        <div class="w-10 h-10 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center text-lg mb-1">
+                            <i class="fa-solid fa-cubes"></i>
+                        </div>
+                        <span class="text-[9.5px] font-semibold text-gray-200 leading-tight">Building<br>Materials</span>
+                    </div>
+
+                    <!-- Tile 3: Machine Rental -->
+                    <div onclick="openBookingModal('Machine Rental')" data-name="machine rental jcb excavator mixer" class="service-item service-tile rounded-xl p-1.5 flex flex-col items-center text-center cursor-pointer">
+                        <div class="w-10 h-10 rounded-lg bg-yellow-500/15 text-yellow-400 flex items-center justify-center text-lg mb-1">
+                            <i class="fa-solid fa-truck-monster"></i>
+                        </div>
+                        <span class="text-[9.5px] font-semibold text-gray-200 leading-tight">Machine<br>Rental</span>
+                    </div>
+
+                    <!-- Tile 4: Design & Planning -->
+                    <div onclick="openBookingModal('Design & Planning')" data-name="design planning architect 3d blueprint" class="service-item service-tile rounded-xl p-1.5 flex flex-col items-center text-center cursor-pointer">
+                        <div class="w-10 h-10 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-lg mb-1">
+                            <i class="fa-solid fa-compass-drafting"></i>
+                        </div>
+                        <span class="text-[9.5px] font-semibold text-gray-200 leading-tight">Design &<br>Planning</span>
+                    </div>
+
+                    <!-- Tile 5: Contractor -->
+                    <div onclick="openBookingModal('Contractor')" data-name="contractor builder thekadar" class="service-item service-tile rounded-xl p-1.5 flex flex-col items-center text-center cursor-pointer">
+                        <div class="w-10 h-10 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-lg mb-1">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <span class="text-[9.5px] font-semibold text-gray-200 leading-tight">Contractor</span>
+                    </div>
+
+                    <!-- Tile 6: Real Estate -->
+                    <div onclick="openBookingModal('Real Estate')" data-name="real estate plot flat house buy sell" class="service-item service-tile rounded-xl p-1.5 flex flex-col items-center text-center cursor-pointer">
+                        <div class="w-10 h-10 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-lg mb-1">
+                            <i class="fa-solid fa-house-chimney"></i>
+                        </div>
+                        <span class="text-[9.5px] font-semibold text-gray-200 leading-tight">Real<br>Estate</span>
+                    </div>
+
+                    <!-- Tile 7: Nearby Hardware (Opens OSK Modal!) -->
+                    <div onclick="openOSKVendorModal()" data-name="nearby hardware shop store tools osk" class="service-item service-tile rounded-xl p-1.5 flex flex-col items-center text-center cursor-pointer ring-1 ring-brand-orange/40">
+                        <div class="w-10 h-10 rounded-lg bg-orange-500/20 text-brand-orange flex items-center justify-center text-lg mb-1">
+                            <i class="fa-solid fa-store"></i>
+                        </div>
+                        <span class="text-[9.5px] font-semibold text-brand-orange leading-tight">Nearby<br>Hardware</span>
+                    </div>
+
+                    <!-- Tile 8: Painting -->
+                    <div onclick="openBookingModal('Painting Service')" data-name="painting painter putty color" class="service-item service-tile rounded-xl p-1.5 flex flex-col items-center text-center cursor-pointer">
+                        <div class="w-10 h-10 rounded-lg bg-pink-500/15 text-pink-400 flex items-center justify-center text-lg mb-1">
+                            <i class="fa-solid fa-paint-roller"></i>
+                        </div>
+                        <span class="text-[9.5px] font-semibold text-gray-200 leading-tight">Painting</span>
+                    </div>
+
+                    <!-- Tile 9: Plumbing -->
+                    <div onclick="openBookingModal('Plumbing Service')" data-name="plumbing plumber pipe sanitary" class="service-item service-tile rounded-xl p-1.5 flex flex-col items-center text-center cursor-pointer">
+                        <div class="w-10 h-10 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center text-lg mb-1">
+                            <i class="fa-solid fa-wrench"></i>
+                        </div>
+                        <span class="text-[9.5px] font-semibold text-gray-200 leading-tight">Plumbing</span>
+                    </div>
+
+                    <!-- Tile 10: Tiles & Marble (Opens OSK Modal!) -->
+                    <div onclick="openOSKVendorModal()" data-name="tiles marble granite quartz osk om shree karni" class="service-item service-tile rounded-xl p-1.5 flex flex-col items-center text-center cursor-pointer ring-1 ring-brand-orange/40">
+                        <div class="w-10 h-10 rounded-lg bg-amber-500/20 text-yellow-400 flex items-center justify-center text-lg mb-1">
+                            <i class="fa-solid fa-border-all"></i>
+                        </div>
+                        <span class="text-[9.5px] font-semibold text-brand-orange leading-tight">Tiles &<br>Marble</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. Two-Column Middle Section -->
+            <section class="grid grid-cols-2 gap-3">
+                <!-- Left Card: Live Project Status -->
+                <div class="glass-card rounded-2xl p-2.5 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-chart-line text-brand-orange text-xs"></i>
+                            <h2 class="text-[11px] font-bold text-white leading-tight">Live Project Status</h2>
+                        </div>
+                        <button onclick="openToast('Showing all active projects')" class="text-[9px] text-brand-orange font-semibold whitespace-nowrap">View All →</button>
+                    </div>
+
+                    <div class="flex gap-2 items-center">
+                        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=200&q=80" onerror="this.src='https://placehold.co/100x80/1E293B/F59E0B?text=3F'" alt="Building" class="w-14 h-16 rounded-lg object-cover border border-white/10 flex-shrink-0">
+                        <div class="min-w-0">
+                            <span class="inline-block bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[8.5px] font-bold px-1.5 py-0.5 rounded-full">In Progress</span>
+                            <h3 class="text-[11px] font-bold text-white mt-1 truncate">3 Floor Building</h3>
+                            <p class="text-[9.5px] text-gray-400 flex items-center gap-1 truncate mt-0.5">
+                                <i class="fa-solid fa-location-dot text-brand-orange text-[9px]"></i>
+                                <span id="projectLocation">Hyderabad</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="mt-2.5 flex items-center gap-2">
+                        <div class="flex-1 h-2 bg-navy-900 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-brand-amber to-yellow-400 rounded-full" style="width: 70%;"></div>
+                        </div>
+                        <span class="text-[10px] font-bold text-brand-orange">70%</span>
+                    </div>
+                </div>
+
+                <!-- Right Card: Nearby Professionals -->
+                <div class="glass-card rounded-2xl p-2.5 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-location-crosshairs text-red-400 text-xs"></i>
+                            <h2 class="text-[11px] font-bold text-white leading-tight">Nearby Pros</h2>
+                        </div>
+                        <button onclick="openOSKVendorModal()" class="text-[9px] text-brand-orange font-semibold whitespace-nowrap">View Map →</button>
+                    </div>
+
+                    <!-- Mini Interactive Map -->
+                    <div class="relative mini-map-bg rounded-xl h-[86px] overflow-hidden border border-white/10">
+                        <!-- Blue Dots -->
+                        <span class="absolute top-4 left-6 w-2.5 h-2.5 bg-blue-600 rounded-full border-2 border-white shadow"></span>
+                        <span class="absolute bottom-4 left-12 w-2.5 h-2.5 bg-blue-600 rounded-full border-2 border-white shadow"></span>
+                        <span class="absolute top-3 right-8 w-2.5 h-2.5 bg-emerald-600 rounded-full border-2 border-white shadow"></span>
+
+                        <!-- Orange Home Pin with Pulse -->
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
+                            <span class="absolute w-7 h-7 bg-brand-orange/50 rounded-full pin-pulse"></span>
+                            <div class="relative w-6 h-6 bg-brand-orange text-white rounded-full flex items-center justify-center text-[10px] shadow-md border-2 border-white">
+                                <i class="fa-solid fa-house"></i>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge -->
+                        <div onclick="openBookingModal('Rajmistri Nearby (1.2 km)')" class="absolute top-1.5 right-1.5 bg-navy-900/90 backdrop-blur text-white px-1.5 py-1 rounded-lg flex items-center gap-1 shadow cursor-pointer">
+                            <div class="w-4 h-4 rounded-full bg-yellow-400 text-navy-900 flex items-center justify-center text-[8px] font-bold">
+                                <i class="fa-solid fa-helmet-safety"></i>
+                            </div>
+                            <div class="leading-none">
+                                <p class="text-[8px] font-bold">Rajmistri</p>
+                                <p class="text-[7px] text-brand-orange font-semibold">1.2 km</p>
+                            </div>
+                        </div>
+
+                        <!-- Navigate Arrow Button -->
+                        <button onclick="openToast('GPS Navigation centered on ' + currentLoc)" class="absolute bottom-1.5 right-1.5 w-6 h-6 bg-navy-900 text-white rounded-full flex items-center justify-center text-[9px] shadow">
+                            <i class="fa-solid fa-location-arrow"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. Sponsored Ad Banner (UltraTech) -->
+            <section class="relative ultratech-banner rounded-2xl p-3.5 overflow-hidden shadow-lg border border-yellow-400/40">
+                <span class="absolute top-2 left-2.5 bg-orange-600 text-white text-[8px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Sponsored</span>
+                <div class="flex items-center justify-between pt-3">
+                    <div class="max-w-[54%]">
+                        <h3 class="font-display font-extrabold text-xl text-navy-950 leading-none tracking-tight">UltraTech</h3>
+                        <p class="text-[9px] font-extrabold text-navy-900 tracking-[0.22em] mt-0.5">CEMENT</p>
+                        <p class="text-[10px] font-bold text-navy-900 italic mt-1">The Engineer's Choice</p>
+                    </div>
+                    <div class="text-right space-y-1">
+                        <div class="text-[10px] text-yellow-300 font-semibold space-y-0.5 text-left">
+                            <p><i class="fa-solid fa-check mr-1"></i> Super Strong</p>
+                            <p><i class="fa-solid fa-check mr-1"></i> Long Lasting</p>
+                            <p><i class="fa-solid fa-check mr-1"></i> Best Quality</p>
+                        </div>
+                        <button onclick="openToast('UltraTech Cement Offer unlocked! Call OSK/Dealer for bulk rate.')" class="bg-yellow-400 hover:bg-yellow-300 text-navy-950 font-extrabold text-[10px] px-3 py-1.5 rounded-lg shadow transition">
+                            Get Offer →
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. Quick Services Section -->
+            <section class="glass-card rounded-2xl p-3">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-xs font-bold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-bolt text-brand-orange"></i> Quick Services
+                    </h2>
+                    <button onclick="openToast('All quick tools available')" class="text-[10px] text-brand-orange font-semibold">View More →</button>
+                </div>
+
+                <div class="grid grid-cols-5 gap-2 text-center">
+                    <button onclick="openCalculatorModal()" class="flex flex-col items-center gap-1.5 group">
+                        <div class="w-11 h-11 rounded-2xl bg-blue-500/15 text-blue-400 flex items-center justify-center text-lg group-hover:scale-105 transition border border-blue-500/20">
+                            <i class="fa-solid fa-calculator"></i>
+                        </div>
+                        <span class="text-[9.5px] font-medium text-gray-300 leading-tight">Cost<br>Calculator</span>
+                    </button>
+
+                    <button onclick="openOSKVendorModal()" class="flex flex-col items-center gap-1.5 group">
+                        <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-lg group-hover:scale-105 transition border border-amber-500/20">
+                            <i class="fa-solid fa-file-invoice"></i>
+                        </div>
+                        <span class="text-[9.5px] font-medium text-gray-300 leading-tight">Quotation</span>
+                    </button>
+
+                    <button onclick="openToast('Payment Gateway: UPI, Card & NetBanking supported')" class="flex flex-col items-center gap-1.5 group">
+                        <div class="w-11 h-11 rounded-2xl bg-orange-500/15 text-orange-400 flex items-center justify-center text-lg group-hover:scale-105 transition border border-orange-500/20">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                        <span class="text-[9.5px] font-medium text-gray-300 leading-tight">Payment</span>
+                    </button>
+
+                    <button onclick="openToast('Active Project: 3 Floor Building (70% Done)')" class="flex flex-col items-center gap-1.5 group">
+                        <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-lg group-hover:scale-105 transition border border-cyan-500/20">
+                            <i class="fa-solid fa-clipboard-list"></i>
+                        </div>
+                        <span class="text-[9.5px] font-medium text-gray-300 leading-tight">My<br>Projects</span>
+                    </button>
+
+                    <button onclick="openOSKVendorModal()" class="flex flex-col items-center gap-1.5 group">
+                        <div class="w-11 h-11 rounded-2xl bg-red-500/15 text-red-400 flex items-center justify-center text-lg group-hover:scale-105 transition border border-red-500/20">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <span class="text-[9.5px] font-medium text-gray-300 leading-tight">Support</span>
+                    </button>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- 9. Fixed Bottom Navigation Bar -->
+        <nav class="fixed bottom-0 w-full max-w-[430px] bg-navy-900/95 backdrop-blur-lg border-t border-white/10 px-4 py-2 flex items-center justify-between z-30">
+            <button onclick="setActiveTab(this, 'Home')" class="nav-btn flex flex-col items-center gap-0.5 text-brand-orange w-14">
+                <i class="fa-solid fa-house text-lg"></i>
+                <span class="text-[10px] font-semibold">Home</span>
+            </button>
+
+            <button onclick="setActiveTab(this, 'Services'); openOSKVendorModal()" class="nav-btn flex flex-col items-center gap-0.5 text-gray-400 w-14">
+                <i class="fa-solid fa-border-all text-lg"></i>
+                <span class="text-[10px] font-medium">Services</span>
+            </button>
+
+            <!-- Floating Center '+' Post Button -->
+            <div class="relative -mt-7">
+                <button onclick="openBookingModal('Post New Requirement')" class="w-14 h-14 rounded-full bg-gradient-to-tr from-brand-amber to-yellow-400 text-white shadow-[0_6px_20px_rgba(245,158,11,0.5)] border-4 border-navy-900 flex items-center justify-center text-2xl hover:scale-105 active:scale-95 transition">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+                <span class="block text-center text-[10px] font-semibold text-gray-300 mt-0.5">Post</span>
+            </div>
+
+            <button onclick="setActiveTab(this, 'Chat'); openChatModal()" class="nav-btn relative flex flex-col items-center gap-0.5 text-gray-400 w-14">
+                <i class="fa-regular fa-comment-dots text-lg"></i>
+                <span class="absolute -top-1 right-2.5 bg-red-500 text-white text-[8px] font-bold min-w-[15px] h-[15px] rounded-full flex items-center justify-center">8</span>
+                <span class="text-[10px] font-medium">Chat</span>
+            </button>
+
+            <button onclick="setActiveTab(this, 'Profile'); openToast('Profile: Verified Contractor / Founder Account')" class="nav-btn flex flex-col items-center gap-0.5 text-gray-400 w-14">
+                <i class="fa-regular fa-user text-lg"></i>
+                <span class="text-[10px] font-medium">Profile</span>
+            </button>
+        </nav>
+
+        <!-- ==================== MODALS & DRAWERS ==================== -->
+
+        <!-- OSK Tiles & Granites Vendor Modal -->
+        <div id="oskModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center">
+            <div class="modal-enter w-full max-w-[430px] bg-navy-850 border-t sm:border border-brand-orange/30 rounded-t-3xl sm:rounded-3xl p-4 max-h-[88vh] overflow-y-auto no-scrollbar">
+                <div class="flex items-start justify-between border-b border-white/10 pb-3">
+                    <div>
+                        <span class="inline-block bg-brand-orange/20 text-brand-orange text-[10px] font-bold px-2 py-0.5 rounded-full mb-1">
+                            <i class="fa-solid fa-circle-check mr-1"></i>Verified OMGRID Vendor
+                        </span>
+                        <h2 class="font-display font-bold text-lg text-white leading-tight">OM SHREE KARNI TILES & GRANITES (OSK)</h2>
+                        <p class="text-[11px] text-gray-400 mt-0.5">Exclusive • Marble • Granites • Quartz • Italian Marble</p>
+                    </div>
+                    <button onclick="closeModal('oskModal')" class="w-8 h-8 rounded-full bg-navy-800 text-gray-300 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Founders Section -->
+                <div class="mt-3 bg-navy-800 rounded-2xl p-3 border border-white/5">
+                    <h3 class="text-[11px] font-bold text-brand-orange uppercase tracking-wider mb-2"><i class="fa-solid fa-users mr-1"></i> Our Founders</h3>
+                    <div class="space-y-1.5 text-xs">
+                        <div class="flex items-center justify-between">
+                            <span class="text-white font-medium">Surender Singh Kavia</span>
+                            <a href="tel:9464516351" class="text-emerald-400 font-semibold"><i class="fa-solid fa-phone text-[10px] mr-1"></i>9464516351</a>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-white font-medium">Mahender Singh Kavia</span>
+                            <a href="tel:8977429105" class="text-emerald-400 font-semibold"><i class="fa-solid fa-phone text-[10px] mr-1"></i>8977429105</a>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-white font-medium">Bhawani Singh</span>
+                            <a href="tel:9550323010" class="text-emerald-400 font-semibold"><i class="fa-solid fa-phone text-[10px] mr-1"></i>9550323010</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Marketing Manager & Customer Care -->
+                <div class="mt-2.5 grid grid-cols-2 gap-2">
+                    <div class="bg-navy-800 rounded-xl p-2.5 border border-white/5">
+                        <p class="text-[9.5px] text-gray-400 font-semibold uppercase">Marketing Manager</p>
+                        <p class="text-xs font-bold text-white mt-0.5">Rahul Charan</p>
+                        <a href="tel:9247980564" class="text-[11px] text-brand-orange font-bold mt-1 inline-block">92479 80564</a>
+                    </div>
+                    <div class="bg-navy-800 rounded-xl p-2.5 border border-white/5">
+                        <p class="text-[9.5px] text-gray-400 font-semibold uppercase">Customer Care</p>
+                        <p class="text-xs font-bold text-white mt-0.5">OSK Support</p>
+                        <a href="tel:9247980583" class="text-[11px] text-brand-orange font-bold mt-1 inline-block">9247980583</a>
+                    </div>
+                </div>
+
+                <!-- Branches -->
+                <div class="mt-3">
+                    <h3 class="text-[11px] font-bold text-gray-300 uppercase tracking-wider mb-2"><i class="fa-solid fa-map-location-dot text-brand-orange mr-1"></i> Our Branches</h3>
+                    <div class="space-y-2 text-[11px]">
+                        <div class="bg-navy-800 p-2.5 rounded-xl flex items-start gap-2.5 border border-white/5">
+                            <i class="fa-solid fa-location-dot text-brand-orange mt-0.5"></i>
+                            <div>
+                                <p class="font-bold text-white">Hyderabad Branch</p>
+                                <p class="text-gray-400">Opp Telangana Nattu Ruchulu, Aziznagar, Hyderabad</p>
+                            </div>
+                        </div>
+                        <div class="bg-navy-800 p-2.5 rounded-xl flex items-start gap-2.5 border border-white/5">
+                            <i class="fa-solid fa-location-dot text-brand-orange mt-0.5"></i>
+                            <div>
+                                <p class="font-bold text-white">Vikarabad Branch</p>
+                                <p class="text-gray-400">Opp Mahindra Showroom, Vikarabad</p>
+                            </div>
+                        </div>
+                        <div class="bg-navy-800 p-2.5 rounded-xl flex items-start gap-2.5 border border-white/5">
+                            <i class="fa-solid fa-location-dot text-brand-orange mt-0.5"></i>
+                            <div>
+                                <p class="font-bold text-white">Sangareddy Branch</p>
+                                <p class="text-gray-400">Near Zam Zam Dhabba, Sangareddy</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="mt-4 grid grid-cols-2 gap-2.5">
+                    <a href="tel:9247980564" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-phone"></i> Call Rahul Charan
+                    </a>
+                    <button onclick="closeModal('oskModal'); openBookingModal('Tiles & Granite Booking (OSK)')" class="bg-gradient-to-r from-brand-amber to-brand-orange text-navy-950 font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-cart-shopping"></i> Book Material
+                    </button>
+                </div>
+            </div>
         </div>
 
-        <div class="attach-drawer ${attachOpen ? 'open' : ''}">
-          <button class="att-btn" onclick="document.getElementById('chatPdfPicker').click()"><span class="att-ico" style="background:#6366f1;">📄</span><span>PDF / Doc</span></button>
-          <button class="att-btn" onclick="document.getElementById('chatImgPicker').click()"><span class="att-ico" style="background:#ec4899;">🖼️</span><span>Gallery</span></button>
-          <button class="att-btn" onclick="document.getElementById('chatVidPicker').click()"><span class="att-ico" style="background:#f59e0b;">🎬</span><span>Video</span></button>
-          <button class="att-btn" onclick="sendQuickChat('📍 Live Location shared: Hafeezpet, Hyderabad')"><span class="att-ico" style="background:#10b981;">📍</span><span>Location</span></button>
-          <button class="att-btn" onclick="sendQuickChat('₹ Payment Request: ₹2,500 via UPI')"><span class="att-ico" style="background:#22c55e;">₹</span><span>Payment</span></button>
-          <button class="att-btn" onclick="sendQuickChat('📊 Quick Poll: Start work tomorrow 8 AM? (Yes / No)')"><span class="att-ico" style="background:#3b82f6;">📊</span><span>Poll</span></button>
-          <button class="att-btn" onclick="openWhatsApp('${th.phone}', thLastText())"><span class="att-ico" style="background:#25d366;">💬</span><span>WhatsApp</span></button>
-          <button class="att-btn" onclick="openEmail('${th.email}','OmniGrid Chat Forward', thLastText())"><span class="att-ico" style="background:#0ea5e9;">✉️</span><span>Email</span></button>
+        <!-- Working Construction Cost Calculator Modal -->
+        <div id="calculatorModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center">
+            <div class="modal-enter w-full max-w-[430px] bg-navy-850 border-t sm:border border-white/10 rounded-t-3xl sm:rounded-3xl p-4">
+                <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                    <h2 class="font-display font-bold text-base text-white"><i class="fa-solid fa-calculator text-brand-orange mr-1.5"></i> Construction Cost Calculator</h2>
+                    <button onclick="closeModal('calculatorModal')" class="w-8 h-8 rounded-full bg-navy-800 text-gray-300 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="mt-3 space-y-3">
+                    <div>
+                        <label class="text-[11px] text-gray-300 font-semibold block mb-1">Total Built-up Area (Sq. Ft.)</label>
+                        <input id="calcArea" type="number" value="1000" min="100" oninput="calculateCost()" class="w-full bg-navy-900 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:border-brand-orange focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="text-[11px] text-gray-300 font-semibold block mb-1">Quality Grade</label>
+                        <select id="calcGrade" onchange="calculateCost()" class="w-full bg-navy-900 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:border-brand-orange focus:outline-none">
+                            <option value="1600">Standard (₹1,600 / sq.ft)</option>
+                            <option value="1950" selected>Premium (₹1,950 / sq.ft)</option>
+                            <option value="2500">Luxury + Italian Marble (₹2,500 / sq.ft)</option>
+                        </select>
+                    </div>
+                    <div class="bg-navy-900 border border-brand-orange/30 rounded-2xl p-3.5 text-center">
+                        <p class="text-[10px] text-gray-400 uppercase font-semibold">Estimated Total Cost</p>
+                        <p id="calcResult" class="font-display font-extrabold text-2xl text-brand-orange mt-0.5">₹19,50,000</p>
+                        <p class="text-[10px] text-gray-400 mt-1">Includes Cement, Steel, Tiles, Labour & Finishing</p>
+                    </div>
+                    <button onclick="closeModal('calculatorModal'); openBookingModal('Get Detailed Quotation')" class="w-full bg-gradient-to-r from-brand-amber to-brand-orange text-navy-950 font-bold text-xs py-3 rounded-xl">
+                        Request Exact Quotation →
+                    </button>
+                </div>
+            </div>
         </div>
 
-        <div class="chat-composer">
-          <button class="round-btn" style="background:rgba(255,255,255,0.12);" onclick="attachOpen=!attachOpen;render()">📎</button>
-          <input id="cInp" placeholder="Type message in any language..." onkeydown="if(event.key==='Enter')sendMsg()" />
-          <button class="round-btn" style="background:var(--wa);color:#052e16;" onclick="sendMsg()">➤</button>
+        <!-- Quick Booking Modal -->
+        <div id="bookingModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center">
+            <div class="modal-enter w-full max-w-[430px] bg-navy-850 border-t sm:border border-white/10 rounded-t-3xl sm:rounded-3xl p-4">
+                <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                    <h2 id="bookingTitle" class="font-display font-bold text-base text-white">Book Service</h2>
+                    <button onclick="closeModal('bookingModal')" class="w-8 h-8 rounded-full bg-navy-800 text-gray-300 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <form onsubmit="submitBooking(event)" class="mt-3 space-y-3">
+                    <input type="text" required placeholder="Your Name" class="w-full bg-navy-900 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white focus:border-brand-orange focus:outline-none">
+                    <input type="tel" required placeholder="Mobile Number (e.g. 92479XXXXX)" class="w-full bg-navy-900 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white focus:border-brand-orange focus:outline-none">
+                    <textarea rows="2" placeholder="Requirement details (e.g. 500 sq.ft granite, 2 masons...)" class="w-full bg-navy-900 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white focus:border-brand-orange focus:outline-none"></textarea>
+                    <button type="submit" class="w-full bg-gradient-to-r from-brand-amber to-brand-orange text-navy-950 font-bold text-xs py-3 rounded-xl shadow-lg">
+                        Confirm Booking Request
+                    </button>
+                </form>
+            </div>
         </div>
-      `;
-      const cb = document.getElementById('chatBox');
-      if (cb) cb.scrollTop = cb.scrollHeight;
-    }
 
-    function thLastText() {
-      const th = threads.find(t => t.id === activeChatId);
-      if (!th || !th.msgs.length) return 'Hello from OmniGrid!';
-      return th.msgs[th.msgs.length - 1].text;
-    }
+        <!-- Story Preview Modal -->
+        <div id="storyModal" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4">
+            <div class="fade-in relative w-full max-w-[380px] rounded-3xl overflow-hidden bg-navy-900 border border-white/15">
+                <button onclick="closeModal('storyModal')" class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <img id="storyImg" src="" alt="Story" class="w-full h-80 object-cover">
+                <div class="p-4">
+                    <h3 id="storyTitle" class="font-display font-bold text-base text-brand-orange"></h3>
+                    <p id="storyText" class="text-xs text-gray-200 mt-1"></p>
+                </div>
+            </div>
+        </div>
 
-    function sendMsg() {
-      const inp = document.getElementById('cInp'), tx = inp.value.trim();
-      if (!tx || !activeChatId) return;
-      const th = threads.find(t => t.id === activeChatId);
-      th.msgs.push({ from: 'out', text: tx, time: nowTime() });
-      save('threads', threads); render();
-    }
+        <!-- Toast Notification Box (No alert()) -->
+        <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-navy-800 border border-brand-orange/50 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-2xl whitespace-nowrap">
+            Notification
+        </div>
 
-    function sendQuickChat(tx) {
-      const th = threads.find(t => t.id === activeChatId);
-      if (!th) return;
-      th.msgs.push({ from: 'out', text: tx, time: nowTime() });
-      attachOpen = false; save('threads', threads); render();
-    }
+    </div>
 
-    function handleChatFile(inp, kind) {
-      const f = inp.files[0]; if (!f || !activeChatId) return;
-      const th = threads.find(t => t.id === activeChatId);
-      const sizeKB = Math.max(1, Math.round(f.size / 1024)) + ' KB';
-      if (kind === 'image') {
-        const r = new FileReader();
-        r.onload = e => {
-          th.msgs.push({ from: 'out', text: '📷 Photo sent', img: e.target.result, time: nowTime() });
-          attachOpen = false; save('threads', threads); render();
-        };
-        r.readAsDataURL(f);
-      } else {
-        const url = URL.createObjectURL(f);
-        th.msgs.push({
-          from: 'out',
-          text: kind === 'pdf' ? '📎 Document / PDF attached' : '🎬 Video file attached',
-          fileName: f.name, fileSize: sizeKB, fileUrl: url, time: nowTime()
+    <script>
+        let currentLoc = 'Hyderabad';
+
+        // Location Dropdown Toggle
+        function toggleLocationDropdown() {
+            document.getElementById('locationDropdown').classList.toggle('hidden');
+        }
+
+        function selectLocation(city) {
+            currentLoc = city;
+            document.getElementById('currentLocation').textContent = city;
+            document.getElementById('projectLocation').textContent = city;
+            document.getElementById('locationDropdown').classList.add('hidden');
+            openToast(`Location updated to ${city}`);
+        }
+
+        // Close dropdown if clicked outside
+        window.addEventListener('click', (e) => {
+            const btn = document.getElementById('locationBtn');
+            const dd = document.getElementById('locationDropdown');
+            if (!btn.contains(e.target) && !dd.contains(e.target)) {
+                dd.classList.add('hidden');
+            }
         });
-        attachOpen = false; save('threads', threads); render();
-        showToast('File attached: ' + f.name);
-      }
-      inp.value = '';
-    }
 
-    /* Settings (WhatsApp-style Rich Controls) */
-    function togPref(k, lbl) {
-      prefs[k] = !prefs[k]; save('prefs', prefs); render();
-      showToast(lbl + (prefs[k] ? ' ON' : ' OFF'));
-    }
+        // Hero Banner Carousel Data
+        const slides = [
+            {
+                title: 'Build Your Dream Home<br>with <span class="text-brand-orange">Omgrid</span>',
+                desc: 'Expert Team • Quality Materials<br>On-Time Completion'
+            },
+            {
+                title: 'Verified Tiles & Granites<br>from <span class="text-brand-orange">OSK Store</span>',
+                desc: 'Hyderabad • Vikarabad • Sangareddy<br>Direct Wholesale Pricing'
+            },
+            {
+                title: 'Book Trusted Rajmistri<br>in <span class="text-brand-orange">Minutes</span>',
+                desc: 'Verified Masons • Painters • Plumbers<br>100% Work Guarantee'
+            }
+        ];
+        let slideIdx = 0;
 
-    function rSettings(el) {
-      const row = (k, title, sub) => `
-        <div class="set-row" onclick="togPref('${k}','${title}')">
-          <div><b>${title}</b><span>${sub}</span></div>
-          <div class="tog ${prefs[k] ? 'on' : ''}"></div>
-        </div>
-      `;
-      el.innerHTML = `
-        <div class="panel">
-          <h3>⚙️ Pro Settings & Controls</h3>
-          <div class="set-group">🌍 Global Language & Theme</div>
-          <div class="chips wrap">${[['en','English'],['bn','বাংলা'],['hi','हिन्दी'],['te','తెలుగు']].map(([k,n]) => `<button class="chip ${lang===k?'active':''}" onclick="lang='${k}';save('lang',lang);render()">${n}</button>`).join('')}</div>
-          <button class="btn" style="margin-top:8px;" onclick="document.body.classList.toggle('light')">Toggle Dark / Light Mode</button>
+        function setSlide(i) {
+            slideIdx = i;
+            document.getElementById('heroTitle').innerHTML = slides[i].title;
+            document.getElementById('heroDesc').innerHTML = slides[i].desc;
+            const dots = document.querySelectorAll('.hero-dot');
+            dots.forEach((d, idx) => {
+                if (idx === i) {
+                    d.classList.add('w-4', 'bg-brand-orange');
+                    d.classList.remove('w-1.5', 'bg-white/40');
+                } else {
+                    d.classList.remove('w-4', 'bg-brand-orange');
+                    d.classList.add('w-1.5', 'bg-white/40');
+                }
+            });
+        }
+        setInterval(() => setSlide((slideIdx + 1) % slides.length), 5000);
 
-          <div class="set-group">💬 Chats & Translation</div>
-          ${row('autoTranslate', 'Auto-Translate Messages', 'Convert Telugu/Hindi/English automatically')}
-          ${row('readReceipts', 'Read Receipts (Blue/Double Tick)', 'Show when messages are read')}
-          ${row('typingInd', 'Typing Indicator', 'Show when someone is typing')}
-          <div class="set-row">
-            <div><b>Disappearing Messages</b><span>Auto-delete timer in chats</span></div>
-            <select style="width:auto;margin:0;padding:6px 8px;" onchange="prefs.disappearTimer=this.value;save('prefs',prefs);showToast('Timer: '+this.value)">
-              <option ${prefs.disappearTimer==='Off'?'selected':''}>Off</option>
-              <option ${prefs.disappearTimer==='24h'?'selected':''}>24h</option>
-              <option ${prefs.disappearTimer==='7d'?'selected':''}>7d</option>
-              <option ${prefs.disappearTimer==='90d'?'selected':''}>90d</option>
-            </select>
-          </div>
+        // Live Search Filter for Service Tiles
+        function filterServices(query) {
+            const q = query.toLowerCase().trim();
+            document.querySelectorAll('.service-item').forEach(tile => {
+                const name = tile.getAttribute('data-name') || '';
+                tile.style.display = name.includes(q) ? 'flex' : 'none';
+            });
+        }
 
-          <div class="set-group">📞 Calls, Media & PDF</div>
-          ${row('hdCalls', 'HD Audio & Video Calls', 'Higher clarity for site video calls')}
-          ${row('autoDownloadPdf', 'Auto-Download PDFs & Docs', 'Save blueprints & BOQ automatically')}
-          ${row('dataSaver', 'Data Saver Mode', 'Use less mobile data for media')}
+        // Modal Helpers
+        function openOSKVendorModal() {
+            document.getElementById('oskModal').classList.remove('hidden');
+        }
 
-          <div class="set-group">🔐 Privacy, Security & Backup</div>
-          ${row('lastSeen', 'Show Online / Last Seen', 'Visible to verified contacts')}
-          ${row('twoFA', 'Two-Step Verification (2FA)', 'Extra security for your ID')}
-          ${row('appLock', 'Fingerprint / App Lock', 'Require unlock on reopen')}
-          ${row('backupDaily', 'Daily Local Backup', 'Auto-save chats & bookings')}
-          ${row('notifSound', 'Notification Sounds', 'Play alert tone for messages')}
-          ${row('notifVibrate', 'Vibrate on Message', 'Haptic alert for new bookings')}
+        function openBookingModal(title) {
+            document.getElementById('bookingTitle').textContent = title;
+            document.getElementById('bookingModal').classList.remove('hidden');
+        }
 
-          <div class="set-group">🔒 Admin Reset (PIN: 5585)</div>
-          <div style="display:flex;gap:8px;margin-top:6px;">
-            <input id="pinI" type="password" placeholder="Enter PIN (5585)" style="margin:0;" />
-            <button class="btn btn-red" style="width:96px;" onclick="if(pinI.value==='5585'){if(confirm('Reset all app data?')){localStorage.clear();location.reload();}}else showToast('Wrong PIN')">Reset</button>
-          </div>
-        </div>
-      `;
-    }
+        function openCalculatorModal() {
+            calculateCost();
+            document.getElementById('calculatorModal').classList.remove('hidden');
+        }
 
-    /* Enhanced Status Functions (Privacy + Quick Replies + Any Language Request) */
-    function viewStatus(i) {
-      const s = statuses[i];
-      activeStoryUser = s.user;
-      svUser.innerText = s.user;
-      svText.innerText = s.text;
-      svPrivacy.innerText = '👁️ Visible to: ' + (s.privacy || 'Everyone (Nearby)');
-      svMedia.innerHTML = s.img ? `<img src="${s.img}" style="max-width:100%;max-height:240px;border-radius:12px;">` : '';
-      svWaBtn.onclick = () => openWhatsApp('', `${s.user} on OmniGrid Status: ${s.text}`);
-      statusModal.classList.add('open');
-    }
+        function openStoryModal(title, text, img) {
+            document.getElementById('storyTitle').textContent = title;
+            document.getElementById('storyText').textContent = text;
+            document.getElementById('storyImg').src = img;
+            document.getElementById('storyModal').classList.remove('hidden');
+        }
 
-    function sendStoryRequest(messageText) {
-      if (!activeStoryUser) return;
-      // Add to notifications
-      notifs.unshift({ id: uid(), text: `📩 Request to ${activeStoryUser}: "${messageText}"`, time: 'Just now' });
-      save('notifs', notifs);
-      // Also push into matching chat thread if found
-      const th = threads.find(t => t.name.toLowerCase().includes(activeStoryUser.split(' ')[0].toLowerCase()));
-      if (th) {
-        th.msgs.push({ from: 'out', text: `[Story Reply] ${messageText}`, time: nowTime() });
-        save('threads', threads);
-      }
-      statusModal.classList.remove('open');
-      render();
-      showToast('Request sent to ' + activeStoryUser + ': "' + messageText + '"');
-    }
+        function openNotificationsModal() {
+            openToast('12 New Updates: OSK Quote ready, 3 Mistri bids received.');
+        }
 
-    function sendCustomStoryReply() {
-      const inp = document.getElementById('svReplyInp');
-      const txt = inp.value.trim();
-      if (!txt) return;
-      sendStoryRequest(txt);
-      inp.value = '';
-    }
+        function openChatModal() {
+            openToast('8 Unread Messages: Rahul Charan (OSK) & Site Supervisor.');
+        }
 
-    function saveNewStatus() {
-      const f = stFile.files[0], text = stTxt.value.trim() || 'Live work update on OmniGrid!';
-      const selectedPrivacy = document.querySelector('input[name="ogPrivacy"]:checked')?.value || 'Everyone (Nearby)';
-      const fin = (img) => {
-        statuses.unshift({ id: uid(), user: me() ? me().name : 'Guest', text, img, privacy: selectedPrivacy });
-        save('statuses', statuses);
-        addStatusModal.classList.remove('open');
-        stTxt.value = '';
-        stFile.value = '';
-        showToast('Status posted! Visible to: ' + selectedPrivacy);
-        render();
-      };
-      if (f) { const r = new FileReader(); r.onload = e => fin(e.target.result); r.readAsDataURL(f); } else fin(null);
-    }
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
 
-    function rRealEstate(el) {
-      el.innerHTML = `
-        <div class="panel">
-          <h3>🏢 Real Estate Buy, Sell & Rent</h3>
-          <form onsubmit="event.preventDefault();addProp()">
-            <input id="prTitle" placeholder="Plot / Flat / House Title" required />
-            <div class="btn-row"><input id="prPrice" placeholder="Price / Rent (₹)" required /><select id="prType"><option>Buy / Sale</option><option>Rent</option><option>Lease</option></select></div>
-            <input id="prLoc" value="Hafeezpet, Hyderabad" required />
-            <button class="btn btn-green">+ Post Property & Notify</button>
-          </form>
-        </div>
-        ${props.map(p => `
-          <div class="pro-card">
-            <div style="display:flex;justify-content:space-between;"><strong>${esc(p.title)}</strong><span class="badge-role">${esc(p.type)}</span></div>
-            <div style="color:#4ade80;font-weight:800;font-size:15px;margin:4px 0;">₹${esc(p.price)}</div>
-            <div class="muted">📍 ${esc(p.loc)} • Owner: ${esc(p.owner)}</div>
-            <div class="btn-row-3" style="margin-top:8px;">
-              <button class="btn btn-wa btn-sm" onclick="openWhatsApp('${p.phone||''}','Interested in ${esc(p.title)} (₹${esc(p.price)})')">WhatsApp</button>
-              <button class="btn btn-sm" onclick="openCall('Audio','${esc(p.owner)}')">Call</button>
-              <button class="btn btn-amber btn-sm" onclick="smartShare('${esc(p.title)}','${esc(p.title)} - ₹${esc(p.price)} at ${esc(p.loc)}')">Share</button>
-            </div>
-          </div>
-        `).join('')}
-      `;
-    }
-    function addProp() {
-      const p = { id: uid(), title: prTitle.value, price: prPrice.value, type: prType.value, loc: prLoc.value, owner: me()?me().name:'Owner', phone: me()?me().phone:'' };
-      props.unshift(p); save('props', props); notifs.unshift({ id: uid(), text: `🏢 New property: ${p.title} (${p.type})`, time: 'Just now' }); save('notifs', notifs); render(); showToast('Property listed!');
-    }
+        // Working Cost Calculator
+        function calculateCost() {
+            const area = parseFloat(document.getElementById('calcArea').value) || 0;
+            const rate = parseFloat(document.getElementById('calcGrade').value) || 1950;
+            const total = area * rate;
+            document.getElementById('calcResult').textContent = '₹' + total.toLocaleString('en-IN');
+        }
 
-    function rHardware(el) {
-      el.innerHTML = `
-        <div class="panel">
-          <h3>🏪 Hardware Shop Dashboard</h3>
-          <form onsubmit="event.preventDefault();addInv()">
-            <div class="btn-row"><input id="hwName" placeholder="Product Name" required /><input id="hwPrice" type="number" placeholder="Price (₹)" required /></div>
-            <div class="btn-row"><input id="hwStock" type="number" placeholder="Stock" required /><input id="hwUnit" placeholder="Unit" required /></div>
-            <button class="btn btn-green">+ Add Hardware Item</button>
-          </form>
-        </div>
-        ${inventory.map(it => `
-          <div class="pro-card" style="display:flex;justify-content:space-between;align-items:center;">
-            <div><strong>${esc(it.name)}</strong><div class="muted">₹${it.price}/${esc(it.unit)} • Stock: ${it.stock}</div></div>
-            <button class="btn btn-amber btn-sm" style="width:auto;" onclick="startBookingWithOTP('Hardware: ${esc(it.name)}','919440112233','lakshmi.hw@example.com')">Order</button>
-          </div>
-        `).join('')}
-      `;
-    }
-    function addInv() { inventory.unshift({ id: uid(), name: hwName.value, price: hwPrice.value, stock: hwStock.value, unit: hwUnit.value }); save('inventory', inventory); render(); }
+        // Submit Booking
+        function submitBooking(e) {
+            e.preventDefault();
+            closeModal('bookingModal');
+            e.target.reset();
+            openToast('Booking request sent! Our team will contact you shortly.');
+        }
 
-    function rCharts(el) {
-      const totalB = bookings.length || 2, totalP = props.length, totalH = inventory.length, totalMsg = threads.reduce((a,t)=>a+t.msgs.length,0);
-      el.innerHTML = `
-        <div class="panel">
-          <h3>📊 Live Analytics & Growth Charts</h3>
-          <div class="bp-grid" style="margin-bottom:12px;">
-            <div class="bp-card" style="text-align:center;"><b style="font-size:20px;color:var(--green);">${users.length}</b><div class="muted">Verified Users</div></div>
-            <div class="bp-card" style="text-align:center;"><b style="font-size:20px;color:var(--amber);">${bookings.length}</b><div class="muted">OTP Bookings</div></div>
-            <div class="bp-card" style="text-align:center;"><b style="font-size:20px;color:var(--cyan);">${totalP}</b><div class="muted">Properties</div></div>
-            <div class="bp-card" style="text-align:center;"><b style="font-size:20px;color:var(--purple);">${totalMsg}</b><div class="muted">Chat Messages</div></div>
-          </div>
-          <div class="chart-bar-row"><div class="chart-label"><span>Bookings & Orders</span><span>${Math.min(100,totalB*25)}%</span></div><div class="chart-track"><div class="chart-fill" style="width:${Math.min(100,totalB*25)}%;background:linear-gradient(90deg,#f59e0b,#ea580c);"></div></div></div>
-          <div class="chart-bar-row"><div class="chart-label"><span>Real Estate Activity</span><span>${Math.min(100,totalP*25)}%</span></div><div class="chart-track"><div class="chart-fill" style="width:${Math.min(100,totalP*25)}%;background:linear-gradient(90deg,#22c55e,#10b981);"></div></div></div>
-          <div class="chart-bar-row"><div class="chart-label"><span>Hardware Inventory</span><span>${Math.min(100,totalH*28)}%</span></div><div class="chart-track"><div class="chart-fill" style="width:${Math.min(100,totalH*28)}%;background:linear-gradient(90deg,#38bdf8,#2563eb);"></div></div></div>
-          <button class="btn btn-wa" style="margin-top:8px;" onclick="openWhatsApp('','OmniGrid Report: Users='+users.length+', Bookings='+bookings.length+', Properties='+props.length+', Messages='+${totalMsg})">Send Chart Report to WhatsApp</button>
-        </div>
-      `;
-    }
+        // Bottom Nav Active Tab
+        function setActiveTab(el) {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-brand-orange');
+                btn.classList.add('text-gray-400');
+            });
+            el.classList.add('text-brand-orange');
+            el.classList.remove('text-gray-400');
+        }
 
-    function rMap(el) {
-      el.innerHTML = `<div class="panel"><h3>🗺️ Live Nearby Map</h3><div id="liveMap"></div></div>`;
-      setTimeout(() => {
-        if (typeof L === 'undefined') return;
-        liveMap = L.map('liveMap').setView([17.4849, 78.3562], 13);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(liveMap);
-        users.forEach(u => L.marker([u.lat||17.4849, u.lng||78.3562]).addTo(liveMap).bindPopup(`<b>${esc(u.name)}</b><br>${esc(u.role)}`));
-      }, 100);
-    }
-
-    function startBookingWithOTP(name, phone, email) {
-      pendingBookTarget = { name, phone: phone||'', email: email||'' };
-      bookingOTP = String(Math.floor(1000 + Math.random() * 9000));
-      bpContent.innerHTML = `
-        <div class="panel">
-          <h3>🔐 Confirm Booking with OTP</h3>
-          <p class="muted">Provider: <b>${esc(name)}</b></p>
-          <form onsubmit="event.preventDefault();confirmOTPBooking()">
-            <select id="bkScope"><option>Local Site</option><option>Out-of-State Contract</option></select>
-            <input id="bkDur" placeholder="Duration (e.g. 10 Days)" required />
-            <input id="bkLoc" value="Hafeezpet, Hyderabad" required />
-            <div class="pro-card" style="border-color:var(--green);"><strong>Demo OTP: <span style="color:var(--amber);">${bookingOTP}</span></strong><input id="bkOtpInp" placeholder="Enter 4-digit OTP" required style="margin-top:6px;margin-bottom:0;" /></div>
-            <button type="submit" class="btn btn-green">Verify OTP & Confirm</button>
-          </form>
-        </div>
-      `;
-    }
-    function confirmOTPBooking() {
-      if (bkOtpInp.value.trim() !== bookingOTP) return showToast('Wrong OTP!');
-      const msg = `OmniGrid Booking Confirmed!\nProvider: ${pendingBookTarget.name}\nScope: ${bkScope.value}\nDuration: ${bkDur.value}\nLocation: ${bkLoc.value}`;
-      bookings.unshift({ id: uid(), pro: pendingBookTarget.name, scope: bkScope.value, dur: bkDur.value, loc: bkLoc.value, phone: pendingBookTarget.phone, email: pendingBookTarget.email, msg });
-      notifs.unshift({ id: uid(), text: `✅ Booked ${pendingBookTarget.name}`, time: 'Just now' });
-      save('bookings', bookings); save('notifs', notifs); bpOpen('Bookings'); showToast('Booking confirmed!');
-    }
-    function rBookings(el) {
-      el.innerHTML = `<div class="panel"><h3>📋 Bookings (${bookings.length})</h3>${bookings.map((b,i)=>`<div class="pro-card"><strong>${esc(b.pro)}</strong> <span class="badge-ver">OTP OK</span><div class="muted">${esc(b.scope)} • ${esc(b.dur)} • ${esc(b.loc)}</div><div class="btn-row-3" style="margin-top:6px;"><button class="btn btn-wa btn-sm" onclick="openWhatsApp('${b.phone}', ${JSON.stringify(b.msg)})">WA</button><button class="btn btn-sm" onclick="openEmail('${b.email}','Booking',${JSON.stringify(b.msg)})">Email</button><button class="btn btn-red btn-sm" onclick="bookings.splice(${i},1);save('bookings',bookings);render()">Cancel</button></div></div>`).join('')||'<p class="muted">No bookings yet.</p>'}</div>`;
-    }
-
-    function openReview(n){ revTarget=n; revTargetName.innerText=n; reviewModal.classList.add('open'); }
-    function submitReview(){ reviews.unshift({target:revTarget,stars:+revStars.value,text:revTxt.value||'Good work!'}); save('reviews',reviews); reviewModal.classList.remove('open'); bpOpen('Reviews'); }
-    function rReviews(el){ el.innerHTML=`<div class="panel"><h3>⭐ Reviews</h3>${reviews.map(r=>`<div class="pro-card"><strong>${esc(r.target)}</strong> <span class="stars">${'★'.repeat(r.stars)}</span><p class="muted">${esc(r.text)}</p></div>`).join('')}</div>`; }
-    function rNotifications(el){ el.innerHTML=`<div class="panel"><h3>🔔 Notifications</h3>${notifs.map(n=>`<div class="pro-card"><div>${esc(n.text)}</div><div class="muted">${esc(n.time)}</div></div>`).join('')}</div>`; }
-
-    function rAccounts(el) {
-      const u = me();
-      el.innerHTML = `
-        <div class="panel"><h3>${u ? '👤 '+esc(u.name) : '🔑 Login'}</h3>${u ? `<div class="muted" style="margin-bottom:8px;">${esc(u.role)} • ${esc(u.city)}</div><button class="btn btn-red" onclick="loggedInId=null;save('loggedIn',null);render()">Logout</button>` : users.map(x=>`<button class="chip" style="margin:3px;" onclick="loggedInId='${x.id}';save('loggedIn',loggedInId);render()">${esc(x.name)}</button>`).join('')}</div>
-        <div class="panel"><h3>➕ Create ID (OTP Verified)</h3><form onsubmit="event.preventDefault();regUser()"><input id="rn" placeholder="Name" required /><input id="re" type="email" placeholder="Email" required /><select id="rr">${bpRoles.map(r=>`<option>${esc(r)}</option>`).join('')}</select><div style="display:flex;gap:6px;margin-bottom:8px;"><input id="rp" placeholder="Phone" style="margin:0;" required /><button type="button" class="btn btn-amber btn-sm" style="width:auto;" onclick="genOTP=String(Math.floor(1000+Math.random()*9000));showToast('Demo OTP: '+genOTP)">OTP</button></div><input id="rOtp" placeholder="Enter OTP" required /><button class="btn btn-green">Create ID</button></form></div>
-      `;
-    }
-    function regUser(){ if(rOtp.value.trim()!==genOTP)return showToast('Wrong OTP!'); const u={id:uid(),name:rn.value,email:re.value,role:rr.value,phone:rp.value,city:'Hafeezpet, Hyderabad',verified:true,rating:5.0,lat:17.4849,lng:78.3562}; users.push(u); loggedInId=u.id; save('users',users); save('loggedIn',loggedInId); render(); showToast('Account created!'); }
-
-    bpOpen('Home');
-  </script>
+        // Toast Helper
+        let toastTimer;
+        function openToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.add('hidden'), 3000);
+        }
+    </script>
 </body>
 </html>
